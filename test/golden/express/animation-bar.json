@@ -1,0 +1,299 @@
+{
+  "data": [
+    {
+      "hovertemplate": "size=4<br>sex=%{x}<br>total_bill=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        "Female",
+        "Male",
+        "Female"
+      ],
+      "xaxis": "x",
+      "y": [
+        24.59,
+        25.29,
+        26.88
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "frames": [
+    {
+      "data": [
+        {
+          "hovertemplate": "size=4<br>sex=%{x}<br>total_bill=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "pattern": {
+              "shape": ""
+            }
+          },
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "textposition": "auto",
+          "type": "bar",
+          "x": [
+            "Female",
+            "Male",
+            "Female"
+          ],
+          "xaxis": "x",
+          "y": [
+            24.59,
+            25.29,
+            26.88
+          ],
+          "yaxis": "y"
+        }
+      ],
+      "name": "4"
+    },
+    {
+      "data": [
+        {
+          "hovertemplate": "size=3<br>sex=%{x}<br>total_bill=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "pattern": {
+              "shape": ""
+            }
+          },
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "textposition": "auto",
+          "type": "bar",
+          "x": [
+            "Male",
+            "Male"
+          ],
+          "xaxis": "x",
+          "y": [
+            10.34,
+            21.01
+          ],
+          "yaxis": "y"
+        }
+      ],
+      "name": "3"
+    },
+    {
+      "data": [
+        {
+          "hovertemplate": "size=2<br>sex=%{x}<br>total_bill=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "pattern": {
+              "shape": ""
+            }
+          },
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "textposition": "auto",
+          "type": "bar",
+          "x": [
+            "Female",
+            "Male",
+            "Male",
+            "Male",
+            "Female"
+          ],
+          "xaxis": "x",
+          "y": [
+            16.99,
+            23.68,
+            8.77,
+            15.04,
+            14.78
+          ],
+          "yaxis": "y"
+        }
+      ],
+      "name": "2"
+    }
+  ],
+  "layout": {
+    "barmode": "relative",
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "sliders": [
+      {
+        "active": 0,
+        "currentvalue": {
+          "prefix": "size="
+        },
+        "len": 0.9,
+        "pad": {
+          "b": 10,
+          "t": 60
+        },
+        "steps": [
+          {
+            "args": [
+              [
+                "4"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "4",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "3"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "3",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "2"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "2",
+            "method": "animate"
+          }
+        ],
+        "x": 0.1,
+        "xanchor": "left",
+        "y": 0,
+        "yanchor": "top"
+      }
+    ],
+    "updatemenus": [
+      {
+        "buttons": [
+          {
+            "args": [
+              null,
+              {
+                "frame": {
+                  "duration": 500,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 500,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "&#9654;",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                null
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "&#9724;",
+            "method": "animate"
+          }
+        ],
+        "direction": "left",
+        "pad": {
+          "r": 10,
+          "t": 70
+        },
+        "showactive": false,
+        "type": "buttons",
+        "x": 0.1,
+        "xanchor": "right",
+        "y": 0,
+        "yanchor": "top"
+      }
+    ],
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "sex"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    }
+  }
+}

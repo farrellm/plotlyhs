@@ -103,17 +103,30 @@ tipsByDay tips =
 
 Colouring (or symbols, dashes, patterns) by a column of categories makes a
 trace per category, in legend groups; by a column of numbers, a colour
-scale. Facets, marginal plots, hover data, labels, category orders and
-templates work as in plotly.py, and the figures are the same as
-plotly.express's (`scripts/check-express.py` checks this), except that no
-template is set unless you set one. Each builder takes only its own
-options: `barOf rows (px & #symbol ?~ …)` does not compile.
+scale. Facets, marginal plots, animation frames, hover data, labels,
+category orders and templates work as in plotly.py, and the figures are
+the same as plotly.express's (`scripts/check-express.py` checks this),
+except that no template is set unless you set one. Each builder takes only
+its own options: `barOf rows (px & #symbol ?~ …)` does not compile.
 
-The builders: `scatterOf`, `lineOf`, `areaOf`, `barOf`, `pieOf`,
-`funnelOf`, `timelineOf`, `histogramOf`, `boxOf`, `violinOf`, `stripOf`,
-`ecdfOf`, `densityHeatmapOf`, `densityContourOf`, `imshow`, `scatter3dOf`,
-`scatterPolarOf`, `parallelCoordinatesOf`, `sunburstOf`, `treemapOf`,
-`scatterMapOf` and `choroplethMapOf`.
+Wide-form data works as in plotly.py: give `#x` or `#y` a list of columns,
+and each becomes a trace, coloured by `wideVariable`, the column of their
+names.
+
+```haskell
+lineOf prices (px & #x ?~ column "date" (.date) & #y ?~ [column "AAPL" (.aapl), column "GOOG" (.goog)])
+```
+
+A list changes the type of the options (`Px 'LineChart Price 'WideY`), so
+lists for both `#x` and `#y`, or for a chart that takes one column, don't
+compile.
+
+There are 36 builders, one per plotly.express function: scatter, line,
+area, bar, pie, funnel and funnel area, timeline; histograms, box, violin,
+strip and ECDF plots; density heatmaps and contours, and `imshow`; scatter
+matrices, parallel coordinates and categories; sunbursts, treemaps and
+icicles; 3D, polar and ternary scatter and line plots, and polar bars; and
+points, lines, choropleths and densities on geographic and tile maps.
 
 ## Output
 

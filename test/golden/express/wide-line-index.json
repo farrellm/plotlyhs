@@ -1,0 +1,95 @@
+{
+  "data": [
+    {
+      "hovertemplate": "stock=good<br>index=%{x}<br>price=%{y}<extra></extra>",
+      "legendgroup": "good",
+      "line": {
+        "color": "#636efa",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "good",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "xaxis": "x",
+      "y": [
+        1,
+        1.5,
+        1.2,
+        1.9
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "stock=bad<br>index=%{x}<br>price=%{y}<extra></extra>",
+      "legendgroup": "bad",
+      "line": {
+        "color": "#EF553B",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "bad",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "xaxis": "x",
+      "y": [
+        2,
+        1.8,
+        2.4,
+        2.1
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "stock"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "index"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "price"
+      }
+    }
+  }
+}

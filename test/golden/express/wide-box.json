@@ -1,0 +1,71 @@
+{
+  "data": [
+    {
+      "alignmentgroup": "True",
+      "hovertemplate": "variable=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "",
+      "notched": false,
+      "offsetgroup": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "box",
+      "x": [
+        "good",
+        "good",
+        "good",
+        "good",
+        "bad",
+        "bad",
+        "bad",
+        "bad"
+      ],
+      "x0": " ",
+      "xaxis": "x",
+      "y": [
+        1,
+        1.5,
+        1.2,
+        1.9,
+        2,
+        1.8,
+        2.4,
+        2.1
+      ],
+      "y0": " ",
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "boxmode": "group",
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "variable"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    }
+  }
+}

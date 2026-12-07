@@ -1,0 +1,116 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>total_bill=%{x}<br>tip=%{y}<br>size=%{z}<extra></extra>",
+      "legendgroup": "Female",
+      "line": {
+        "color": "#636efa",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines+markers",
+      "name": "Female",
+      "scene": "scene",
+      "showlegend": true,
+      "type": "scatter3d",
+      "x": [
+        16.99,
+        24.59,
+        26.88,
+        14.78
+      ],
+      "y": [
+        1.01,
+        3.61,
+        3.12,
+        3.23
+      ],
+      "z": [
+        2,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "hovertemplate": "sex=Male<br>total_bill=%{x}<br>tip=%{y}<br>size=%{z}<extra></extra>",
+      "legendgroup": "Male",
+      "line": {
+        "color": "#EF553B",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines+markers",
+      "name": "Male",
+      "scene": "scene",
+      "showlegend": true,
+      "type": "scatter3d",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        15.04
+      ],
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        1.96
+      ],
+      "z": [
+        3,
+        3,
+        2,
+        4,
+        2,
+        2
+      ]
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "scene": {
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "xaxis": {
+        "title": {
+          "text": "total_bill"
+        }
+      },
+      "yaxis": {
+        "title": {
+          "text": "tip"
+        }
+      },
+      "zaxis": {
+        "title": {
+          "text": "size"
+        }
+      }
+    }
+  }
+}

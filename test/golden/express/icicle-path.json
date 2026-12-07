@@ -1,0 +1,84 @@
+{
+  "data": [
+    {
+      "branchvalues": "total",
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "hovertemplate": "labels=%{label}<br>total_bill=%{value}<br>parent=%{parent}<br>id=%{id}<extra></extra>",
+      "ids": [
+        "Sun/Female",
+        "Sun/Male",
+        "Sat/Male",
+        "Thur/Female",
+        "Thur/Male",
+        "Fri/Male",
+        "Fri/Female",
+        "Sat/Female",
+        "Sun",
+        "Sat",
+        "Thur",
+        "Fri"
+      ],
+      "labels": [
+        "Female",
+        "Male",
+        "Male",
+        "Female",
+        "Male",
+        "Male",
+        "Female",
+        "Female",
+        "Sun",
+        "Sat",
+        "Thur",
+        "Fri"
+      ],
+      "name": "",
+      "parents": [
+        "Sun",
+        "Sun",
+        "Sat",
+        "Thur",
+        "Thur",
+        "Fri",
+        "Fri",
+        "Sat",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "type": "icicle",
+      "values": [
+        16.99,
+        25.38,
+        44.69,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        14.78,
+        42.37,
+        59.47,
+        49.879999999999995,
+        35.65
+      ]
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

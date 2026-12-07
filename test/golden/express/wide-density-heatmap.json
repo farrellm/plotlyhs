@@ -1,0 +1,111 @@
+{
+  "data": [
+    {
+      "coloraxis": "coloraxis",
+      "hovertemplate": "index=%{x}<br>value=%{y}<br>count=%{z}<extra></extra>",
+      "name": "",
+      "type": "histogram2d",
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "xaxis": "x",
+      "xbingroup": "x",
+      "y": [
+        1,
+        1.5,
+        1.2,
+        1.9,
+        2,
+        1.8,
+        2.4,
+        2.1
+      ],
+      "yaxis": "y",
+      "ybingroup": "y"
+    }
+  ],
+  "layout": {
+    "coloraxis": {
+      "colorbar": {
+        "title": {
+          "text": "count"
+        }
+      },
+      "colorscale": [
+        [
+          0,
+          "#0d0887"
+        ],
+        [
+          0.1111111111111111,
+          "#46039f"
+        ],
+        [
+          0.2222222222222222,
+          "#7201a8"
+        ],
+        [
+          0.3333333333333333,
+          "#9c179e"
+        ],
+        [
+          0.4444444444444444,
+          "#bd3786"
+        ],
+        [
+          0.5555555555555556,
+          "#d8576b"
+        ],
+        [
+          0.6666666666666666,
+          "#ed7953"
+        ],
+        [
+          0.7777777777777778,
+          "#fb9f3a"
+        ],
+        [
+          0.8888888888888888,
+          "#fdca26"
+        ],
+        [
+          1,
+          "#f0f921"
+        ]
+      ]
+    },
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "index"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    }
+  }
+}

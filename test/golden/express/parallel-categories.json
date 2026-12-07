@@ -1,0 +1,137 @@
+{
+  "data": [
+    {
+      "dimensions": [
+        {
+          "label": "sex",
+          "values": [
+            "Female",
+            "Male",
+            "Male",
+            "Male",
+            "Female",
+            "Male",
+            "Male",
+            "Female",
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "label": "smoker",
+          "values": [
+            "No",
+            "No",
+            "Yes",
+            "No",
+            "Yes",
+            "No",
+            "Yes",
+            "No",
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "label": "day",
+          "values": [
+            "Sun",
+            "Sun",
+            "Sat",
+            "Sat",
+            "Thur",
+            "Thur",
+            "Fri",
+            "Fri",
+            "Sun",
+            "Sat"
+          ]
+        }
+      ],
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "line": {
+        "color": [
+          2,
+          3,
+          3,
+          2,
+          4,
+          4,
+          2,
+          4,
+          2,
+          2
+        ],
+        "coloraxis": "coloraxis"
+      },
+      "name": "",
+      "type": "parcats"
+    }
+  ],
+  "layout": {
+    "coloraxis": {
+      "colorbar": {
+        "title": {
+          "text": "size"
+        }
+      },
+      "colorscale": [
+        [
+          0,
+          "#0d0887"
+        ],
+        [
+          0.1111111111111111,
+          "#46039f"
+        ],
+        [
+          0.2222222222222222,
+          "#7201a8"
+        ],
+        [
+          0.3333333333333333,
+          "#9c179e"
+        ],
+        [
+          0.4444444444444444,
+          "#bd3786"
+        ],
+        [
+          0.5555555555555556,
+          "#d8576b"
+        ],
+        [
+          0.6666666666666666,
+          "#ed7953"
+        ],
+        [
+          0.7777777777777778,
+          "#fb9f3a"
+        ],
+        [
+          0.8888888888888888,
+          "#fdca26"
+        ],
+        [
+          1,
+          "#f0f921"
+        ]
+      ]
+    },
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

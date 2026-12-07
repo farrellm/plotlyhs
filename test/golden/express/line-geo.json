@@ -1,0 +1,67 @@
+{
+  "data": [
+    {
+      "geo": "geo",
+      "hovertemplate": "group=a<br>iso=%{location}<extra></extra>",
+      "legendgroup": "a",
+      "line": {
+        "color": "#636efa",
+        "dash": "solid"
+      },
+      "locations": [
+        "USA",
+        "CAN"
+      ],
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "a",
+      "showlegend": true,
+      "type": "scattergeo"
+    },
+    {
+      "geo": "geo",
+      "hovertemplate": "group=b<br>iso=%{location}<extra></extra>",
+      "legendgroup": "b",
+      "line": {
+        "color": "#EF553B",
+        "dash": "solid"
+      },
+      "locations": [
+        "MEX"
+      ],
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "b",
+      "showlegend": true,
+      "type": "scattergeo"
+    }
+  ],
+  "layout": {
+    "geo": {
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "visible": false
+    },
+    "legend": {
+      "title": {
+        "text": "group"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

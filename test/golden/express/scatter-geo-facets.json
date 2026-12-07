@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "geo": "geo",
+      "hovertemplate": "group=a<br>iso=%{location}<extra></extra>",
+      "legendgroup": "",
+      "locations": [
+        "USA",
+        "CAN"
+      ],
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "showlegend": false,
+      "type": "scattergeo"
+    },
+    {
+      "geo": "geo2",
+      "hovertemplate": "group=b<br>iso=%{location}<extra></extra>",
+      "legendgroup": "",
+      "locations": [
+        "MEX"
+      ],
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "showlegend": false,
+      "type": "scattergeo"
+    }
+  ],
+  "layout": {
+    "annotations": [
+      {
+        "showarrow": false,
+        "text": "group=a",
+        "x": 0.245,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "group=b",
+        "x": 0.755,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      }
+    ],
+    "geo": {
+      "domain": {
+        "x": [
+          0,
+          0.49
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "fitbounds": "locations"
+    },
+    "geo2": {
+      "domain": {
+        "x": [
+          0.51,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "fitbounds": "locations"
+    },
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

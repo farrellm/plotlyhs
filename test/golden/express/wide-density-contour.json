@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "contours": {
+        "coloring": "none"
+      },
+      "hovertemplate": "variable=good<br>date=%{x}<br>value=%{y}<br>count=%{z}<extra></extra>",
+      "legendgroup": "good",
+      "line": {
+        "color": "#636efa"
+      },
+      "name": "good",
+      "showlegend": true,
+      "type": "histogram2dcontour",
+      "x": [
+        "2024-01-01",
+        "2024-01-02",
+        "2024-01-03",
+        "2024-01-04"
+      ],
+      "xaxis": "x",
+      "xbingroup": "x",
+      "y": [
+        1,
+        1.5,
+        1.2,
+        1.9
+      ],
+      "yaxis": "y",
+      "ybingroup": "y"
+    },
+    {
+      "contours": {
+        "coloring": "none"
+      },
+      "hovertemplate": "variable=bad<br>date=%{x}<br>value=%{y}<br>count=%{z}<extra></extra>",
+      "legendgroup": "bad",
+      "line": {
+        "color": "#EF553B"
+      },
+      "name": "bad",
+      "showlegend": true,
+      "type": "histogram2dcontour",
+      "x": [
+        "2024-01-01",
+        "2024-01-02",
+        "2024-01-03",
+        "2024-01-04"
+      ],
+      "xaxis": "x",
+      "xbingroup": "x",
+      "y": [
+        2,
+        1.8,
+        2.4,
+        2.1
+      ],
+      "yaxis": "y",
+      "ybingroup": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "variable"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "date"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    }
+  }
+}

@@ -39,7 +39,9 @@ typeErrorTests =
     rejects "selecting a blank cell" "cell (1, 2) of the grid is Blank" misuse18,
     rejects "a runtime cell of the wrong kind" "a pie trace needs a domain subplot, but the cell is xy" misuse19,
     rejects "an Express option the chart does not take" "barOf has no option #symbol" misuse20,
-    rejects "another Express option the chart does not take" "pieOf has no option #logX" misuse21
+    rejects "another Express option the chart does not take" "pieOf has no option #logX" misuse21,
+    rejects "wide-form data for a chart that does not take it" "scatter3dOf takes one column for #x, not a list" misuse22,
+    rejects "wide-form data for both x and y" "#x and #y cannot both be lists of columns" misuse23
   ]
 
 -- Each misuse is a binding of its own: a deferred type error is thrown
@@ -107,6 +109,12 @@ misuse20 = toJSON $ Px.barOf [1 :: Int] (Px.px & #symbol ?~ Px.column (T.pack "n
 
 misuse21 :: Value
 misuse21 = toJSON $ Px.pieOf [1 :: Int] (Px.px & #logX .~ True)
+
+misuse22 :: Value
+misuse22 = toJSON $ Px.scatter3dOf [1 :: Int] (Px.px & #x ?~ [Px.column (T.pack "n") id])
+
+misuse23 :: Value
+misuse23 = toJSON $ Px.lineOf [1 :: Int] (Px.px & #y ?~ [Px.column (T.pack "n") id] & #x ?~ [Px.column (T.pack "m") id])
 
 -- | The figure, whose JSON this is, does not compile: forcing it throws a
 -- type error that says this.

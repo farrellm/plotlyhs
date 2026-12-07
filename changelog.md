@@ -37,6 +37,14 @@ Unreleased
   by colour, symbol, dash or pattern, facets, marginal plots and colour scales match plotly.express,
   checked by `scripts/check-express.py`. Options a chart does not take are compile errors
 * Breaking: `withUniformSubplots` takes the kind of its cells, `withUniformSubplots @XY`
+* Express: wide-form data, with a list of columns for `#x` or `#y`; the list changes the options'
+  type (`Px c a 'WideY`), so a list for a chart that takes one column, or for both axes, is a
+  compile error. `wideVariable` and `wideValue` are the melted columns
+* Express: animations, with `#animationFrame` and `#animationGroup`
+* Express: 14 more builders, for all of plotly.express's charts: `funnelAreaOf`, `scatterMatrixOf`,
+  `parallelCategoriesOf`, `icicleOf`, `line3dOf`, `linePolarOf`, `barPolarOf`, `scatterTernaryOf`,
+  `lineTernaryOf`, `scatterGeoOf`, `lineGeoOf`, `choroplethOf`, `lineMapOf` and `densityMapOf`. Each
+  chart's options are now exactly plotly.express's arguments
 * `Graphics.Plotly.Figure`: trace selectors and traversals (`traces`, `tracesOf`, `updateTraces`,
   `updateTracesOf`, `forEachTrace`), `updateLayout`, `updateXAxes` and `updateYAxes` by cell
   (`inRow @2`, `atCell @1 @2`, checked against the grid at compile time; `primaryY` and
