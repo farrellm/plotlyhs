@@ -1,0 +1,246 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Female",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        16.99,
+        24.59,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        3.61,
+        3.12,
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "bingroup": "x",
+      "hovertemplate": "sex=Female<br>total_bill=%{x}<br>count=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "Female",
+      "opacity": 0.5,
+      "showlegend": false,
+      "type": "histogram",
+      "x": [
+        16.99,
+        24.59,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x3",
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "sex=Female<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "name": "Female",
+      "notched": true,
+      "showlegend": false,
+      "type": "box",
+      "xaxis": "x2",
+      "y": [
+        1.01,
+        3.61,
+        3.12,
+        3.23
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "sex=Male<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Male",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x",
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        1.96
+      ],
+      "yaxis": "y"
+    },
+    {
+      "bingroup": "x",
+      "hovertemplate": "sex=Male<br>total_bill=%{x}<br>count=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B"
+      },
+      "name": "Male",
+      "opacity": 0.5,
+      "showlegend": false,
+      "type": "histogram",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x3",
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "sex=Male<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "name": "Male",
+      "notched": true,
+      "showlegend": false,
+      "type": "box",
+      "xaxis": "x2",
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        1.96
+      ],
+      "yaxis": "y2"
+    }
+  ],
+  "layout": {
+    "barmode": "overlay",
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.7363
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.7413,
+        1
+      ],
+      "matches": "x2",
+      "showgrid": false,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    },
+    "xaxis3": {
+      "anchor": "y3",
+      "domain": [
+        0,
+        0.7363
+      ],
+      "matches": "x",
+      "showgrid": true,
+      "showticklabels": false
+    },
+    "xaxis4": {
+      "anchor": "y4",
+      "domain": [
+        0.7413,
+        1
+      ],
+      "matches": "x2",
+      "showgrid": false,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        0.7326
+      ],
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        0.7326
+      ],
+      "matches": "y",
+      "showgrid": true,
+      "showticklabels": false
+    },
+    "yaxis3": {
+      "anchor": "x3",
+      "domain": [
+        0.7426,
+        1
+      ],
+      "matches": "y3",
+      "showgrid": true,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    },
+    "yaxis4": {
+      "anchor": "x4",
+      "domain": [
+        0.7426,
+        1
+      ],
+      "matches": "y3",
+      "showgrid": true,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    }
+  }
+}

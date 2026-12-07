@@ -1,0 +1,129 @@
+{
+  "data": [
+    {
+      "coloraxis": "coloraxis",
+      "histfunc": "sum",
+      "hovertemplate": "day=%{x}<br>sex=%{y}<br>sum of tip=%{z}<extra></extra>",
+      "name": "",
+      "texttemplate": "%{z}",
+      "type": "histogram2d",
+      "x": [
+        "Sun",
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Thur",
+        "Fri",
+        "Fri",
+        "Sun",
+        "Sat"
+      ],
+      "xaxis": "x",
+      "xbingroup": "x",
+      "y": [
+        "Female",
+        "Male",
+        "Male",
+        "Male",
+        "Female",
+        "Male",
+        "Male",
+        "Female",
+        "Male",
+        "Female"
+      ],
+      "yaxis": "y",
+      "ybingroup": "y",
+      "z": [
+        1.01,
+        1.66,
+        3.5,
+        3.31,
+        3.61,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23
+      ]
+    }
+  ],
+  "layout": {
+    "coloraxis": {
+      "colorbar": {
+        "title": {
+          "text": "sum of tip"
+        }
+      },
+      "colorscale": [
+        [
+          0,
+          "#0d0887"
+        ],
+        [
+          0.1111111111111111,
+          "#46039f"
+        ],
+        [
+          0.2222222222222222,
+          "#7201a8"
+        ],
+        [
+          0.3333333333333333,
+          "#9c179e"
+        ],
+        [
+          0.4444444444444444,
+          "#bd3786"
+        ],
+        [
+          0.5555555555555556,
+          "#d8576b"
+        ],
+        [
+          0.6666666666666666,
+          "#ed7953"
+        ],
+        [
+          0.7777777777777778,
+          "#fb9f3a"
+        ],
+        [
+          0.8888888888888888,
+          "#fdca26"
+        ],
+        [
+          1,
+          "#f0f921"
+        ]
+      ]
+    },
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "day"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "sex"
+      }
+    }
+  }
+}

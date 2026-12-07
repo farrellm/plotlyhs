@@ -1,0 +1,201 @@
+{
+  "data": [
+    {
+      "hovertemplate": "total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        1.66,
+        3.5,
+        3.31,
+        3.61,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "alignmentgroup": "True",
+      "boxpoints": "all",
+      "fillcolor": "rgba(255,255,255,0)",
+      "hoveron": "points",
+      "hovertemplate": "total_bill=%{x}<extra></extra>",
+      "jitter": 0,
+      "legendgroup": "",
+      "line": {
+        "color": "rgba(255,255,255,0)"
+      },
+      "marker": {
+        "color": "#636efa",
+        "symbol": "line-ns-open"
+      },
+      "name": "",
+      "offsetgroup": "",
+      "showlegend": false,
+      "type": "box",
+      "x": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78
+      ],
+      "xaxis": "x3",
+      "yaxis": "y3"
+    },
+    {
+      "alignmentgroup": "True",
+      "hovertemplate": "tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "name": "",
+      "offsetgroup": "",
+      "scalegroup": "y",
+      "showlegend": false,
+      "type": "violin",
+      "xaxis": "x2",
+      "y": [
+        1.01,
+        1.66,
+        3.5,
+        3.31,
+        3.61,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23
+      ],
+      "yaxis": "y2"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.8358
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.8408,
+        1
+      ],
+      "matches": "x2",
+      "showgrid": false,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    },
+    "xaxis3": {
+      "anchor": "y3",
+      "domain": [
+        0,
+        0.8358
+      ],
+      "matches": "x",
+      "showgrid": true,
+      "showticklabels": false
+    },
+    "xaxis4": {
+      "anchor": "y4",
+      "domain": [
+        0.8408,
+        1
+      ],
+      "matches": "x2",
+      "showgrid": false,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        0.8316
+      ],
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        0.8316
+      ],
+      "matches": "y",
+      "showgrid": true,
+      "showticklabels": false
+    },
+    "yaxis3": {
+      "anchor": "x3",
+      "domain": [
+        0.8416,
+        1
+      ],
+      "matches": "y3",
+      "showgrid": false,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    },
+    "yaxis4": {
+      "anchor": "x4",
+      "domain": [
+        0.8416,
+        1
+      ],
+      "matches": "y3",
+      "showgrid": true,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    }
+  }
+}

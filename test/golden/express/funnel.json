@@ -1,0 +1,89 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>total_bill=%{x}<br>day=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "Female",
+      "orientation": "h",
+      "showlegend": true,
+      "type": "funnel",
+      "x": [
+        16.99,
+        24.59,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        "Sun",
+        "Thur",
+        "Fri",
+        "Sat"
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>total_bill=%{x}<br>day=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B"
+      },
+      "name": "Male",
+      "orientation": "h",
+      "showlegend": true,
+      "type": "funnel",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x",
+      "y": [
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Fri",
+        "Sun"
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "day"
+      }
+    }
+  }
+}

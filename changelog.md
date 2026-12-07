@@ -31,6 +31,12 @@ Unreleased
   kind of subplot, a missing secondary y axis, and a malformed grid (ragged, spans overlapping or
   past the edge). `withUniformSubplots` makes grids sized at runtime, and `printGrid` matches
   plotly.py's `print_grid`. Spacing, padding, widths and heights cannot fail: they are clamped
+* `Graphics.Plotly.Express`: whole figures from rows of data, as plotly.py's `plotly.express` makes
+  them: `scatterOf`, `lineOf`, `barOf`, `histogramOf`, `boxOf`, `imshow`, `sunburstOf`,
+  `scatterMapOf` and 14 more, with columns named by accessors (`column "tip" (.tip)`). Grouping
+  by colour, symbol, dash or pattern, facets, marginal plots and colour scales match plotly.express,
+  checked by `scripts/check-express.py`. Options a chart does not take are compile errors
+* Breaking: `withUniformSubplots` takes the kind of its cells, `withUniformSubplots @XY`
 * `Graphics.Plotly.Figure`: trace selectors and traversals (`traces`, `tracesOf`, `updateTraces`,
   `updateTracesOf`, `forEachTrace`), `updateLayout`, `updateXAxes` and `updateYAxes` by cell
   (`inRow @2`, `atCell @1 @2`, checked against the grid at compile time; `primaryY` and

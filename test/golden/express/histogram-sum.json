@@ -1,0 +1,77 @@
+{
+  "data": [
+    {
+      "bingroup": "x",
+      "histfunc": "avg",
+      "histnorm": "percent",
+      "hovertemplate": "day=%{x}<br>percent of sum of avg of tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "",
+      "nbinsx": 5,
+      "orientation": "v",
+      "showlegend": false,
+      "type": "histogram",
+      "x": [
+        "Sun",
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Thur",
+        "Fri",
+        "Fri",
+        "Sun",
+        "Sat"
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        1.66,
+        3.5,
+        3.31,
+        3.61,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "barmode": "relative",
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "day"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "percent of sum of avg of tip"
+      }
+    }
+  }
+}

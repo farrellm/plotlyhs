@@ -1,0 +1,160 @@
+{
+  "data": [
+    {
+      "bingroup": "x",
+      "hovertemplate": "sex=Female<br>total_bill=%{x}<br>count=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "Female",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "histogram",
+      "x": [
+        16.99,
+        24.59,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x",
+      "yaxis": "y"
+    },
+    {
+      "boxpoints": "all",
+      "fillcolor": "rgba(255,255,255,0)",
+      "hoveron": "points",
+      "hovertemplate": "sex=Female<br>total_bill=%{x}<extra></extra>",
+      "jitter": 0,
+      "legendgroup": "Female",
+      "line": {
+        "color": "rgba(255,255,255,0)"
+      },
+      "marker": {
+        "color": "#636efa",
+        "symbol": "line-ns-open"
+      },
+      "name": "Female",
+      "showlegend": false,
+      "type": "box",
+      "x": [
+        16.99,
+        24.59,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x2",
+      "yaxis": "y2"
+    },
+    {
+      "bingroup": "x",
+      "hovertemplate": "sex=Male<br>total_bill=%{x}<br>count=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "Male",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "histogram",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x",
+      "yaxis": "y"
+    },
+    {
+      "boxpoints": "all",
+      "fillcolor": "rgba(255,255,255,0)",
+      "hoveron": "points",
+      "hovertemplate": "sex=Male<br>total_bill=%{x}<extra></extra>",
+      "jitter": 0,
+      "legendgroup": "Male",
+      "line": {
+        "color": "rgba(255,255,255,0)"
+      },
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "line-ns-open"
+      },
+      "name": "Male",
+      "showlegend": false,
+      "type": "box",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x2",
+      "yaxis": "y2"
+    }
+  ],
+  "layout": {
+    "barmode": "relative",
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0,
+        1
+      ],
+      "matches": "x",
+      "showgrid": true,
+      "showticklabels": false
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        0.7326
+      ],
+      "title": {
+        "text": "count"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0.7426,
+        1
+      ],
+      "matches": "y2",
+      "showgrid": false,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    }
+  }
+}

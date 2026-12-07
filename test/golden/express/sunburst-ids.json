@@ -1,0 +1,51 @@
+{
+  "data": [
+    {
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "hovertemplate": "id=%{id}<br>value=%{value}<br>parent=%{parent}<extra></extra>",
+      "ids": [
+        "root",
+        "a",
+        "b",
+        "c"
+      ],
+      "labels": [
+        "root",
+        "a",
+        "b",
+        "c"
+      ],
+      "name": "",
+      "parents": [
+        "",
+        "root",
+        "root",
+        "a"
+      ],
+      "type": "sunburst",
+      "values": [
+        10,
+        4,
+        6,
+        4
+      ]
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

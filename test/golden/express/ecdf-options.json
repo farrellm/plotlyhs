@@ -1,0 +1,125 @@
+{
+  "data": [
+    {
+      "hovertemplate": "total_bill=%{x}<br>percent of sum of tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "line": {
+        "dash": "solid",
+        "shape": "hv"
+      },
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77,
+        10.34,
+        14.78,
+        15.04,
+        16.99,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        26.88
+      ],
+      "xaxis": "x",
+      "y": [
+        92.8850942725009,
+        86.97972251867662,
+        75.48914976876556,
+        68.51654215581642,
+        64.92351476342938,
+        52.472429740305934,
+        40.69726076129491,
+        27.854855923159022,
+        11.099252934898615,
+        0
+      ],
+      "yaxis": "y"
+    },
+    {
+      "alignmentgroup": "True",
+      "bingroup": "x",
+      "hovertemplate": "total_bill=%{x}<br>count=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "",
+      "offsetgroup": "",
+      "opacity": 0.5,
+      "showlegend": false,
+      "type": "histogram",
+      "x": [
+        8.77,
+        10.34,
+        14.78,
+        15.04,
+        16.99,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        26.88
+      ],
+      "xaxis": "x2",
+      "yaxis": "y2"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0,
+        1
+      ],
+      "matches": "x",
+      "showgrid": true,
+      "showticklabels": false
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        0.7326
+      ],
+      "title": {
+        "text": "percent of sum of tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0.7426,
+        1
+      ],
+      "matches": "y2",
+      "showgrid": true,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    }
+  }
+}

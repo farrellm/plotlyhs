@@ -1,0 +1,136 @@
+{
+  "data": [
+    {
+      "hovertemplate": "day=%{x}<br>total_bill=%{y}<br>tip=%{marker.color}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": [
+          1.01,
+          1.66,
+          3.5,
+          3.31,
+          3.61,
+          4.71,
+          2,
+          3.12,
+          1.96,
+          3.23
+        ],
+        "coloraxis": "coloraxis",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        "Sun",
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Thur",
+        "Fri",
+        "Fri",
+        "Sun",
+        "Sat"
+      ],
+      "xaxis": "x",
+      "y": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "barmode": "relative",
+    "coloraxis": {
+      "autocolorscale": false,
+      "colorbar": {
+        "title": {
+          "text": "tip"
+        }
+      },
+      "colorscale": [
+        [
+          0,
+          "#440154"
+        ],
+        [
+          0.1111111111111111,
+          "#482878"
+        ],
+        [
+          0.2222222222222222,
+          "#3e4989"
+        ],
+        [
+          0.3333333333333333,
+          "#31688e"
+        ],
+        [
+          0.4444444444444444,
+          "#26828e"
+        ],
+        [
+          0.5555555555555556,
+          "#1f9e89"
+        ],
+        [
+          0.6666666666666666,
+          "#35b779"
+        ],
+        [
+          0.7777777777777778,
+          "#6ece58"
+        ],
+        [
+          0.8888888888888888,
+          "#b5de2b"
+        ],
+        [
+          1,
+          "#fde725"
+        ]
+      ]
+    },
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "day"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    }
+  }
+}

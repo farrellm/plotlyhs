@@ -1,0 +1,60 @@
+{
+  "data": [
+    {
+      "base": [
+        "2020-01-01T00:00:00",
+        "2020-02-01T00:00:00"
+      ],
+      "hovertemplate": "Start=%{base}<br>Finish=%{x}<br>Task=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "",
+      "orientation": "h",
+      "showlegend": false,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        1209600000,
+        2505600000
+      ],
+      "xaxis": "x",
+      "y": [
+        "A",
+        "B"
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "barmode": "overlay",
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "type": "date"
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "Task"
+      }
+    }
+  }
+}

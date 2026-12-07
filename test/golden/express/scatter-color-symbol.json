@@ -1,0 +1,207 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, Sun",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Female, Sun",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        16.99
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Female<br>day=Sat<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, Sat",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "diamond"
+      },
+      "mode": "markers",
+      "name": "Female, Sat",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Female<br>day=Thur<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, Thur",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "square"
+      },
+      "mode": "markers",
+      "name": "Female, Thur",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        24.59
+      ],
+      "xaxis": "x",
+      "y": [
+        3.61
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Female<br>day=Fri<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, Fri",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "x"
+      },
+      "mode": "markers",
+      "name": "Female, Fri",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        26.88
+      ],
+      "xaxis": "x",
+      "y": [
+        3.12
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, Sun",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Male, Sun",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        10.34,
+        15.04
+      ],
+      "xaxis": "x",
+      "y": [
+        1.66,
+        1.96
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>day=Sat<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, Sat",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "diamond"
+      },
+      "mode": "markers",
+      "name": "Male, Sat",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        21.01,
+        23.68
+      ],
+      "xaxis": "x",
+      "y": [
+        3.5,
+        3.31
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>day=Thur<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, Thur",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "square"
+      },
+      "mode": "markers",
+      "name": "Male, Thur",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        25.29
+      ],
+      "xaxis": "x",
+      "y": [
+        4.71
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>day=Fri<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, Fri",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "x"
+      },
+      "mode": "markers",
+      "name": "Male, Fri",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        8.77
+      ],
+      "xaxis": "x",
+      "y": [
+        2
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "sex, day"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}

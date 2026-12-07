@@ -41,6 +41,7 @@ library
     Graphics.Plotly
     Graphics.Plotly.Colors
     Graphics.Plotly.Core
+    Graphics.Plotly.Express
     Graphics.Plotly.Figure
     Graphics.Plotly.Grid
     Graphics.Plotly.Html
@@ -133,6 +134,9 @@ library
     Graphics.Plotly.Internal.Bundle
     Graphics.Plotly.Internal.Core
     Graphics.Plotly.Internal.Embed
+    Graphics.Plotly.Internal.Express
+    Graphics.Plotly.Internal.Express.Options
+    Graphics.Plotly.Internal.Subplots
 
   build-depends:
     , aeson              ^>=2.3
@@ -188,6 +192,7 @@ test-suite golden
   hs-source-dirs:   test
   main-is:          Main.hs
   other-modules:
+    ExpressTests
     FigureTests
     Golden
     TypeErrors
@@ -209,3 +214,4 @@ test-suite golden
     , tasty-golden  ^>=2.3.5
     , tasty-hunit   ^>=0.10.2
     , text
+    , time

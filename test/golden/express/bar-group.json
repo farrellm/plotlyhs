@@ -1,0 +1,104 @@
+{
+  "data": [
+    {
+      "alignmentgroup": "True",
+      "hovertemplate": "sex=Female<br>total_bill=%{x}<br>day=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "Female",
+      "offsetgroup": "Female",
+      "orientation": "h",
+      "showlegend": true,
+      "textposition": "auto",
+      "texttemplate": "%{x:.2s}",
+      "type": "bar",
+      "x": [
+        16.99,
+        24.59,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        "Sun",
+        "Thur",
+        "Fri",
+        "Sat"
+      ],
+      "yaxis": "y"
+    },
+    {
+      "alignmentgroup": "True",
+      "hovertemplate": "sex=Male<br>total_bill=%{x}<br>day=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "Male",
+      "offsetgroup": "Male",
+      "orientation": "h",
+      "showlegend": true,
+      "textposition": "auto",
+      "texttemplate": "%{x:.2s}",
+      "type": "bar",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x",
+      "y": [
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Fri",
+        "Sun"
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "barmode": "group",
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "day"
+      }
+    }
+  }
+}

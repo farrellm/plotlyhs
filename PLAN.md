@@ -169,7 +169,7 @@ typed Haskell API.
   - `addTraceAt @r @c` and `addTraceSecondaryY @r @c` place a trace.
   - `CellIx` values (`cell @r @c`, `cellY2`) and `addTraceIn` place traces
     by cell values. `withUniformSubplots` uses them for grids sized at
-    runtime, which Phase 4's faceting will use.
+    runtime, which Phase 4's faceting uses.
   - `printGrid` matches plotly.py's `print_grid`.
 - `Graphics.Plotly.Figure`:
   - **Selecting traces:** a `Selector g` is a predicate (`ofType @t`,
@@ -216,7 +216,7 @@ typed Haskell API.
   re-export of a module whose names it does not know) rather than skipping
   it.
 
-## Phase 4 — Express-style API (`Graphics.Plotly.Express`)
+## Phase 4 — Express-style API (`Graphics.Plotly.Express`) (done)
 
 - Builders over `[a]` with accessor functions (e.g. `scatterOf`, `lineOf`,
   `barOf`), each returning a `Figure`:
@@ -231,6 +231,41 @@ typed Haskell API.
   hover data, labels, template and marginals.
 - Grouping by colour or symbol produces one trace per group, with legend groups.
   Faceting builds on Phase 3's subplots, through `withUniformSubplots` (grids sized at runtime).
+
+Progress:
+
+- All 22 builders are in `Graphics.Plotly.Express`. Each takes the rows
+  and a `Px chart a`: `scatterOf rows (px & #x ?~ column "tip" (.tip))`.
+  - A `Column a` is a name and an accessor to JSON. Its values are
+    categories if they are not all numbers, or if made with `discrete`.
+    `TimeColumn a` (accessor to `LocalTime`) is for `timelineOf`.
+  - One options record, `Opts`, holds every option. A chart's options
+    are listed by the type family `ChartOptions`; setting another is a
+    compile error ("plotlyhs: barOf has no option #symbol"), tested in
+    `test/TypeErrors.hs`.
+- `Graphics.Plotly.Internal.Express` ports plotly.py 7.1.0's
+  `plotly/express/_core.py`: the default cascade, `build_dataframe`'s
+  special cases (missing x or y, histogram and ECDF columns, timelines),
+  path hierarchies, `infer_config`, grouping and category orders,
+  `make_trace_kwargs` (hover templates, custom data, sizes, error bars,
+  colour axes), `init_figure` (facets, wrapping, marginals) and the axis
+  configuration of each kind of subplot. `imshow` covers 2D numeric
+  matrices.
+  - Faceting places traces with `placeTrace` on `uniformGrid`, the untyped
+    core of `withUniformSubplots`, now in `Graphics.Plotly.Internal.Subplots`.
+    `withUniformSubplots` takes the kind of its cells (`@XY`, `@Domain`).
+  - Colour sequences, symbol sequences and the continuous scale come from
+    the template if one is set, otherwise from plotly.py's default
+    (`plotly`) template, but no template is set unless asked for.
+- 43 goldens under `test/golden/express/`; `scripts/check-express.py`
+  makes each with plotly.express and compares, after decoding typed arrays,
+  dropping plotly.express's template and empty objects, and dropping
+  microseconds from times. All match.
+- Not supported: animation frames, trendlines, wide-form data (several y
+  columns), RGB and RGBA images in `imshow`, and the charts other than
+  those listed (`line_polar`, `bar_polar`, `scatter_ternary`, `scatter_geo`,
+  `choropleth`, `density_map`, `icicle`, `funnel_area`, `scatter_matrix`,
+  `line_3d`, `parallel_categories`).
 
 ## Phase 5 — Quality and docs
 

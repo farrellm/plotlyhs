@@ -137,12 +137,12 @@ placementTests =
       refs (makeSubplots @(Uniform 2 2 XY) subplotOptions & addTraceAt @2 @1 (ys [1]))
         @?= [(Just "x3", Just "y3")],
     testCase "addTraceIn with cells from withUniformSubplots" $
-      withUniformSubplots 3 1 subplotOptions (\f cells -> refs (foldl (\f' ix' -> addTraceIn ix' (ys [1]) f') f (concat cells)))
+      withUniformSubplots @XY 3 1 subplotOptions (\f cells -> refs (foldl (\f' ix' -> addTraceIn ix' (ys [1]) f') f (concat cells)))
         @?= [(Just "x", Just "y"), (Just "x2", Just "y2"), (Just "x3", Just "y3")],
     testCase "withUniformSubplots lays out as makeSubplots" $
-      withUniformSubplots 2 3 subplotOptions (\f _ -> toJSON f) @?= toJSON (makeSubplots @(Uniform 2 3 XY) subplotOptions),
+      withUniformSubplots @XY 2 3 subplotOptions (\f _ -> toJSON f) @?= toJSON (makeSubplots @(Uniform 2 3 XY) subplotOptions),
     testCase "withUniformSubplots has at least one cell" $
-      withUniformSubplots 0 (-1) subplotOptions (\_ cells -> map (map cellPosition) cells) @?= [[(1, 1)]],
+      withUniformSubplots @XY 0 (-1) subplotOptions (\_ cells -> map (map cellPosition) cells) @?= [[(1, 1)]],
     testCase "cell and cellY2 name their cells" $
       (cellPosition (cell @2 @1 @'[ '[XY], '[PlotY2]]), cellPosition (cellY2 @2 @1 @'[ '[XY], '[PlotY2]])) @?= ((2, 1), (2, 1))
   ]

@@ -1,0 +1,66 @@
+{
+  "data": [
+    {
+      "bingroup": "y",
+      "cumulative": {
+        "enabled": true
+      },
+      "hovertemplate": "count=%{x}<br>total_bill=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "opacity": 0.5,
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "",
+      "orientation": "h",
+      "showlegend": false,
+      "type": "histogram",
+      "xaxis": "x",
+      "y": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "barmode": "overlay",
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "count"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    }
+  }
+}
