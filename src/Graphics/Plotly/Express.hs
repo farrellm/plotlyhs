@@ -34,20 +34,21 @@
 --
 -- == Wide-form data
 --
--- On the cartesian charts, @#x@ or @#y@ may be a list of columns, as
--- plotly.py takes wide-form data:
+-- On the cartesian charts, @#x@ or @#y@ may be a non-empty list of
+-- columns, as plotly.py takes wide-form data:
 --
 -- @
 -- lineOf prices $ px
 --   & #x ?~ column "date" (.date)
---   & #y ?~ [column "AAPL" (.aapl), column "GOOG" (.goog)]
+--   & #y .~ (column "AAPL" (.aapl) :| [column "GOOG" (.goog)])
 -- @
 --
 -- draws a line per column, coloured by 'wideVariable', the column of the
 -- columns' names; their values are 'wideValue'. A list changes the type of
 -- the options, from @'Px' c a ''Long'@ to @'Px' c a ''WideY'@ (see 'Form'),
 -- so lists for both @#x@ and @#y@, or a list for a chart that does not
--- take one, are type errors.
+-- take one, are type errors. Setting the option to a column, or to
+-- 'Nothing', goes back to @''Long'@.
 --
 -- == Animations
 --

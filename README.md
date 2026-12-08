@@ -109,17 +109,17 @@ the same as plotly.express's (`scripts/check-express.py` checks this),
 except that no template is set unless you set one. Each builder takes only
 its own options: `barOf rows (px & #symbol ?~ …)` does not compile.
 
-Wide-form data works as in plotly.py: give `#x` or `#y` a list of columns,
-and each becomes a trace, coloured by `wideVariable`, the column of their
+Wide-form data works as in plotly.py: set `#x` or `#y` to a non-empty list
+of columns (`.~ (a :| [b])`), and each becomes a trace, coloured by `wideVariable`, the column of their
 names.
 
 ```haskell
-lineOf prices (px & #x ?~ column "date" (.date) & #y ?~ [column "AAPL" (.aapl), column "GOOG" (.goog)])
+lineOf prices (px & #x ?~ column "date" (.date) & #y .~ (column "AAPL" (.aapl) :| [column "GOOG" (.goog)]))
 ```
 
 A list changes the type of the options (`Px 'LineChart Price 'WideY`), so
 lists for both `#x` and `#y`, or for a chart that takes one column, don't
-compile.
+compile; `#y .~ Nothing` goes back to long form.
 
 There are 36 builders, one per plotly.express function: scatter, line,
 area, bar, pie, funnel and funnel area, timeline; histograms, box, violin,

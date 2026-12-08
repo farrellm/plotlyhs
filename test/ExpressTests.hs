@@ -129,23 +129,23 @@ expressFigures =
     ("choropleth-map", choroplethMapOf regions (px & #geojson ?~ geo & #locations ?~ column "id" fst & #color ?~ column "value" snd & #mapStyle ?~ "carto-positron")),
     ("template", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #template ?~ Template.ggplot2)),
     -- Wide-form data.
-    ("wide-line", lineOf prices (px & #x ?~ dateC & #y ?~ [goodC, badC])),
-    ("wide-line-index", lineOf prices (px & #y ?~ [goodC, badC] & #labels .~ [("value", "price"), ("variable", "stock")])),
-    ("wide-line-hover", lineOf prices (px & #x ?~ dateC & #y ?~ [goodC, badC] & #hoverData .~ [goodC])),
-    ("wide-scatter-facets", scatterOf prices (px & #x ?~ dateC & #y ?~ [goodC, badC] & #facetCol ?~ wideVariable & #color ?~ kindC)),
-    ("wide-area", areaOf prices (px & #x ?~ dateC & #y ?~ [goodC, badC])),
-    ("wide-bar", barOf prices (px & #x ?~ dateC & #y ?~ [goodC, badC] & #barmode .~ LayoutBarmodeGroup)),
-    ("wide-bar-index", barOf prices (px & #x ?~ [goodC, badC])),
-    ("wide-bar-categories", barOf tips (px & #x ?~ [sexC, smokerC])),
-    ("wide-funnel", funnelOf prices (px & #x ?~ [goodC, badC])),
-    ("wide-box", boxOf prices (px & #y ?~ [goodC, badC])),
-    ("wide-violin", violinOf prices (px & #x ?~ dateC & #y ?~ [goodC, badC])),
-    ("wide-strip", stripOf prices (px & #x ?~ [goodC, badC] & #color ?~ kindC)),
-    ("wide-histogram", histogramOf prices (px & #x ?~ [goodC, badC])),
-    ("wide-histogram-y", histogramOf prices (px & #y ?~ [goodC, badC] & #x ?~ dateC)),
-    ("wide-ecdf", ecdfOf prices (px & #y ?~ [goodC, badC])),
-    ("wide-density-heatmap", densityHeatmapOf prices (px & #y ?~ [goodC, badC])),
-    ("wide-density-contour", densityContourOf prices (px & #x ?~ dateC & #y ?~ [goodC, badC])),
+    ("wide-line", lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
+    ("wide-line-index", lineOf prices (px & #y .~ (goodC :| [badC]) & #labels .~ [("value", "price"), ("variable", "stock")])),
+    ("wide-line-hover", lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #hoverData .~ [goodC])),
+    ("wide-scatter-facets", scatterOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #facetCol ?~ wideVariable & #color ?~ kindC)),
+    ("wide-area", areaOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
+    ("wide-bar", barOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #barmode .~ LayoutBarmodeGroup)),
+    ("wide-bar-index", barOf prices (px & #x .~ (goodC :| [badC]))),
+    ("wide-bar-categories", barOf tips (px & #x .~ (sexC :| [smokerC]))),
+    ("wide-funnel", funnelOf prices (px & #x .~ (goodC :| [badC]))),
+    ("wide-box", boxOf prices (px & #y .~ (goodC :| [badC]))),
+    ("wide-violin", violinOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
+    ("wide-strip", stripOf prices (px & #x .~ (goodC :| [badC]) & #color ?~ kindC)),
+    ("wide-histogram", histogramOf prices (px & #x .~ (goodC :| [badC]))),
+    ("wide-histogram-y", histogramOf prices (px & #y .~ (goodC :| [badC]) & #x ?~ dateC)),
+    ("wide-ecdf", ecdfOf prices (px & #y .~ (goodC :| [badC]))),
+    ("wide-density-heatmap", densityHeatmapOf prices (px & #y .~ (goodC :| [badC]))),
+    ("wide-density-contour", densityContourOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
     -- Animations.
     ("animation", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #animationFrame ?~ dayC & #animationGroup ?~ sexC & #rangeX ?~ (0, 30))),
     ("animation-bar", barOf tips (px & #x ?~ sexC & #y ?~ billC & #animationFrame ?~ partyC & #categoryOrders .~ [("size", map toJSON [4, 3, 2 :: Int])])),
@@ -247,5 +247,11 @@ unitTests =
           g = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #colorDiscreteSequence ?~ [] & #symbolSequence ?~ [])
        in toJSON g @?= toJSON f,
     testCase "no rows still makes a figure" $
-      length (scatterOf [] (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ dayC) ^. #data) @?= 1
+      length (scatterOf [] (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ dayC) ^. #data) @?= 1,
+    testCase "Nothing clears an axis" $
+      toJSON (lineOf prices (px & #x ?~ dateC & #y ?~ goodC & #x .~ Nothing))
+        @?= toJSON (lineOf prices (px & #y ?~ goodC)),
+    testCase "Nothing leaves wide form" $
+      toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #y .~ Nothing & #y ?~ goodC))
+        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y ?~ goodC))
   ]

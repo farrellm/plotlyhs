@@ -111,10 +111,10 @@ misuse21 :: Value
 misuse21 = toJSON $ Px.pieOf [1 :: Int] (Px.px & #logX .~ True)
 
 misuse22 :: Value
-misuse22 = toJSON $ Px.scatter3dOf [1 :: Int] (Px.px & #x ?~ [Px.column (T.pack "n") id])
+misuse22 = toJSON $ Px.scatter3dOf [1 :: Int] (Px.px & #x .~ (Px.column (T.pack "n") id :| []))
 
 misuse23 :: Value
-misuse23 = toJSON $ Px.lineOf [1 :: Int] (Px.px & #y ?~ [Px.column (T.pack "n") id] & #x ?~ [Px.column (T.pack "m") id])
+misuse23 = toJSON $ Px.lineOf [1 :: Int] (Px.px & #y .~ (Px.column (T.pack "n") id :| []) & #x .~ (Px.column (T.pack "m") id :| []))
 
 -- | The figure, whose JSON this is, does not compile: forcing it throws a
 -- type error that says this.
