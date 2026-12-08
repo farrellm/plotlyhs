@@ -87,7 +87,9 @@ tableOf o rs =
       WideValue -> valName
     wideNames = [c.name | c <- o.xs <> o.ys]
     otherNames = [c.name | c <- cols, c.name `notElem` wideNames || c.name `elem` [d.name | d <- nonWide]]
-    discretes = Set.fromList [nameOf c | c <- cols, c.isDiscrete]
+    -- The melted values are categories when every wide column is.
+    wideDiscrete = [valName | let ws = o.xs <> o.ys, not (null ws), all (.isDiscrete) ws]
+    discretes = Set.fromList ([nameOf c | c <- cols, c.isDiscrete] <> wideDiscrete)
     row a = Map.fromList [(n, f a) | (n, f) <- used]
     -- A timeline's start, and its end as the milliseconds from the start,
     -- as plotly.py rewrites them.
@@ -97,7 +99,7 @@ tableOf o rs =
           (e.name, \a -> Number (fromFloatDigits (realToFrac (nominalDiffTimeToSeconds (diffLocalTime (e.time a) (s.time a))) * 1000 :: Double)))
         ]
       _ -> []
-    cols = nonWide <> o.xs <> o.ys <> catMaybes [o.animationFrame, o.facetRow, o.facetCol, o.lineGroup, o.color, o.symbol, o.lineDash, o.patternShape]
+    cols = nonWide <> o.xs <> o.ys
     nonWide =
       catMaybes [o.base, o.x, o.y, o.z, o.a, o.b, o.c, o.r, o.theta, o.size, o.hoverName, o.text, o.names, o.values, o.parents, o.ids, o.errorX, o.errorXMinus, o.errorY, o.errorYMinus, o.errorZ, o.errorZMinus, o.lat, o.lon, o.locations, o.animationGroup]
         <> o.dimensions
