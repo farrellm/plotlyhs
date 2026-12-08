@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "hovertemplate": "when=%{x}<br>level=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        "2024-01-01T00:00:00",
+        "2024-01-02T00:00:00",
+        "2024-01-04T00:00:00",
+        "2024-01-05T00:00:00",
+        "2024-01-08T00:00:00",
+        "2024-01-09T00:00:00"
+      ],
+      "xaxis": "x",
+      "y": [
+        1,
+        1.5,
+        1.2,
+        2.5,
+        2,
+        2.2
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>level = 1.55586e-06 * when + -2650.07<br>R<sup>2</sup>=0.523905<br><br>when=%{x}<br>level=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        "2024-01-01T00:00:00",
+        "2024-01-02T00:00:00",
+        "2024-01-04T00:00:00",
+        "2024-01-05T00:00:00",
+        "2024-01-08T00:00:00",
+        "2024-01-09T00:00:00"
+      ],
+      "xaxis": "x",
+      "y": [
+        1.2180327868850327,
+        1.3524590163929133,
+        1.621311475409584,
+        1.7557377049179195,
+        2.159016393442471,
+        2.2934426229503515
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "when"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "level"
+      }
+    }
+  }
+}

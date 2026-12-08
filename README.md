@@ -121,9 +121,26 @@ A list changes the type of the options (`Px 'LineChart Price 'WideY`), so
 lists for both `#x` and `#y`, or for a chart that takes one column, don't
 compile; `#y .~ Nothing` goes back to long form.
 
-There are 36 builders, one per plotly.express function: scatter, line,
+`columnsOf @Row` lists every field of a record type (with a `Generic`
+instance) as columns, as plotly.express takes a whole data frame.
+
+Scatter plots take trendlines: least squares, LOWESS, and pandas' rolling,
+expanding and exponentially weighted windows, each a typed `Trendline`
+whose results match statsmodels' and pandas'.
+
+```haskell
+scatterOf tips (px & #x ?~ column "total_bill" (.bill) & #y ?~ column "tip" (.tip) & #trendline ?~ Lowess 0.5)
+```
+
+`imshow` draws a matrix of numbers as a heatmap, or of `RGB` or `RGBA`
+colours as an image (a PNG by default, as plotly.express does), and
+`imshowStack` draws a stack of images as facets or animation frames.
+`densityHeatmapOf` takes `MarginalHeatmap`, which no other chart does: a
+marginal plot's type is indexed by its chart.
+
+There are 37 builders, one per plotly.express function (and `imshowStack`): scatter, line,
 area, bar, pie, funnel and funnel area, timeline; histograms, box, violin,
-strip and ECDF plots; density heatmaps and contours, and `imshow`; scatter
+strip and ECDF plots; density heatmaps and contours, and images; scatter
 matrices, parallel coordinates and categories; sunbursts, treemaps and
 icicles; 3D, polar and ternary scatter and line plots, and polar bars; and
 points, lines, choropleths and densities on geographic and tile maps.

@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "hovertemplate": "when=%{x}<br>level=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        "2024-01-01T00:00:00",
+        "2024-01-02T00:00:00",
+        "2024-01-04T00:00:00",
+        "2024-01-05T00:00:00",
+        "2024-01-08T00:00:00",
+        "2024-01-09T00:00:00"
+      ],
+      "xaxis": "x",
+      "y": [
+        1,
+        1.5,
+        1.2,
+        2.5,
+        2,
+        2.2
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>Rolling sum trendline</b><br><br>when=%{x}<br>level=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        "2024-01-01T00:00:00",
+        "2024-01-02T00:00:00",
+        "2024-01-04T00:00:00",
+        "2024-01-05T00:00:00",
+        "2024-01-08T00:00:00",
+        "2024-01-09T00:00:00"
+      ],
+      "xaxis": "x",
+      "y": [
+        1,
+        2.5,
+        1.2,
+        3.7,
+        2,
+        4.2
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "when"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "level"
+      }
+    }
+  }
+}

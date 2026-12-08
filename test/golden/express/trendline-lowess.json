@@ -1,0 +1,159 @@
+{
+  "data": [
+    {
+      "hovertemplate": "total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        1.66,
+        3.5,
+        3.31,
+        3.61,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "alignmentgroup": "True",
+      "hovertemplate": "total_bill=%{x}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "name": "",
+      "notched": true,
+      "offsetgroup": "",
+      "showlegend": false,
+      "type": "box",
+      "x": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78
+      ],
+      "xaxis": "x2",
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "<b>LOWESS trendline</b><br><br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77,
+        10.34,
+        14.78,
+        15.04,
+        16.99,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        26.88
+      ],
+      "xaxis": "x",
+      "y": [
+        1.8615967432087885,
+        1.9400356483300996,
+        2.110819527632146,
+        2.1083733279990007,
+        2.475605718213587,
+        3.097987368792593,
+        3.5717556718101395,
+        3.562388410770309,
+        3.551325443006758,
+        3.521912976655563
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0,
+        1
+      ],
+      "matches": "x",
+      "showgrid": true,
+      "showticklabels": false
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        0.8316
+      ],
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0.8416,
+        1
+      ],
+      "matches": "y2",
+      "showgrid": false,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    }
+  }
+}

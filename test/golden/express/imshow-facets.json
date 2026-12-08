@@ -1,0 +1,209 @@
+{
+  "data": [
+    {
+      "coloraxis": "coloraxis",
+      "hovertemplate": "x: %{x}<br>y: %{y}<br>color: %{z}<extra></extra>",
+      "name": "0",
+      "type": "heatmap",
+      "xaxis": "x3",
+      "yaxis": "y3",
+      "z": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "coloraxis": "coloraxis",
+      "hovertemplate": "x: %{x}<br>y: %{y}<br>color: %{z}<extra></extra>",
+      "name": "1",
+      "type": "heatmap",
+      "xaxis": "x4",
+      "yaxis": "y4",
+      "z": [
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "coloraxis": "coloraxis",
+      "hovertemplate": "x: %{x}<br>y: %{y}<br>color: %{z}<extra></extra>",
+      "name": "2",
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "z": [
+        [
+          9,
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ]
+    }
+  ],
+  "layout": {
+    "annotations": [
+      {
+        "showarrow": false,
+        "text": "facet_col=2",
+        "x": 0.245,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 0.46499999999999997,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "facet_col=0",
+        "x": 0.245,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 0.9999999999999999,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "facet_col=1",
+        "x": 0.755,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 0.9999999999999999,
+        "yanchor": "bottom",
+        "yref": "paper"
+      }
+    ],
+    "coloraxis": {
+      "colorscale": [
+        [
+          0,
+          "#0d0887"
+        ],
+        [
+          0.1111111111111111,
+          "#46039f"
+        ],
+        [
+          0.2222222222222222,
+          "#7201a8"
+        ],
+        [
+          0.3333333333333333,
+          "#9c179e"
+        ],
+        [
+          0.4444444444444444,
+          "#bd3786"
+        ],
+        [
+          0.5555555555555556,
+          "#d8576b"
+        ],
+        [
+          0.6666666666666666,
+          "#ed7953"
+        ],
+        [
+          0.7777777777777778,
+          "#fb9f3a"
+        ],
+        [
+          0.8888888888888888,
+          "#fdca26"
+        ],
+        [
+          1,
+          "#f0f921"
+        ]
+      ]
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "constrain": "domain",
+      "domain": [
+        0,
+        0.49
+      ],
+      "scaleanchor": "y"
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.51,
+        1
+      ],
+      "matches": "x"
+    },
+    "xaxis3": {
+      "anchor": "y3",
+      "domain": [
+        0,
+        0.49
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "xaxis4": {
+      "anchor": "y4",
+      "domain": [
+        0.51,
+        1
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "yaxis": {
+      "anchor": "x",
+      "autorange": "reversed",
+      "constrain": "domain",
+      "domain": [
+        0,
+        0.46499999999999997
+      ]
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        0.46499999999999997
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis3": {
+      "anchor": "x3",
+      "domain": [
+        0.5349999999999999,
+        0.9999999999999999
+      ],
+      "matches": "y"
+    },
+    "yaxis4": {
+      "anchor": "x4",
+      "domain": [
+        0.5349999999999999,
+        0.9999999999999999
+      ],
+      "matches": "y",
+      "showticklabels": false
+    }
+  }
+}

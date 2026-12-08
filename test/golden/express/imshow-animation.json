@@ -1,0 +1,465 @@
+{
+  "data": [
+    {
+      "coloraxis": "coloraxis",
+      "hovertemplate": "x: %{x}<br>y: %{y}<br>color: %{z}<extra></extra>",
+      "name": "0",
+      "texttemplate": "%{z}",
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "z": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "data": [
+        {
+          "coloraxis": "coloraxis",
+          "name": "0",
+          "texttemplate": "%{z}",
+          "type": "heatmap",
+          "z": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ],
+      "layout": {
+        "coloraxis": {
+          "colorscale": [
+            [
+              0,
+              "#0d0887"
+            ],
+            [
+              0.1111111111111111,
+              "#46039f"
+            ],
+            [
+              0.2222222222222222,
+              "#7201a8"
+            ],
+            [
+              0.3333333333333333,
+              "#9c179e"
+            ],
+            [
+              0.4444444444444444,
+              "#bd3786"
+            ],
+            [
+              0.5555555555555556,
+              "#d8576b"
+            ],
+            [
+              0.6666666666666666,
+              "#ed7953"
+            ],
+            [
+              0.7777777777777778,
+              "#fb9f3a"
+            ],
+            [
+              0.8888888888888888,
+              "#fdca26"
+            ],
+            [
+              1,
+              "#f0f921"
+            ]
+          ]
+        },
+        "margin": {
+          "t": 60
+        },
+        "xaxis": {
+          "constrain": "domain",
+          "scaleanchor": "y"
+        },
+        "yaxis": {
+          "autorange": "reversed",
+          "constrain": "domain"
+        }
+      },
+      "name": "0"
+    },
+    {
+      "data": [
+        {
+          "coloraxis": "coloraxis",
+          "name": "1",
+          "texttemplate": "%{z}",
+          "type": "heatmap",
+          "z": [
+            [
+              5,
+              6
+            ],
+            [
+              7,
+              8
+            ]
+          ]
+        }
+      ],
+      "layout": {
+        "coloraxis": {
+          "colorscale": [
+            [
+              0,
+              "#0d0887"
+            ],
+            [
+              0.1111111111111111,
+              "#46039f"
+            ],
+            [
+              0.2222222222222222,
+              "#7201a8"
+            ],
+            [
+              0.3333333333333333,
+              "#9c179e"
+            ],
+            [
+              0.4444444444444444,
+              "#bd3786"
+            ],
+            [
+              0.5555555555555556,
+              "#d8576b"
+            ],
+            [
+              0.6666666666666666,
+              "#ed7953"
+            ],
+            [
+              0.7777777777777778,
+              "#fb9f3a"
+            ],
+            [
+              0.8888888888888888,
+              "#fdca26"
+            ],
+            [
+              1,
+              "#f0f921"
+            ]
+          ]
+        },
+        "margin": {
+          "t": 60
+        },
+        "xaxis": {
+          "constrain": "domain",
+          "scaleanchor": "y"
+        },
+        "yaxis": {
+          "autorange": "reversed",
+          "constrain": "domain"
+        }
+      },
+      "name": "1"
+    },
+    {
+      "data": [
+        {
+          "coloraxis": "coloraxis",
+          "name": "2",
+          "texttemplate": "%{z}",
+          "type": "heatmap",
+          "z": [
+            [
+              9,
+              10
+            ],
+            [
+              11,
+              12
+            ]
+          ]
+        }
+      ],
+      "layout": {
+        "coloraxis": {
+          "colorscale": [
+            [
+              0,
+              "#0d0887"
+            ],
+            [
+              0.1111111111111111,
+              "#46039f"
+            ],
+            [
+              0.2222222222222222,
+              "#7201a8"
+            ],
+            [
+              0.3333333333333333,
+              "#9c179e"
+            ],
+            [
+              0.4444444444444444,
+              "#bd3786"
+            ],
+            [
+              0.5555555555555556,
+              "#d8576b"
+            ],
+            [
+              0.6666666666666666,
+              "#ed7953"
+            ],
+            [
+              0.7777777777777778,
+              "#fb9f3a"
+            ],
+            [
+              0.8888888888888888,
+              "#fdca26"
+            ],
+            [
+              1,
+              "#f0f921"
+            ]
+          ]
+        },
+        "margin": {
+          "t": 60
+        },
+        "xaxis": {
+          "constrain": "domain",
+          "scaleanchor": "y"
+        },
+        "yaxis": {
+          "autorange": "reversed",
+          "constrain": "domain"
+        }
+      },
+      "name": "2"
+    }
+  ],
+  "layout": {
+    "coloraxis": {
+      "colorscale": [
+        [
+          0,
+          "#0d0887"
+        ],
+        [
+          0.1111111111111111,
+          "#46039f"
+        ],
+        [
+          0.2222222222222222,
+          "#7201a8"
+        ],
+        [
+          0.3333333333333333,
+          "#9c179e"
+        ],
+        [
+          0.4444444444444444,
+          "#bd3786"
+        ],
+        [
+          0.5555555555555556,
+          "#d8576b"
+        ],
+        [
+          0.6666666666666666,
+          "#ed7953"
+        ],
+        [
+          0.7777777777777778,
+          "#fb9f3a"
+        ],
+        [
+          0.8888888888888888,
+          "#fdca26"
+        ],
+        [
+          1,
+          "#f0f921"
+        ]
+      ]
+    },
+    "margin": {
+      "t": 60
+    },
+    "sliders": [
+      {
+        "active": 0,
+        "currentvalue": {
+          "prefix": "animation_frame="
+        },
+        "len": 0.9,
+        "pad": {
+          "b": 10,
+          "t": 60
+        },
+        "steps": [
+          {
+            "args": [
+              [
+                "0"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "0",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "1"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "1",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "2"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "2",
+            "method": "animate"
+          }
+        ],
+        "x": 0.1,
+        "xanchor": "left",
+        "y": 0,
+        "yanchor": "top"
+      }
+    ],
+    "updatemenus": [
+      {
+        "buttons": [
+          {
+            "args": [
+              null,
+              {
+                "frame": {
+                  "duration": 500,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 500,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "&#9654;",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                null
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": true
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "&#9724;",
+            "method": "animate"
+          }
+        ],
+        "direction": "left",
+        "pad": {
+          "r": 10,
+          "t": 70
+        },
+        "showactive": false,
+        "type": "buttons",
+        "x": 0.1,
+        "xanchor": "right",
+        "y": 0,
+        "yanchor": "top"
+      }
+    ],
+    "xaxis": {
+      "anchor": "y",
+      "constrain": "domain",
+      "domain": [
+        0,
+        1
+      ],
+      "scaleanchor": "y"
+    },
+    "yaxis": {
+      "anchor": "x",
+      "autorange": "reversed",
+      "constrain": "domain",
+      "domain": [
+        0,
+        1
+      ]
+    }
+  }
+}

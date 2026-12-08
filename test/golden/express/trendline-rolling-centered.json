@@ -1,0 +1,109 @@
+{
+  "data": [
+    {
+      "hovertemplate": "total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        1.66,
+        3.5,
+        3.31,
+        3.61,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>Rolling std trendline</b><br><br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77,
+        10.34,
+        14.78,
+        15.04,
+        16.99,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        26.88
+      ],
+      "xaxis": "x",
+      "y": [
+        0.24041630560342622,
+        0.8259741723161405,
+        0.6950959166426842,
+        0.9318977054019036,
+        1.1578860047517632,
+        1.176959359253043,
+        1.237884620363842,
+        0.6306279938812316,
+        0.710885597922291,
+        0.8142685879569058
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}

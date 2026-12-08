@@ -1,0 +1,149 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Female",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        16.99,
+        24.59,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        3.61,
+        3.12,
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.0906005 * total_bill + 0.857103<br>R<sup>2</sup>=0.202689<br><br>sex=Female<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "Female",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        14.78,
+        16.99,
+        24.59,
+        26.88
+      ],
+      "xaxis": "x",
+      "y": [
+        2.1961788079924296,
+        2.3964059778658506,
+        3.084970000959969,
+        3.2924452131817494
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Male",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x",
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        1.96
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.154332 * total_bill + 0.178227<br>R<sup>2</sup>=0.829429<br><br>sex=Male<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "Male",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77,
+        10.34,
+        15.04,
+        21.01,
+        23.68,
+        25.29
+      ],
+      "xaxis": "x",
+      "y": [
+        1.5317226589773951,
+        1.7740245916590676,
+        2.499387065292099,
+        3.420751739247248,
+        3.832819357247289,
+        4.081294587576902
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}

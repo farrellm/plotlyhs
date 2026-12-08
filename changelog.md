@@ -45,6 +45,18 @@ Unreleased
   `parallelCategoriesOf`, `icicleOf`, `line3dOf`, `linePolarOf`, `barPolarOf`, `scatterTernaryOf`,
   `lineTernaryOf`, `scatterGeoOf`, `lineGeoOf`, `choroplethOf`, `lineMapOf` and `densityMapOf`. Each
   chart's options are now exactly plotly.express's arguments
+* Express: trendlines on `scatterOf` (`#trendline`, `#trendlineScope`, `#trendlineColorOverride`):
+  `Ols`, `Lowess`, `Rolling`, `Expanding` and `Ewm`, matching statsmodels and pandas; `olsFit` gives
+  a least-squares fit's parameters and R²
+* Express: `imshow` takes `RGB` and `RGBA` images (as PNGs by default, or values with
+  `#binaryString`), `#zmin`, `#zmax` and `#contrastRescaling`; `imshowStack` draws a stack of images
+  as facets or animation frames
+  (breaking: its elements are a `Pixel` type, numbers of a fixed size or colours, and it no longer
+  takes `#subtitle`, which plotly.express's `imshow` does not)
+* Express: `MarginalHeatmap` for `densityHeatmapOf`. Breaking: `Marginal` is indexed by its chart
+  (`Marginal 'DensityHeatmapChart`), so the heatmap is a compile error elsewhere, and `Opts` has a
+  third parameter, the marginal type
+* Express: `columnsOf @Row`, a column per field of a record, as plotly.express takes a whole frame
 * `Graphics.Plotly.Figure`: trace selectors and traversals (`traces`, `tracesOf`, `updateTraces`,
   `updateTracesOf`, `forEachTrace`), `updateLayout`, `updateXAxes` and `updateYAxes` by cell
   (`inRow @2`, `atCell @1 @2`, checked against the grid at compile time; `primaryY` and

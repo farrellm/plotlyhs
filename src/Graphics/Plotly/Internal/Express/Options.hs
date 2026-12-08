@@ -1,4 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
+{-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE OverloadedRecordDot #-}
@@ -13,6 +14,8 @@ module Graphics.Plotly.Internal.Express.Options
     Column (..),
     ColumnRole (..),
     column,
+    columnsOf,
+    GColumns,
     discrete,
     wideVariable,
     wideValue,
@@ -29,12 +32,36 @@ module Graphics.Plotly.Internal.Express.Options
     defaultOpts,
     mapColumns,
     Marginal (..),
+    MarginalKind (..),
+    marginalKind,
     RenderMode (..),
     EcdfNorm (..),
     EcdfMode (..),
     TextAuto (..),
     ImageOrigin (..),
     ImageAspect (..),
+    ContrastRescaling (..),
+
+    -- * Pixels
+    Pixel (..),
+    Channel (..),
+    ChannelRange (..),
+    RGB (..),
+    RGBA (..),
+
+    -- * Trendlines
+    Trendline (..),
+    TrendlineScope (..),
+    OlsOptions (..),
+    olsOptions,
+    RollingOptions (..),
+    rolling,
+    Window (..),
+    Aggregate (..),
+    EwmOptions (..),
+    ewm,
+    Decay (..),
+    EwmAggregate (..),
 
     -- * Charts
     Chart (..),
@@ -47,15 +74,18 @@ module Graphics.Plotly.Internal.Express.Options
 where
 
 import Data.Aeson (ToJSON, Value (..), toJSON)
+import Data.Int (Int16, Int32, Int64, Int8)
+import Data.Kind (Type)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.List.NonEmpty qualified as NE
 import Data.Proxy (Proxy (..))
 import Data.Text (Text)
 import Data.Text qualified as T
-import Data.Time (LocalTime)
+import Data.Time (LocalTime, NominalDiffTime)
 import Data.Type.Bool (If)
-import GHC.Generics (Generic)
-import GHC.TypeError (ErrorMessage (..), TypeError)
+import Data.Word (Word16, Word32, Word64, Word8)
+import GHC.Generics (C1, D1, Generic (..), K1 (..), M1 (..), Meta (..), Rec0, S1, U1, (:*:) (..), (:+:))
+import GHC.TypeError (ErrorMessage (..), TypeError, Unsatisfiable, unsatisfiable)
 import GHC.TypeLits (KnownSymbol, Symbol, symbolVal)
 import Graphics.Plotly.Enums (Barnorm, Boxmode, Boxpoints, Branchvalues, Direction (..), FillpatternShape, GeoFitbounds, GeoProjectionType, Histfunc, Histnorm, LayoutBarmode (..), Locationmode, Orientation, ScatterLineShape, Scope)
 import Graphics.Plotly.Enums qualified as E
@@ -91,6 +121,47 @@ data ColumnRole
 column :: (ToJSON b) => Text -> (a -> b) -> Column a
 column n f = Column n (toJSON . f) False RowData
 
+-- | A column per field of a record type, named by the field, in order: as
+-- plotly.py takes a whole data frame. For wide-form data,
+-- @#y .~ columnsOf \@Price@, or for more hover data, its
+-- 'Data.List.NonEmpty.toList'.
+--
+-- @
+-- data Price = Price {aapl :: Double, goog :: Double}
+--   deriving stock (Generic)
+--
+-- lineOf prices (px & #y .~ columnsOf \@Price)
+-- @
+columnsOf :: forall a. (Generic a, GColumns (Rep a)) => NonEmpty (Column a)
+columnsOf = (\(n, f) -> Column n (f . from) False RowData) <$> gcolumns @(Rep a)
+
+-- | The named fields of a record's generic representation: at least one.
+class GColumns (f :: Type -> Type) where
+  gcolumns :: NonEmpty (Text, f p -> Value)
+
+instance (GColumns f) => GColumns (D1 m f) where
+  gcolumns = fmap (. unM1) <$> gcolumns @f
+
+instance (GColumns f) => GColumns (C1 m f) where
+  gcolumns = fmap (. unM1) <$> gcolumns @f
+
+instance (GColumns f, GColumns g) => GColumns (f :*: g) where
+  gcolumns =
+    (fmap (. (\(a :*: _) -> a)) <$> gcolumns @f)
+      <> (fmap (. (\(_ :*: b) -> b)) <$> gcolumns @g)
+
+instance (KnownSymbol name, ToJSON t) => GColumns (S1 ('MetaSel ('Just name) su ss ds) (Rec0 t)) where
+  gcolumns = (T.pack (symbolVal (Proxy @name)), toJSON . unK1 . unM1) :| []
+
+instance (Unsatisfiable ('Text "plotlyhs: columnsOf needs a record type, with named fields")) => GColumns (S1 ('MetaSel 'Nothing su ss ds) f) where
+  gcolumns = unsatisfiable
+
+instance (Unsatisfiable ('Text "plotlyhs: columnsOf needs a type with one constructor")) => GColumns (f :+: g) where
+  gcolumns = unsatisfiable
+
+instance (Unsatisfiable ('Text "plotlyhs: columnsOf needs a record with at least one field")) => GColumns U1 where
+  gcolumns = unsatisfiable
+
 -- | With wide-form data (a list of columns for @#x@ or @#y@), the column
 -- of the names of those columns, named @variable@. The data is drawn a
 -- row per row and column, and by default coloured by this column; give it
@@ -120,15 +191,41 @@ data TimeColumn a = TimeColumn
 timeColumn :: Text -> (a -> LocalTime) -> TimeColumn a
 timeColumn = TimeColumn
 
--- | Where a marginal plot goes, and what it draws: beside the main plot,
--- one trace per group.
-data Marginal
-  = -- | A box plot of the points, drawn as ticks.
-    MarginalRug
-  | MarginalBox
-  | MarginalViolin
-  | MarginalHistogram
+-- | What a marginal plot of chart @c@ draws, beside the main plot: one
+-- trace per group, or for 'MarginalHeatmap' one in all.
+type Marginal :: Chart -> Type
+data Marginal c where
+  -- | A box plot of the points, drawn as ticks.
+  MarginalRug :: Marginal c
+  MarginalBox :: Marginal c
+  MarginalViolin :: Marginal c
+  MarginalHistogram :: Marginal c
+  -- | A heatmap one bin across, coloured as the main one: only for
+  -- 'Graphics.Plotly.Express.densityHeatmapOf'.
+  MarginalHeatmap :: (HeatmapCheck c) => Marginal c
+
+deriving stock instance Eq (Marginal c)
+
+deriving stock instance Show (Marginal c)
+
+-- | Chart @c@ takes 'MarginalHeatmap'.
+type HeatmapCheck (c :: Chart) = HeatmapCheck' c ~ '()
+
+type family HeatmapCheck' (c :: Chart) :: () where
+  HeatmapCheck' 'DensityHeatmapChart = '()
+  HeatmapCheck' c = TypeError ('Text "plotlyhs: MarginalHeatmap is only for densityHeatmapOf, not " ':<>: 'Text (ChartFunction c))
+
+-- | What a marginal plot draws, whatever the chart.
+data MarginalKind = RugKind | BoxKind | ViolinKind | HistogramKind | HeatmapKind
   deriving stock (Eq, Ord, Show, Enum, Bounded)
+
+marginalKind :: Marginal c -> MarginalKind
+marginalKind = \case
+  MarginalRug -> RugKind
+  MarginalBox -> BoxKind
+  MarginalViolin -> ViolinKind
+  MarginalHistogram -> HistogramKind
+  MarginalHeatmap -> HeatmapKind
 
 -- | Whether a scatter plot uses @scatter@ (SVG) or @scattergl@ (WebGL)
 -- traces.
@@ -183,14 +280,251 @@ data ImageAspect
     AspectAuto
   deriving stock (Eq, Ord, Show, Enum, Bounded)
 
+-- | Which values the ends of an image's colour range are, unless given by
+-- @#zmin@ and @#zmax@.
+data ContrastRescaling
+  = -- | The image's least and greatest values. The default for an image
+    -- of numbers.
+    RescaleMinmax
+  | -- | From the pixels' type: 0 and 255 for 'Data.Word.Word8' (and no
+    -- rescaling), the type's range for other integers, and for 'Double'
+    -- 0 and the first of 1, 255, 65535 and 2³² not much below the greatest
+    -- value. The default for colour images.
+    RescaleInfer
+  deriving stock (Eq, Ord, Show, Enum, Bounded)
+
+-- | The type of an image's pixels: a number, for an image coloured by a
+-- colour scale, or t'RGB' or t'RGBA' of numbers.
+class Pixel p where
+  -- | How many channels a pixel has: 1, 3 or 4.
+  channelCount :: Int
+  channelCount = 1
+
+  -- | A pixel's channels.
+  channelValues :: p -> [Double]
+  default channelValues :: (Channel p) => p -> [Double]
+  channelValues c = [realToFrac c]
+
+  -- | A pixel as plotly.js takes it.
+  pixelJson :: p -> Value
+  default pixelJson :: (Channel p) => p -> Value
+  pixelJson = toJSON
+
+  -- | The range of its channels' type.
+  pixelRange :: ChannelRange
+  default pixelRange :: (Channel p) => ChannelRange
+  pixelRange = channelRange @p
+
+-- | The type of a pixel's channels: a number type.
+class (Real c, ToJSON c) => Channel c where
+  -- | The range of the type, as numpy's dtype gives it.
+  channelRange :: ChannelRange
+
+-- | The range of a type of channel.
+data ChannelRange
+  = -- | Bytes, 0 to 255, which images need no rescaling for.
+    ByteRange
+  | -- | Integers up to this.
+    IntegerRange Double
+  | -- | Floating point.
+    FloatRange
+  deriving stock (Eq, Show)
+
+-- | A colour: red, green and blue.
+data RGB c = RGB c c c
+  deriving stock (Eq, Show)
+
+-- | A colour with an opacity.
+data RGBA c = RGBA c c c c
+  deriving stock (Eq, Show)
+
+instance Channel Word8 where channelRange = ByteRange
+
+instance Channel Word16 where channelRange = IntegerRange 65535
+
+instance Channel Word32 where channelRange = IntegerRange 4294967295
+
+instance Channel Word64 where channelRange = IntegerRange 18446744073709551615
+
+instance Channel Word where channelRange = IntegerRange 18446744073709551615
+
+instance Channel Int8 where channelRange = IntegerRange 127
+
+instance Channel Int16 where channelRange = IntegerRange 32767
+
+instance Channel Int32 where channelRange = IntegerRange 2147483647
+
+instance Channel Int64 where channelRange = IntegerRange 9223372036854775807
+
+instance Channel Int where channelRange = IntegerRange 9223372036854775807
+
+instance Channel Double where channelRange = FloatRange
+
+instance Channel Float where channelRange = FloatRange
+
+instance Pixel Word8
+
+instance Pixel Word16
+
+instance Pixel Word32
+
+instance Pixel Word64
+
+instance Pixel Word
+
+instance Pixel Int8
+
+instance Pixel Int16
+
+instance Pixel Int32
+
+instance Pixel Int64
+
+instance Pixel Int
+
+instance Pixel Double
+
+instance Pixel Float
+
+instance (Channel c) => Pixel (RGB c) where
+  channelCount = 3
+  channelValues (RGB r g b) = map realToFrac [r, g, b]
+  pixelJson (RGB r g b) = toJSON [r, g, b]
+  pixelRange = channelRange @c
+
+instance (Channel c) => Pixel (RGBA c) where
+  channelCount = 4
+  channelValues (RGBA r g b a) = map realToFrac [r, g, b, a]
+  pixelJson (RGBA r g b a) = toJSON [r, g, b, a]
+  pixelRange = channelRange @c
+
+-- | A line through each trace's points, fitted to them, as plotly.py's
+-- @trendline@ and @trendline_options@. Points without both an x and a y
+-- are left out, and dates on the x axis are fitted as seconds since 1970.
+data Trendline
+  = -- | Ordinary least squares, as statsmodels' @OLS@.
+    Ols OlsOptions
+  | -- | Locally weighted smoothing, as statsmodels' @lowess@, each point
+    -- from this fraction of the points (plotly.py's default is
+    -- 0.6666666).
+    Lowess Double
+  | -- | An aggregate of a moving window of points, as pandas' @rolling@.
+    Rolling RollingOptions Aggregate
+  | -- | An aggregate of every point so far, as pandas' @expanding@, once
+    -- there are at least this many (plotly.py's default is 1).
+    Expanding Int Aggregate
+  | -- | An exponentially weighted aggregate, as pandas' @ewm@.
+    Ewm EwmOptions EwmAggregate
+  deriving stock (Eq, Show)
+
+-- | Whether each trace has a trendline, or one is fitted to all the
+-- points.
+data TrendlineScope
+  = TrendlinePerTrace
+  | -- | One trendline, in every subplot with points, named @Overall
+    -- Trendline@.
+    TrendlineOverall
+  deriving stock (Eq, Ord, Show, Enum, Bounded)
+
+-- | Options of an 'Ols' fit.
+data OlsOptions = OlsOptions
+  { -- | Fit an intercept. Without one the line passes through the origin.
+    addConstant :: Bool,
+    -- | Fit the base 10 logarithm of x. Points with x at or below 0 leave
+    -- the trace without a trendline.
+    logX :: Bool,
+    -- | Fit the base 10 logarithm of y, and draw 10 to the power of the
+    -- fit.
+    logY :: Bool
+  }
+  deriving stock (Eq, Show, Generic)
+
+-- | An intercept, no logarithms.
+olsOptions :: OlsOptions
+olsOptions = OlsOptions {addConstant = True, logX = False, logY = False}
+
+-- | Options of a 'Rolling' window.
+data RollingOptions = RollingOptions
+  { window :: Window,
+    -- | The fewest points with a y value a window needs for a value: by
+    -- default all of a 'Rows' window, and 1 for 'Within'.
+    minPeriods :: Maybe Int
+  }
+  deriving stock (Eq, Show, Generic)
+
+-- | A window, with the default @minPeriods@.
+rolling :: Window -> RollingOptions
+rolling w = RollingOptions {window = w, minPeriods = Nothing}
+
+-- | The points in a window, which are in order of x.
+data Window
+  = -- | This many, ending at each point.
+    Rows Int
+  | -- | This many, around each point (one more after it than before for
+    -- an even number).
+    CenteredRows Int
+  | -- | Those within this time up to each point: for dates on the x axis.
+    -- With other x values the trace has no trendline.
+    Within NominalDiffTime
+  deriving stock (Eq, Show)
+
+-- | What a window's values are reduced to.
+data Aggregate
+  = Mean
+  | Sum
+  | Median
+  | Minimum
+  | Maximum
+  | -- | The standard deviation, dividing by the count less this many.
+    Std Int
+  | -- | The variance, dividing by the count less this many.
+    Var Int
+  | -- | A quantile from 0 to 1, interpolating linearly.
+    Quantile Double
+  deriving stock (Eq, Show)
+
+-- | Options of an 'Ewm' trendline.
+data EwmOptions = EwmOptions
+  { decay :: Decay,
+    -- | Divide by the sum of the weights so far (pandas' default), rather
+    -- than taking each value's weight as if there were infinitely many.
+    adjust :: Bool,
+    -- | Weigh by position among the values, not among all points.
+    ignoreNa :: Bool,
+    -- | The fewest values for a value.
+    minPeriods :: Int
+  }
+  deriving stock (Eq, Show, Generic)
+
+-- | A decay with pandas' other defaults.
+ewm :: Decay -> EwmOptions
+ewm d = EwmOptions {decay = d, adjust = True, ignoreNa = False, minPeriods = 0}
+
+-- | How fast weights decay, by one of pandas' four measures.
+data Decay
+  = -- | @com@: the smoothing factor is 1 / (1 + com).
+    CenterOfMass Double
+  | -- | @span@: the smoothing factor is 2 / (span + 1).
+    DecaySpan Double
+  | -- | @halflife@: weights halve over this many points.
+    HalfLife Double
+  | -- | @alpha@: the smoothing factor.
+    Alpha Double
+  deriving stock (Eq, Show)
+
+-- | What an 'Ewm' trendline computes.
+data EwmAggregate = EwmMean | EwmStd | EwmVar
+  deriving stock (Eq, Ord, Show, Enum, Bounded)
+
 -- | The options of an Express chart, named as plotly.py's are, in camel
 -- case. Set them on a 'Px' with their labels (@#color@, @#facetCol@, …);
 -- each chart takes only some of them (see each chart's documentation),
 -- and setting another is a type error.
 --
--- @col@ is the type of a column ('Column' of the row type) and @time@ of
--- a column of times ('TimeColumn').
-data Opts col time = Opts
+-- @col@ is the type of a column ('Column' of the row type), @time@ of a
+-- column of times ('TimeColumn') and @marginal@ of a marginal plot
+-- ('Marginal' of the chart).
+data Opts col time marginal = Opts
   { -- | The x coordinates. @#x@ also takes a list of columns, for
     -- wide-form data, which 'Px' keeps apart (see 'WideCols').
     x :: Maybe col,
@@ -328,11 +662,17 @@ data Opts col time = Opts
     -- 20.
     sizeMax :: Maybe Double,
     -- | A plot of the x values above the main one.
-    marginalX :: Maybe Marginal,
+    marginalX :: Maybe marginal,
     -- | A plot of the y values to the right of the main one.
-    marginalY :: Maybe Marginal,
+    marginalY :: Maybe marginal,
     -- | A plot of the distribution beside the main one, along its axis.
-    marginal :: Maybe Marginal,
+    marginal :: Maybe marginal,
+    -- | A line fitted to each trace's points.
+    trendline :: Maybe Trendline,
+    -- | The colour of trendlines. By default each trace's.
+    trendlineColorOverride :: Maybe Color,
+    -- | A trendline per trace, or one for all.
+    trendlineScope :: TrendlineScope,
     -- | Which way bars, boxes and the like go. By default from which of x
     -- and y are set, and which are continuous.
     orientation :: Maybe Orientation,
@@ -453,12 +793,26 @@ data Opts col time = Opts
     -- | Where an image's first row goes.
     origin :: ImageOrigin,
     -- | The shape of an image's pixels.
-    aspect :: ImageAspect
+    aspect :: ImageAspect,
+    -- | The value at the bottom of an image's colour range, for every
+    -- channel.
+    zmin :: Maybe Double,
+    -- | The value at the top of an image's colour range, for every
+    -- channel but opacity, whose top is 255.
+    zmax :: Maybe Double,
+    -- | Where an image's colour range ends, unless given.
+    contrastRescaling :: Maybe ContrastRescaling,
+    -- | Draw an image as a PNG, rescaled to bytes, rather than with its
+    -- values: by default for colour images. Faster for big images, but
+    -- the hover labels show no values once rescaled.
+    binaryString :: Maybe Bool,
+    -- | The zlib compression level of such a PNG, from 0 to 9.
+    binaryCompressionLevel :: Int
   }
   deriving stock (Generic)
 
 -- | Nothing set, with plotly.py's defaults.
-defaultOpts :: Opts col time
+defaultOpts :: Opts col time marginal
 defaultOpts =
   Opts
     { x = Nothing,
@@ -522,6 +876,9 @@ defaultOpts =
       marginalX = Nothing,
       marginalY = Nothing,
       marginal = Nothing,
+      trendline = Nothing,
+      trendlineColorOverride = Nothing,
+      trendlineScope = TrendlinePerTrace,
       orientation = Nothing,
       logX = False,
       logY = False,
@@ -577,12 +934,17 @@ defaultOpts =
       basemapVisible = Nothing,
       radius = Nothing,
       origin = OriginUpper,
-      aspect = AspectEqual
+      aspect = AspectEqual,
+      zmin = Nothing,
+      zmax = Nothing,
+      contrastRescaling = Nothing,
+      binaryString = Nothing,
+      binaryCompressionLevel = 4
     }
 
--- | Change the columns.
-mapColumns :: (col -> col') -> (time -> time') -> Opts col time -> Opts col' time'
-mapColumns f g o =
+-- | Change the columns and marginal plots.
+mapColumns :: (col -> col') -> (time -> time') -> (marginal -> marginal') -> Opts col time marginal -> Opts col' time' marginal'
+mapColumns f g h o =
   o
     { x = f <$> o.x,
       y = f <$> o.y,
@@ -623,7 +985,10 @@ mapColumns f g o =
       errorY = f <$> o.errorY,
       errorYMinus = f <$> o.errorYMinus,
       errorZ = f <$> o.errorZ,
-      errorZMinus = f <$> o.errorZMinus
+      errorZMinus = f <$> o.errorZMinus,
+      marginalX = h <$> o.marginalX,
+      marginalY = h <$> o.marginalY,
+      marginal = h <$> o.marginal
     }
 
 -- | The options of a chart of kind @c@ over rows of type @a@, with data
@@ -638,7 +1003,7 @@ mapColumns f g o =
 --
 -- Setting @#x@ or @#y@ to a list of columns changes the form (see
 -- 'Form').
-data Px (c :: Chart) a (w :: Form) = Px (Opts (Column a) (TimeColumn a)) (WideCols w (Column a))
+data Px (c :: Chart) a (w :: Form) = Px (Opts (Column a) (TimeColumn a) (Marginal c)) (WideCols w (Column a))
 
 -- | No options set, for any chart.
 px :: Px c a 'Long
@@ -697,7 +1062,7 @@ instance
   ( k ~ A_Lens,
     t ~ Px c r w,
     HasOption c name,
-    GField name (Opts (Column r) (TimeColumn r)) (Opts (Column r) (TimeColumn r)) u u,
+    GField name (Opts (Column r) (TimeColumn r) (Marginal c)) (Opts (Column r) (TimeColumn r) (Marginal c)) u u,
     u ~ v
   ) =>
   LabelPx 'NotAxis name k (Px c r w) t u v
@@ -816,6 +1181,7 @@ data Chart
   | ChoroplethMapChart
   | DensityMapChart
   | ImshowChart
+  | ImshowStackChart
   deriving stock (Eq, Ord, Show, Enum, Bounded)
 
 -- | Chart @c@ takes the option @name@: a type error saying so otherwise.
@@ -871,12 +1237,14 @@ type family ChartFunction (c :: Chart) :: Symbol where
   ChartFunction 'ChoroplethMapChart = "choroplethMapOf"
   ChartFunction 'DensityMapChart = "densityMapOf"
   ChartFunction 'ImshowChart = "imshow"
+  ChartFunction 'ImshowStackChart = "imshowStack"
 
 -- | The options chart @c@ takes: plotly.py's function's arguments, but
--- for trendlines.
+-- @trendline_options@ (part of 'Trendline' here), and imshow's
+-- @binary_backend@ and @binary_format@ (always PNG).
 type family ChartOptions (c :: Chart) :: [Symbol] where
   ChartOptions 'ScatterChart =
-    '["x", "y", "color", "symbol", "size", "hoverName", "hoverData", "customData", "text", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "errorX", "errorXMinus", "errorY", "errorYMinus", "animationFrame", "animationGroup", "categoryOrders", "labels", "orientation", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "sizeMax", "marginalX", "marginalY", "logX", "logY", "rangeX", "rangeY", "renderMode", "title", "subtitle", "template", "width", "height"]
+    '["x", "y", "color", "symbol", "size", "hoverName", "hoverData", "customData", "text", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "errorX", "errorXMinus", "errorY", "errorYMinus", "animationFrame", "animationGroup", "categoryOrders", "labels", "orientation", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "sizeMax", "marginalX", "marginalY", "trendline", "trendlineColorOverride", "trendlineScope", "logX", "logY", "rangeX", "rangeY", "renderMode", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'LineChart =
     '["x", "y", "lineGroup", "color", "lineDash", "symbol", "hoverName", "hoverData", "customData", "text", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "errorX", "errorXMinus", "errorY", "errorYMinus", "animationFrame", "animationGroup", "categoryOrders", "labels", "orientation", "colorDiscreteSequence", "colorDiscreteMap", "lineDashSequence", "lineDashMap", "symbolSequence", "symbolMap", "markers", "logX", "logY", "rangeX", "rangeY", "lineShape", "renderMode", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'AreaChart =
@@ -946,7 +1314,9 @@ type family ChartOptions (c :: Chart) :: [Symbol] where
   ChartOptions 'DensityMapChart =
     '["lat", "lon", "z", "hoverName", "hoverData", "customData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "opacity", "zoom", "center", "mapStyle", "radius", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'ImshowChart =
-    '["x", "y", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "textAuto", "origin", "aspect", "title", "subtitle", "template", "width", "height"]
+    '["zmin", "zmax", "origin", "labels", "x", "y", "colorContinuousScale", "colorContinuousMidpoint", "rangeColor", "title", "template", "width", "height", "aspect", "contrastRescaling", "binaryString", "binaryCompressionLevel", "textAuto"]
+  ChartOptions 'ImshowStackChart =
+    '["zmin", "zmax", "origin", "labels", "x", "y", "animationFrame", "facetCol", "facetRow", "facetColWrap", "facetColSpacing", "facetRowSpacing", "colorContinuousScale", "colorContinuousMidpoint", "rangeColor", "title", "template", "width", "height", "aspect", "contrastRescaling", "binaryString", "binaryCompressionLevel", "textAuto"]
 
 -- | A chart known at compile time.
 class KnownChart (c :: Chart) where
@@ -1033,6 +1403,8 @@ instance KnownChartVal 'ChoroplethMapChart where chartValOf = ChoroplethMapChart
 instance KnownChartVal 'DensityMapChart where chartValOf = DensityMapChart
 
 instance KnownChartVal 'ImshowChart where chartValOf = ImshowChart
+
+instance KnownChartVal 'ImshowStackChart where chartValOf = ImshowStackChart
 
 class KnownSymbols (ss :: [Symbol]) where
   symbolsVal :: [Text]

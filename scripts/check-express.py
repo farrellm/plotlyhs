@@ -3,7 +3,8 @@
 Usage (from the repository root, with the vendored plotly.py version):
 
     uv run --no-project --with plotly==$(cat vendor/plotly.py/VERSION) \
-        --with pandas python -I scripts/check-express.py
+        --with pandas --with statsmodels --with pillow \
+        python -I scripts/check-express.py
 
 Each golden in test/golden/express/ is made again here with plotly.express
 and compared as JSON, numbers to within 1e-9, after normalizing what
@@ -11,9 +12,12 @@ differs only in form:
 
 - plotly.express always sets a template; plotlyhs sets one only when asked,
   so a template is compared only if the golden has one;
-- numpy arrays, which plotly.py writes as base64 typed arrays, are decoded;
+- numpy arrays, which plotly.py writes as base64 typed arrays, are decoded,
+  and their NaNs compared as the nulls plotlyhs writes;
 - empty objects are dropped, as plotlyhs never writes them;
 - times are compared without plotly.py's microseconds;
+- PNG data URIs are compared by their pixels, not their bytes, which
+  depend on the encoder;
 - the points of the figures in UNORDERED_POINTS are compared as sets.
   plotly.py sorts their rows again with numpy's unstable quicksort, so
   rows that tie on x come out in an order that can depend on the CPU;
@@ -27,6 +31,7 @@ those in NOT_TAKEN.
 
 import base64
 import inspect
+import io
 import json
 import math
 import re
@@ -37,6 +42,7 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.io as pio
+from PIL import Image
 
 GOLDENS = Path("test/golden/express")
 UNORDERED_POINTS = {"ecdf-reversed-ties"}
@@ -44,9 +50,14 @@ OPTIONS = Path("src/Graphics/Plotly/Internal/Express/Options.hs")
 
 # plotly.express parameters the builders do not take as options, and why.
 TRENDLINES = {"trendline", "trendline_options", "trendline_color_override", "trendline_scope"}
+# The array, and PNG as the only binary format, with one encoder.
+IMAGE = {"img", "binary_backend", "binary_format"}
+# The options that slice a stack of images.
+SLICING = {"animation_frame", "facet_col", "facet_row", "facet_col_wrap", "facet_col_spacing", "facet_row_spacing"}
 NOT_TAKEN = {
+    # Part of Trendline.
+    "scatter": {"trendline_options"},
     # Trendlines are not supported.
-    "scatter": TRENDLINES,
     "density_contour": TRENDLINES | {"orientation"},
     # make_figure drops a 2D histogram's orientation.
     "density_heatmap": {"orientation"},
@@ -55,7 +66,13 @@ NOT_TAKEN = {
     # It limits the data frame's own columns, used without dimensions,
     # which plotlyhs does not take.
     "parallel_categories": {"dimensions_max_cardinality"},
+    # imshow takes one image; imshowStack, a stack of them.
+    "imshow": IMAGE | SLICING,
+    "imshow_stack": IMAGE,
 }
+
+# The plotly.express function of each chart whose name is not its own.
+FUNCTIONS = {"imshow_stack": "imshow"}
 
 tips = pd.DataFrame(
     {
@@ -95,6 +112,18 @@ geo = {
         {"type": "Feature", "id": f"r{n}", "geometry": {"type": "Point", "coordinates": [0.0, 0.0]}} for n in ["1", "2"]
     ],
 }
+
+
+daily = pd.DataFrame(
+    {
+        "when": pd.to_datetime(["2024-01-01", "2024-01-02", "2024-01-04", "2024-01-05", "2024-01-08", "2024-01-09"]),
+        "level": [1.0, 1.5, 1.2, 2.5, 2.0, 2.2],
+    }
+)
+rgb = np.array([[[255, 0, 0], [0, 255, 0], [0, 0, 255]], [[10, 20, 30], [200, 100, 50], [0, 0, 0]]], dtype=np.uint8)
+rgba = np.array([[[0.1, 0.2, 0.3, 1], [0.5, 0.5, 0.5, 0.5]], [[1, 0, 0, 1], [0, 1, 0, 0.2]]])
+stack = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]], [[9, 10], [11, 12]]])
+pairs = pd.DataFrame({"first": [1, 1.5, 1.2], "second": [2, 1.8, 2.4]})
 
 
 def figures():
@@ -222,6 +251,64 @@ def figures():
     )
     out["line-map"] = px.line_map(places, lat="lat", lon="lon", zoom=2)
     out["density-map"] = px.density_map(places, lat="lat", lon="lon", z="pop", radius=20, map_style="open-street-map")
+    # Marginal heatmaps.
+    out["density-heatmap-marginal-heatmaps"] = px.density_heatmap(
+        t, x=x, y=y, marginal_x="heatmap", marginal_y="heatmap", text_auto=True
+    )
+    out["density-heatmap-marginal-z"] = px.density_heatmap(
+        t, x=x, y=y, z="size", marginal_y="heatmap", marginal_x="histogram"
+    )
+    # Trendlines.
+    out["trendline-ols"] = px.scatter(t, x=x, y=y, color="sex", trendline="ols")
+    out["trendline-ols-log"] = px.scatter(
+        t, x=x, y=y, trendline="ols", trendline_options=dict(add_constant=False, log_x=True, log_y=True)
+    )
+    out["trendline-lowess"] = px.scatter(t, x=x, y=y, trendline="lowess", marginal_x="box")
+    out["trendline-lowess-frac"] = px.scatter(
+        t, x=x, y=y, trendline="lowess", trendline_options=dict(frac=0.5), trendline_color_override="black"
+    )
+    out["trendline-rolling"] = px.scatter(t, x=x, y=y, trendline="rolling", trendline_options=dict(window=3))
+    out["trendline-rolling-centered"] = px.scatter(
+        t,
+        x=x,
+        y=y,
+        trendline="rolling",
+        trendline_options=dict(window=4, center=True, min_periods=1, function="std", function_args=dict(ddof=1)),
+    )
+    out["trendline-expanding"] = px.scatter(
+        t, x=x, y=y, color="smoker", trendline="expanding", trendline_options=dict(min_periods=1, function="median")
+    )
+    out["trendline-expanding-quantile"] = px.scatter(
+        t,
+        x=x,
+        y=y,
+        trendline="expanding",
+        trendline_options=dict(min_periods=2, function="quantile", function_args=dict(q=0.25)),
+    )
+    out["trendline-ewm"] = px.scatter(t, x=x, y=y, trendline="ewm", trendline_options=dict(halflife=2))
+    out["trendline-ewm-var"] = px.scatter(
+        t, x=x, y=y, trendline="ewm", trendline_options=dict(alpha=0.3, adjust=False, min_periods=2, function="var")
+    )
+    out["trendline-overall"] = px.scatter(
+        t, x=x, y=y, color="sex", facet_col="smoker", trendline="ols", trendline_scope="overall"
+    )
+    out["trendline-dates"] = px.scatter(daily, x="when", y="level", trendline="ols")
+    out["trendline-span"] = px.scatter(
+        daily, x="when", y="level", trendline="rolling", trendline_options=dict(window="2D", function="sum")
+    )
+    # Images.
+    out["imshow-rgb"] = px.imshow(rgb)
+    out["imshow-rgb-values"] = px.imshow(rgb, binary_string=False, origin="lower")
+    out["imshow-rgba"] = px.imshow(rgba, binary_string=False, x=[10, 8], labels={"x": "x"})
+    out["imshow-rgba-png"] = px.imshow(rgba, labels={"color": "c"})
+    out["imshow-grey-png"] = px.imshow([[1, 2, 3], [4, 5, 6]], binary_string=True, binary_compression_level=9)
+    out["imshow-zmin"] = px.imshow([[1.0, 2, 3], [4, 5, 6]], zmin=2, title="Clipped")
+    out["imshow-facets"] = px.imshow(stack, facet_col=0, facet_col_wrap=2)
+    out["imshow-animation"] = px.imshow(stack, animation_frame=0, text_auto=True)
+    out["imshow-facet-rows"] = px.imshow(stack, facet_row=0, binary_string=True)
+    # A data frame's own wide form.
+    out["wide-columns-of"] = px.line(pairs)
+    out["wide-columns-of-bars"] = px.bar(pairs, facet_col="variable")
     return out
 
 
@@ -231,13 +318,16 @@ def normalize(v):
             a = np.frombuffer(base64.b64decode(v["bdata"]), dtype=v["dtype"])
             if "shape" in v:
                 a = a.reshape([int(s) for s in v["shape"].split(",")])
-            return a.tolist()
+            return [None if isinstance(x, float) and math.isnan(x) else x for x in a.tolist()] if a.ndim == 1 else a.tolist()
         out = {k: normalize(x) for k, x in v.items()}
         return {k: x for k, x in out.items() if x != {}}
     if isinstance(v, list):
         return [normalize(x) for x in v]
     if isinstance(v, str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.0+", v):
         return v.split(".")[0]
+    if isinstance(v, str) and v.startswith("data:image/png;base64,"):
+        image = Image.open(io.BytesIO(base64.b64decode(v.split(",", 1)[1])))
+        return {"png mode": image.mode, "pixels": np.asarray(image).tolist()}
     return v
 
 
@@ -282,14 +372,11 @@ def option_problems():
     source = source[source.index("type family ChartOptions") :]
     problems = []
     for chart, names in re.findall(r"ChartOptions '(\w+)Chart =\s*'\[(.*?)\]", source, re.S):
-        # imshow takes an array, and its own options.
-        if chart == "Imshow":
-            continue
         function = snake(chart).replace("3d", "_3d")
         ours = [snake(n) for n in re.findall(r'"(\w+)"', names)]
         theirs = [
             p
-            for p in inspect.signature(getattr(px, function)).parameters
+            for p in inspect.signature(getattr(px, FUNCTIONS.get(function, function))).parameters
             if p != "data_frame" and p not in NOT_TAKEN.get(function, set())
         ]
         if ours != theirs:

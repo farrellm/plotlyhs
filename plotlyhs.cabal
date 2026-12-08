@@ -136,6 +136,8 @@ library
     Graphics.Plotly.Internal.Embed
     Graphics.Plotly.Internal.Express
     Graphics.Plotly.Internal.Express.Options
+    Graphics.Plotly.Internal.Express.Trendline
+    Graphics.Plotly.Internal.Png
     Graphics.Plotly.Internal.Subplots
 
   build-depends:
@@ -155,6 +157,7 @@ library
     , text               ^>=2.1
     , time               ^>=1.14
     , vector             ^>=0.13.2
+    , zlib               ^>=0.7.1
 
   if !os(windows)
     build-depends: unix ^>=2.8

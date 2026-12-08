@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "hovertemplate": "x: %{x}<br>y: %{y}<extra></extra>",
+      "name": "0",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAF0lEQVR4XmOQNPZhrK+vZ2D4z8DACCIAJkMEFvPrFn8AAAAASUVORK5CYII=",
+      "type": "image",
+      "xaxis": "x",
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ]
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ]
+    }
+  }
+}
