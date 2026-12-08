@@ -94,63 +94,63 @@ import Graphics.Plotly.Internal.Express.Options
 -- | Points, one trace per category (plotly.py's @px.scatter@). Marginal
 -- plots go above (@#marginalX@) and to the right (@#marginalY@).
 scatterOf :: [a] -> Px 'ScatterChart a -> Figure 'NoGrid
-scatterOf = flip chartOf
+scatterOf = chartOf
 
 -- | Lines through the points in order, one per category or @#lineGroup@
 -- (@px.line@).
 lineOf :: [a] -> Px 'LineChart a -> Figure 'NoGrid
-lineOf = flip chartOf
+lineOf = chartOf
 
 -- | Stacked areas, one per category (@px.area@).
 areaOf :: [a] -> Px 'AreaChart a -> Figure 'NoGrid
-areaOf = flip chartOf
+areaOf = chartOf
 
 -- | Bars, stacked by default (@px.bar@). With only one of x and y, bars
 -- count rows by category, or run along the row numbers.
 barOf :: [a] -> Px 'BarChart a -> Figure 'NoGrid
-barOf = flip chartOf
+barOf = chartOf
 
 -- | A pie of @#values@ by @#names@ (@px.pie@).
 pieOf :: [a] -> Px 'PieChart a -> Figure 'NoGrid
-pieOf = flip chartOf
+pieOf = chartOf
 
 -- | A funnel (@px.funnel@).
 funnelOf :: [a] -> Px 'FunnelChart a -> Figure 'NoGrid
-funnelOf = flip chartOf
+funnelOf = chartOf
 
 -- | A bar per task from @#xStart@ to @#xEnd@, on a date axis
 -- (@px.timeline@).
 timelineOf :: [a] -> Px 'TimelineChart a -> Figure 'NoGrid
-timelineOf = flip chartOf
+timelineOf = chartOf
 
 -- | A histogram, binned by plotly.js (@px.histogram@): of x, or of y
 -- for a horizontal one; with both, y (or x) is summed in each bin.
 histogramOf :: [a] -> Px 'HistogramChart a -> Figure 'NoGrid
-histogramOf = flip chartOf
+histogramOf = chartOf
 
 -- | Box plots (@px.box@).
 boxOf :: [a] -> Px 'BoxChart a -> Figure 'NoGrid
-boxOf = flip chartOf
+boxOf = chartOf
 
 -- | Violin plots (@px.violin@).
 violinOf :: [a] -> Px 'ViolinChart a -> Figure 'NoGrid
-violinOf = flip chartOf
+violinOf = chartOf
 
 -- | Every point, jittered across its category (@px.strip@).
 stripOf :: [a] -> Px 'StripChart a -> Figure 'NoGrid
-stripOf = flip chartOf
+stripOf = chartOf
 
 -- | Empirical cumulative distributions (@px.ecdf@).
 ecdfOf :: [a] -> Px 'EcdfChart a -> Figure 'NoGrid
-ecdfOf = flip chartOf
+ecdfOf = chartOf
 
 -- | A 2D histogram (@px.density_heatmap@).
 densityHeatmapOf :: [a] -> Px 'DensityHeatmapChart a -> Figure 'NoGrid
-densityHeatmapOf = flip chartOf
+densityHeatmapOf = chartOf
 
 -- | Contours of a 2D histogram (@px.density_contour@).
 densityContourOf :: [a] -> Px 'DensityContourChart a -> Figure 'NoGrid
-densityContourOf = flip chartOf
+densityContourOf = chartOf
 
 -- | A matrix as a heatmap with square pixels, row by row from the top
 -- (@px.imshow@ of a 2D array). Its rows are the numbers of the matrix's
@@ -161,30 +161,30 @@ imshow = imshowOf
 
 -- | Points in 3D (@px.scatter_3d@).
 scatter3dOf :: [a] -> Px 'Scatter3dChart a -> Figure 'NoGrid
-scatter3dOf = flip chartOf
+scatter3dOf = chartOf
 
 -- | Points in polar coordinates (@px.scatter_polar@).
 scatterPolarOf :: [a] -> Px 'ScatterPolarChart a -> Figure 'NoGrid
-scatterPolarOf = flip chartOf
+scatterPolarOf = chartOf
 
 -- | Parallel coordinates of the @#dimensions@, the continuous ones
 -- (@px.parallel_coordinates@).
 parallelCoordinatesOf :: [a] -> Px 'ParallelCoordinatesChart a -> Figure 'NoGrid
-parallelCoordinatesOf = flip chartOf
+parallelCoordinatesOf = chartOf
 
 -- | A sunburst of a hierarchy, by @#path@ or by @#ids@ and @#parents@
 -- (@px.sunburst@).
 sunburstOf :: [a] -> Px 'SunburstChart a -> Figure 'NoGrid
-sunburstOf = flip chartOf
+sunburstOf = chartOf
 
 -- | A treemap of a hierarchy, as 'sunburstOf' (@px.treemap@).
 treemapOf :: [a] -> Px 'TreemapChart a -> Figure 'NoGrid
-treemapOf = flip chartOf
+treemapOf = chartOf
 
 -- | Points on a tile map (@px.scatter_map@).
 scatterMapOf :: [a] -> Px 'ScatterMapChart a -> Figure 'NoGrid
-scatterMapOf = flip chartOf
+scatterMapOf = chartOf
 
 -- | GeoJSON features on a tile map, coloured (@px.choropleth_map@).
 choroplethMapOf :: [a] -> Px 'ChoroplethMapChart a -> Figure 'NoGrid
-choroplethMapOf = flip chartOf
+choroplethMapOf = chartOf

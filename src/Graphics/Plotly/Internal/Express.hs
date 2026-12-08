@@ -9,7 +9,6 @@
 module Graphics.Plotly.Internal.Express
   ( chartOf,
     imshowOf,
-    pyStr,
   )
 where
 
@@ -17,6 +16,7 @@ import Control.Applicative ((<|>))
 import Data.Aeson (ToJSON, Value (..), toJSON)
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
+import Data.Containers.ListUtils (nubOrd, nubOrdOn)
 import Data.Foldable (toList)
 import Data.List (elemIndex, nub, sortBy, sortOn)
 import Data.Map.Strict (Map)
@@ -30,6 +30,7 @@ import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Time (diffLocalTime, nominalDiffTimeToSeconds)
+import Graphics.Plotly.Colors (toColorscale)
 import Graphics.Plotly.Colors.Qualitative qualified as Qualitative
 import Graphics.Plotly.Colors.Sequential qualified as Sequential
 import Graphics.Plotly.Enums
@@ -38,7 +39,7 @@ import Graphics.Plotly.Internal.Express.Options
 import Graphics.Plotly.Internal.Subplots (Sharing (..), SubplotOptions (..), placeTrace, subplotOptions, uniformGrid)
 import Graphics.Plotly.Layout ()
 import Graphics.Plotly.Template.Builtin qualified as Builtin
-import Graphics.Plotly.Types (AxisId (..), Color (..), Template (..))
+import Graphics.Plotly.Types (AxisId (..), Color (..), Template (..), subplotIdText)
 import Optics.Core
 
 -- * Tables
@@ -67,7 +68,7 @@ cell = Map.findWithDefault Null
 tableOf :: Opts (Column a) (TimeColumn a) -> [a] -> (DataFrame, Opts Text Text)
 tableOf o rs = (DataFrame (map row rs) (map fst used) discretes, mapColumns (.name) (.name) o)
   where
-    used = nubOn fst (timeCols <> [(c.name, c.value) | c <- cols])
+    used = nubOrdOn fst (timeCols <> [(c.name, c.value) | c <- cols])
     discretes = Set.fromList [c.name | c <- cols, c.isDiscrete]
     row a = Map.fromList [(n, f a) | (n, f) <- used]
     -- A timeline's start, and its end as the milliseconds from the start,
@@ -85,14 +86,6 @@ tableOf o rs = (DataFrame (map row rs) (map fst used) discretes, mapColumns (.na
         <> o.hoverData
         <> o.path
         <> catMaybes [o.facetRow, o.facetCol, o.lineGroup, o.color, o.symbol, o.lineDash, o.patternShape]
-
-nubOn :: (Ord k) => (a -> k) -> [a] -> [a]
-nubOn f = go Set.empty
-  where
-    go _ [] = []
-    go seen (a : as)
-      | f a `Set.member` seen = go seen as
-      | otherwise = a : go (Set.insert (f a) seen) as
 
 -- | A value as Python's @str@ writes it: plotly.py's names for groups.
 pyStr :: Value -> Text
@@ -124,7 +117,7 @@ continuous t c =
 
 -- | The values of a column, without repeats, in the order they appear.
 uniques :: Text -> [Row] -> [Value]
-uniques c = nub . col c
+uniques c = nubOrd . col c
 
 -- | Values compare as numbers, or else as text.
 compareValue :: Value -> Value -> Ordering
@@ -147,8 +140,8 @@ num = toJSON
 -- | Attributes by dotted path, applied in order; a null unsets one.
 type Patch = [(Text, Value)]
 
--- | Set an attribute in a patch, in place if it is there already.
-setP :: Text -> Value -> Patch -> Patch
+-- | Set a key in an association list, in place if it is there already.
+setP :: (Eq k) => k -> v -> [(k, v)] -> [(k, v)]
 setP k v p
   | any ((== k) . fst) p = [(k', if k' == k then v else v') | (k', v') <- p]
   | otherwise = p <> [(k, v)]
@@ -162,13 +155,8 @@ applyPatch :: (IsObject s) => Patch -> s -> s
 applyPatch p s = foldl' (\acc (k, v) -> acc & attr k .~ (if v == Null then Nothing else Just v)) s p
 
 -- | An ordered dictionary, as plotly.py's hover labels are kept: setting a
--- key keeps its place.
+-- key ('setP') keeps its place.
 type Ordered = [(Text, Text)]
-
-setO :: Text -> Text -> Ordered -> Ordered
-setO k v o
-  | any ((== k) . fst) o = [(k', if k' == k then v else v') | (k', v') <- o]
-  | otherwise = o <> [(k, v)]
 
 -- * The state of a chart
 
@@ -187,7 +175,6 @@ data St = St
     -- | The orientation, if the chart takes one; set while inferring.
     orient :: Maybe Orientation,
     colorIsContinuous :: Bool,
-    timeline :: Bool,
     -- | The template plotly.py would use, for defaults.
     tmpl :: Template,
     discreteSeq :: [Value],
@@ -197,11 +184,12 @@ data St = St
     patternSeq :: [Value]
   }
 
+-- | Whether the chart is a timeline.
+timeline :: St -> Bool
+timeline st = st.chart == TimelineChart
+
 label :: St -> Text -> Text
 label st c = fromMaybe c (lookup c st.o.labels)
-
-labelM :: St -> Maybe Text -> Maybe Text
-labelM st = fmap (label st)
 
 -- | A label, with what a histogram does to it, as plotly.py's
 -- @get_decorated_label@: @"sum of y"@, @"count"@, ….
@@ -228,7 +216,7 @@ decoratedLabel st c role = case st.histfuncArg of
               (True, Just bn) -> l2 <> " (normalized as " <> jsonStr bn <> ")"
               _ -> l2
          in Just l3
-  _ -> labelM st c
+  _ -> label st <$> c
   where
     orig = maybe "None" (label st) c
 
@@ -241,8 +229,8 @@ jsonStr a = case toJSON a of
 -- * Building a chart
 
 -- | A chart of kind @c@ from rows.
-chartOf :: forall c a. (KnownChart c) => Px c a -> [a] -> Figure 'NoGrid
-chartOf (Px opts) rs = makeFigure (chartVal @c) (chartOptions @c) table o
+chartOf :: forall c a. (KnownChart c) => [a] -> Px c a -> Figure 'NoGrid
+chartOf rs (Px opts) = makeFigure (chartVal @c) (chartOptions @c) table o
   where
     (table, o) = tableOf opts rs
 
@@ -301,15 +289,15 @@ chartBase c o = case c of
     histogram2d =
       [ ("histfunc", opt o.histfunc),
         ("histnorm", opt o.histnorm),
-        ("nbinsx", maybe Null toJSON o.nbinsx),
-        ("nbinsy", maybe Null toJSON o.nbinsy),
+        ("nbinsx", opt o.nbinsx),
+        ("nbinsy", opt o.nbinsy),
         ("xbingroup", "x"),
         ("ybingroup", "y")
       ]
     colorway k = [(k, toJSON cs) | Just cs <- [o.colorDiscreteSequence]]
     hierarchy =
       [ ("branchvalues", maybe (if null o.path then Null else "total") toJSON o.branchvalues),
-        ("maxdepth", maybe Null toJSON o.maxdepth)
+        ("maxdepth", opt o.maxdepth)
       ]
 
 -- | A figure for a chart, as plotly.py's @make_figure@ makes it.
@@ -317,7 +305,6 @@ makeFigure :: Chart -> [Text] -> DataFrame -> Opts Text Text -> Figure 'NoGrid
 makeFigure chart options table0 o0 = finish
   where
     (trace0, tracePatch0, layoutPatch0) = chartBase chart o0
-    userScale = isJust o0.colorContinuousScale
     st0 = applyDefaults (initialState chart options trace0 table0 o0)
     st1 = buildFrame st0
     st2 = case chart of
@@ -355,26 +342,15 @@ makeFigure chart options table0 o0 = finish
       | showColorbar =
           let colorvar = if trace0 == Histogram2d then st.o.z else st.o.color
               role = if trace0 == Histogram2d then "z" else "color"
-           in [ ("coloraxis.colorscale", toJSON (evenStops st.continuousScale)),
-                ("coloraxis.cmid", maybe Null num st.o.colorContinuousMidpoint),
-                ("coloraxis.cmin", maybe Null (num . fst) st.o.rangeColor),
-                ("coloraxis.cmax", maybe Null (num . snd) st.o.rangeColor),
-                ("coloraxis.colorbar.title.text", maybe Null String (decoratedLabel st colorvar role))
-              ]
-                <> [("coloraxis.autocolorscale", Bool False) | userScale]
+           in colorAxisPatch st.continuousScale st.o
+                <> [("coloraxis.colorbar.title.text", maybe Null String (decoratedLabel st colorvar role))]
       | otherwise = []
     layoutPatch3 =
       layoutPatch2
         <> coloraxis
-        <> [("height", toJSON h) | Just h <- [st.o.height]]
-        <> [("width", toJSON w) | Just w <- [st.o.width]]
+        <> sizeAndTitlePatch st.tmpl st.o
         <> [("legend.tracegroupgap", num 0)]
         <> [("legend.title.text", String (T.intercalate ", " (map fst traceNameLabels))) | not (null traceNameLabels)]
-        <> ( case st.o.title of
-               Just t -> [("title.text", String t)]
-               Nothing -> [("margin.t", num 60) | isNothing (templateAt st.tmpl ["layout", "margin", "t"])]
-           )
-        <> [("title.subtitle.text", String t) | Just t <- [st.o.subtitle]]
         <> [ ("legend.itemsizing", "constant")
            | st.has "size",
              isJust st.o.size,
@@ -411,7 +387,6 @@ initialState chart options trace table o =
       histnormArg = if "histnorm" `elem` options then jsonStr <$> o.histnorm else Nothing,
       orient = Nothing,
       colorIsContinuous = False,
-      timeline = chart == TimelineChart,
       tmpl = fromMaybe Builtin.plotly o.template,
       discreteSeq = [],
       continuousScale = [],
@@ -442,13 +417,11 @@ valueAt v ks = templateAt (Template (KM.singleton "v" v)) ("v" : ks)
 applyDefaults :: St -> St
 applyDefaults st =
   st
-    { continuousScale =
-        fromMaybe Sequential.viridis $
-          st.o.colorContinuousScale <|> nonEmpty (sequentialStops st.tmpl),
+    { continuousScale = continuousScaleFor st.tmpl st.o,
       discreteSeq =
         fromMaybe (map toJSON Qualitative.d3) $
           (map toJSON <$> st.o.colorDiscreteSequence)
-            <|> nonEmpty (mapMaybe (`valueAt` ["marker", "color"]) (templateTraces st.tmpl (traceTypeName (if st.timeline then Bar else st.trace))))
+            <|> nonEmpty (mapMaybe (`valueAt` ["marker", "color"]) (templateTraces st.tmpl (traceTypeName st.trace)))
             <|> (case templateAt st.tmpl ["layout", "colorway"] of Just (Array cs) -> nonEmpty (toList cs); _ -> Nothing),
       symbolSeq =
         fromMaybe ["circle", "diamond", "square", "x", "cross"] $
@@ -463,18 +436,45 @@ applyDefaults st =
   where
     nonEmpty xs = if null xs then Nothing else Just xs
 
+-- | The continuous colour scale: the option's, or the template's, or
+-- viridis.
+continuousScaleFor :: Template -> Opts c t -> [Color]
+continuousScaleFor tmpl o = case (o.colorContinuousScale, sequentialStops tmpl) of
+  (Just cs, _) -> cs
+  (Nothing, []) -> Sequential.viridis
+  (Nothing, cs) -> cs
+
+-- | The colour axis's scale and range.
+colorAxisPatch :: [Color] -> Opts c t -> Patch
+colorAxisPatch scale o =
+  [ ("coloraxis.colorscale", toJSON (toColorscale scale)),
+    ("coloraxis.cmid", maybe Null num o.colorContinuousMidpoint),
+    ("coloraxis.cmin", maybe Null (num . fst) o.rangeColor),
+    ("coloraxis.cmax", maybe Null (num . snd) o.rangeColor)
+  ]
+    <> [("coloraxis.autocolorscale", Bool False) | isJust o.colorContinuousScale]
+
+-- | The figure's size, title and subtitle; without a title, the top
+-- margin plotly.py leaves.
+sizeAndTitlePatch :: Template -> Opts c t -> Patch
+sizeAndTitlePatch tmpl o =
+  [("height", toJSON h) | Just h <- [o.height]]
+    <> [("width", toJSON w) | Just w <- [o.width]]
+    <> ( case o.title of
+           Just t -> [("title.text", String t)]
+           Nothing -> [("margin.t", num 60) | isNothing (templateAt tmpl ["layout", "margin", "t"])]
+       )
+    <> [("title.subtitle.text", String t) | Just t <- [o.subtitle]]
+
+-- | A text template of a value, as @#textAuto@ asks.
+textTemplate :: Text -> TextAuto -> Text
+textTemplate letter ta = "%{" <> letter <> (case ta of TextAuto -> ""; TextFormat f -> ":" <> f) <> "}"
+
 -- | The colours of the template's sequential colour scale.
 sequentialStops :: Template -> [Color]
 sequentialStops t = case templateAt t ["layout", "colorscale", "sequential"] of
   Just (Array stops) -> [ColorString c | Array s <- toList stops, String c <- drop 1 (toList s)]
   _ -> []
-
--- | Colours spread evenly from 0 to 1.
-evenStops :: [Color] -> [(Double, Color)]
-evenStops = \case
-  [] -> []
-  [c] -> [(0, c), (1, c)]
-  cs -> zip [fromIntegral i / fromIntegral (length cs - 1) | i <- [0 :: Int ..]] cs
 
 -- * Preparing the data
 
@@ -483,7 +483,7 @@ evenStops = \case
 -- columns become a bar's base and length.
 buildFrame :: St -> St
 buildFrame st
-  | st.timeline =
+  | timeline st =
       st {o = st.o {x = st.o.xEnd, base = st.o.xStart}, has = \k -> k `elem` ["x", "base"] || st.has k}
   | st.trace `elem` [Scatter, Bar, Funnel, Histogram2d, Histogram2dcontour] && not hist1d,
     isNothing st.o.x /= isNothing st.o.y =
@@ -495,16 +495,12 @@ buildFrame st
     missingAxis =
       let ax = if isNothing st.o.x then "x" else "y" :: Text
           other = if ax == "x" then st.o.y else st.o.x
-          setAx n s = if ax == "x" then s {o = s.o {x = Just n}} else s {o = s.o {y = Just n}}
+          setAx n t = if ax == "x" then t {o = t.o {x = Just n}} else t {o = t.o {y = Just n}}
           orientFor = if ax == "x" then OrientationV else OrientationH
-       in if st.trace == Bar
-            then
-              if maybe False (not . continuous st.table) other
-                then setAx "count" (addConstant "count" st)
-                else (setAx "index" (addIndex st)) {o = (setAx "index" st).o {orientation = st.o.orientation <|> Just orientFor}}
-            else
-              let s = setAx "index" (addIndex st)
-               in s {o = s.o {orientation = st.o.orientation <|> Just orientFor}}
+          s = setAx "index" (addIndex st)
+       in if st.trace == Bar && maybe False (not . continuous st.table) other
+            then setAx "count" (addConstant "count" st)
+            else s {o = s.o {orientation = st.o.orientation <|> Just orientFor}}
     ecdfFrame = case (st.o.x, st.o.y) of
       (Just _, Just _) -> st {histfuncArg = Just (Just HistfuncSum)}
       (Nothing, _) ->
@@ -533,8 +529,10 @@ pieOrder st patch = case st.o.names of
     | Just orderIn <- lookup n st.o.categoryOrders,
       not (null orderIn) ->
         let us = uniques n st.table.rows
-            order = filter (`elem` us) (nub (orderIn <> us))
-            rank r = fromMaybe 0 (elemIndex (cell n r) order)
+            present = Set.fromList us
+            order = filter (`Set.member` present) (nubOrd (orderIn <> us))
+            ranks = Map.fromList (zip order [0 :: Int ..])
+            rank r = Map.findWithDefault 0 (cell n r) ranks
          in ( st {table = st.table {rows = sortOn rank st.table.rows}},
               patch <> [("sort", Bool False), ("direction", "clockwise")]
             )
@@ -590,7 +588,7 @@ hierarchyFrame st =
                 (countCol, num total)
               ]
                 <> [(c, num (sum [count r * fromMaybe 0 (toDouble (cell c r)) | r <- rs] / total)) | Just c <- [continuousColor]]
-                <> [ (c, case nub (map (asText c . cell c) rs) of [v] -> v; _ -> "(?)")
+                <> [ (c, case map (asText c . cell c) rs of v : vs | all (== v) vs -> v; _ -> "(?)")
                    | c <- others
                    ]
           | (key, rs) <- groupsOf,
@@ -605,9 +603,13 @@ hierarchyFrame st =
 -- | Values grouped by key, the groups in the order their keys first
 -- appear.
 groupInOrder :: (Ord k) => [(k, v)] -> [(k, [v])]
-groupInOrder kvs = [(k, Map.findWithDefault [] k grouped) | k <- nub (map fst kvs)]
+groupInOrder kvs = [(k, Map.findWithDefault [] k grouped) | k <- nubOrd (map fst kvs)]
   where
-    grouped = Map.fromListWith (flip (<>)) [(k, [v]) | (k, v) <- kvs]
+    grouped = groupRows kvs
+
+-- | Values by key, each key's in their order.
+groupRows :: (Ord k) => [(k, v)] -> Map k [v]
+groupRows kvs = Map.map reverse (Map.fromListWith (<>) [(k, [v]) | (k, v) <- kvs])
 
 -- * Inferring the configuration
 
@@ -694,8 +696,9 @@ inferConfig st0 tracePatch0 layoutPatch0 = Inferred st5 specs (map (makeMapping 
               s = st1 {orient = Just orientation, o = st1.o {orientation = Just orientation}}
               (s', tp)
                 | st1.trace == Histogram =
-                    let s2 = if hasX && hasY && isNothing st1.o.histfunc then s {histfuncArg = Just (Just HistfuncSum)} else s
-                        tp0 = if hasX && hasY && isNothing st1.o.histfunc then setP "histfunc" "sum" tracePatch0 else tracePatch0
+                    let summed = hasX && hasY && isNothing st1.o.histfunc
+                        s2 = if summed then s {histfuncArg = Just (Just HistfuncSum)} else s
+                        tp0 = if summed then setP "histfunc" "sum" tracePatch0 else tracePatch0
                         nb = maybe Null toJSON st1.o.nbins
                      in ( s2,
                           tp0
@@ -717,12 +720,10 @@ inferConfig st0 tracePatch0 layoutPatch0 = Inferred st5 specs (map (makeMapping 
                 | otherwise = layoutPatch0
            in (s', setP "orientation" (toJSON orientation) tp, lp)
       | otherwise = (st1, tracePatch0, layoutPatch0)
-    st3
-      | st2.trace == Histogram2d && isJust st2.o.z && isNothing st2.o.histfunc = st2 {histfuncArg = Just (Just HistfuncSum)}
-      | otherwise = st2
-    tracePatch2a
-      | st2.trace == Histogram2d && isJust st2.o.z && isNothing st2.o.histfunc = setP "histfunc" "sum" tracePatch1
-      | otherwise = tracePatch1
+    (st3, tracePatch2a)
+      | st2.trace == Histogram2d && isJust st2.o.z && isNothing st2.o.histfunc =
+          (st2 {histfuncArg = Just (Just HistfuncSum)}, setP "histfunc" "sum" tracePatch1)
+      | otherwise = (st2, tracePatch1)
     tracePatch2 = case st3.o.textAuto of
       Just ta
         | takes "textAuto" ->
@@ -730,12 +731,11 @@ inferConfig st0 tracePatch0 layoutPatch0 = Inferred st5 specs (map (makeMapping 
                   | st3.trace `elem` [Histogram2d, Histogram2dcontour] = "z"
                   | st3.trace == Bar = if st3.orient == Just OrientationV then "y" else "x"
                   | otherwise = "value"
-             in setP "texttemplate" (String ("%{" <> letter <> (case ta of TextAuto -> ""; TextFormat f -> ":" <> f) <> "}")) tracePatch2a
+             in setP "texttemplate" (String (textTemplate letter ta)) tracePatch2a
       _ -> tracePatch2a
-    (colorbar1, tracePatch3)
+    (showColorbar, tracePatch3)
       | st3.trace `elem` [Histogram2d, Densitymap] = (True, setP "coloraxis" "coloraxis" tracePatch2)
       | otherwise = (colorbar0, tracePatch2)
-    showColorbar = colorbar1
     tracePatch4
       | takes "opacity" = case st3.o.opacity of
           Nothing
@@ -884,14 +884,14 @@ groupsAndOrders st grouper = (groups, orders)
     orders = foldl' addOrder st.o.categoryOrders (catMaybes grouper)
     addOrder os g = case lookup g os of
       Nothing -> os <> [(g, uniques g rs)]
-      Just vs -> [(k, if k == g then nub (vs <> uniques g rs) else v) | (k, v) <- os]
+      Just vs -> [(k, if k == g then nubOrd (vs <> uniques g rs) else v) | (k, v) <- os]
     singleName = [maybe (Just "") (\g -> case uniques g rs of [u] -> Just u; _ -> Nothing) mg | mg <- grouper]
     groups
       | Just names <- sequence singleName = [(names, rs)]
       | otherwise =
           let required = [g | (g, _) <- orders, Just g `elem` grouper]
               keyOf r = map (`cell` r) required
-              grouped = Map.toList (Map.fromListWith (flip (<>)) [(keyOf r, [r]) | r <- rs, Null `notElem` keyOf r])
+              grouped = Map.toList (groupRows [(keyOf r, r) | r <- rs, Null `notElem` keyOf r])
               rank key = [fromMaybe (-1) (lookup g orders >>= elemIndex v) | (g, v) <- zip required key]
               sorted = sortOn (rank . fst) grouped
               full key = [maybe "" (\g -> maybe "" (key !!) (elemIndex g required)) mg | mg <- grouper]
@@ -906,14 +906,15 @@ buildTraces st barmode specs mappings groups sizeref = reverse (snd (foldl' step
   where
     step (seen, acc) (groupName, grp) =
       let pairs = zip3 grouper groupName mappings
-          mappingLabels = foldl' (\o (k, v) -> setO k v o) [] [(label st g, pyStr v) | (Just g, v, _) <- pairs]
-          traceNameLabels = foldl' (\o (k, v) -> setO k v o) [] [(label st g, pyStr v) | (Just g, v, m) <- pairs, m.showInTraceName]
+          mappingLabels = foldl' (flip (uncurry setP)) [] [(label st g, pyStr v) | (Just g, v, _) <- pairs]
+          traceNameLabels = foldl' (flip (uncurry setP)) [] [(label st g, pyStr v) | (Just g, v, m) <- pairs, m.showInTraceName]
           traceName = T.intercalate ", " (map snd traceNameLabels)
-          traces = [oneTrace spec groupName grp mappingLabels traceName (if i > 0 then Set.insert traceName seen else seen) | (i, spec) <- zip [0 :: Int ..] specs]
+          grp' = if st.chart == EcdfChart then ecdfRows st grp else grp
+          traces = [oneTrace spec groupName grp grp' mappingLabels traceName (if i > 0 then Set.insert traceName seen else seen) | (i, spec) <- zip [0 :: Int ..] specs]
           seen' = Set.insert traceName seen
        in (seen', (traces, traceNameLabels) : acc)
     grouper = map (.grouper) mappings
-    oneTrace spec groupName grp mappingLabels traceName seen =
+    oneTrace spec groupName grp grp' mappingLabels traceName seen =
       let base0 = rawTrace (traceTypeName spec.constructor) & attr "name" ?~ String traceName
           base1
             | spec.constructor `notElem` [Parcats, Parcoords, Choropleth, Choroplethmap, Densitymap, Histogram2d, Sunburst, Treemap, Icicle] =
@@ -924,7 +925,6 @@ buildTraces st barmode specs mappings groups sizeref = reverse (snd (foldl' step
                 base1 & attr "alignmentgroup" ?~ "True" & attr "offsetgroup" ?~ String traceName
             | otherwise = base1
           (base3, rc) = foldl' (applyMapping spec grp) (base2, (1, 1)) (zip mappings groupName)
-          grp' = if st.chart == EcdfChart then ecdfRows st grp else grp
           patch = traceKwargs st spec grp' mappingLabels sizeref
        in (applyPatch patch base3, rc)
     applyMapping spec grp (t, (row, colN)) (m, v) =
@@ -1041,28 +1041,28 @@ traceKwargs st spec grp mappingLabels0 sizeref = finalPatch
                         if c `elem` skip
                           then (cds, mls)
                           else case elemIndex c cds of
-                            Just i -> (cds, setO (fromMaybe c (decoratedLabel st (Just c) "")) ("%{customdata[" <> tshow i <> "]}") mls)
-                            Nothing -> (cds <> [c], setO (fromMaybe c (decoratedLabel st (Just c) "")) ("%{customdata[" <> tshow (length cds) <> "]}") mls)
+                            Just i -> (cds, setP (fromMaybe c (decoratedLabel st (Just c) "")) ("%{customdata[" <> tshow i <> "]}") mls)
+                            Nothing -> (cds <> [c], setP (fromMaybe c (decoratedLabel st (Just c) "")) ("%{customdata[" <> tshow (length cds) <> "]}") mls)
                     )
                     (cd, ml)
                     st.o.hoverData
              in (if null cd' then p else setP "customdata" (rowsOf (nub cd')) p, ml', hh, cd')
         | otherwise -> (p, ml, hh, cd)
       "path" -> (p, ml, hh, cd)
-      "marginalX" -> (p, if spec.constructor == Histogram && isNothing st.o.z then setO "count" "%{y}" ml else ml, hh, cd)
-      "marginalY" -> (p, if spec.constructor == Histogram && isNothing st.o.z then setO "count" "%{x}" ml else ml, hh, cd)
+      "marginalX" -> (p, if spec.constructor == Histogram && isNothing st.o.z then setP "count" "%{y}" ml else ml, hh, cd)
+      "marginalY" -> (p, if spec.constructor == Histogram && isNothing st.o.z then setP "count" "%{x}" ml else ml, hh, cd)
       _ -> case attrCol a of
         Nothing
           | (spec.constructor == Histogram && a `elem` ["x", "y"]) || (spec.constructor `elem` [Histogram2d, Histogram2dcontour] && a == "z"),
             Just l <- decoratedLabel st Nothing a ->
-              (p, setO l ("%{" <> a <> "}") ml, hh, cd)
+              (p, setP l ("%{" <> a <> "}") ml, hh, cd)
           | otherwise -> (p, ml, hh, cd)
         Just c ->
           let l = fromMaybe c (decoratedLabel st (Just c) (pxRole a))
            in case a of
                 "size" ->
                   ( p & setP "marker.size" (values c) & setP "marker.sizemode" "area" & setP "marker.sizeref" (num sizeref),
-                    setO l "%{marker.size}" ml,
+                    setP l "%{marker.size}" ml,
                     hh,
                     cd
                   )
@@ -1074,26 +1074,26 @@ traceKwargs st spec grp mappingLabels0 sizeref = finalPatch
                   | otherwise -> (p, ml, hh, cd)
                 "color"
                   | spec.constructor `elem` [Choropleth, Choroplethmap] ->
-                      (p & setP "z" (values c) & setP "coloraxis" "coloraxis", setO l "%{z}" ml, hh, cd)
+                      (p & setP "z" (values c) & setP "coloraxis" "coloraxis", setP l "%{z}" ml, hh, cd)
                   | spec.constructor `elem` domainTypes ->
                       if st.colorIsContinuous
-                        then (p & setP "marker.colors" (values c) & setP "marker.coloraxis" "coloraxis", setO l "%{color}" ml, hh, cd)
+                        then (p & setP "marker.colors" (values c) & setP "marker.coloraxis" "coloraxis", setP l "%{color}" ml, hh, cd)
                         else (setP "marker.colors" (toJSON (categoryColors c)) p, ml, hh, cd)
                   | otherwise ->
                       let colorable = if spec.constructor `elem` [Parcats, Parcoords] then "line" else "marker"
-                       in (p & setP (colorable <> ".color") (values c) & setP (colorable <> ".coloraxis") "coloraxis", setO l ("%{" <> colorable <> ".color}") ml, hh, cd)
-                "locations" -> (setP "locations" (values c) p, setO l "%{location}" ml, hh, cd)
-                "values" -> (setP "values" (values c) p, setO (if l == "values" then "value" else l) "%{value}" ml, hh, cd)
-                "parents" -> (setP "parents" (values c) p, setO (if l == "parents" then "parent" else l) "%{parent}" ml, hh, cd)
-                "ids" -> (setP "ids" (values c) p, setO (if l == "ids" then "id" else l) "%{id}" ml, hh, cd)
+                       in (p & setP (colorable <> ".color") (values c) & setP (colorable <> ".coloraxis") "coloraxis", setP l ("%{" <> colorable <> ".color}") ml, hh, cd)
+                "locations" -> (setP "locations" (values c) p, setP l "%{location}" ml, hh, cd)
+                "values" -> (setP "values" (values c) p, setP (if l == "values" then "value" else l) "%{value}" ml, hh, cd)
+                "parents" -> (setP "parents" (values c) p, setP (if l == "parents" then "parent" else l) "%{parent}" ml, hh, cd)
+                "ids" -> (setP "ids" (values c) p, setP (if l == "ids" then "id" else l) "%{id}" ml, hh, cd)
                 "names"
-                  | spec.constructor `elem` domainTypes -> (setP "labels" (values c) p, setO (if l == "names" then "label" else l) "%{label}" ml, hh, cd)
+                  | spec.constructor `elem` domainTypes -> (setP "labels" (values c) p, setP (if l == "names" then "label" else l) "%{label}" ml, hh, cd)
                   | otherwise -> (setP "names" (values c) p, ml, hh, cd)
                 "z"
                   | spec.constructor == Histogram ->
                       let other = if spec.marginalOf == Just "x" then "y" else "x"
-                       in (setP other (values c) p, setO l ("%{" <> other <> "}") ml, hh, cd)
-                _ -> (setP (pxName a) (values c) p, setO l ("%{" <> pxName a <> "}") ml, hh, cd)
+                       in (setP other (values c) p, setP l ("%{" <> other <> "}") ml, hh, cd)
+                _ -> (setP (pxName a) (values c) p, setP l ("%{" <> pxName a <> "}") ml, hh, cd)
     pxRole a = if a `elem` ["x", "y", "z"] then a else ""
     errorAttr a = case a of
       "errorX" -> Just ("error_x", "array")
@@ -1216,7 +1216,7 @@ updateAxes :: Char -> GridInfo -> (Int -> Int -> Bool) -> Patch -> Figure 'NoGri
 updateAxes letter g sel p fig = foldl' upd fig (nub [if letter == 'x' then x else y | ((r, c), (x, y)) <- gridAxes g, sel r c])
   where
     upd f n = f & #layout %~ applyPatch [(prefix n <> "." <> k, v) | (k, v) <- p]
-    prefix n = (if letter == 'x' then "xaxis" else "yaxis") <> (if n > 1 then tshow n else "")
+    prefix = subplotIdText (if letter == 'x' then "xaxis" else "yaxis")
 
 -- | Update every x or y axis.
 updateAllAxes :: Char -> GridInfo -> Patch -> Figure 'NoGrid -> Figure 'NoGrid
@@ -1240,10 +1240,10 @@ cartesianAxes :: St -> [(Text, [Value])] -> GridInfo -> Figure 'NoGrid -> Figure
 cartesianAxes st orders g fig =
   fig
     & updateAxes 'y' g (\_ c -> c == 1) (("title.text", maybe Null String yTitle) : undot (axisOpts st orders 'y'))
-    & updateAxes 'x' g (\r _ -> r == 1) ([("title.text", maybe Null String xTitle) | not st.timeline] <> undot (axisOpts st orders 'x'))
+    & updateAxes 'x' g (\r _ -> r == 1) ([("title.text", maybe Null String xTitle) | not (timeline st)] <> undot (axisOpts st orders 'x'))
     & (if st.o.logX then updateAllAxes 'x' g [("type", "log")] else id)
     & (if st.o.logY then updateAllAxes 'y' g [("type", "log")] else id)
-    & (if st.timeline then updateAllAxes 'x' g [("type", "date")] else id)
+    & (if timeline st then updateAllAxes 'x' g [("type", "date")] else id)
     & ( if st.has "ecdfmode"
           then if st.o.orientation == Just OrientationV then updateAllAxes 'y' g [("rangemode", "tozero")] else updateAllAxes 'x' g [("rangemode", "tozero")]
           else id
@@ -1274,20 +1274,20 @@ marginalAxes st orders g fig =
       )
     & ( if isJust st.o.marginalX
           then updateAxes 'y' g (\r c -> r == 1 && c == 1) [("title.text", maybe Null String yTitle)]
-          else foldr (\row -> (. updateAxes 'y' g (\r c -> r == row && c == 1) [("title.text", maybe Null String yTitle)])) id [1 .. nRows]
+          else updateAxes 'y' g (\_ c -> c == 1) [("title.text", maybe Null String yTitle)]
       )
     & ( if isJust st.o.marginalY
           then updateAxes 'x' g (\r c -> r == 1 && c == 1) [("title.text", maybe Null String xTitle)]
-          else foldr (\cl -> (. updateAxes 'x' g (\r c -> r == 1 && c == cl) [("title.text", maybe Null String xTitle)])) id [1 .. nCols]
+          else updateAxes 'x' g (\r _ -> r == 1) [("title.text", maybe Null String xTitle)]
       )
     & (if st.o.logX then updateAllAxes 'x' g [("type", "log")] else id)
     & (if st.o.logY then updateAllAxes 'y' g [("type", "log")] else id)
     & ( if isJust st.o.marginalX
-          then foldr (\row -> (. updateAxes 'y' g (\r _ -> r == row) [("matches", String ("y" <> tshow (nCols + 1))), ("type", Null)])) id [2, 4 .. nRows]
+          then updateAxes 'y' g (\r _ -> even r) [("matches", String ("y" <> tshow (nCols + 1))), ("type", Null)]
           else id
       )
     & ( if isJust st.o.marginalY
-          then foldr (\cl -> (. updateAxes 'x' g (\_ c -> c == cl) [("matches", "x2"), ("type", Null)])) id [2, 4 .. nCols]
+          then updateAxes 'x' g (\_ c -> even c) [("matches", "x2"), ("type", Null)]
           else id
       )
   where
@@ -1310,14 +1310,14 @@ imshowOf img (Px opts) =
     nRows = length img
     nCols = maybe 0 length (listToMaybe img)
     coords c n = [c.value i | i <- [0 .. n - 1]]
-    xLabel = (\c -> fromMaybe c.name (lookup c.name opts.labels)) <$> opts.x <|> lookup "x" opts.labels
-    yLabel = (\c -> fromMaybe c.name (lookup c.name opts.labels)) <$> opts.y <|> lookup "y" opts.labels
+    columnLabel c = fromMaybe c.name (lookup c.name opts.labels)
+    xLabel = columnLabel <$> opts.x <|> lookup "x" opts.labels
+    yLabel = columnLabel <$> opts.y <|> lookup "y" opts.labels
     colorLabel = fromMaybe "" (lookup "color" opts.labels)
     orDefault d = \case
       Just l | not (T.null l) -> l
       _ -> d
     tmpl = fromMaybe Builtin.plotly opts.template
-    scale = fromMaybe Sequential.viridis (opts.colorContinuousScale <|> (if null (sequentialStops tmpl) then Nothing else Just (sequentialStops tmpl)))
     heatmap =
       rawTrace "heatmap"
         & attr "x" .~ (toJSON . (`coords` nCols) <$> opts.x)
@@ -1325,7 +1325,7 @@ imshowOf img (Px opts) =
         & attr "z" ?~ toJSON img
         & attr "coloraxis" ?~ "coloraxis"
         & attr "name" ?~ "0"
-        & attr "texttemplate" .~ (String . (\ta -> "%{z" <> (case ta of TextAuto -> ""; TextFormat f -> ":" <> f) <> "}") <$> opts.textAuto)
+        & attr "texttemplate" .~ (String . textTemplate "z" <$> opts.textAuto)
         & attr "hovertemplate" ?~ String (orDefault "x" xLabel <> ": %{x}<br>" <> orDefault "y" yLabel <> ": %{y}<br>" <> orDefault "color" (Just colorLabel) <> ": %{z}<extra></extra>")
     layoutPatch =
       [("yaxis.autorange", if opts.origin == OriginLower then Bool True else "reversed")]
@@ -1333,20 +1333,9 @@ imshowOf img (Px opts) =
                then [("xaxis.scaleanchor", "y"), ("xaxis.constrain", "domain"), ("yaxis.constrain", "domain")]
                else []
            )
-        <> [ ("coloraxis.colorscale", toJSON (evenStops scale)),
-             ("coloraxis.cmid", maybe Null num opts.colorContinuousMidpoint),
-             ("coloraxis.cmin", maybe Null (num . fst) opts.rangeColor),
-             ("coloraxis.cmax", maybe Null (num . snd) opts.rangeColor)
-           ]
-        <> [("coloraxis.autocolorscale", Bool False) | isJust opts.colorContinuousScale]
+        <> colorAxisPatch (continuousScaleFor tmpl opts) opts
         <> [("coloraxis.colorbar.title.text", String colorLabel) | not (T.null colorLabel)]
-        <> [("height", toJSON h) | Just h <- [opts.height]]
-        <> [("width", toJSON w) | Just w <- [opts.width]]
-        <> ( case opts.title of
-               Just t -> [("title.text", String t)]
-               Nothing -> [("margin.t", num 60) | isNothing (templateAt tmpl ["layout", "margin", "t"])]
-           )
-        <> [("title.subtitle.text", String t) | Just t <- [opts.subtitle]]
+        <> sizeAndTitlePatch tmpl opts
     grid = uniformGrid SubplotXY 1 1 subplotOptions {sharedXAxes = ShareAll, sharedYAxes = ShareAll, startCell = BottomLeft, horizontalSpacing = Just 0.02, verticalSpacing = Just 0.03}
     laidOut =
       grid

@@ -423,12 +423,12 @@ withUniformSubplots r c opts k =
 uniformGrid :: SubplotKind -> Int -> Int -> SubplotOptions -> Figure ('Grid RuntimeGrid)
 uniformGrid kind r c = layoutGrid (replicate (max 1 r) (replicate (max 1 c) (Just (SpecInfo kind False 1 1))))
 
--- | The grid of 'uniformGrid', known only at runtime.
 -- | The kind of subplot a cell of subplots holds.
 type family PlotOf (s :: CellSpec) :: SubplotKind where
   PlotOf ('Plot k) = k
   PlotOf s = TypeError ('Text "withUniformSubplots needs a kind of subplot, such as XY, not " ':<>: 'ShowType s)
 
+-- | The grid of 'uniformGrid', known only at runtime.
 type family RuntimeGrid :: [[CellSpec]] where
 
 -- | The grid of a figure, drawn as plotly.py's @print_grid@ draws it:
