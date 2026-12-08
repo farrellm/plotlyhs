@@ -1,0 +1,54 @@
+{
+  "data": [
+    {
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "hole": 0.3,
+      "hovertemplate": "day=%{label}<br>total_bill=%{value}<extra></extra>",
+      "labels": [
+        "Sun",
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Thur",
+        "Fri",
+        "Fri",
+        "Sun",
+        "Sat"
+      ],
+      "legendgroup": "",
+      "name": "",
+      "showlegend": true,
+      "type": "pie",
+      "values": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78
+      ]
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "data": [
+    {
+      "contours": {
+        "coloring": "none"
+      },
+      "hovertemplate": "sex=Female<br>total_bill=%{x}<br>tip=%{y}<br>count=%{z}<extra></extra>",
+      "legendgroup": "Female",
+      "line": {
+        "color": "#636efa"
+      },
+      "name": "Female",
+      "showlegend": true,
+      "type": "histogram2dcontour",
+      "x": [
+        16.99,
+        24.59,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x",
+      "xbingroup": "x",
+      "y": [
+        1.01,
+        3.61,
+        3.12,
+        3.23
+      ],
+      "yaxis": "y",
+      "ybingroup": "y"
+    },
+    {
+      "contours": {
+        "coloring": "none"
+      },
+      "hovertemplate": "sex=Male<br>total_bill=%{x}<br>tip=%{y}<br>count=%{z}<extra></extra>",
+      "legendgroup": "Male",
+      "line": {
+        "color": "#EF553B"
+      },
+      "name": "Male",
+      "showlegend": true,
+      "type": "histogram2dcontour",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x",
+      "xbingroup": "x",
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        1.96
+      ],
+      "yaxis": "y",
+      "ybingroup": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>smoker=No<br>day=%{x}<br>total_bill=%{y}<extra></extra>",
+      "legendgroup": "Female, No",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "Female, No",
+      "orientation": "v",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        "Sun",
+        "Fri",
+        "Sat"
+      ],
+      "xaxis": "x",
+      "y": [
+        16.99,
+        26.88,
+        14.78
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Female<br>smoker=Yes<br>day=%{x}<br>total_bill=%{y}<extra></extra>",
+      "legendgroup": "Female, Yes",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": "/"
+        }
+      },
+      "name": "Female, Yes",
+      "orientation": "v",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        "Thur"
+      ],
+      "xaxis": "x",
+      "y": [
+        24.59
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=No<br>day=%{x}<br>total_bill=%{y}<extra></extra>",
+      "legendgroup": "Male, No",
+      "marker": {
+        "color": "#EF553B",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "Male, No",
+      "orientation": "v",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        "Sun",
+        "Sat",
+        "Thur"
+      ],
+      "xaxis": "x",
+      "y": [
+        10.34,
+        23.68,
+        25.29
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=Yes<br>day=%{x}<br>total_bill=%{y}<extra></extra>",
+      "legendgroup": "Male, Yes",
+      "marker": {
+        "color": "#EF553B",
+        "pattern": {
+          "shape": "/"
+        }
+      },
+      "name": "Male, Yes",
+      "orientation": "v",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        "Sat",
+        "Fri",
+        "Sun"
+      ],
+      "xaxis": "x",
+      "y": [
+        21.01,
+        8.77,
+        15.04
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "barmode": "relative",
+    "legend": {
+      "title": {
+        "text": "sex, smoker"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "day"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    }
+  }
+}

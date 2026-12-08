@@ -64,7 +64,7 @@ panels =
   - a missing secondary y axis;
   - overlapping spans.
 
-  `withUniformSubplots` makes grids whose size is only known at runtime.
+  `withUniformSubplots @XY` makes grids whose size is only known at runtime.
   `printGrid` shows the grid.
 - **Figure helpers** (`Graphics.Plotly.Figure`): select traces by type, cell,
   name or attribute, and update them, typed with `updateTracesOf @Scatter`
@@ -78,6 +78,42 @@ panels =
 - **Colours** (`Graphics.Plotly.Colors`): plotly.py's qualitative,
   sequential, diverging and cyclical colour scales, with `toColorscale`,
   `sampleColorscale` and `nColors`.
+
+## Express
+
+`Graphics.Plotly.Express` makes a whole figure from rows of data in one
+call, as plotly.py's `plotly.express` does from a data frame. Name the
+columns with accessor functions:
+
+```haskell
+import Graphics.Plotly.Express
+
+data Tip = Tip {bill :: Double, tip :: Double, sex :: Text, day :: Text}
+
+tipsByDay :: [Tip] -> Figure 'NoGrid
+tipsByDay tips =
+  scatterOf tips $
+    px
+      & #x ?~ column "total_bill" (.bill)
+      & #y ?~ column "tip" (.tip)
+      & #color ?~ column "sex" (.sex)
+      & #facetCol ?~ column "day" (.day)
+      & #marginalY ?~ MarginalBox
+```
+
+Colouring (or symbols, dashes, patterns) by a column of categories makes a
+trace per category, in legend groups; by a column of numbers, a colour
+scale. Facets, marginal plots, hover data, labels, category orders and
+templates work as in plotly.py, and the figures are the same as
+plotly.express's (`scripts/check-express.py` checks this), except that no
+template is set unless you set one. Each builder takes only its own
+options: `barOf rows (px & #symbol ?~ …)` does not compile.
+
+The builders: `scatterOf`, `lineOf`, `areaOf`, `barOf`, `pieOf`,
+`funnelOf`, `timelineOf`, `histogramOf`, `boxOf`, `violinOf`, `stripOf`,
+`ecdfOf`, `densityHeatmapOf`, `densityContourOf`, `imshow`, `scatter3dOf`,
+`scatterPolarOf`, `parallelCoordinatesOf`, `sunburstOf`, `treemapOf`,
+`scatterMapOf` and `choroplethMapOf`.
 
 ## Output
 

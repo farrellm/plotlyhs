@@ -1,0 +1,89 @@
+{
+  "data": [
+    {
+      "alignmentgroup": "True",
+      "box": {
+        "visible": true
+      },
+      "hovertemplate": "sex=Female<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "Female",
+      "offsetgroup": "Female",
+      "orientation": "v",
+      "scalegroup": "True",
+      "showlegend": true,
+      "type": "violin",
+      "x0": " ",
+      "xaxis": "x",
+      "y": [
+        1.01,
+        3.61,
+        3.12,
+        3.23
+      ],
+      "y0": " ",
+      "yaxis": "y"
+    },
+    {
+      "alignmentgroup": "True",
+      "box": {
+        "visible": true
+      },
+      "hovertemplate": "sex=Male<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B"
+      },
+      "name": "Male",
+      "offsetgroup": "Male",
+      "orientation": "v",
+      "scalegroup": "True",
+      "showlegend": true,
+      "type": "violin",
+      "x0": " ",
+      "xaxis": "x",
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        1.96
+      ],
+      "y0": " ",
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "violinmode": "group",
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ]
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}

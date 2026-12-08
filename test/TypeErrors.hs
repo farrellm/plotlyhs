@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedLabels #-}
 {-# OPTIONS_GHC -fdefer-type-errors -Wno-deferred-type-errors #-}
 
--- | Misuses of subplot grids that must not compile. This module is compiled
+-- | Misuses of subplot grids and Express options that must not compile. This module is compiled
 -- with deferred type errors, so each misuse compiles to code that throws
 -- its type error; each test forces one and checks the message.
 module TypeErrors (typeErrorTests) where
@@ -10,7 +10,9 @@ import Control.Exception (TypeError (..), evaluate, try)
 import Data.Aeson (Value, encode, toJSON)
 import Data.ByteString.Lazy qualified as BL
 import Data.List (isInfixOf)
+import Data.Text qualified as T
 import Graphics.Plotly
+import Graphics.Plotly.Express qualified as Px
 import Optics.Core
 import Test.Tasty
 import Test.Tasty.HUnit
@@ -35,7 +37,9 @@ typeErrorTests =
     rejects "a span of nothing" "a span must hold a subplot" misuse16,
     rejects "selecting a row outside the grid" "row 3 is outside the 2 by 2 grid" misuse17,
     rejects "selecting a blank cell" "cell (1, 2) of the grid is Blank" misuse18,
-    rejects "a runtime cell of the wrong kind" "a pie trace needs a domain subplot, but the cell is xy" misuse19
+    rejects "a runtime cell of the wrong kind" "a pie trace needs a domain subplot, but the cell is xy" misuse19,
+    rejects "an Express option the chart does not take" "barOf has no option #symbol" misuse20,
+    rejects "another Express option the chart does not take" "pieOf has no option #logX" misuse21
   ]
 
 -- Each misuse is a binding of its own: a deferred type error is thrown
@@ -96,7 +100,13 @@ misuse18 :: Value
 misuse18 = toJSON $ makeSubplots @'[ '[ 'Span 1 2 XY, 'Blank]] subplotOptions & updateXAxes (atCell @1 @2) (#visible ?~ True)
 
 misuse19 :: Value
-misuse19 = toJSON $ withUniformSubplots 1 1 subplotOptions (\f cells -> forgetGrid (foldr (`addTraceIn` pie) f (concat cells)))
+misuse19 = toJSON $ withUniformSubplots @XY 1 1 subplotOptions (\f cells -> forgetGrid (foldr (`addTraceIn` pie) f (concat cells)))
+
+misuse20 :: Value
+misuse20 = toJSON $ Px.barOf [1 :: Int] (Px.px & #symbol ?~ Px.column (T.pack "n") id)
+
+misuse21 :: Value
+misuse21 = toJSON $ Px.pieOf [1 :: Int] (Px.px & #logX .~ True)
 
 -- | The figure, whose JSON this is, does not compile: forcing it throws a
 -- type error that says this.

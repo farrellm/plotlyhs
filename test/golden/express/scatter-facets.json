@@ -1,0 +1,443 @@
+{
+  "data": [
+    {
+      "hovertemplate": "smoker=No<br>sex=Female<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        16.99
+      ],
+      "xaxis": "x5",
+      "y": [
+        1.01
+      ],
+      "yaxis": "y5"
+    },
+    {
+      "hovertemplate": "smoker=No<br>sex=Female<br>day=Sat<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        14.78
+      ],
+      "xaxis": "x6",
+      "y": [
+        3.23
+      ],
+      "yaxis": "y6"
+    },
+    {
+      "hovertemplate": "smoker=No<br>sex=Female<br>day=Fri<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        26.88
+      ],
+      "xaxis": "x8",
+      "y": [
+        3.12
+      ],
+      "yaxis": "y8"
+    },
+    {
+      "hovertemplate": "smoker=No<br>sex=Male<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        10.34
+      ],
+      "xaxis": "x",
+      "y": [
+        1.66
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "smoker=No<br>sex=Male<br>day=Sat<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        23.68
+      ],
+      "xaxis": "x2",
+      "y": [
+        3.31
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "smoker=No<br>sex=Male<br>day=Thur<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        25.29
+      ],
+      "xaxis": "x3",
+      "y": [
+        4.71
+      ],
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "smoker=Yes<br>sex=Female<br>day=Thur<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Yes",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        24.59
+      ],
+      "xaxis": "x7",
+      "y": [
+        3.61
+      ],
+      "yaxis": "y7"
+    },
+    {
+      "hovertemplate": "smoker=Yes<br>sex=Male<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Yes",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        15.04
+      ],
+      "xaxis": "x",
+      "y": [
+        1.96
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "smoker=Yes<br>sex=Male<br>day=Sat<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Yes",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        21.01
+      ],
+      "xaxis": "x2",
+      "y": [
+        3.5
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "smoker=Yes<br>sex=Male<br>day=Fri<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Yes",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77
+      ],
+      "xaxis": "x4",
+      "y": [
+        2
+      ],
+      "yaxis": "y4"
+    }
+  ],
+  "layout": {
+    "annotations": [
+      {
+        "showarrow": false,
+        "text": "day=Sun",
+        "x": 0.11499999999999999,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "day=Sat",
+        "x": 0.365,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "day=Thur",
+        "x": 0.615,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "day=Fri",
+        "x": 0.865,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "sex=Male",
+        "textangle": 90,
+        "x": 0.98,
+        "xanchor": "left",
+        "xref": "paper",
+        "y": 0.2425,
+        "yanchor": "middle",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "sex=Female",
+        "textangle": 90,
+        "x": 0.98,
+        "xanchor": "left",
+        "xref": "paper",
+        "y": 0.7575000000000001,
+        "yanchor": "middle",
+        "yref": "paper"
+      }
+    ],
+    "legend": {
+      "title": {
+        "text": "smoker"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.22999999999999998
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.24999999999999997,
+        0.48
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis3": {
+      "anchor": "y3",
+      "domain": [
+        0.49999999999999994,
+        0.73
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis4": {
+      "anchor": "y4",
+      "domain": [
+        0.75,
+        0.98
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis5": {
+      "anchor": "y5",
+      "domain": [
+        0,
+        0.22999999999999998
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "xaxis6": {
+      "anchor": "y6",
+      "domain": [
+        0.24999999999999997,
+        0.48
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "xaxis7": {
+      "anchor": "y7",
+      "domain": [
+        0.49999999999999994,
+        0.73
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "xaxis8": {
+      "anchor": "y8",
+      "domain": [
+        0.75,
+        0.98
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        0.485
+      ],
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        0.485
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis3": {
+      "anchor": "x3",
+      "domain": [
+        0,
+        0.485
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis4": {
+      "anchor": "x4",
+      "domain": [
+        0,
+        0.485
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis5": {
+      "anchor": "x5",
+      "domain": [
+        0.515,
+        1
+      ],
+      "matches": "y",
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis6": {
+      "anchor": "x6",
+      "domain": [
+        0.515,
+        1
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis7": {
+      "anchor": "x7",
+      "domain": [
+        0.515,
+        1
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis8": {
+      "anchor": "x8",
+      "domain": [
+        0.515,
+        1
+      ],
+      "matches": "y",
+      "showticklabels": false
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>tip=%{r}<br>day=%{theta}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Female",
+      "r": [
+        1.01,
+        3.61,
+        3.12,
+        3.23
+      ],
+      "showlegend": true,
+      "subplot": "polar",
+      "theta": [
+        "Sun",
+        "Thur",
+        "Fri",
+        "Sat"
+      ],
+      "type": "scatterpolar"
+    },
+    {
+      "hovertemplate": "sex=Male<br>tip=%{r}<br>day=%{theta}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Male",
+      "r": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        1.96
+      ],
+      "showlegend": true,
+      "subplot": "polar",
+      "theta": [
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Fri",
+        "Sun"
+      ],
+      "type": "scatterpolar"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "polar": {
+      "angularaxis": {
+        "direction": "counterclockwise",
+        "rotation": 0
+      },
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "radialaxis": {
+        "range": [
+          0,
+          5
+        ]
+      }
+    }
+  }
+}

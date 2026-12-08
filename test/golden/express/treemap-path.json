@@ -1,0 +1,173 @@
+{
+  "data": [
+    {
+      "branchvalues": "total",
+      "customdata": [
+        [
+          1.01
+        ],
+        [
+          1.8377777777777775
+        ],
+        [
+          3.3993242336093084
+        ],
+        [
+          3.61
+        ],
+        [
+          4.71
+        ],
+        [
+          2
+        ],
+        [
+          3.12
+        ],
+        [
+          3.23
+        ],
+        [
+          2.8536136472849587
+        ],
+        [
+          3.21919235570921
+        ]
+      ],
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "hovertemplate": "labels=%{label}<br>total_bill=%{value}<br>parent=%{parent}<br>id=%{id}<br>tip=%{color}<extra></extra>",
+      "ids": [
+        "Female/Sun",
+        "Male/Sun",
+        "Male/Sat",
+        "Female/Thur",
+        "Male/Thur",
+        "Male/Fri",
+        "Female/Fri",
+        "Female/Sat",
+        "Female",
+        "Male"
+      ],
+      "labels": [
+        "Sun",
+        "Sun",
+        "Sat",
+        "Thur",
+        "Thur",
+        "Fri",
+        "Fri",
+        "Sat",
+        "Female",
+        "Male"
+      ],
+      "marker": {
+        "coloraxis": "coloraxis",
+        "colors": [
+          1.01,
+          1.8377777777777775,
+          3.3993242336093084,
+          3.61,
+          4.71,
+          2,
+          3.12,
+          3.23,
+          2.8536136472849587,
+          3.21919235570921
+        ]
+      },
+      "maxdepth": 2,
+      "name": "",
+      "parents": [
+        "Female",
+        "Male",
+        "Male",
+        "Female",
+        "Male",
+        "Male",
+        "Female",
+        "Female",
+        "",
+        ""
+      ],
+      "type": "treemap",
+      "values": [
+        16.99,
+        25.38,
+        44.69,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        14.78,
+        83.24,
+        104.13
+      ]
+    }
+  ],
+  "layout": {
+    "coloraxis": {
+      "colorbar": {
+        "title": {
+          "text": "tip"
+        }
+      },
+      "colorscale": [
+        [
+          0,
+          "#0d0887"
+        ],
+        [
+          0.1111111111111111,
+          "#46039f"
+        ],
+        [
+          0.2222222222222222,
+          "#7201a8"
+        ],
+        [
+          0.3333333333333333,
+          "#9c179e"
+        ],
+        [
+          0.4444444444444444,
+          "#bd3786"
+        ],
+        [
+          0.5555555555555556,
+          "#d8576b"
+        ],
+        [
+          0.6666666666666666,
+          "#ed7953"
+        ],
+        [
+          0.7777777777777778,
+          "#fb9f3a"
+        ],
+        [
+          0.8888888888888888,
+          "#fdca26"
+        ],
+        [
+          1,
+          "#f0f921"
+        ]
+      ]
+    },
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

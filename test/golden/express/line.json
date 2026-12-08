@@ -1,0 +1,143 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, No",
+      "line": {
+        "color": "#636efa",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines+markers",
+      "name": "Female, No",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        16.99,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        3.12,
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Female<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, Yes",
+      "line": {
+        "color": "#636efa",
+        "dash": "dot"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines+markers",
+      "name": "Female, Yes",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        24.59
+      ],
+      "xaxis": "x",
+      "y": [
+        3.61
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, No",
+      "line": {
+        "color": "#EF553B",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines+markers",
+      "name": "Male, No",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        10.34,
+        23.68,
+        25.29
+      ],
+      "xaxis": "x",
+      "y": [
+        1.66,
+        3.31,
+        4.71
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, Yes",
+      "line": {
+        "color": "#EF553B",
+        "dash": "dot"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines+markers",
+      "name": "Male, Yes",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        21.01,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x",
+      "y": [
+        3.5,
+        2,
+        1.96
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "sex, smoker"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}

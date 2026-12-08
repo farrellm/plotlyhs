@@ -1,0 +1,266 @@
+{
+  "data": [
+    {
+      "hovertemplate": "day=Sun<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        16.99,
+        10.34,
+        15.04
+      ],
+      "xaxis": "x4",
+      "y": [
+        1.01,
+        1.66,
+        1.96
+      ],
+      "yaxis": "y4"
+    },
+    {
+      "hovertemplate": "day=Sat<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        21.01,
+        23.68,
+        14.78
+      ],
+      "xaxis": "x5",
+      "y": [
+        3.5,
+        3.31,
+        3.23
+      ],
+      "yaxis": "y5"
+    },
+    {
+      "hovertemplate": "day=Thur<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        24.59,
+        25.29
+      ],
+      "xaxis": "x6",
+      "y": [
+        3.61,
+        4.71
+      ],
+      "yaxis": "y6"
+    },
+    {
+      "hovertemplate": "day=Fri<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77,
+        26.88
+      ],
+      "xaxis": "x",
+      "y": [
+        2,
+        3.12
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "annotations": [
+      {
+        "showarrow": false,
+        "text": "day=Fri",
+        "x": 0.15999999999999998,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 0.46499999999999997,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "day=Sun",
+        "x": 0.15999999999999998,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 0.9999999999999999,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "day=Sat",
+        "x": 0.49999999999999994,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 0.9999999999999999,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "day=Thur",
+        "x": 0.8399999999999999,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 0.9999999999999999,
+        "yanchor": "bottom",
+        "yref": "paper"
+      }
+    ],
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.31999999999999995
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.33999999999999997,
+        0.6599999999999999
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis3": {
+      "anchor": "y3",
+      "domain": [
+        0.6799999999999999,
+        0.9999999999999999
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis4": {
+      "anchor": "y4",
+      "domain": [
+        0,
+        0.31999999999999995
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "xaxis5": {
+      "anchor": "y5",
+      "domain": [
+        0.33999999999999997,
+        0.6599999999999999
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "xaxis6": {
+      "anchor": "y6",
+      "domain": [
+        0.6799999999999999,
+        0.9999999999999999
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        0.46499999999999997
+      ],
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        0.46499999999999997
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis3": {
+      "anchor": "x3",
+      "domain": [
+        0,
+        0.46499999999999997
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis4": {
+      "anchor": "x4",
+      "domain": [
+        0.5349999999999999,
+        0.9999999999999999
+      ],
+      "matches": "y",
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis5": {
+      "anchor": "x5",
+      "domain": [
+        0.5349999999999999,
+        0.9999999999999999
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis6": {
+      "anchor": "x6",
+      "domain": [
+        0.5349999999999999,
+        0.9999999999999999
+      ],
+      "matches": "y",
+      "showticklabels": false
+    }
+  }
+}

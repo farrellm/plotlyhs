@@ -1,0 +1,100 @@
+{
+  "data": [
+    {
+      "alignmentgroup": "True",
+      "hovertemplate": "sex=Female<br>day=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "Female",
+      "notched": false,
+      "offsetgroup": "Female",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "box",
+      "x": [
+        "Sun",
+        "Thur",
+        "Fri",
+        "Sat"
+      ],
+      "x0": " ",
+      "xaxis": "x",
+      "y": [
+        1.01,
+        3.61,
+        3.12,
+        3.23
+      ],
+      "y0": " ",
+      "yaxis": "y"
+    },
+    {
+      "alignmentgroup": "True",
+      "hovertemplate": "sex=Male<br>day=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B"
+      },
+      "name": "Male",
+      "notched": false,
+      "offsetgroup": "Male",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "box",
+      "x": [
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Fri",
+        "Sun"
+      ],
+      "x0": " ",
+      "xaxis": "x",
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        1.96
+      ],
+      "y0": " ",
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "boxmode": "group",
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "day"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}

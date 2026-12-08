@@ -14,6 +14,7 @@ import Data.Sequence qualified as Seq
 import Data.Text qualified as T
 import Data.Text.Encoding qualified as TE
 import Data.Text.Lazy.Encoding qualified as TLE
+import ExpressTests (expressTests)
 import FigureTests (figureTests)
 import Golden
 import Graphics.Plotly
@@ -52,6 +53,7 @@ tests images =
       testGroup "optics" opticTests,
       testGroup "round trips" roundTrips,
       testGroup "figures" figureTests,
+      testGroup "express" expressTests,
       testGroup "type errors" typeErrorTests
     ]
 

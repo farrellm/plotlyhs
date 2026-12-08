@@ -1,0 +1,65 @@
+{
+  "data": [
+    {
+      "customdata": [
+        [
+          "Thur"
+        ],
+        [
+          "Fri"
+        ],
+        [
+          "Sun"
+        ],
+        [
+          "Sat"
+        ]
+      ],
+      "direction": "clockwise",
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "hovertemplate": "day=%{customdata[0]}<br>total_bill=%{value}<extra></extra>",
+      "labels": [
+        "Thur",
+        "Fri",
+        "Sun",
+        "Sat"
+      ],
+      "legendgroup": "",
+      "marker": {
+        "colors": [
+          "#636efa",
+          "#EF553B",
+          "#00cc96",
+          "#ab63fa"
+        ]
+      },
+      "name": "",
+      "showlegend": true,
+      "sort": false,
+      "type": "pie",
+      "values": [
+        24.59,
+        8.77,
+        16.99,
+        21.01
+      ]
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

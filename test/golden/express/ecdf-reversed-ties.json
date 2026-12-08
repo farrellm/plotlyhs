@@ -1,0 +1,76 @@
+{
+  "data": [
+    {
+      "hovertemplate": "size=%{x}<br>fraction of sum of tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "line": {
+        "dash": "solid",
+        "shape": "vh"
+      },
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "xaxis": "x",
+      "y": [
+        0.6264674493062967,
+        0.7442191390964069,
+        0.815368196371398,
+        0.8850942725008893,
+        1,
+        0.46602632515119174,
+        0.5905371753824261,
+        0.12842404838135893,
+        0.295980078263963,
+        0.4069726076129491
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "size"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "rangemode": "tozero",
+      "title": {
+        "text": "fraction of sum of tip"
+      }
+    }
+  }
+}
