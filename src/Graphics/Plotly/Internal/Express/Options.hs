@@ -228,9 +228,11 @@ data Opts col time = Opts
     dimensions :: [col],
     -- | Where bars start.
     base :: Maybe col,
-    -- | Where each task of a timeline starts.
+    -- | Where each task of a timeline starts: set by
+    -- 'Graphics.Plotly.Express.timelineOf', not an option.
     xStart :: Maybe time,
-    -- | Where each task of a timeline ends.
+    -- | Where each task of a timeline ends: set by
+    -- 'Graphics.Plotly.Express.timelineOf', not an option.
     xEnd :: Maybe time,
     -- | Colour the marks by this column: by a colour scale for a
     -- continuous column, or else with a colour per category (a trace per
@@ -891,7 +893,7 @@ type family ChartOptions (c :: Chart) :: [Symbol] where
   ChartOptions 'FunnelAreaChart =
     '["names", "values", "color", "colorDiscreteSequence", "colorDiscreteMap", "hoverName", "hoverData", "customData", "labels", "title", "subtitle", "template", "width", "height", "opacity"]
   ChartOptions 'TimelineChart =
-    '["xStart", "xEnd", "y", "color", "patternShape", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "text", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "patternShapeSequence", "patternShapeMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "opacity", "rangeX", "rangeY", "title", "subtitle", "template", "width", "height"]
+    '["y", "color", "patternShape", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "text", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "patternShapeSequence", "patternShapeMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "opacity", "rangeX", "rangeY", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'HistogramChart =
     '["x", "y", "color", "patternShape", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "patternShapeSequence", "patternShapeMap", "marginal", "opacity", "orientation", "barmode", "barnorm", "histnorm", "logX", "logY", "rangeX", "rangeY", "histfunc", "cumulative", "nbins", "textAuto", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'BoxChart =

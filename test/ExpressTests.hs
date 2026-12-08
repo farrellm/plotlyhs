@@ -87,7 +87,7 @@ expressFigures =
     ("pie", pieOf tips (px & #names ?~ dayC & #values ?~ billC & #hole ?~ 0.3)),
     ("pie-ordered", pieOf [tips !! i | i <- [0, 2, 4, 6]] (px & #names ?~ dayC & #values ?~ billC & #color ?~ dayC & #categoryOrders .~ [("day", ["Thur", "Fri"])])),
     ("funnel", funnelOf tips (px & #x ?~ billC & #y ?~ dayC & #color ?~ sexC)),
-    ("timeline", timelineOf tasks (px & #xStart ?~ timeColumn "Start" (\(_, s, _) -> s) & #xEnd ?~ timeColumn "Finish" (\(_, _, e) -> e) & #y ?~ column "Task" (\(t, _, _) -> t))),
+    ("timeline", timelineOf tasks (timeColumn "Start" (\(_, s, _) -> s)) (timeColumn "Finish" (\(_, _, e) -> e)) (px & #y ?~ column "Task" (\(t, _, _) -> t))),
     ("histogram", histogramOf tips (px & #x ?~ billC & #color ?~ sexC & #marginal ?~ MarginalRug)),
     ("histogram-sum", histogramOf tips (px & #x ?~ dayC & #y ?~ tipC & #histfunc ?~ HistfuncAvg & #nbins ?~ 5 & #histnorm ?~ HistnormPercent)),
     ("histogram-horizontal", histogramOf tips (px & #y ?~ billC & #barmode .~ LayoutBarmodeOverlay & #cumulative .~ True)),
@@ -101,6 +101,10 @@ expressFigures =
     ("density-heatmap", densityHeatmapOf tips (px & #x ?~ billC & #y ?~ tipC & #nbinsx ?~ 5 & #marginalX ?~ MarginalHistogram)),
     ("density-heatmap-z", densityHeatmapOf tips (px & #x ?~ dayC & #y ?~ sexC & #z ?~ tipC & #textAuto ?~ TextAuto)),
     ("density-contour", densityContourOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC)),
+    ("density-contour-marginals", densityContourOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #marginalX ?~ MarginalHistogram & #marginalY ?~ MarginalBox)),
+    ("density-heatmap-z-marginal", densityHeatmapOf tips (px & #x ?~ billC & #y ?~ tipC & #z ?~ tipC & #marginalX ?~ MarginalHistogram)),
+    ("ecdf-reversed-ties", ecdfOf tips (px & #x ?~ partyC & #y ?~ tipC & #ecdfmode .~ EcdfReversed)),
+    ("scatter-index-column", scatterOf tips (px & #y ?~ tipC & #hoverData .~ [column "index" (.party)])),
     ("imshow", imshow [[1, 2, 3], [4, 5, 6 :: Int]] px),
     ( "imshow-options",
       imshow
@@ -238,6 +242,10 @@ unitTests =
        in length (f ^. #data) @?= 3,
     testCase "a column of numbers colours by a scale" $
       length (scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ partyC) ^. #data) @?= 1,
+    testCase "an empty colour sequence is the default one" $
+      let f = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC)
+          g = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #colorDiscreteSequence ?~ [] & #symbolSequence ?~ [])
+       in toJSON g @?= toJSON f,
     testCase "no rows still makes a figure" $
       length (scatterOf [] (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ dayC) ^. #data) @?= 1
   ]

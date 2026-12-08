@@ -13,7 +13,11 @@ differs only in form:
   so a template is compared only if the golden has one;
 - numpy arrays, which plotly.py writes as base64 typed arrays, are decoded;
 - empty objects are dropped, as plotlyhs never writes them;
-- times are compared without plotly.py's microseconds.
+- times are compared without plotly.py's microseconds;
+- the points of the figures in UNORDERED_POINTS are compared as sets.
+  plotly.py sorts their rows again with numpy's unstable quicksort, so
+  rows that tie on x come out in an order that can depend on the CPU;
+  plotlyhs keeps them in row order.
 """
 
 import base64
@@ -29,6 +33,7 @@ import plotly.express as px
 import plotly.io as pio
 
 GOLDENS = Path("test/golden/express")
+UNORDERED_POINTS = {"ecdf-reversed-ties"}
 
 tips = pd.DataFrame(
     {
@@ -119,6 +124,12 @@ def figures():
     out["density-heatmap"] = px.density_heatmap(t, x=x, y=y, nbinsx=5, marginal_x="histogram")
     out["density-heatmap-z"] = px.density_heatmap(t, x="day", y="sex", z=y, text_auto=True)
     out["density-contour"] = px.density_contour(t, x=x, y=y, color="sex")
+    out["density-contour-marginals"] = px.density_contour(
+        t, x=x, y=y, color="sex", marginal_x="histogram", marginal_y="box"
+    )
+    out["density-heatmap-z-marginal"] = px.density_heatmap(t, x=x, y=y, z=y, marginal_x="histogram")
+    out["ecdf-reversed-ties"] = px.ecdf(t, x="size", y=y, ecdfmode="reversed")
+    out["scatter-index-column"] = px.scatter(t.assign(index=t["size"]), y=y, hover_data=["index"])
     out["imshow"] = px.imshow([[1, 2, 3], [4, 5, 6]])
     out["imshow-options"] = px.imshow(
         [[1, 2, 3], [4, 5, 6]],
@@ -208,6 +219,13 @@ def normalize(v):
     return v
 
 
+def sort_points(fig):
+    for trace in fig.get("data", []):
+        if "x" in trace and "y" in trace:
+            trace["x"], trace["y"] = map(list, zip(*sorted(zip(trace["x"], trace["y"]))))
+    return fig
+
+
 def same(a, b, path):
     if isinstance(a, dict) and isinstance(b, dict):
         ok = True
@@ -247,6 +265,8 @@ def main():
         expected.pop("config", None)
         if "template" not in actual.get("layout", {}):
             expected.get("layout", {}).pop("template", None)
+        if name in UNORDERED_POINTS:
+            actual, expected = sort_points(actual), sort_points(expected)
         print(name)
         if not same(expected, actual, ""):
             failed.append(name)
