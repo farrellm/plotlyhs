@@ -71,7 +71,6 @@ module Graphics.Plotly.Express
     Px,
     px,
     Form (..),
-    KnownForm,
     Opts (..),
     Marginal (..),
     RenderMode (..),
@@ -142,68 +141,68 @@ import Graphics.Plotly.Internal.Express.Options
 
 -- | Points, one trace per category (plotly.py's @px.scatter@). Marginal
 -- plots go above (@#marginalX@) and to the right (@#marginalY@).
-scatterOf :: (KnownForm w) => [a] -> Px 'ScatterChart a w -> Figure 'NoGrid
+scatterOf :: [a] -> Px 'ScatterChart a w -> Figure 'NoGrid
 scatterOf = chartOf
 
 -- | Lines through the points in order, one per category or @#lineGroup@
 -- (@px.line@).
-lineOf :: (KnownForm w) => [a] -> Px 'LineChart a w -> Figure 'NoGrid
+lineOf :: [a] -> Px 'LineChart a w -> Figure 'NoGrid
 lineOf = chartOf
 
 -- | Stacked areas, one per category (@px.area@).
-areaOf :: (KnownForm w) => [a] -> Px 'AreaChart a w -> Figure 'NoGrid
+areaOf :: [a] -> Px 'AreaChart a w -> Figure 'NoGrid
 areaOf = chartOf
 
 -- | Bars, stacked by default (@px.bar@). With only one of x and y, bars
 -- count rows by category, or run along the row numbers.
-barOf :: (KnownForm w) => [a] -> Px 'BarChart a w -> Figure 'NoGrid
+barOf :: [a] -> Px 'BarChart a w -> Figure 'NoGrid
 barOf = chartOf
 
 -- | A pie of @#values@ by @#names@ (@px.pie@).
-pieOf :: (KnownForm w) => [a] -> Px 'PieChart a w -> Figure 'NoGrid
+pieOf :: [a] -> Px 'PieChart a w -> Figure 'NoGrid
 pieOf = chartOf
 
 -- | A funnel (@px.funnel@).
-funnelOf :: (KnownForm w) => [a] -> Px 'FunnelChart a w -> Figure 'NoGrid
+funnelOf :: [a] -> Px 'FunnelChart a w -> Figure 'NoGrid
 funnelOf = chartOf
 
 -- | A funnel of areas, of @#values@ by @#names@ (@px.funnel_area@).
-funnelAreaOf :: (KnownForm w) => [a] -> Px 'FunnelAreaChart a w -> Figure 'NoGrid
+funnelAreaOf :: [a] -> Px 'FunnelAreaChart a w -> Figure 'NoGrid
 funnelAreaOf = chartOf
 
 -- | A bar per task from its start to its end, on a date axis
 -- (@px.timeline@). The start and end columns are required, as plotly.py
 -- requires @x_start@ and @x_end@.
-timelineOf :: forall a w. (KnownForm w) => [a] -> TimeColumn a -> TimeColumn a -> Px 'TimelineChart a w -> Figure 'NoGrid
-timelineOf rs start end (Px o) = chartOf @'TimelineChart @a @w rs (Px o {xStart = Just start, xEnd = Just end})
+timelineOf :: [a] -> TimeColumn a -> TimeColumn a -> Px 'TimelineChart a w -> Figure 'NoGrid
+timelineOf rs start end (Px o) = chartOf @'TimelineChart rs (Px o {xStart = Just start, xEnd = Just end})
 
 -- | A histogram, binned by plotly.js (@px.histogram@): of x, or of y
 -- for a horizontal one; with both, y (or x) is summed in each bin.
-histogramOf :: (KnownForm w) => [a] -> Px 'HistogramChart a w -> Figure 'NoGrid
+histogramOf :: [a] -> Px 'HistogramChart a w -> Figure 'NoGrid
 histogramOf = chartOf
 
 -- | Box plots (@px.box@).
-boxOf :: (KnownForm w) => [a] -> Px 'BoxChart a w -> Figure 'NoGrid
+boxOf :: [a] -> Px 'BoxChart a w -> Figure 'NoGrid
 boxOf = chartOf
 
 -- | Violin plots (@px.violin@).
-violinOf :: (KnownForm w) => [a] -> Px 'ViolinChart a w -> Figure 'NoGrid
+violinOf :: [a] -> Px 'ViolinChart a w -> Figure 'NoGrid
 violinOf = chartOf
 
 -- | Every point, jittered across its category (@px.strip@).
-stripOf :: (KnownForm w) => [a] -> Px 'StripChart a w -> Figure 'NoGrid
+stripOf :: [a] -> Px 'StripChart a w -> Figure 'NoGrid
 stripOf = chartOf
 
 -- | Empirical cumulative distributions (@px.ecdf@).
-ecdfOf :: (KnownForm w) => [a] -> Px 'EcdfChart a w -> Figure 'NoGrid
+ecdfOf :: [a] -> Px 'EcdfChart a w -> Figure 'NoGrid
 ecdfOf = chartOf
 
 -- | A 2D histogram (@px.density_heatmap@).
-densityHeatmapOf :: (KnownForm w) => [a] -> Px 'DensityHeatmapChart a w -> Figure 'NoGrid
+densityHeatmapOf :: [a] -> Px 'DensityHeatmapChart a w -> Figure 'NoGrid
 densityHeatmapOf = chartOf
 
 -- | Contours of a 2D histogram (@px.density_contour@).
-densityContourOf :: (KnownForm w) => [a] -> Px 'DensityContourChart a w -> Figure 'NoGrid
+densityContourOf :: [a] -> Px 'DensityContourChart a w -> Figure 'NoGrid
 densityContourOf = chartOf
 
 -- | A matrix as a heatmap with square pixels, row by row from the top
@@ -214,85 +213,85 @@ imshow :: (ToJSON z) => [[z]] -> Px 'ImshowChart Int w -> Figure 'NoGrid
 imshow = imshowOf
 
 -- | A scatter plot of each pair of @#dimensions@ (@px.scatter_matrix@).
-scatterMatrixOf :: (KnownForm w) => [a] -> Px 'ScatterMatrixChart a w -> Figure 'NoGrid
+scatterMatrixOf :: [a] -> Px 'ScatterMatrixChart a w -> Figure 'NoGrid
 scatterMatrixOf = chartOf
 
 -- | Parallel coordinates of the @#dimensions@, the continuous ones
 -- (@px.parallel_coordinates@).
-parallelCoordinatesOf :: (KnownForm w) => [a] -> Px 'ParallelCoordinatesChart a w -> Figure 'NoGrid
+parallelCoordinatesOf :: [a] -> Px 'ParallelCoordinatesChart a w -> Figure 'NoGrid
 parallelCoordinatesOf = chartOf
 
 -- | Parallel categories of the @#dimensions@ (@px.parallel_categories@).
-parallelCategoriesOf :: (KnownForm w) => [a] -> Px 'ParallelCategoriesChart a w -> Figure 'NoGrid
+parallelCategoriesOf :: [a] -> Px 'ParallelCategoriesChart a w -> Figure 'NoGrid
 parallelCategoriesOf = chartOf
 
 -- | A sunburst of a hierarchy, by @#path@ or by @#ids@ and @#parents@
 -- (@px.sunburst@).
-sunburstOf :: (KnownForm w) => [a] -> Px 'SunburstChart a w -> Figure 'NoGrid
+sunburstOf :: [a] -> Px 'SunburstChart a w -> Figure 'NoGrid
 sunburstOf = chartOf
 
 -- | A treemap of a hierarchy, as 'sunburstOf' (@px.treemap@).
-treemapOf :: (KnownForm w) => [a] -> Px 'TreemapChart a w -> Figure 'NoGrid
+treemapOf :: [a] -> Px 'TreemapChart a w -> Figure 'NoGrid
 treemapOf = chartOf
 
 -- | An icicle plot of a hierarchy, as 'sunburstOf' (@px.icicle@).
-icicleOf :: (KnownForm w) => [a] -> Px 'IcicleChart a w -> Figure 'NoGrid
+icicleOf :: [a] -> Px 'IcicleChart a w -> Figure 'NoGrid
 icicleOf = chartOf
 
 -- | Points in 3D (@px.scatter_3d@).
-scatter3dOf :: (KnownForm w) => [a] -> Px 'Scatter3dChart a w -> Figure 'NoGrid
+scatter3dOf :: [a] -> Px 'Scatter3dChart a w -> Figure 'NoGrid
 scatter3dOf = chartOf
 
 -- | Lines in 3D (@px.line_3d@).
-line3dOf :: (KnownForm w) => [a] -> Px 'Line3dChart a w -> Figure 'NoGrid
+line3dOf :: [a] -> Px 'Line3dChart a w -> Figure 'NoGrid
 line3dOf = chartOf
 
 -- | Points in polar coordinates (@px.scatter_polar@).
-scatterPolarOf :: (KnownForm w) => [a] -> Px 'ScatterPolarChart a w -> Figure 'NoGrid
+scatterPolarOf :: [a] -> Px 'ScatterPolarChart a w -> Figure 'NoGrid
 scatterPolarOf = chartOf
 
 -- | Lines in polar coordinates (@px.line_polar@); @#lineClose@ closes them.
-linePolarOf :: (KnownForm w) => [a] -> Px 'LinePolarChart a w -> Figure 'NoGrid
+linePolarOf :: [a] -> Px 'LinePolarChart a w -> Figure 'NoGrid
 linePolarOf = chartOf
 
 -- | Wedges in polar coordinates, stacked by default (@px.bar_polar@).
-barPolarOf :: (KnownForm w) => [a] -> Px 'BarPolarChart a w -> Figure 'NoGrid
+barPolarOf :: [a] -> Px 'BarPolarChart a w -> Figure 'NoGrid
 barPolarOf = chartOf
 
 -- | Points in ternary coordinates, @#a@, @#b@ and @#c@ (@px.scatter_ternary@).
-scatterTernaryOf :: (KnownForm w) => [a] -> Px 'ScatterTernaryChart a w -> Figure 'NoGrid
+scatterTernaryOf :: [a] -> Px 'ScatterTernaryChart a w -> Figure 'NoGrid
 scatterTernaryOf = chartOf
 
 -- | Lines in ternary coordinates (@px.line_ternary@).
-lineTernaryOf :: (KnownForm w) => [a] -> Px 'LineTernaryChart a w -> Figure 'NoGrid
+lineTernaryOf :: [a] -> Px 'LineTernaryChart a w -> Figure 'NoGrid
 lineTernaryOf = chartOf
 
 -- | Points on a geographic map, by @#lat@ and @#lon@ or by @#locations@
 -- (@px.scatter_geo@).
-scatterGeoOf :: (KnownForm w) => [a] -> Px 'ScatterGeoChart a w -> Figure 'NoGrid
+scatterGeoOf :: [a] -> Px 'ScatterGeoChart a w -> Figure 'NoGrid
 scatterGeoOf = chartOf
 
 -- | Lines on a geographic map (@px.line_geo@).
-lineGeoOf :: (KnownForm w) => [a] -> Px 'LineGeoChart a w -> Figure 'NoGrid
+lineGeoOf :: [a] -> Px 'LineGeoChart a w -> Figure 'NoGrid
 lineGeoOf = chartOf
 
 -- | Places on a geographic map, coloured (@px.choropleth@): countries by
 -- default, or GeoJSON features.
-choroplethOf :: (KnownForm w) => [a] -> Px 'ChoroplethChart a w -> Figure 'NoGrid
+choroplethOf :: [a] -> Px 'ChoroplethChart a w -> Figure 'NoGrid
 choroplethOf = chartOf
 
 -- | Points on a tile map (@px.scatter_map@).
-scatterMapOf :: (KnownForm w) => [a] -> Px 'ScatterMapChart a w -> Figure 'NoGrid
+scatterMapOf :: [a] -> Px 'ScatterMapChart a w -> Figure 'NoGrid
 scatterMapOf = chartOf
 
 -- | Lines on a tile map (@px.line_map@).
-lineMapOf :: (KnownForm w) => [a] -> Px 'LineMapChart a w -> Figure 'NoGrid
+lineMapOf :: [a] -> Px 'LineMapChart a w -> Figure 'NoGrid
 lineMapOf = chartOf
 
 -- | GeoJSON features on a tile map, coloured (@px.choropleth_map@).
-choroplethMapOf :: (KnownForm w) => [a] -> Px 'ChoroplethMapChart a w -> Figure 'NoGrid
+choroplethMapOf :: [a] -> Px 'ChoroplethMapChart a w -> Figure 'NoGrid
 choroplethMapOf = chartOf
 
 -- | A heatmap of points' density on a tile map (@px.density_map@).
-densityMapOf :: (KnownForm w) => [a] -> Px 'DensityMapChart a w -> Figure 'NoGrid
+densityMapOf :: [a] -> Px 'DensityMapChart a w -> Figure 'NoGrid
 densityMapOf = chartOf

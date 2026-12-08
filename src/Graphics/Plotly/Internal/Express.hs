@@ -36,7 +36,7 @@ import Graphics.Plotly.Colors (toColorscale)
 import Graphics.Plotly.Colors.Qualitative qualified as Qualitative
 import Graphics.Plotly.Colors.Sequential qualified as Sequential
 import Graphics.Plotly.Enums
-import Graphics.Plotly.Frame ()
+import Graphics.Plotly.Figure (frame)
 import Graphics.Plotly.Internal.Core
 import Graphics.Plotly.Internal.Express.Options
 import Graphics.Plotly.Internal.Subplots (Sharing (..), SubplotOptions (..), placeTrace, subplotOptions, uniformGrid)
@@ -73,22 +73,21 @@ tableOf :: Opts (Column a) (TimeColumn a) -> [a] -> (DataFrame, Opts Text Text, 
 tableOf o rs =
   ( DataFrame (map row rs) (map fst used) discretes,
     mapColumns nameOf (.name) o,
-    Wide varName valName [n | n <- wideNames, n `notElem` otherNames]
+    Wide varName valName [n | n <- map (.name) wides, n `notElem` map (.name) nonWide]
   )
   where
     dataCols = filter ((== RowData) . (.role)) cols
     used = nubOrdOn fst (timeCols <> [(c.name, c.value) | c <- dataCols])
     dataNames = map fst used
-    varName = escapeName dataNames [] "variable"
-    valName = escapeName dataNames [] "value"
+    varName = escapeName dataNames "variable"
+    valName = escapeName dataNames "value"
     nameOf c = case c.role of
       RowData -> c.name
       WideVariable -> varName
       WideValue -> valName
-    wideNames = [c.name | c <- o.xs <> o.ys]
-    otherNames = [c.name | c <- cols, c.name `notElem` wideNames || c.name `elem` [d.name | d <- nonWide]]
+    wides = o.xs <> o.ys
     -- The melted values are categories when every wide column is.
-    wideDiscrete = [valName | let ws = o.xs <> o.ys, not (null ws), all (.isDiscrete) ws]
+    wideDiscrete = [valName | not (null wides), all (.isDiscrete) wides]
     discretes = Set.fromList ([nameOf c | c <- cols, c.isDiscrete] <> wideDiscrete)
     row a = Map.fromList [(n, f a) | (n, f) <- used]
     -- A timeline's start, and its end as the milliseconds from the start,
@@ -99,7 +98,7 @@ tableOf o rs =
           (e.name, \a -> Number (fromFloatDigits (realToFrac (nominalDiffTimeToSeconds (diffLocalTime (e.time a) (s.time a))) * 1000 :: Double)))
         ]
       _ -> []
-    cols = nonWide <> o.xs <> o.ys
+    cols = nonWide <> wides
     nonWide =
       catMaybes [o.base, o.x, o.y, o.z, o.a, o.b, o.c, o.r, o.theta, o.size, o.hoverName, o.text, o.names, o.values, o.parents, o.ids, o.errorX, o.errorXMinus, o.errorY, o.errorYMinus, o.errorZ, o.errorZMinus, o.lat, o.lon, o.locations, o.animationGroup]
         <> o.dimensions
@@ -117,12 +116,10 @@ data Wide = Wide
     valueVars :: [Text]
   }
 
--- | A name not among the columns or the others, with underscores before
--- it, as plotly.py's @_escape_col_name@.
-escapeName :: [Text] -> [Text] -> Text -> Text
-escapeName columns extra n
-  | n `elem` columns || n `elem` extra = escapeName columns extra ("_" <> n)
-  | otherwise = n
+-- | A name not among the columns, with underscores before it, as
+-- plotly.py's @_escape_col_name@.
+escapeName :: [Text] -> Text -> Text
+escapeName columns = until (`notElem` columns) ("_" <>)
 
 -- | A value as Python's @str@ writes it: plotly.py's names for groups.
 pyStr :: Value -> Text
@@ -219,7 +216,6 @@ data St = St
     symbolSeq :: [Value],
     dashSeq :: [Value],
     patternSeq :: [Value],
-    form :: Form,
     wide :: Wide
   }
 
@@ -268,8 +264,8 @@ jsonStr a = case toJSON a of
 -- * Building a chart
 
 -- | A chart of kind @c@ from rows.
-chartOf :: forall c a w. (KnownChart c, KnownForm w) => [a] -> Px c a w -> Figure 'NoGrid
-chartOf rs (Px opts) = makeFigure (chartVal @c) (chartOptions @c) (formVal @w) wide table o
+chartOf :: forall c a w. (KnownChart c) => [a] -> Px c a w -> Figure 'NoGrid
+chartOf rs (Px opts) = makeFigure (chartVal @c) (chartOptions @c) wide table o
   where
     (table, o, wide) = tableOf opts rs
 
@@ -354,11 +350,11 @@ chartBase c o = case c of
       ]
 
 -- | A figure for a chart, as plotly.py's @make_figure@ makes it.
-makeFigure :: Chart -> [Text] -> Form -> Wide -> DataFrame -> Opts Text Text -> Figure 'NoGrid
-makeFigure chart options form wide table0 o0 = finish
+makeFigure :: Chart -> [Text] -> Wide -> DataFrame -> Opts Text Text -> Figure 'NoGrid
+makeFigure chart options wide table0 o0 = finish
   where
     (trace0, tracePatch0, layoutPatch0) = chartBase chart o0
-    st0 = applyDefaults ((initialState chart options trace0 table0 o0) {form = form, wide = wide})
+    st0 = applyDefaults (initialState chart options trace0 wide table0 o0)
     st1 = buildFrame st0
     st2 = case chart of
       _ | chart `elem` [SunburstChart, TreemapChart, IcicleChart] && not (null st1.o.path) -> hierarchyFrame st1
@@ -394,7 +390,7 @@ makeFigure chart options form wide table0 o0 = finish
       let byFrame = groupInOrder [(fr, ts) | (ts, _, fr) <- built]
           frameOrder = maybe [] (\c -> fromMaybe [] (lookup c orders)) st.o.animationFrame
           rank (fr, _) = fromMaybe (-1) (elemIndex fr frameOrder)
-       in if length byFrame > 1 then sortOn rank byFrame else byFrame
+       in sortOn rank byFrame
     placed = case frameGroups of
       (_, tss) : _ -> concat tss
       [] -> []
@@ -426,7 +422,7 @@ makeFigure chart options form wide table0 o0 = finish
     place (t, (r, c)) = if trace0 == Splom then t else placeTrace False (nRows - r + 1) c grid t
     withTraces = grid & #data .~ Seq.fromList (map place placed)
     frames
-      | length frameGroups > 1 = [emptyObj & #name ?~ pyStr fr & #data .~ Seq.fromList (map place (concat tss)) | (fr, tss) <- frameGroups]
+      | length frameGroups > 1 = [frame (pyStr fr) (map place (concat tss)) | (fr, tss) <- frameGroups]
       | otherwise = []
     laidOut =
       withTraces
@@ -437,8 +433,8 @@ makeFigure chart options form wide table0 o0 = finish
     finish = animationControls st trace0 (map fst frameGroups) (configureAxes st orders (gridInfo laidOut) (forgetGrid laidOut))
 
 -- | The state before any options are filled in.
-initialState :: Chart -> [Text] -> TraceType -> DataFrame -> Opts Text Text -> St
-initialState chart options trace table o =
+initialState :: Chart -> [Text] -> TraceType -> Wide -> DataFrame -> Opts Text Text -> St
+initialState chart options trace wide table o =
   St
     { o = o,
       table = table,
@@ -455,8 +451,7 @@ initialState chart options trace table o =
       symbolSeq = [],
       dashSeq = [],
       patternSeq = [],
-      form = Long,
-      wide = Wide "variable" "value" []
+      wide = wide
     }
 
 -- | A value in a template, by its path.
@@ -550,17 +545,24 @@ buildFrame :: St -> St
 buildFrame st0
   | timeline st0 =
       st0 {o = st0.o {x = st0.o.xEnd, base = st0.o.xStart}, has = \k -> k `elem` ["x", "base"] || st0.has k}
-  | otherwise = ecdfStep (if st0.form /= Long then wideFrame st0 else longStep)
+  | otherwise = ecdfStep (if null st0.o.xs && null st0.o.ys then longStep else wideFrame st0)
   where
-    hist1d = st0.trace == Histogram || st0.chart == EcdfChart
     longStep
-      | st0.trace `elem` [Scatter, Bar, Funnel, Histogram2d, Histogram2dcontour] && not hist1d,
+      | indexable st0,
         isNothing st0.o.x /= isNothing st0.o.y =
           missingAxis st0
       | otherwise = st0
     ecdfStep s
-      | hist1d && s.trace == Scatter = ecdfFrame s
+      | hist1d s && s.trace == Scatter = ecdfFrame s
       | otherwise = s
+
+-- | Whether the chart bins or accumulates one column: a histogram or ECDF.
+hist1d :: St -> Bool
+hist1d st = st.trace == Histogram || st.chart == EcdfChart
+
+-- | Whether a missing x or y becomes the row number.
+indexable :: St -> Bool
+indexable st = st.trace `elem` [Scatter, Bar, Funnel, Histogram2d, Histogram2dcontour] && not (hist1d st)
 
 -- | A missing x or y: the row number, or for bars of categories a count.
 missingAxis :: St -> St
@@ -569,13 +571,10 @@ missingAxis st =
       other = if ax == "x" then st.o.y else st.o.x
       setAx n s = if ax == "x" then s {o = s.o {x = Just n}} else s {o = s.o {y = Just n}}
       orientFor = if ax == "x" then OrientationV else OrientationH
-      idx = indexName st
-      count = countName st
-   in if st.trace == Bar
-        then
-          if maybe False (not . continuous st.table) other
-            then setAx count (addConstant count st)
-            else (setAx idx (addIndex idx st)) {o = (setAx idx st).o {orientation = st.o.orientation <|> Just orientFor}}
+      idx = freshName st "index"
+      count = freshName st "count"
+   in if st.trace == Bar && maybe False (not . continuous st.table) other
+        then setAx count (addConstant count st)
         else
           let s = setAx idx (addIndex idx st)
            in s {o = s.o {orientation = st.o.orientation <|> Just orientFor}}
@@ -591,15 +590,12 @@ ecdfFrame st = case (st.o.x, st.o.y) of
     let s = addConstant count st
      in s {histfuncArg = Just Nothing, o = s.o {orientation = Just OrientationV, y = Just count}}
   where
-    count = countName st
+    count = freshName st "count"
 
--- | The name of a column of row numbers.
-indexName :: St -> Text
-indexName st = escapeName st.table.columns [st.wide.variable, st.wide.value] "index"
-
--- | The name of a column of 1s.
-countName :: St -> Text
-countName st = escapeName st.table.columns [st.wide.variable, st.wide.value] "count"
+-- | A name for a new column, taken by neither a column nor wide-form
+-- data's columns of variables and values.
+freshName :: St -> Text -> Text
+freshName st = escapeName (st.wide.variable : st.wide.value : st.table.columns)
 
 -- | Wide-form data made long, as plotly.py's @build_dataframe@ melts it:
 -- a row per row and wide column, with the column's name and value, and
@@ -607,33 +603,34 @@ countName st = escapeName st.table.columns [st.wide.variable, st.wide.value] "co
 wideFrame :: St -> St
 wideFrame st0 = assign
   where
-    isX = st0.form == WideX
-    isY = st0.form == WideY
+    isX = not (null st0.o.xs)
+    isY = not (null st0.o.ys)
     noX = not isX && isNothing st0.o.x
     noY = not isY && isNothing st0.o.y
-    hist1d = st0.trace == Histogram || st0.chart == EcdfChart
     orientV
-      | hist1d = isX
+      | hist1d st0 = isX
       | otherwise = isY
     cross0 = if not noX && not noY then (if isY then st0.o.x else st0.o.y) else Nothing
-    indexed = st0.trace `elem` [Scatter, Bar, Funnel, Histogram2d, Histogram2dcontour] && not hist1d && isNothing cross0
-    idx = indexName st0
+    indexed = indexable st0 && isNothing cross0
+    idx = freshName st0 "index"
     st1
       | indexed =
           let s = addIndex idx st0
            in s {o = s.o {orientation = if noX /= noY && isNothing st0.o.orientation then Just (if noX then OrientationV else OrientationH) else st0.o.orientation}}
       | otherwise = st0
     cross = if indexed then Just idx else cross0
-    count = countName st1
+    count = freshName st1 "count"
     var = st0.wide.variable
     val = st0.wide.value
     valueVars = st0.wide.valueVars
     idVars = filter (`notElem` valueVars) st1.table.columns
+    -- Each row without its wide columns, shared by its melted rows.
+    idRows = [(r, Map.withoutKeys r (Set.fromList valueVars)) | r <- st1.table.rows]
     melted =
       st1
         { table =
             st1.table
-              { rows = [Map.fromList ([(k, cell k r) | k <- idVars] <> [(var, String v), (val, cell v r)]) | v <- valueVars, r <- st1.table.rows],
+              { rows = [Map.insert var (String v) (Map.insert val (cell v r) ids) | v <- valueVars, (r, ids) <- idRows],
                 columns = idVars <> [var, val]
               }
         }
@@ -641,7 +638,7 @@ wideFrame st0 = assign
     setXY along across s = if orientV then s {o = s.o {x = along, y = across}} else s {o = s.o {y = along, x = across}}
     withColor s = s {o = s.o {color = s.o.color <|> Just var}}
     assign
-      | hist1d = withColor (setXY (Just val) cross melted)
+      | hist1d st0 = withColor (setXY (Just val) cross melted)
       | st0.trace `elem` [Scatter, Funnel, Histogram2d, Histogram2dcontour] =
           let s = setXY cross (Just val) melted
               s' = if st0.trace /= Histogram2d then withColor s else s
@@ -708,7 +705,7 @@ hierarchyFrame st =
         | st.o.color == Just v -> (v <> "_sum", [Map.insert (v <> "_sum") (cell v r) r | r <- rows0])
         | otherwise -> (v, rows0)
       Nothing ->
-        let n = escapeName st.table.columns [] "count"
+        let n = escapeName st.table.columns "count"
          in (n, map (Map.insert n (toJSON (1 :: Int))) rows0)
     continuousColor = case st.o.color of
       Just c | not discreteColor -> Just c
@@ -1355,7 +1352,7 @@ configureAxes st orders g fig = case st.trace of
   t | t `elem` [Scattergeo, Choropleth] -> foldl' geoConfig fig geos
   _ -> fig
   where
-    geos = nub [subplotName k <> (if n > 1 then tshow n else "") | row <- gridCells g, Just ci <- row, NamedRef k n <- [cellRef ci], k == NamedGeo]
+    geos = nub [subplotIdText (subplotName k) n | row <- gridCells g, Just ci <- row, NamedRef k n <- [cellRef ci], k == NamedGeo]
     geoConfig f key =
       f
         & #layout

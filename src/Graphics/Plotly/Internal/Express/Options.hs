@@ -23,7 +23,6 @@ module Graphics.Plotly.Internal.Express.Options
     Px (..),
     px,
     Form (..),
-    KnownForm (..),
     Opts (..),
     defaultOpts,
     mapColumns,
@@ -663,16 +662,6 @@ data Form
   | -- | Lists for both, which no chart takes.
     WideBoth
 
--- | A shape known at compile time.
-class KnownForm (w :: Form) where
-  formVal :: Form
-
-instance KnownForm 'Long where formVal = Long
-
-instance KnownForm 'WideX where formVal = WideX
-
-instance KnownForm 'WideY where formVal = WideY
-
 deriving stock instance Eq Form
 
 deriving stock instance Show Form
@@ -759,7 +748,7 @@ type WideCheck (c :: Chart) (name :: Symbol) = WideCheck' c name ~ '()
 type family WideCheck' (c :: Chart) (name :: Symbol) :: () where
   WideCheck' c name =
     If
-      (ElemChart c WideCharts)
+      (Elem c WideCharts)
       '()
       (TypeError ('Text "plotlyhs: " ':<>: 'Text (ChartFunction c) ':<>: 'Text " takes one column for #" ':<>: 'Text name ':<>: 'Text ", not a list"))
 
@@ -783,11 +772,6 @@ type WideCharts =
      'DensityHeatmapChart,
      'DensityContourChart
    ]
-
-type family ElemChart (x :: Chart) (xs :: [Chart]) :: Bool where
-  ElemChart _ '[] = 'False
-  ElemChart x (x ': _) = 'True
-  ElemChart x (_ ': xs) = ElemChart x xs
 
 -- | The kinds of chart, one per builder in "Graphics.Plotly.Express".
 data Chart
@@ -839,7 +823,7 @@ type family OptionCheck' (c :: Chart) (name :: Symbol) :: () where
       '()
       (TypeError ('Text "plotlyhs: " ':<>: 'Text (ChartFunction c) ':<>: 'Text " has no option #" ':<>: 'Text name))
 
-type family Elem (x :: Symbol) (xs :: [Symbol]) :: Bool where
+type family Elem (x :: k) (xs :: [k]) :: Bool where
   Elem _ '[] = 'False
   Elem x (x ': _) = 'True
   Elem x (_ ': xs) = Elem x xs
