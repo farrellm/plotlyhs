@@ -187,9 +187,11 @@ data Opts col time = Opts
     dimensions :: [col],
     -- | Where bars start.
     base :: Maybe col,
-    -- | Where each task of a timeline starts.
+    -- | Where each task of a timeline starts: set by
+    -- 'Graphics.Plotly.Express.timelineOf', not an option.
     xStart :: Maybe time,
-    -- | Where each task of a timeline ends.
+    -- | Where each task of a timeline ends: set by
+    -- 'Graphics.Plotly.Express.timelineOf', not an option.
     xEnd :: Maybe time,
     -- | Colour the marks by this column: by a colour scale for a
     -- continuous column, or else with a colour per category (a trace per
@@ -764,7 +766,7 @@ type family ChartOptions (c :: Chart) :: [Symbol] where
   ChartOptions 'TreemapChart =
     '["names", "values", "parents", "path", "ids", "color", "branchvalues", "maxdepth"] ++ Hover ++ Discrete ++ Continuous ++ Common
   ChartOptions 'TimelineChart =
-    '["xStart", "xEnd", "y", "color", "text", "opacity", "rangeX", "rangeY"]
+    '["y", "color", "text", "opacity", "rangeX", "rangeY"]
       ++ Patterns
       ++ Hover
       ++ Facets

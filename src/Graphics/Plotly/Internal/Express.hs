@@ -13,6 +13,7 @@ module Graphics.Plotly.Internal.Express
 where
 
 import Control.Applicative ((<|>))
+import Control.Monad (join)
 import Data.Aeson (ToJSON, Value (..), toJSON)
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
@@ -414,24 +415,25 @@ valueAt v ks = templateAt (Template (KM.singleton "v" v)) ("v" : ks)
 
 -- | Colours, symbols and dashes from the options, or else the template, or
 -- else plotly.py's fallbacks, as its @apply_default_cascade@ chooses them.
+-- An empty sequence counts as none.
 applyDefaults :: St -> St
 applyDefaults st =
   st
     { continuousScale = continuousScaleFor st.tmpl st.o,
       discreteSeq =
         fromMaybe (map toJSON Qualitative.d3) $
-          (map toJSON <$> st.o.colorDiscreteSequence)
+          (nonEmpty . map toJSON =<< st.o.colorDiscreteSequence)
             <|> nonEmpty (mapMaybe (`valueAt` ["marker", "color"]) (templateTraces st.tmpl (traceTypeName st.trace)))
             <|> (case templateAt st.tmpl ["layout", "colorway"] of Just (Array cs) -> nonEmpty (toList cs); _ -> Nothing),
       symbolSeq =
         fromMaybe ["circle", "diamond", "square", "x", "cross"] $
-          (map toJSON <$> st.o.symbolSequence) <|> nonEmpty (mapMaybe (`valueAt` ["marker", "symbol"]) (templateTraces st.tmpl "scatter")),
+          (nonEmpty . map toJSON =<< st.o.symbolSequence) <|> nonEmpty (mapMaybe (`valueAt` ["marker", "symbol"]) (templateTraces st.tmpl "scatter")),
       dashSeq =
         fromMaybe ["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] $
-          (map toJSON <$> st.o.lineDashSequence) <|> nonEmpty (mapMaybe (`valueAt` ["line", "dash"]) (templateTraces st.tmpl "scatter")),
+          (nonEmpty . map toJSON =<< st.o.lineDashSequence) <|> nonEmpty (mapMaybe (`valueAt` ["line", "dash"]) (templateTraces st.tmpl "scatter")),
       patternSeq =
         fromMaybe ["", "/", "\\", "x", "+", "."] $
-          (map toJSON <$> st.o.patternShapeSequence) <|> nonEmpty (mapMaybe (`valueAt` ["marker", "pattern", "shape"]) (templateTraces st.tmpl "bar"))
+          (nonEmpty . map toJSON =<< st.o.patternShapeSequence) <|> nonEmpty (mapMaybe (`valueAt` ["marker", "pattern", "shape"]) (templateTraces st.tmpl "bar"))
     }
   where
     nonEmpty xs = if null xs then Nothing else Just xs
@@ -497,29 +499,38 @@ buildFrame st
           other = if ax == "x" then st.o.y else st.o.x
           setAx n t = if ax == "x" then t {o = t.o {x = Just n}} else t {o = t.o {y = Just n}}
           orientFor = if ax == "x" then OrientationV else OrientationH
-          s = setAx "index" (addIndex st)
+          s = uncurry setAx (addIndex st)
        in if st.trace == Bar && maybe False (not . continuous st.table) other
-            then setAx "count" (addConstant "count" st)
+            then uncurry setAx (addConstant "count" st)
             else s {o = s.o {orientation = st.o.orientation <|> Just orientFor}}
     ecdfFrame = case (st.o.x, st.o.y) of
       (Just _, Just _) -> st {histfuncArg = Just (Just HistfuncSum)}
       (Nothing, _) ->
-        let s = addConstant "count" st
-         in s {histfuncArg = Just Nothing, o = s.o {orientation = Just OrientationH, x = Just "count"}}
+        let (n, s) = addConstant "count" st
+         in s {histfuncArg = Just Nothing, o = s.o {orientation = Just OrientationH, x = Just n}}
       (_, Nothing) ->
-        let s = addConstant "count" st
-         in s {histfuncArg = Just Nothing, o = s.o {orientation = Just OrientationV, y = Just "count"}}
+        let (n, s) = addConstant "count" st
+         in s {histfuncArg = Just Nothing, o = s.o {orientation = Just OrientationV, y = Just n}}
 
--- | A column of 1s.
-addConstant :: Text -> St -> St
-addConstant n st = st {table = st.table {rows = map (Map.insert n (num' 1)) st.table.rows, columns = st.table.columns <> [n]}}
+-- | A column of 1s, named @n@ unless a column has that name, and its name.
+addConstant :: Text -> St -> (Text, St)
+addConstant n0 st = (n, st {table = st.table {rows = map (Map.insert n (num' 1)) st.table.rows, columns = st.table.columns <> [n]}})
   where
+    n = freshName n0 st.table.columns
     num' :: Int -> Value
     num' = toJSON
 
--- | A column of row numbers, from 0, named @index@.
-addIndex :: St -> St
-addIndex st = st {table = st.table {rows = zipWith (Map.insert "index" . toJSON) [0 :: Int ..] st.table.rows, columns = st.table.columns <> ["index"]}}
+-- | A column of row numbers, from 0, named @index@ unless a column has that
+-- name, and its name.
+addIndex :: St -> (Text, St)
+addIndex st = (n, st {table = st.table {rows = zipWith (Map.insert n . toJSON) [0 :: Int ..] st.table.rows, columns = st.table.columns <> [n]}})
+  where
+    n = freshName "index" st.table.columns
+
+-- | A name no column has: @n@, with underscores before it if it is taken,
+-- as plotly.py's @_escape_col_name@ makes one.
+freshName :: Text -> [Text] -> Text
+freshName n cs = until (`notElem` cs) ("_" <>) n
 
 -- | Rows sorted by the order of their names, as plotly.py's
 -- @process_dataframe_pie@ sorts them when the names have an order.
@@ -565,7 +576,9 @@ hierarchyFrame st =
       Just v
         | st.o.color == Just v -> (v <> "_sum", [Map.insert (v <> "_sum") (cell v r) r | r <- rows0])
         | otherwise -> (v, rows0)
-      Nothing -> ("count", map (Map.insert "count" (toJSON (1 :: Int))) rows0)
+      Nothing ->
+        let n = freshName "count" st.table.columns
+         in (n, map (Map.insert n (toJSON (1 :: Int))) rows0)
     continuousColor = case st.o.color of
       Just c | not discreteColor -> Just c
       _ -> Nothing
@@ -847,7 +860,7 @@ traceSpecs st constructor0 attrs patch0 = main : marginals
                 ( [("opacity", num 0.5), ("bingroup", String letter)]
                     <> [(k, String v) | (k, v) <- axisMap]
                     <> ( if isJust st.o.z
-                           then [("histfunc", maybe Null toJSON st.o.histfunc), ("orientation", if letter == "x" then "v" else "h")]
+                           then [("histfunc", maybe Null toJSON (join st.histfuncArg)), ("orientation", if letter == "x" then "v" else "h")]
                            else []
                        )
                 )
@@ -925,8 +938,17 @@ buildTraces st barmode specs mappings groups sizeref = reverse (snd (foldl' step
                 base1 & attr "alignmentgroup" ?~ "True" & attr "offsetgroup" ?~ String traceName
             | otherwise = base1
           (base3, rc) = foldl' (applyMapping spec grp) (base2, (1, 1)) (zip mappings groupName)
+          -- A density contour's box marginals take their markers' colour
+          -- from their line's, as plotly.py does.
+          base4 = case base3 ^. attr "line.color" of
+            Just c
+              | mainConstructor == Just Histogram2dcontour,
+                spec.constructor == Box ->
+                  base3 & attr "marker.color" ?~ c
+            _ -> base3
           patch = traceKwargs st spec grp' mappingLabels sizeref
-       in (applyPatch patch base3, rc)
+       in (applyPatch patch base4, rc)
+    mainConstructor = (.constructor) <$> listToMaybe specs
     applyMapping spec grp (t, (row, colN)) (m, v) =
       let val = fromMaybe Null (lookup v m.valMap)
           isMain = isNothing spec.marginalOf
@@ -935,6 +957,7 @@ buildTraces st barmode specs mappings groups sizeref = reverse (snd (foldl' step
             Just path
               | not isMain && spec.constructor `elem` [Violin, Box] && m.variable `elem` ["pattern", "dash"] -> t
               | not isMain && spec.constructor == Histogram && m.variable `elem` ["symbol", "dash"] -> t
+              | not isMain && spec.constructor == Histogram && m.variable == "color" -> t & attr "marker.color" ?~ val
               | spec.constructor `elem` [Choropleth, Choroplethmap] && m.variable == "color" ->
                   t
                     & attr "z" ?~ toJSON (replicate (length grp) (1 :: Int))
@@ -966,12 +989,12 @@ ecdfRows st grp = final
     baseC = fromMaybe "" (if vertical then st.o.x else st.o.y)
     varC = fromMaybe "" (if vertical then st.o.y else st.o.x)
     ascending = st.o.ecdfmode /= EcdfReversed
-    byBase = sortBy (\a b -> nullsLast (cell baseC a) (cell baseC b)) grp
-    sorted = if ascending then byBase else reverse byBase
+    -- Sorted by the base, descending if reversed, with nulls last either way.
+    sorted = sortBy (\a b -> nullsLast (if ascending then compareValue else flip compareValue) (cell baseC a) (cell baseC b)) grp
     total = sum (mapMaybe (toDouble . cell varC) grp)
     cums = scanl1 (+) (map (fromMaybe 0 . toDouble . cell varC) sorted)
     accumulated = zipWith (\r v -> Map.insert varC (numOf v) r) sorted cums
-    resorted = if ascending then accumulated else sortBy (\a b -> nullsLast (cell baseC a) (cell baseC b)) accumulated
+    resorted = if ascending then accumulated else sortBy (\a b -> nullsLast compareValue (cell baseC a) (cell baseC b)) accumulated
     complemented
       | st.o.ecdfmode == EcdfComplementary = map (Map.adjust (\v -> numOf (total - fromMaybe 0 (toDouble v))) varC) resorted
       | otherwise = resorted
@@ -980,11 +1003,11 @@ ecdfRows st grp = final
       EcdfPercent -> map (Map.adjust (\v -> num (fromMaybe 0 (toDouble v) / total * 100)) varC) complemented
       EcdfCount -> complemented
     numOf v = if v == fromInteger (round v) then toJSON (round v :: Integer) else num v
-    nullsLast a b = case (a, b) of
+    nullsLast cmp a b = case (a, b) of
       (Null, Null) -> EQ
       (Null, _) -> GT
       (_, Null) -> LT
-      _ -> compareValue a b
+      _ -> cmp a b
 
 -- | The attributes of a trace from its rows, and its hover template, as
 -- plotly.py's @make_trace_kwargs@ sets them.
@@ -1044,9 +1067,9 @@ traceKwargs st spec grp mappingLabels0 sizeref = finalPatch
                             Just i -> (cds, setP (fromMaybe c (decoratedLabel st (Just c) "")) ("%{customdata[" <> tshow i <> "]}") mls)
                             Nothing -> (cds <> [c], setP (fromMaybe c (decoratedLabel st (Just c) "")) ("%{customdata[" <> tshow (length cds) <> "]}") mls)
                     )
-                    (cd, ml)
+                    (nub cd, ml)
                     st.o.hoverData
-             in (if null cd' then p else setP "customdata" (rowsOf (nub cd')) p, ml', hh, cd')
+             in (if null cd' then p else setP "customdata" (rowsOf cd') p, ml', hh, cd')
         | otherwise -> (p, ml, hh, cd)
       "path" -> (p, ml, hh, cd)
       "marginalX" -> (p, if spec.constructor == Histogram && isNothing st.o.z then setP "count" "%{y}" ml else ml, hh, cd)

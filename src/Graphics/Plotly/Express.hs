@@ -118,10 +118,11 @@ pieOf = chartOf
 funnelOf :: [a] -> Px 'FunnelChart a -> Figure 'NoGrid
 funnelOf = chartOf
 
--- | A bar per task from @#xStart@ to @#xEnd@, on a date axis
--- (@px.timeline@).
-timelineOf :: [a] -> Px 'TimelineChart a -> Figure 'NoGrid
-timelineOf = chartOf
+-- | A bar per task from its start to its end, on a date axis
+-- (@px.timeline@). The start and end columns are required, as plotly.py
+-- requires @x_start@ and @x_end@.
+timelineOf :: [a] -> TimeColumn a -> TimeColumn a -> Px 'TimelineChart a -> Figure 'NoGrid
+timelineOf rs start end (Px o) = chartOf @'TimelineChart rs (Px o {xStart = Just start, xEnd = Just end})
 
 -- | A histogram, binned by plotly.js (@px.histogram@): of x, or of y
 -- for a horizontal one; with both, y (or x) is summed in each bin.
