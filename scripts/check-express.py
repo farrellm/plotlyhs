@@ -18,9 +18,15 @@ differs only in form:
   plotly.py sorts their rows again with numpy's unstable quicksort, so
   rows that tie on x come out in an order that can depend on the CPU;
   plotlyhs keeps them in row order.
+
+It also checks each chart's options (ChartOptions in
+src/Graphics/Plotly/Internal/Express/Options.hs) against the parameters of
+its plotly.express function: the same names, in the same order, but for
+those in NOT_TAKEN.
 """
 
 import base64
+import inspect
 import json
 import math
 import re
@@ -34,6 +40,22 @@ import plotly.io as pio
 
 GOLDENS = Path("test/golden/express")
 UNORDERED_POINTS = {"ecdf-reversed-ties"}
+OPTIONS = Path("src/Graphics/Plotly/Internal/Express/Options.hs")
+
+# plotly.express parameters the builders do not take as options, and why.
+TRENDLINES = {"trendline", "trendline_options", "trendline_color_override", "trendline_scope"}
+NOT_TAKEN = {
+    # Trendlines are not supported.
+    "scatter": TRENDLINES,
+    "density_contour": TRENDLINES | {"orientation"},
+    # make_figure drops a 2D histogram's orientation.
+    "density_heatmap": {"orientation"},
+    # timelineOf takes them as arguments, as plotly.py requires them.
+    "timeline": {"x_start", "x_end"},
+    # It limits the data frame's own columns, used without dimensions,
+    # which plotlyhs does not take.
+    "parallel_categories": {"dimensions_max_cardinality"},
+}
 
 tips = pd.DataFrame(
     {
@@ -250,7 +272,38 @@ def same(a, b, path):
     return False
 
 
+def snake(name):
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+
+
+def option_problems():
+    """Charts whose options differ from their plotly.express function's."""
+    source = OPTIONS.read_text(encoding="utf-8")
+    source = source[source.index("type family ChartOptions") :]
+    problems = []
+    for chart, names in re.findall(r"ChartOptions '(\w+)Chart =\s*'\[(.*?)\]", source, re.S):
+        # imshow takes an array, and its own options.
+        if chart == "Imshow":
+            continue
+        function = snake(chart).replace("3d", "_3d")
+        ours = [snake(n) for n in re.findall(r'"(\w+)"', names)]
+        theirs = [
+            p
+            for p in inspect.signature(getattr(px, function)).parameters
+            if p != "data_frame" and p not in NOT_TAKEN.get(function, set())
+        ]
+        if ours != theirs:
+            missing = [p for p in theirs if p not in ours]
+            extra = [o for o in ours if o not in theirs]
+            detail = f"missing {missing}, extra {extra}" if missing or extra else "in another order"
+            problems.append(f"{function}: {detail}")
+    return problems
+
+
 def main():
+    problems = option_problems()
+    if problems:
+        sys.exit("options differ from plotly.express:\n  " + "\n  ".join(problems))
     figs = figures()
     goldens = {p.stem for p in GOLDENS.glob("*.json")}
     problems = [f"{n}: no golden" for n in sorted(set(figs) - goldens)]
