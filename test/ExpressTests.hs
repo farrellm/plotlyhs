@@ -219,9 +219,9 @@ stack = [[[1, 2], [3, 4]], [[5, 6], [7, 8]], [[9, 10], [11, 12]]]
 -- | plotly.py's 2 frames of 2 facets, given facet by facet rather than
 -- frame by frame, so their columns, not their order, place them.
 facetMajor :: [[[Int]]]
-facetMajor = [image (i `mod` 2) (i `div` 2) | i <- [0 .. 3]]
+facetMajor = [slice (i `mod` 2) (i `div` 2) | i <- [0 .. 3]]
   where
-    image f c = let b = (f * 2 + c) * 4 in [[b + 1, b + 2], [b + 3, b + 4]]
+    slice f c = let b = (f * 2 + c) * 4 in [[b + 1, b + 2], [b + 3, b + 4]]
 
 data Pair = Pair {first :: Double, second :: Double}
   deriving stock (Generic)
