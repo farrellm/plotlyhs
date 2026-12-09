@@ -253,5 +253,12 @@ unitTests =
         @?= toJSON (lineOf prices (px & #y ?~ goodC)),
     testCase "Nothing leaves wide form" $
       toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #y .~ Nothing & #y ?~ goodC))
-        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y ?~ goodC))
+        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y ?~ goodC)),
+    testCase "wideVariable in long form has no values" $
+      let f = lineOf prices (px & #x ?~ dateC & #y ?~ goodC & #color ?~ wideVariable)
+          g = lineOf prices (px & #x ?~ dateC & #y ?~ goodC)
+       in (length (f ^. #data), toJSON (f ^.. #data % traversed % attr "y")) @?= (1, toJSON (g ^.. #data % traversed % attr "y")),
+    testCase "wideValue in long form has no values" $
+      let f = scatterOf prices (px & #x ?~ dateC & #y ?~ goodC & #hoverData .~ [wideValue])
+       in toJSON (f ^.. #data % traversed % attr "customdata") @?= toJSON [Just (toJSON (replicate (length prices) [Null]))]
   ]

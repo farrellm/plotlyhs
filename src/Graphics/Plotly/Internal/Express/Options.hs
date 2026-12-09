@@ -95,12 +95,14 @@ column n f = Column n (toJSON . f) False RowData
 -- of the names of those columns, named @variable@. The data is drawn a
 -- row per row and column, and by default coloured by this column; give it
 -- to @#facetCol@ (say) to split the columns into subplots instead.
--- Without wide-form data it has no values.
+-- Without wide-form data it has no values: colouring or splitting by it
+-- draws everything as one group, named @None@.
 wideVariable :: Column a
 wideVariable = Column (T.pack "variable") (const Null) True WideVariable
 
 -- | With wide-form data, the column of the values of the wide-form
--- columns, named @value@. Without wide-form data it has no values.
+-- columns, named @value@. Without wide-form data it has no values: its
+-- hover labels, say, are all null.
 wideValue :: Column a
 wideValue = Column (T.pack "value") (const Null) False WideValue
 
