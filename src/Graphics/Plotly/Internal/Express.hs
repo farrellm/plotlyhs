@@ -32,7 +32,8 @@ import Data.Set (Set)
 import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
-import Data.Time (LocalTime (..), diffLocalTime, fromGregorian, midnight, nominalDiffTimeToSeconds)
+import Data.Time (LocalTime (..), UTCTime, ZonedTime, diffLocalTime, fromGregorian, midnight, nominalDiffTimeToSeconds, zonedTimeToUTC)
+import Data.Time.Clock.POSIX (utcTimeToPOSIXSeconds)
 import Data.Time.Format.ISO8601 (iso8601ParseM)
 import Data.Word (Word8)
 import Graphics.Plotly.Colors (toColorscale)
@@ -1204,13 +1205,18 @@ numberOf = \case
   String t -> readMaybe (T.unpack t)
   _ -> Nothing
 
--- | A date or time's seconds since 1970.
+-- | A date or time's seconds since 1970: a local time as if in UTC, as
+-- pandas takes a naive one, and a time with a zone (as aeson writes
+-- 'UTCTime' and 'ZonedTime') at its instant.
 timeSeconds :: Value -> Maybe Double
 timeSeconds = \case
   String t ->
     let s = T.unpack t
         epoch = LocalTime (fromGregorian 1970 1 1) midnight
-     in (\lt -> realToFrac (nominalDiffTimeToSeconds (diffLocalTime lt epoch))) <$> (iso8601ParseM s <|> (`LocalTime` midnight) <$> iso8601ParseM s)
+        seconds = realToFrac . nominalDiffTimeToSeconds
+        local = (\lt -> seconds (diffLocalTime lt epoch)) <$> (iso8601ParseM s <|> (`LocalTime` midnight) <$> iso8601ParseM s)
+        zoned = seconds . utcTimeToPOSIXSeconds <$> (iso8601ParseM s <|> zonedTimeToUTC <$> (iso8601ParseM s :: Maybe ZonedTime) :: Maybe UTCTime)
+     in local <|> zoned
   _ -> Nothing
 
 -- | The attributes of a trace from its rows, and its hover template, as
@@ -1656,7 +1662,7 @@ imshowOf slices (Px opts _) = finished
     nRowSlices = if isJust facetRowC then length rowVals else 1
     wrap = if isJust facetRowC then 0 else opts.facetColWrap
     (nRows, nCols)
-      | wrap > 0 = let nc = min wrap nColSlices in ((nColSlices + nc - 1) `div` nc, nc)
+      | wrap > 0 = let nc = max 1 (min wrap nColSlices) in ((nColSlices + nc - 1) `div` nc, nc)
       | otherwise = (nRowSlices, nColSlices)
     faceted = isJust facetColC || isJust facetRowC
     -- The shape of the array plotly.py would have.

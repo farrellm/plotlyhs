@@ -51,8 +51,18 @@ fitTrendline t isTime xName yName pts = case t of
   Lowess frac
     | frac < 0 || frac > 1 -> Nothing
     | otherwise ->
-        let both = [(x, y) | (Just x, Just y) <- pts, finite x, finite y]
-         in Just (map Just (lowess frac (map fst both) (map snd both)), "<b>LOWESS trendline</b><br><br>")
+        let both = [(x, y) | (Just x, Just y) <- pts]
+            usable = [(x, y) | (x, y) <- both, finite x, finite y]
+            fitted = lowess frac (map fst usable) (map snd usable)
+            -- One value per point with both coordinates, as the trace's x
+            -- has: none at points with an x or y that is not finite.
+            align [] _ = []
+            align ((x, y) : more) fs
+              | finite x && finite y, f : fs' <- fs = Just f : align more fs'
+              | otherwise = Nothing : align more fs
+         in Just (align both fitted, "<b>LOWESS trendline</b><br><br>")
+  Rolling _ agg | badAggregate agg -> Nothing
+  Expanding _ agg | badAggregate agg -> Nothing
   Rolling opts agg -> do
     vals <- case opts.window of
       Rows n -> rows n False (fromMaybe n opts.minPeriods) agg
@@ -88,6 +98,12 @@ fitTrendline t isTime xName yName pts = case t of
 
 finite :: Double -> Bool
 finite v = not (isNaN v || isInfinite v)
+
+-- | An aggregate pandas refuses: a quantile outside 0 to 1.
+badAggregate :: Aggregate -> Bool
+badAggregate = \case
+  Quantile q -> not (q >= 0 && q <= 1)
+  _ -> False
 
 -- | pandas' name for an aggregate.
 aggName :: Aggregate -> Text
