@@ -539,19 +539,14 @@ sequentialStops t = case templateAt t ["layout", "colorscale", "sequential"] of
 -- * Preparing the data
 
 -- | What plotly.py's @build_dataframe@ does beyond collecting columns: a
--- missing x or y becomes the row number or a count, and a timeline's
--- columns become a bar's base and length.
+-- missing x or y becomes the row number or a count, wide-form data is
+-- melted, and a timeline's columns become a bar's base and length.
 buildFrame :: St -> St
-buildFrame st0
-  | timeline st0 =
-      st0 {o = st0.o {x = st0.o.xEnd, base = st0.o.xStart}, has = \k -> k `elem` ["x", "base"] || st0.has k}
-  | otherwise = ecdfStep (if null st0.o.xs && null st0.o.ys then longStep else wideFrame st0)
+buildFrame st
+  | timeline st =
+      st {o = st.o {x = st.o.xEnd, base = st.o.xStart}, has = \k -> k `elem` ["x", "base"] || st.has k}
+  | otherwise = ecdfStep (melt (crossAxis st))
   where
-    longStep
-      | indexable st0,
-        isNothing st0.o.x /= isNothing st0.o.y =
-          missingAxis st0
-      | otherwise = st0
     ecdfStep s
       | hist1d s && s.trace == Scatter = ecdfFrame s
       | otherwise = s
@@ -560,24 +555,23 @@ buildFrame st0
 hist1d :: St -> Bool
 hist1d st = st.trace == Histogram || st.chart == EcdfChart
 
--- | Whether a missing x or y becomes the row number.
-indexable :: St -> Bool
-indexable st = st.trace `elem` [Scatter, Bar, Funnel, Histogram2d, Histogram2dcontour] && not (hist1d st)
-
--- | A missing x or y: the row number, or for bars of categories a count.
-missingAxis :: St -> St
-missingAxis st =
-  let ax = if isNothing st.o.x then "x" else "y" :: Text
-      other = if ax == "x" then st.o.y else st.o.x
-      setAx n s = if ax == "x" then s {o = s.o {x = Just n}} else s {o = s.o {y = Just n}}
-      orientFor = if ax == "x" then OrientationV else OrientationH
-      idx = freshName st "index"
-      count = freshName st "count"
-   in if st.trace == Bar && maybe False (not . continuous st.table) other
-        then setAx count (addConstant count st)
-        else
-          let s = setAx idx (addIndex idx st)
-           in s {o = s.o {orientation = st.o.orientation <|> Just orientFor}}
+-- | The axis missing when the other has a column or wide-form columns:
+-- the row number, or for bars of a column of categories a count.
+crossAxis :: St -> St
+crossAxis st
+  | not indexable || hasX == hasY = st
+  | st.trace == Bar && maybe False (not . continuous st.table) other = setAx count (addConstant count st)
+  | otherwise =
+      let s = setAx idx (addIndex idx st)
+       in s {o = s.o {orientation = st.o.orientation <|> Just (if hasX then OrientationH else OrientationV)}}
+  where
+    indexable = st.trace `elem` [Scatter, Bar, Funnel, Histogram2d, Histogram2dcontour] && not (hist1d st)
+    hasX = isJust st.o.x || not (null st.o.xs)
+    hasY = isJust st.o.y || not (null st.o.ys)
+    other = if hasX then st.o.x else st.o.y
+    setAx n s = if hasX then s {o = s.o {y = Just n}} else s {o = s.o {x = Just n}}
+    idx = freshName st "index"
+    count = freshName st "count"
 
 -- | An ECDF of one column counts its rows; of two, sums the other.
 ecdfFrame :: St -> St
@@ -599,37 +593,29 @@ freshName st = escapeName (st.wide.variable : st.wide.value : st.table.columns)
 
 -- | Wide-form data made long, as plotly.py's @build_dataframe@ melts it:
 -- a row per row and wide column, with the column's name and value, and
--- x and y set to them and to the other axis, or the row number.
-wideFrame :: St -> St
-wideFrame st0 = assign
+-- x and y set to them and to the other axis.
+melt :: St -> St
+melt st
+  | null st.o.xs && null st.o.ys = st
+  | otherwise = assign
   where
-    isX = not (null st0.o.xs)
-    isY = not (null st0.o.ys)
-    noX = not isX && isNothing st0.o.x
-    noY = not isY && isNothing st0.o.y
+    isY = not (null st.o.ys)
+    -- The other axis: its column, or the row numbers 'crossAxis' added.
+    cross = if isY then st.o.x else st.o.y
     orientV
-      | hist1d st0 = isX
+      | hist1d st = not isY
       | otherwise = isY
-    cross0 = if not noX && not noY then (if isY then st0.o.x else st0.o.y) else Nothing
-    indexed = indexable st0 && isNothing cross0
-    idx = freshName st0 "index"
-    st1
-      | indexed =
-          let s = addIndex idx st0
-           in s {o = s.o {orientation = if noX /= noY && isNothing st0.o.orientation then Just (if noX then OrientationV else OrientationH) else st0.o.orientation}}
-      | otherwise = st0
-    cross = if indexed then Just idx else cross0
-    count = freshName st1 "count"
-    var = st0.wide.variable
-    val = st0.wide.value
-    valueVars = st0.wide.valueVars
-    idVars = filter (`notElem` valueVars) st1.table.columns
+    count = freshName st "count"
+    var = st.wide.variable
+    val = st.wide.value
+    valueVars = st.wide.valueVars
+    idVars = filter (`notElem` valueVars) st.table.columns
     -- Each row without its wide columns, shared by its melted rows.
-    idRows = [(r, Map.withoutKeys r (Set.fromList valueVars)) | r <- st1.table.rows]
+    idRows = [(r, Map.withoutKeys r (Set.fromList valueVars)) | r <- st.table.rows]
     melted =
-      st1
+      st
         { table =
-            st1.table
+            st.table
               { rows = [Map.insert var (String v) (Map.insert val (cell v r) ids) | v <- valueVars, (r, ids) <- idRows],
                 columns = idVars <> [var, val]
               }
@@ -638,12 +624,12 @@ wideFrame st0 = assign
     setXY along across s = if orientV then s {o = s.o {x = along, y = across}} else s {o = s.o {y = along, x = across}}
     withColor s = s {o = s.o {color = s.o.color <|> Just var}}
     assign
-      | hist1d st0 = withColor (setXY (Just val) cross melted)
-      | st0.trace `elem` [Scatter, Funnel, Histogram2d, Histogram2dcontour] =
+      | hist1d st = withColor (setXY (Just val) cross melted)
+      | st.trace `elem` [Scatter, Funnel, Histogram2d, Histogram2dcontour] =
           let s = setXY cross (Just val) melted
-              s' = if st0.trace /= Histogram2d then withColor s else s
-           in if st0.has "lineGroup" then s' {o = s'.o {lineGroup = s'.o.lineGroup <|> Just var}} else s'
-      | st0.trace == Bar =
+              s' = if st.trace /= Histogram2d then withColor s else s
+           in if st.has "lineGroup" then s' {o = s'.o {lineGroup = s'.o.lineGroup <|> Just var}} else s'
+      | st.trace == Bar =
           if continuous melted.table val
             then withColor (setXY cross (Just val) melted)
             else withColor (setXY (Just val) (Just count) (addConstant count melted))
