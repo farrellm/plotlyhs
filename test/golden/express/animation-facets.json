@@ -1,0 +1,472 @@
+{
+  "data": [
+    {
+      "hovertemplate": "day=Sun<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        16.99,
+        10.34
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        1.66
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "day=Sun<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        15.04
+      ],
+      "xaxis": "x2",
+      "y": [
+        1.96
+      ],
+      "yaxis": "y2"
+    }
+  ],
+  "frames": [
+    {
+      "data": [
+        {
+          "hovertemplate": "day=Sun<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "type": "scatter",
+          "x": [
+            16.99,
+            10.34
+          ],
+          "xaxis": "x",
+          "y": [
+            1.01,
+            1.66
+          ],
+          "yaxis": "y"
+        },
+        {
+          "hovertemplate": "day=Sun<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "type": "scatter",
+          "x": [
+            15.04
+          ],
+          "xaxis": "x2",
+          "y": [
+            1.96
+          ],
+          "yaxis": "y2"
+        }
+      ],
+      "name": "Sun"
+    },
+    {
+      "data": [
+        {
+          "hovertemplate": "day=Sat<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "type": "scatter",
+          "x": [
+            23.68,
+            14.78
+          ],
+          "xaxis": "x",
+          "y": [
+            3.31,
+            3.23
+          ],
+          "yaxis": "y"
+        },
+        {
+          "hovertemplate": "day=Sat<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "type": "scatter",
+          "x": [
+            21.01
+          ],
+          "xaxis": "x2",
+          "y": [
+            3.5
+          ],
+          "yaxis": "y2"
+        }
+      ],
+      "name": "Sat"
+    },
+    {
+      "data": [
+        {
+          "hovertemplate": "day=Thur<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "type": "scatter",
+          "x": [
+            25.29
+          ],
+          "xaxis": "x",
+          "y": [
+            4.71
+          ],
+          "yaxis": "y"
+        },
+        {
+          "hovertemplate": "day=Thur<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "type": "scatter",
+          "x": [
+            24.59
+          ],
+          "xaxis": "x2",
+          "y": [
+            3.61
+          ],
+          "yaxis": "y2"
+        }
+      ],
+      "name": "Thur"
+    },
+    {
+      "data": [
+        {
+          "hovertemplate": "day=Fri<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "type": "scatter",
+          "x": [
+            26.88
+          ],
+          "xaxis": "x",
+          "y": [
+            3.12
+          ],
+          "yaxis": "y"
+        },
+        {
+          "hovertemplate": "day=Fri<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+          "legendgroup": "",
+          "marker": {
+            "color": "#636efa",
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "",
+          "orientation": "v",
+          "showlegend": false,
+          "type": "scatter",
+          "x": [
+            8.77
+          ],
+          "xaxis": "x2",
+          "y": [
+            2
+          ],
+          "yaxis": "y2"
+        }
+      ],
+      "name": "Fri"
+    }
+  ],
+  "layout": {
+    "annotations": [
+      {
+        "showarrow": false,
+        "text": "smoker=No",
+        "x": 0.245,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "smoker=Yes",
+        "x": 0.755,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      }
+    ],
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "sliders": [
+      {
+        "active": 0,
+        "currentvalue": {
+          "prefix": "day="
+        },
+        "len": 0.9,
+        "pad": {
+          "b": 10,
+          "t": 60
+        },
+        "steps": [
+          {
+            "args": [
+              [
+                "Sun"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "Sun",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "Sat"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "Sat",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "Thur"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "Thur",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "Fri"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "Fri",
+            "method": "animate"
+          }
+        ],
+        "x": 0.1,
+        "xanchor": "left",
+        "y": 0,
+        "yanchor": "top"
+      }
+    ],
+    "updatemenus": [
+      {
+        "buttons": [
+          {
+            "args": [
+              null,
+              {
+                "frame": {
+                  "duration": 500,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 500,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "&#9654;",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                null
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "&#9724;",
+            "method": "animate"
+          }
+        ],
+        "direction": "left",
+        "pad": {
+          "r": 10,
+          "t": 70
+        },
+        "showactive": false,
+        "type": "buttons",
+        "x": 0.1,
+        "xanchor": "right",
+        "y": 0,
+        "yanchor": "top"
+      }
+    ],
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.49
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.51,
+        1
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        1
+      ],
+      "matches": "y",
+      "showticklabels": false
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "geo": "geo",
+      "hovertemplate": "pop=%{marker.size}<br>lat=%{lat}<br>lon=%{lon}<extra></extra>",
+      "lat": [
+        45.5,
+        43.7,
+        49.3
+      ],
+      "legendgroup": "",
+      "lon": [
+        -73.6,
+        -79.4,
+        -123.1
+      ],
+      "marker": {
+        "color": "#636efa",
+        "size": [
+          1.7,
+          2.7,
+          0.6
+        ],
+        "sizemode": "area",
+        "sizeref": 6.750000000000001e-3,
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "showlegend": false,
+      "type": "scattergeo"
+    }
+  ],
+  "layout": {
+    "geo": {
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "projection": {
+        "type": "natural earth"
+      },
+      "scope": "north america"
+    },
+    "legend": {
+      "itemsizing": "constant",
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

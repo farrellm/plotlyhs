@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "hovertemplate": "lat=%{lat}<br>lon=%{lon}<extra></extra>",
+      "lat": [
+        45.5,
+        43.7,
+        49.3
+      ],
+      "legendgroup": "",
+      "line": {
+        "color": "#636efa"
+      },
+      "lon": [
+        -73.6,
+        -79.4,
+        -123.1
+      ],
+      "mode": "lines",
+      "name": "",
+      "showlegend": false,
+      "subplot": "map",
+      "type": "scattermap"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "map": {
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "zoom": 2
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

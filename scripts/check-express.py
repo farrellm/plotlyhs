@@ -18,9 +18,15 @@ differs only in form:
   plotly.py sorts their rows again with numpy's unstable quicksort, so
   rows that tie on x come out in an order that can depend on the CPU;
   plotlyhs keeps them in row order.
+
+It also checks each chart's options (ChartOptions in
+src/Graphics/Plotly/Internal/Express/Options.hs) against the parameters of
+its plotly.express function: the same names, in the same order, but for
+those in NOT_TAKEN.
 """
 
 import base64
+import inspect
 import json
 import math
 import re
@@ -34,6 +40,22 @@ import plotly.io as pio
 
 GOLDENS = Path("test/golden/express")
 UNORDERED_POINTS = {"ecdf-reversed-ties"}
+OPTIONS = Path("src/Graphics/Plotly/Internal/Express/Options.hs")
+
+# plotly.express parameters the builders do not take as options, and why.
+TRENDLINES = {"trendline", "trendline_options", "trendline_color_override", "trendline_scope"}
+NOT_TAKEN = {
+    # Trendlines are not supported.
+    "scatter": TRENDLINES,
+    "density_contour": TRENDLINES | {"orientation"},
+    # make_figure drops a 2D histogram's orientation.
+    "density_heatmap": {"orientation"},
+    # timelineOf takes them as arguments, as plotly.py requires them.
+    "timeline": {"x_start", "x_end"},
+    # It limits the data frame's own columns, used without dimensions,
+    # which plotlyhs does not take.
+    "parallel_categories": {"dimensions_max_cardinality"},
+}
 
 tips = pd.DataFrame(
     {
@@ -56,6 +78,16 @@ tasks = pd.DataFrame(
 
 nodes = pd.DataFrame({"id": ["root", "a", "b", "c"], "parent": ["", "root", "root", "a"], "value": [10.0, 4.0, 6.0, 4.0]})
 places = pd.DataFrame({"lat": [45.5, 43.7, 49.3], "lon": [-73.6, -79.4, -123.1], "pop": [1.7, 2.7, 0.6]})
+prices = pd.DataFrame(
+    {
+        "date": ["2024-01-01", "2024-01-02", "2024-01-03", "2024-01-04"],
+        "good": [1.0, 1.5, 1.2, 1.9],
+        "bad": [2.0, 1.8, 2.4, 2.1],
+        "kind": ["a", "a", "b", "b"],
+    }
+)
+mixes = pd.DataFrame({"a": [0.2, 0.6, 0.1], "b": [0.3, 0.2, 0.8], "c": [0.5, 0.2, 0.1], "kind": ["p", "q", "p"]})
+countries = pd.DataFrame({"iso": ["USA", "CAN", "MEX"], "value": [1.0, 2.0, 3.0], "group": ["a", "a", "b"]})
 regions = pd.DataFrame({"id": ["r1", "r2"], "value": [1.0, 2.0]})
 geo = {
     "type": "FeatureCollection",
@@ -144,6 +176,52 @@ def figures():
         regions, geojson=geo, locations="id", color="value", map_style="carto-positron"
     )
     out["template"] = px.scatter(t, x=x, y=y, color="sex", template="ggplot2")
+    # Wide-form data.
+    p, gb = prices, ["good", "bad"]
+    out["wide-line"] = px.line(p, x="date", y=gb)
+    out["wide-line-index"] = px.line(p, y=gb, labels={"value": "price", "variable": "stock"})
+    out["wide-line-hover"] = px.line(p, x="date", y=gb, hover_data=["good"])
+    out["wide-scatter-facets"] = px.scatter(p, x="date", y=gb, facet_col="variable", color="kind")
+    out["wide-area"] = px.area(p, x="date", y=gb)
+    out["wide-bar"] = px.bar(p, x="date", y=gb, barmode="group")
+    out["wide-bar-index"] = px.bar(p, x=gb)
+    out["wide-bar-categories"] = px.bar(t, x=["sex", "smoker"])
+    out["wide-funnel"] = px.funnel(p, x=gb)
+    out["wide-box"] = px.box(p, y=gb)
+    out["wide-violin"] = px.violin(p, x="date", y=gb)
+    out["wide-strip"] = px.strip(p, x=gb, color="kind")
+    out["wide-histogram"] = px.histogram(p, x=gb)
+    out["wide-histogram-y"] = px.histogram(p, y=gb, x="date")
+    out["wide-ecdf"] = px.ecdf(p, y=gb)
+    out["wide-density-heatmap"] = px.density_heatmap(p, y=gb)
+    out["wide-density-contour"] = px.density_contour(p, x="date", y=gb)
+    # Animations.
+    out["animation"] = px.scatter(
+        t, x=x, y=y, color="sex", animation_frame="day", animation_group="sex", range_x=[0, 30]
+    )
+    out["animation-bar"] = px.bar(t, x="sex", y=x, animation_frame="size", category_orders={"size": [4, 3, 2]})
+    out["animation-facets"] = px.scatter(t, x=x, y=y, facet_col="smoker", animation_frame="day")
+    # More charts.
+    out["funnel-area"] = px.funnel_area(t, names="day", values=x)
+    out["scatter-matrix"] = px.scatter_matrix(t, dimensions=[x, y, "size"], color="sex", symbol="smoker")
+    out["parallel-categories"] = px.parallel_categories(t, dimensions=["sex", "smoker", "day"], color="size")
+    out["icicle-path"] = px.icicle(t, path=["day", "sex"], values=x)
+    out["line-3d"] = px.line_3d(t, x=x, y=y, z="size", color="sex", markers=True)
+    out["line-polar"] = px.line_polar(t, r=y, theta="day", color="sex", line_close=True)
+    out["bar-polar"] = px.bar_polar(t, r=x, theta="day", color="sex", pattern_shape="smoker")
+    out["scatter-ternary"] = px.scatter_ternary(mixes, a="a", b="b", c="c", color="kind", size="a")
+    out["line-ternary"] = px.line_ternary(mixes, a="a", b="b", c="c", line_dash="kind")
+    out["scatter-geo"] = px.scatter_geo(
+        places, lat="lat", lon="lon", size="pop", projection="natural earth", scope="north america"
+    )
+    out["scatter-geo-facets"] = px.scatter_geo(countries, locations="iso", facet_col="group", fitbounds="locations")
+    out["line-geo"] = px.line_geo(countries, locations="iso", color="group", basemap_visible=False)
+    out["choropleth"] = px.choropleth(countries, locations="iso", color="value", center={"lat": 40, "lon": -100})
+    out["choropleth-geojson"] = px.choropleth(
+        regions, geojson=geo, locations="id", color="value", locationmode="geojson-id"
+    )
+    out["line-map"] = px.line_map(places, lat="lat", lon="lon", zoom=2)
+    out["density-map"] = px.density_map(places, lat="lat", lon="lon", z="pop", radius=20, map_style="open-street-map")
     return out
 
 
@@ -194,7 +272,38 @@ def same(a, b, path):
     return False
 
 
+def snake(name):
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+
+
+def option_problems():
+    """Charts whose options differ from their plotly.express function's."""
+    source = OPTIONS.read_text(encoding="utf-8")
+    source = source[source.index("type family ChartOptions") :]
+    problems = []
+    for chart, names in re.findall(r"ChartOptions '(\w+)Chart =\s*'\[(.*?)\]", source, re.S):
+        # imshow takes an array, and its own options.
+        if chart == "Imshow":
+            continue
+        function = snake(chart).replace("3d", "_3d")
+        ours = [snake(n) for n in re.findall(r'"(\w+)"', names)]
+        theirs = [
+            p
+            for p in inspect.signature(getattr(px, function)).parameters
+            if p != "data_frame" and p not in NOT_TAKEN.get(function, set())
+        ]
+        if ours != theirs:
+            missing = [p for p in theirs if p not in ours]
+            extra = [o for o in ours if o not in theirs]
+            detail = f"missing {missing}, extra {extra}" if missing or extra else "in another order"
+            problems.append(f"{function}: {detail}")
+    return problems
+
+
 def main():
+    problems = option_problems()
+    if problems:
+        sys.exit("options differ from plotly.express:\n  " + "\n  ".join(problems))
     figs = figures()
     goldens = {p.stem for p in GOLDENS.glob("*.json")}
     problems = [f"{n}: no golden" for n in sorted(set(figs) - goldens)]

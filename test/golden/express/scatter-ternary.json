@@ -1,0 +1,101 @@
+{
+  "data": [
+    {
+      "a": [
+        0.2,
+        0.1
+      ],
+      "b": [
+        0.3,
+        0.8
+      ],
+      "c": [
+        0.5,
+        0.1
+      ],
+      "hovertemplate": "kind=p<br>a=%{marker.size}<br>b=%{b}<br>c=%{c}<extra></extra>",
+      "legendgroup": "p",
+      "marker": {
+        "color": "#636efa",
+        "size": [
+          0.2,
+          0.1
+        ],
+        "sizemode": "area",
+        "sizeref": 1.5e-3,
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "p",
+      "showlegend": true,
+      "subplot": "ternary",
+      "type": "scatterternary"
+    },
+    {
+      "a": [
+        0.6
+      ],
+      "b": [
+        0.2
+      ],
+      "c": [
+        0.2
+      ],
+      "hovertemplate": "kind=q<br>a=%{marker.size}<br>b=%{b}<br>c=%{c}<extra></extra>",
+      "legendgroup": "q",
+      "marker": {
+        "color": "#EF553B",
+        "size": [
+          0.6
+        ],
+        "sizemode": "area",
+        "sizeref": 1.5e-3,
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "q",
+      "showlegend": true,
+      "subplot": "ternary",
+      "type": "scatterternary"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "itemsizing": "constant",
+      "title": {
+        "text": "kind"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "ternary": {
+      "aaxis": {
+        "title": {
+          "text": "a"
+        }
+      },
+      "baxis": {
+        "title": {
+          "text": "b"
+        }
+      },
+      "caxis": {
+        "title": {
+          "text": "c"
+        }
+      },
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

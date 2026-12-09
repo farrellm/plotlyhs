@@ -261,11 +261,32 @@ Progress:
   makes each with plotly.express and compares, after decoding typed arrays,
   dropping plotly.express's template and empty objects, and dropping
   microseconds from times. All match.
-- Not supported: animation frames, trendlines, wide-form data (several y
-  columns), RGB and RGBA images in `imshow`, and the charts other than
-  those listed (`line_polar`, `bar_polar`, `scatter_ternary`, `scatter_geo`,
-  `choropleth`, `density_map`, `icicle`, `funnel_area`, `scatter_matrix`,
-  `line_3d`, `parallel_categories`).
+- Follow-up: every plotly.express chart, wide-form data and animations.
+  - 14 more builders cover the rest of plotly.express's functions: funnel
+    area, scatter matrix, parallel categories, icicle, 3D lines, polar
+    lines and bars, ternary scatter and lines, geographic scatter, lines
+    and choropleths, tile-map lines and densities. Each chart's
+    `ChartOptions` are now generated from plotly.express's own function
+    signatures (less trendlines), so the options match exactly.
+  - Wide-form data: `#x` or `#y` takes a list of columns. `Px` has a third
+    index, its `Form` (`'Long`, `'WideX`, `'WideY`), and the labels for
+    `x` and `y` change it by the type of the value set, through
+    `LabelPx` instances chosen by functional dependencies. A list for a
+    chart that is not cartesian (as plotly.py's `cartesians`), or for both
+    axes, is a type error. The engine melts the data as `build_dataframe`
+    does; `wideVariable` and `wideValue` name the melted columns.
+  - Animations: `#animationFrame` makes frames, with plotly.py's play and
+    stop buttons and slider; `#animationGroup` sets `ids`.
+  - 36 more goldens (79 in all) are checked against plotly.express, and
+    type-error tests cover wide-form misuse.
+- Not supported:
+  - Trendlines: least squares, lowess and the pandas windows would have to
+    match statsmodels and pandas to within 1e-9.
+  - RGB and RGBA images in `imshow`: plotly.express encodes them as PNGs
+    with PIL.
+  - Marginal heatmaps (`marginal_x="heatmap"`, new in plotly.py 7.1), and
+    a data frame's own wide form (all its columns, with no `x` or `y`),
+    which has no counterpart for rows of a record type.
 
 ## Phase 5 — Quality and docs
 

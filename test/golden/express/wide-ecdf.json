@@ -1,0 +1,98 @@
+{
+  "data": [
+    {
+      "hovertemplate": "variable=good<br>probability=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "good",
+      "line": {
+        "dash": "solid",
+        "shape": "hv"
+      },
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "good",
+      "orientation": "h",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "xaxis": "x",
+      "y": [
+        1,
+        1.2,
+        1.5,
+        1.9
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "variable=bad<br>probability=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "bad",
+      "line": {
+        "dash": "solid",
+        "shape": "hv"
+      },
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "bad",
+      "orientation": "h",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "xaxis": "x",
+      "y": [
+        1.8,
+        2,
+        2.1,
+        2.4
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "variable"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "rangemode": "tozero",
+      "title": {
+        "text": "probability"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    }
+  }
+}

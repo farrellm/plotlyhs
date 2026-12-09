@@ -1,0 +1,74 @@
+{
+  "data": [
+    {
+      "alignmentgroup": "True",
+      "box": {
+        "visible": false
+      },
+      "hovertemplate": "date=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "",
+      "offsetgroup": "",
+      "orientation": "v",
+      "scalegroup": "True",
+      "showlegend": false,
+      "type": "violin",
+      "x": [
+        "2024-01-01",
+        "2024-01-02",
+        "2024-01-03",
+        "2024-01-04",
+        "2024-01-01",
+        "2024-01-02",
+        "2024-01-03",
+        "2024-01-04"
+      ],
+      "x0": " ",
+      "xaxis": "x",
+      "y": [
+        1,
+        1.5,
+        1.2,
+        1.9,
+        2,
+        1.8,
+        2.4,
+        2.1
+      ],
+      "y0": " ",
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "violinmode": "group",
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "date"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    }
+  }
+}

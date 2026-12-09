@@ -30,19 +30,47 @@
 -- colour scale. @#facetRow@ and @#facetCol@ draw a subplot per category.
 --
 -- Each builder takes only plotly.py's options for it: setting another
--- (@#symbol@ on a bar chart) is a type error. Not supported: animation
--- frames, trendlines, wide-form data and RGB images.
+-- (@#symbol@ on a bar chart) is a type error.
+--
+-- == Wide-form data
+--
+-- On the cartesian charts, @#x@ or @#y@ may be a non-empty list of
+-- columns, as plotly.py takes wide-form data:
+--
+-- @
+-- lineOf prices $ px
+--   & #x ?~ column "date" (.date)
+--   & #y .~ (column "AAPL" (.aapl) :| [column "GOOG" (.goog)])
+-- @
+--
+-- draws a line per column, coloured by 'wideVariable', the column of the
+-- columns' names; their values are 'wideValue'. A list changes the type of
+-- the options, from @'Px' c a ''Long'@ to @'Px' c a ''WideY'@ (see 'Form'),
+-- so lists for both @#x@ and @#y@, or a list for a chart that does not
+-- take one, are type errors. Setting the option to a column, or to
+-- 'Nothing', goes back to @''Long'@.
+--
+-- == Animations
+--
+-- @#animationFrame@ draws a frame per category, with a play button and a
+-- slider; @#animationGroup@ says which marks are the same across frames.
+--
+-- Not supported: trendlines, marginal heatmaps, RGB images, and data
+-- frames' own wide form (every column of the frame, without @#x@ or @#y@).
 module Graphics.Plotly.Express
   ( -- * Columns
     Column,
     column,
     discrete,
+    wideVariable,
+    wideValue,
     TimeColumn,
     timeColumn,
 
     -- * Options
     Px,
     px,
+    Form (..),
     Opts (..),
     Marginal (..),
     RenderMode (..),
@@ -61,6 +89,7 @@ module Graphics.Plotly.Express
     barOf,
     pieOf,
     funnelOf,
+    funnelAreaOf,
     timelineOf,
 
     -- * Distributions
@@ -75,14 +104,33 @@ module Graphics.Plotly.Express
     densityContourOf,
     imshow,
 
-    -- * Other kinds of subplot
-    scatter3dOf,
-    scatterPolarOf,
+    -- * Many dimensions
+    scatterMatrixOf,
     parallelCoordinatesOf,
+    parallelCategoriesOf,
+
+    -- * Hierarchies
     sunburstOf,
     treemapOf,
+    icicleOf,
+
+    -- * 3D, polar and ternary
+    scatter3dOf,
+    line3dOf,
+    scatterPolarOf,
+    linePolarOf,
+    barPolarOf,
+    scatterTernaryOf,
+    lineTernaryOf,
+
+    -- * Maps
+    scatterGeoOf,
+    lineGeoOf,
+    choroplethOf,
     scatterMapOf,
+    lineMapOf,
     choroplethMapOf,
+    densityMapOf,
   )
 where
 
@@ -93,99 +141,157 @@ import Graphics.Plotly.Internal.Express.Options
 
 -- | Points, one trace per category (plotly.py's @px.scatter@). Marginal
 -- plots go above (@#marginalX@) and to the right (@#marginalY@).
-scatterOf :: [a] -> Px 'ScatterChart a -> Figure 'NoGrid
+scatterOf :: [a] -> Px 'ScatterChart a w -> Figure 'NoGrid
 scatterOf = chartOf
 
 -- | Lines through the points in order, one per category or @#lineGroup@
 -- (@px.line@).
-lineOf :: [a] -> Px 'LineChart a -> Figure 'NoGrid
+lineOf :: [a] -> Px 'LineChart a w -> Figure 'NoGrid
 lineOf = chartOf
 
 -- | Stacked areas, one per category (@px.area@).
-areaOf :: [a] -> Px 'AreaChart a -> Figure 'NoGrid
+areaOf :: [a] -> Px 'AreaChart a w -> Figure 'NoGrid
 areaOf = chartOf
 
 -- | Bars, stacked by default (@px.bar@). With only one of x and y, bars
 -- count rows by category, or run along the row numbers.
-barOf :: [a] -> Px 'BarChart a -> Figure 'NoGrid
+barOf :: [a] -> Px 'BarChart a w -> Figure 'NoGrid
 barOf = chartOf
 
 -- | A pie of @#values@ by @#names@ (@px.pie@).
-pieOf :: [a] -> Px 'PieChart a -> Figure 'NoGrid
+pieOf :: [a] -> Px 'PieChart a w -> Figure 'NoGrid
 pieOf = chartOf
 
 -- | A funnel (@px.funnel@).
-funnelOf :: [a] -> Px 'FunnelChart a -> Figure 'NoGrid
+funnelOf :: [a] -> Px 'FunnelChart a w -> Figure 'NoGrid
 funnelOf = chartOf
+
+-- | A funnel of areas, of @#values@ by @#names@ (@px.funnel_area@).
+funnelAreaOf :: [a] -> Px 'FunnelAreaChart a w -> Figure 'NoGrid
+funnelAreaOf = chartOf
 
 -- | A bar per task from its start to its end, on a date axis
 -- (@px.timeline@). The start and end columns are required, as plotly.py
 -- requires @x_start@ and @x_end@.
-timelineOf :: [a] -> TimeColumn a -> TimeColumn a -> Px 'TimelineChart a -> Figure 'NoGrid
-timelineOf rs start end (Px o) = chartOf @'TimelineChart rs (Px o {xStart = Just start, xEnd = Just end})
+timelineOf :: [a] -> TimeColumn a -> TimeColumn a -> Px 'TimelineChart a w -> Figure 'NoGrid
+timelineOf rs start end (Px o w) = chartOf @'TimelineChart rs (Px o {xStart = Just start, xEnd = Just end} w)
 
 -- | A histogram, binned by plotly.js (@px.histogram@): of x, or of y
 -- for a horizontal one; with both, y (or x) is summed in each bin.
-histogramOf :: [a] -> Px 'HistogramChart a -> Figure 'NoGrid
+histogramOf :: [a] -> Px 'HistogramChart a w -> Figure 'NoGrid
 histogramOf = chartOf
 
 -- | Box plots (@px.box@).
-boxOf :: [a] -> Px 'BoxChart a -> Figure 'NoGrid
+boxOf :: [a] -> Px 'BoxChart a w -> Figure 'NoGrid
 boxOf = chartOf
 
 -- | Violin plots (@px.violin@).
-violinOf :: [a] -> Px 'ViolinChart a -> Figure 'NoGrid
+violinOf :: [a] -> Px 'ViolinChart a w -> Figure 'NoGrid
 violinOf = chartOf
 
 -- | Every point, jittered across its category (@px.strip@).
-stripOf :: [a] -> Px 'StripChart a -> Figure 'NoGrid
+stripOf :: [a] -> Px 'StripChart a w -> Figure 'NoGrid
 stripOf = chartOf
 
 -- | Empirical cumulative distributions (@px.ecdf@).
-ecdfOf :: [a] -> Px 'EcdfChart a -> Figure 'NoGrid
+ecdfOf :: [a] -> Px 'EcdfChart a w -> Figure 'NoGrid
 ecdfOf = chartOf
 
 -- | A 2D histogram (@px.density_heatmap@).
-densityHeatmapOf :: [a] -> Px 'DensityHeatmapChart a -> Figure 'NoGrid
+densityHeatmapOf :: [a] -> Px 'DensityHeatmapChart a w -> Figure 'NoGrid
 densityHeatmapOf = chartOf
 
 -- | Contours of a 2D histogram (@px.density_contour@).
-densityContourOf :: [a] -> Px 'DensityContourChart a -> Figure 'NoGrid
+densityContourOf :: [a] -> Px 'DensityContourChart a w -> Figure 'NoGrid
 densityContourOf = chartOf
 
 -- | A matrix as a heatmap with square pixels, row by row from the top
 -- (@px.imshow@ of a 2D array). Its rows are the numbers of the matrix's
 -- columns and rows, from 0: @#x@ and @#y@ give their coordinates, and
 -- titles. @#labels@ may name @"x"@, @"y"@ and @"color"@.
-imshow :: (ToJSON z) => [[z]] -> Px 'ImshowChart Int -> Figure 'NoGrid
+imshow :: (ToJSON z) => [[z]] -> Px 'ImshowChart Int w -> Figure 'NoGrid
 imshow = imshowOf
 
--- | Points in 3D (@px.scatter_3d@).
-scatter3dOf :: [a] -> Px 'Scatter3dChart a -> Figure 'NoGrid
-scatter3dOf = chartOf
-
--- | Points in polar coordinates (@px.scatter_polar@).
-scatterPolarOf :: [a] -> Px 'ScatterPolarChart a -> Figure 'NoGrid
-scatterPolarOf = chartOf
+-- | A scatter plot of each pair of @#dimensions@ (@px.scatter_matrix@).
+scatterMatrixOf :: [a] -> Px 'ScatterMatrixChart a w -> Figure 'NoGrid
+scatterMatrixOf = chartOf
 
 -- | Parallel coordinates of the @#dimensions@, the continuous ones
 -- (@px.parallel_coordinates@).
-parallelCoordinatesOf :: [a] -> Px 'ParallelCoordinatesChart a -> Figure 'NoGrid
+parallelCoordinatesOf :: [a] -> Px 'ParallelCoordinatesChart a w -> Figure 'NoGrid
 parallelCoordinatesOf = chartOf
+
+-- | Parallel categories of the @#dimensions@ (@px.parallel_categories@).
+parallelCategoriesOf :: [a] -> Px 'ParallelCategoriesChart a w -> Figure 'NoGrid
+parallelCategoriesOf = chartOf
 
 -- | A sunburst of a hierarchy, by @#path@ or by @#ids@ and @#parents@
 -- (@px.sunburst@).
-sunburstOf :: [a] -> Px 'SunburstChart a -> Figure 'NoGrid
+sunburstOf :: [a] -> Px 'SunburstChart a w -> Figure 'NoGrid
 sunburstOf = chartOf
 
 -- | A treemap of a hierarchy, as 'sunburstOf' (@px.treemap@).
-treemapOf :: [a] -> Px 'TreemapChart a -> Figure 'NoGrid
+treemapOf :: [a] -> Px 'TreemapChart a w -> Figure 'NoGrid
 treemapOf = chartOf
 
+-- | An icicle plot of a hierarchy, as 'sunburstOf' (@px.icicle@).
+icicleOf :: [a] -> Px 'IcicleChart a w -> Figure 'NoGrid
+icicleOf = chartOf
+
+-- | Points in 3D (@px.scatter_3d@).
+scatter3dOf :: [a] -> Px 'Scatter3dChart a w -> Figure 'NoGrid
+scatter3dOf = chartOf
+
+-- | Lines in 3D (@px.line_3d@).
+line3dOf :: [a] -> Px 'Line3dChart a w -> Figure 'NoGrid
+line3dOf = chartOf
+
+-- | Points in polar coordinates (@px.scatter_polar@).
+scatterPolarOf :: [a] -> Px 'ScatterPolarChart a w -> Figure 'NoGrid
+scatterPolarOf = chartOf
+
+-- | Lines in polar coordinates (@px.line_polar@); @#lineClose@ closes them.
+linePolarOf :: [a] -> Px 'LinePolarChart a w -> Figure 'NoGrid
+linePolarOf = chartOf
+
+-- | Wedges in polar coordinates, stacked by default (@px.bar_polar@).
+barPolarOf :: [a] -> Px 'BarPolarChart a w -> Figure 'NoGrid
+barPolarOf = chartOf
+
+-- | Points in ternary coordinates, @#a@, @#b@ and @#c@ (@px.scatter_ternary@).
+scatterTernaryOf :: [a] -> Px 'ScatterTernaryChart a w -> Figure 'NoGrid
+scatterTernaryOf = chartOf
+
+-- | Lines in ternary coordinates (@px.line_ternary@).
+lineTernaryOf :: [a] -> Px 'LineTernaryChart a w -> Figure 'NoGrid
+lineTernaryOf = chartOf
+
+-- | Points on a geographic map, by @#lat@ and @#lon@ or by @#locations@
+-- (@px.scatter_geo@).
+scatterGeoOf :: [a] -> Px 'ScatterGeoChart a w -> Figure 'NoGrid
+scatterGeoOf = chartOf
+
+-- | Lines on a geographic map (@px.line_geo@).
+lineGeoOf :: [a] -> Px 'LineGeoChart a w -> Figure 'NoGrid
+lineGeoOf = chartOf
+
+-- | Places on a geographic map, coloured (@px.choropleth@): countries by
+-- default, or GeoJSON features.
+choroplethOf :: [a] -> Px 'ChoroplethChart a w -> Figure 'NoGrid
+choroplethOf = chartOf
+
 -- | Points on a tile map (@px.scatter_map@).
-scatterMapOf :: [a] -> Px 'ScatterMapChart a -> Figure 'NoGrid
+scatterMapOf :: [a] -> Px 'ScatterMapChart a w -> Figure 'NoGrid
 scatterMapOf = chartOf
 
+-- | Lines on a tile map (@px.line_map@).
+lineMapOf :: [a] -> Px 'LineMapChart a w -> Figure 'NoGrid
+lineMapOf = chartOf
+
 -- | GeoJSON features on a tile map, coloured (@px.choropleth_map@).
-choroplethMapOf :: [a] -> Px 'ChoroplethMapChart a -> Figure 'NoGrid
+choroplethMapOf :: [a] -> Px 'ChoroplethMapChart a w -> Figure 'NoGrid
 choroplethMapOf = chartOf
+
+-- | A heatmap of points' density on a tile map (@px.density_map@).
+densityMapOf :: [a] -> Px 'DensityMapChart a w -> Figure 'NoGrid
+densityMapOf = chartOf

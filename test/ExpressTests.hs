@@ -127,12 +127,86 @@ expressFigures =
     ("treemap-path", treemapOf tips (px & #path .~ [sexC, dayC] & #values ?~ billC & #color ?~ tipC & #maxdepth ?~ 2)),
     ("scatter-map", scatterMapOf places (px & #lat ?~ column "lat" fst3 & #lon ?~ column "lon" snd3 & #size ?~ column "pop" thd3 & #zoom ?~ 3 & #center ?~ (45, -73))),
     ("choropleth-map", choroplethMapOf regions (px & #geojson ?~ geo & #locations ?~ column "id" fst & #color ?~ column "value" snd & #mapStyle ?~ "carto-positron")),
-    ("template", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #template ?~ Template.ggplot2))
+    ("template", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #template ?~ Template.ggplot2)),
+    -- Wide-form data.
+    ("wide-line", lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
+    ("wide-line-index", lineOf prices (px & #y .~ (goodC :| [badC]) & #labels .~ [("value", "price"), ("variable", "stock")])),
+    ("wide-line-hover", lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #hoverData .~ [goodC])),
+    ("wide-scatter-facets", scatterOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #facetCol ?~ wideVariable & #color ?~ kindC)),
+    ("wide-area", areaOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
+    ("wide-bar", barOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #barmode .~ LayoutBarmodeGroup)),
+    ("wide-bar-index", barOf prices (px & #x .~ (goodC :| [badC]))),
+    ("wide-bar-categories", barOf tips (px & #x .~ (sexC :| [smokerC]))),
+    ("wide-funnel", funnelOf prices (px & #x .~ (goodC :| [badC]))),
+    ("wide-box", boxOf prices (px & #y .~ (goodC :| [badC]))),
+    ("wide-violin", violinOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
+    ("wide-strip", stripOf prices (px & #x .~ (goodC :| [badC]) & #color ?~ kindC)),
+    ("wide-histogram", histogramOf prices (px & #x .~ (goodC :| [badC]))),
+    ("wide-histogram-y", histogramOf prices (px & #y .~ (goodC :| [badC]) & #x ?~ dateC)),
+    ("wide-ecdf", ecdfOf prices (px & #y .~ (goodC :| [badC]))),
+    ("wide-density-heatmap", densityHeatmapOf prices (px & #y .~ (goodC :| [badC]))),
+    ("wide-density-contour", densityContourOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
+    -- Animations.
+    ("animation", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #animationFrame ?~ dayC & #animationGroup ?~ sexC & #rangeX ?~ (0, 30))),
+    ("animation-bar", barOf tips (px & #x ?~ sexC & #y ?~ billC & #animationFrame ?~ partyC & #categoryOrders .~ [("size", map toJSON [4, 3, 2 :: Int])])),
+    ("animation-facets", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetCol ?~ smokerC & #animationFrame ?~ dayC)),
+    -- More charts.
+    ("funnel-area", funnelAreaOf tips (px & #names ?~ dayC & #values ?~ billC)),
+    ("scatter-matrix", scatterMatrixOf tips (px & #dimensions .~ [billC, tipC, partyC] & #color ?~ sexC & #symbol ?~ smokerC)),
+    ("parallel-categories", parallelCategoriesOf tips (px & #dimensions .~ [sexC, smokerC, dayC] & #color ?~ partyC)),
+    ("icicle-path", icicleOf tips (px & #path .~ [dayC, sexC] & #values ?~ billC)),
+    ("line-3d", line3dOf tips (px & #x ?~ billC & #y ?~ tipC & #z ?~ partyC & #color ?~ sexC & #markers .~ True)),
+    ("line-polar", linePolarOf tips (px & #r ?~ tipC & #theta ?~ dayC & #color ?~ sexC & #lineClose .~ True)),
+    ("bar-polar", barPolarOf tips (px & #r ?~ billC & #theta ?~ dayC & #color ?~ sexC & #patternShape ?~ smokerC)),
+    ("scatter-ternary", scatterTernaryOf mixes (px & #a ?~ mixA & #b ?~ mixB & #c ?~ mixC & #color ?~ mixKind & #size ?~ mixA)),
+    ("line-ternary", lineTernaryOf mixes (px & #a ?~ mixA & #b ?~ mixB & #c ?~ mixC & #lineDash ?~ mixKind)),
+    ("scatter-geo", scatterGeoOf places (px & #lat ?~ column "lat" fst3 & #lon ?~ column "lon" snd3 & #size ?~ column "pop" thd3 & #projection ?~ GeoProjectionTypeNaturalEarth & #scope ?~ ScopeNorthAmerica)),
+    ("scatter-geo-facets", scatterGeoOf countries (px & #locations ?~ column "iso" fst3 & #facetCol ?~ column "group" thd3 & #fitbounds ?~ GeoFitboundsLocations)),
+    ("line-geo", lineGeoOf countries (px & #locations ?~ column "iso" fst3 & #color ?~ column "group" thd3 & #basemapVisible ?~ False)),
+    ("choropleth", choroplethOf countries (px & #locations ?~ column "iso" fst3 & #color ?~ column "value" snd3 & #center ?~ (40, -100))),
+    ("choropleth-geojson", choroplethOf regions (px & #geojson ?~ geo & #locations ?~ column "id" fst & #color ?~ column "value" snd & #locationmode ?~ LocationmodeGeojsonId)),
+    ("line-map", lineMapOf places (px & #lat ?~ column "lat" fst3 & #lon ?~ column "lon" snd3 & #zoom ?~ 2)),
+    ("density-map", densityMapOf places (px & #lat ?~ column "lat" fst3 & #lon ?~ column "lon" snd3 & #z ?~ column "pop" thd3 & #radius ?~ 20 & #mapStyle ?~ "open-street-map"))
   ]
-  where
-    fst3 (a, _, _) = a
-    snd3 (_, b, _) = b
-    thd3 (_, _, c) = c
+
+fst3 :: (a, b, c) -> a
+fst3 (a, _, _) = a
+
+snd3 :: (a, b, c) -> b
+snd3 (_, b, _) = b
+
+thd3 :: (a, b, c) -> c
+thd3 (_, _, c) = c
+
+-- | Prices of two goods by date, in wide form.
+data Price = Price {date :: Text, good :: Double, bad :: Double, kind :: Text}
+
+prices :: [Price]
+prices =
+  [ Price "2024-01-01" 1.0 2.0 "a",
+    Price "2024-01-02" 1.5 1.8 "a",
+    Price "2024-01-03" 1.2 2.4 "b",
+    Price "2024-01-04" 1.9 2.1 "b"
+  ]
+
+dateC, goodC, badC, kindC :: Column Price
+dateC = column "date" (.date)
+goodC = column "good" (.good)
+badC = column "bad" (.bad)
+kindC = column "kind" (.kind)
+
+-- | Mixtures of three parts.
+mixes :: [(Double, Double, Double, Text)]
+mixes = [(0.2, 0.3, 0.5, "p"), (0.6, 0.2, 0.2, "q"), (0.1, 0.8, 0.1, "p")]
+
+mixA, mixB, mixC, mixKind :: Column (Double, Double, Double, Text)
+mixA = column "a" (\(v, _, _, _) -> v)
+mixB = column "b" (\(_, v, _, _) -> v)
+mixC = column "c" (\(_, _, v, _) -> v)
+mixKind = column "kind" (\(_, _, _, k) -> k)
+
+countries :: [(Text, Double, Text)]
+countries = [("USA", 1, "a"), ("CAN", 2, "a"), ("MEX", 3, "b")]
 
 tasks :: [(Text, LocalTime, LocalTime)]
 tasks =
@@ -173,5 +247,24 @@ unitTests =
           g = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #colorDiscreteSequence ?~ [] & #symbolSequence ?~ [])
        in toJSON g @?= toJSON f,
     testCase "no rows still makes a figure" $
-      length (scatterOf [] (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ dayC) ^. #data) @?= 1
+      length (scatterOf [] (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ dayC) ^. #data) @?= 1,
+    testCase "Nothing clears an axis" $
+      toJSON (lineOf prices (px & #x ?~ dateC & #y ?~ goodC & #x .~ Nothing))
+        @?= toJSON (lineOf prices (px & #y ?~ goodC)),
+    testCase "Nothing leaves wide form" $
+      toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #y .~ Nothing & #y ?~ goodC))
+        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y ?~ goodC)),
+    testCase "wideVariable in long form has no values" $
+      let f = lineOf prices (px & #x ?~ dateC & #y ?~ goodC & #color ?~ wideVariable)
+          g = lineOf prices (px & #x ?~ dateC & #y ?~ goodC)
+       in (length (f ^. #data), toJSON (f ^.. #data % traversed % attr "y")) @?= (1, toJSON (g ^.. #data % traversed % attr "y")),
+    testCase "wideValue in long form has no values" $
+      let f = scatterOf prices (px & #x ?~ dateC & #y ?~ goodC & #hoverData .~ [wideValue])
+       in toJSON (f ^.. #data % traversed % attr "customdata") @?= toJSON [Just (toJSON (replicate (length prices) [Null]))],
+    testCase "a wide column named value still melts beside wideValue" $
+      let f = lineOf prices (px & #y .~ (column "value" (.good) :| [badC]) & #hoverData .~ [wideValue])
+       in toJSON (f ^.. #data % traversed % attr "name") @?= toJSON [Just (String "value"), Just (String "bad")],
+    testCase "a wide column listed twice melts once" $
+      toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [goodC, badC])))
+        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC])))
   ]

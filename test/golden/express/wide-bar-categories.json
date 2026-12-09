@@ -1,0 +1,118 @@
+{
+  "data": [
+    {
+      "hovertemplate": "variable=sex<br>count=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "sex",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "sex",
+      "orientation": "h",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "xaxis": "x",
+      "y": [
+        "Female",
+        "Male",
+        "Male",
+        "Male",
+        "Female",
+        "Male",
+        "Male",
+        "Female",
+        "Male",
+        "Female"
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "variable=smoker<br>count=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "smoker",
+      "marker": {
+        "color": "#EF553B",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "smoker",
+      "orientation": "h",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "xaxis": "x",
+      "y": [
+        "No",
+        "No",
+        "Yes",
+        "No",
+        "Yes",
+        "No",
+        "Yes",
+        "No",
+        "Yes",
+        "No"
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "barmode": "relative",
+    "legend": {
+      "title": {
+        "text": "variable"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "count"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    }
+  }
+}

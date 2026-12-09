@@ -1,0 +1,94 @@
+{
+  "data": [
+    {
+      "hovertemplate": "variable=good<br>value=%{x}<br>index=%{y}<extra></extra>",
+      "legendgroup": "good",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "good",
+      "orientation": "h",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        1,
+        1.5,
+        1.2,
+        1.9
+      ],
+      "xaxis": "x",
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "variable=bad<br>value=%{x}<br>index=%{y}<extra></extra>",
+      "legendgroup": "bad",
+      "marker": {
+        "color": "#EF553B",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "bad",
+      "orientation": "h",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        2,
+        1.8,
+        2.4,
+        2.1
+      ],
+      "xaxis": "x",
+      "y": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "barmode": "relative",
+    "legend": {
+      "title": {
+        "text": "variable"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "index"
+      }
+    }
+  }
+}

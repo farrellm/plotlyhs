@@ -1,5 +1,6 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE DuplicateRecordFields #-}
+{-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -10,14 +11,20 @@
 module Graphics.Plotly.Internal.Express.Options
   ( -- * Columns
     Column (..),
+    ColumnRole (..),
     column,
     discrete,
+    wideVariable,
+    wideValue,
     TimeColumn (..),
     timeColumn,
 
     -- * Options
     Px (..),
     px,
+    Form (..),
+    WideCols (..),
+    wideColumns,
     Opts (..),
     defaultOpts,
     mapColumns,
@@ -39,7 +46,9 @@ module Graphics.Plotly.Internal.Express.Options
   )
 where
 
-import Data.Aeson (ToJSON, Value, toJSON)
+import Data.Aeson (ToJSON, Value (..), toJSON)
+import Data.List.NonEmpty (NonEmpty (..))
+import Data.List.NonEmpty qualified as NE
 import Data.Proxy (Proxy (..))
 import Data.Text (Text)
 import Data.Text qualified as T
@@ -48,7 +57,7 @@ import Data.Type.Bool (If)
 import GHC.Generics (Generic)
 import GHC.TypeError (ErrorMessage (..), TypeError)
 import GHC.TypeLits (KnownSymbol, Symbol, symbolVal)
-import Graphics.Plotly.Enums (Barnorm, Boxmode, Boxpoints, Branchvalues, Direction (..), FillpatternShape, Histfunc, Histnorm, LayoutBarmode (..), Orientation, ScatterLineShape)
+import Graphics.Plotly.Enums (Barnorm, Boxmode, Boxpoints, Branchvalues, Direction (..), FillpatternShape, GeoFitbounds, GeoProjectionType, Histfunc, Histnorm, LayoutBarmode (..), Locationmode, Orientation, ScatterLineShape, Scope)
 import Graphics.Plotly.Enums qualified as E
 import Graphics.Plotly.Grid (check)
 import Graphics.Plotly.Types (Color, Template)
@@ -64,12 +73,38 @@ import Optics.Core
 data Column a = Column
   { name :: Text,
     value :: a -> Value,
-    isDiscrete :: Bool
+    isDiscrete :: Bool,
+    role :: ColumnRole
   }
+
+-- | Where a column's values come from.
+data ColumnRole
+  = -- | The rows.
+    RowData
+  | -- | The names of wide-form columns.
+    WideVariable
+  | -- | The values of wide-form columns.
+    WideValue
+  deriving stock (Eq, Show)
 
 -- | A column named @n@ with the values of a function of each row.
 column :: (ToJSON b) => Text -> (a -> b) -> Column a
-column n f = Column n (toJSON . f) False
+column n f = Column n (toJSON . f) False RowData
+
+-- | With wide-form data (a list of columns for @#x@ or @#y@), the column
+-- of the names of those columns, named @variable@. The data is drawn a
+-- row per row and column, and by default coloured by this column; give it
+-- to @#facetCol@ (say) to split the columns into subplots instead.
+-- Without wide-form data it has no values: colouring or splitting by it
+-- draws everything as one group, named @None@.
+wideVariable :: Column a
+wideVariable = Column (T.pack "variable") (const Null) True WideVariable
+
+-- | With wide-form data, the column of the values of the wide-form
+-- columns, named @value@. Without wide-form data it has no values: its
+-- hover labels, say, are all null.
+wideValue :: Column a
+wideValue = Column (T.pack "value") (const Null) False WideValue
 
 -- | The same column, as categories even if its values are numbers.
 discrete :: Column a -> Column a
@@ -156,12 +191,19 @@ data ImageAspect
 -- @col@ is the type of a column ('Column' of the row type) and @time@ of
 -- a column of times ('TimeColumn').
 data Opts col time = Opts
-  { -- | The x coordinates.
+  { -- | The x coordinates. @#x@ also takes a list of columns, for
+    -- wide-form data, which 'Px' keeps apart (see 'WideCols').
     x :: Maybe col,
-    -- | The y coordinates.
+    -- | The y coordinates, or with @#y@, a list of columns.
     y :: Maybe col,
     -- | The z coordinates, or the values a density chart aggregates.
     z :: Maybe col,
+    -- | The first coordinates of a ternary plot.
+    a :: Maybe col,
+    -- | The second coordinates of a ternary plot.
+    b :: Maybe col,
+    -- | The third coordinates of a ternary plot.
+    c :: Maybe col,
     -- | Polar radii.
     r :: Maybe col,
     -- | Polar angles.
@@ -215,6 +257,11 @@ data Opts col time = Opts
     hoverData :: [col],
     -- | Columns in each trace's @customdata@, for events.
     customData :: [col],
+    -- | An animation frame per category, with a play button and a slider.
+    animationFrame :: Maybe col,
+    -- | Which marks are the same from frame to frame, for smooth
+    -- transitions: the traces' @ids@.
+    animationGroup :: Maybe col,
     -- | A row of subplots per category.
     facetRow :: Maybe col,
     -- | A column of subplots per category.
@@ -324,6 +371,8 @@ data Opts col time = Opts
     lines :: Bool,
     -- | How lines join their points.
     lineShape :: Maybe ScatterLineShape,
+    -- | Join each line's last point to its first.
+    lineClose :: Bool,
     -- | SVG or WebGL traces.
     renderMode :: RenderMode,
     -- | How bars of different traces at the same place are drawn. By
@@ -368,8 +417,8 @@ data Opts col time = Opts
     ecdfmode :: EcdfMode,
     -- | The fraction of a pie's radius cut out, for a donut.
     hole :: Maybe Double,
-    -- | Whether a sector's value includes its children's ('BranchvaluesTotal')
-    -- or adds to them. By default 'BranchvaluesTotal' with a 'path'.
+    -- | Whether a sector's value includes its children's ('Graphics.Plotly.Enums.BranchvaluesTotal')
+    -- or adds to them. By default total with a 'path'.
     branchvalues :: Maybe Branchvalues,
     -- | The most levels shown at once.
     maxdepth :: Maybe Int,
@@ -388,6 +437,19 @@ data Opts col time = Opts
     -- | The key of a feature that 'locations' matches: @"id"@ by default,
     -- or a path such as @"properties.name"@.
     featureidkey :: Maybe Text,
+    -- | How 'locations' name places on a geographic map: by default
+    -- ISO-3 country codes.
+    locationmode :: Maybe Locationmode,
+    -- | A geographic map's projection.
+    projection :: Maybe GeoProjectionType,
+    -- | The part of the world a geographic map shows.
+    scope :: Maybe Scope,
+    -- | Fit a geographic map to its data.
+    fitbounds :: Maybe GeoFitbounds,
+    -- | Whether a geographic map's base map is drawn.
+    basemapVisible :: Maybe Bool,
+    -- | The radius of each point's influence on a density map, in pixels.
+    radius :: Maybe Double,
     -- | Where an image's first row goes.
     origin :: ImageOrigin,
     -- | The shape of an image's pixels.
@@ -402,6 +464,9 @@ defaultOpts =
     { x = Nothing,
       y = Nothing,
       z = Nothing,
+      a = Nothing,
+      b = Nothing,
+      c = Nothing,
       r = Nothing,
       theta = Nothing,
       lat = Nothing,
@@ -426,6 +491,8 @@ defaultOpts =
       hoverName = Nothing,
       hoverData = [],
       customData = [],
+      animationFrame = Nothing,
+      animationGroup = Nothing,
       facetRow = Nothing,
       facetCol = Nothing,
       facetColWrap = 0,
@@ -473,6 +540,7 @@ defaultOpts =
       markers = False,
       lines = True,
       lineShape = Nothing,
+      lineClose = False,
       renderMode = RenderAuto,
       barmode = LayoutBarmodeRelative,
       barnorm = Nothing,
@@ -502,6 +570,12 @@ defaultOpts =
       mapStyle = Nothing,
       geojson = Nothing,
       featureidkey = Nothing,
+      locationmode = Nothing,
+      projection = Nothing,
+      scope = Nothing,
+      fitbounds = Nothing,
+      basemapVisible = Nothing,
+      radius = Nothing,
       origin = OriginUpper,
       aspect = AspectEqual
     }
@@ -513,6 +587,9 @@ mapColumns f g o =
     { x = f <$> o.x,
       y = f <$> o.y,
       z = f <$> o.z,
+      a = f <$> o.a,
+      b = f <$> o.b,
+      c = f <$> o.c,
       r = f <$> o.r,
       theta = f <$> o.theta,
       lat = f <$> o.lat,
@@ -537,6 +614,8 @@ mapColumns f g o =
       hoverName = f <$> o.hoverName,
       hoverData = f <$> o.hoverData,
       customData = f <$> o.customData,
+      animationFrame = f <$> o.animationFrame,
+      animationGroup = f <$> o.animationGroup,
       facetRow = f <$> o.facetRow,
       facetCol = f <$> o.facetCol,
       errorX = f <$> o.errorX,
@@ -547,8 +626,8 @@ mapColumns f g o =
       errorZMinus = f <$> o.errorZMinus
     }
 
--- | The options of a chart of kind @c@ over rows of type @a@. Start from
--- 'px' and set options with their labels:
+-- | The options of a chart of kind @c@ over rows of type @a@, with data
+-- of shape @w@. Start from 'px' and set options with their labels:
 --
 -- @
 -- scatterOf rows $ px
@@ -556,24 +635,148 @@ mapColumns f g o =
 --   & #y ?~ column "length" length
 --   & #color ?~ column "species" species
 -- @
-newtype Px (c :: Chart) a = Px (Opts (Column a) (TimeColumn a))
-
-type role Px nominal representational
+--
+-- Setting @#x@ or @#y@ to a list of columns changes the form (see
+-- 'Form').
+data Px (c :: Chart) a (w :: Form) = Px (Opts (Column a) (TimeColumn a)) (WideCols w (Column a))
 
 -- | No options set, for any chart.
-px :: Px c a
-px = Px defaultOpts
+px :: Px c a 'Long
+px = Px defaultOpts NoWide
+
+-- | The wide-form columns of options of form @w@, set by @#x@ or @#y@
+-- with a list.
+data WideCols (w :: Form) col where
+  NoWide :: WideCols 'Long col
+  WideXs :: NonEmpty col -> WideCols 'WideX col
+  WideYs :: NonEmpty col -> WideCols 'WideY col
+  -- | Lists for both, which setting is a type error.
+  WideBoths :: NonEmpty col -> NonEmpty col -> WideCols 'WideBoth col
+
+-- | The form of wide-form columns and the columns.
+wideColumns :: WideCols w col -> (Form, [col])
+wideColumns = \case
+  NoWide -> (Long, [])
+  WideXs cs -> (WideX, NE.toList cs)
+  WideYs cs -> (WideY, NE.toList cs)
+  WideBoths xs ys -> (WideBoth, NE.toList xs <> NE.toList ys)
+
+-- | The shape of a chart's data, as plotly.py's long and wide forms.
+data Form
+  = -- | A column per option.
+    Long
+  | -- | Wide-form: a list of columns for @#x@, drawn as a row per row and
+    -- column (see 'wideVariable' and 'wideValue').
+    WideX
+  | -- | Wide-form: a list of columns for @#y@.
+    WideY
+  | -- | Lists for both, which no chart takes.
+    WideBoth
+
+deriving stock instance Eq Form
+
+deriving stock instance Show Form
 
 -- | An option, by its label, if chart @c@ takes it.
+instance (LabelPx (AxisOf name) name k (Px c r w) (Px c' r' w') u v) => LabelOptic name k (Px c r w) (Px c' r' w') u v where
+  labelOptic = labelPx @(AxisOf name) @name
+
+-- | @#x@ and @#y@ are set to a column or a list of columns.
+data AxisName = NotAxis | AxisX | AxisY
+
+type family AxisOf (name :: Symbol) :: AxisName where
+  AxisOf "x" = 'AxisX
+  AxisOf "y" = 'AxisY
+  AxisOf _ = 'NotAxis
+
+-- | The options of 'Px', by whether they are @#x@ or @#y@.
+class LabelPx (ax :: AxisName) (name :: Symbol) k s t a b | ax name s -> k a, ax name t -> k b, ax name s b -> t, ax name t a -> s where
+  labelPx :: Optic k NoIx s t a b
+
 instance
   ( k ~ A_Lens,
+    t ~ Px c r w,
     HasOption c name,
     GField name (Opts (Column r) (TimeColumn r)) (Opts (Column r) (TimeColumn r)) u u,
     u ~ v
   ) =>
-  LabelOptic name k (Px c r) (Px c r) u v
+  LabelPx 'NotAxis name k (Px c r w) t u v
   where
-  labelOptic = check @(OptionCheck' c name) (iso (\(Px o) -> o) Px % gfield @name)
+  labelPx = check @(OptionCheck' c name) (lens (\(Px o _) -> o) (\(Px _ w) o -> Px o w) % gfield @name)
+
+-- A single column is set as @Maybe x@, with @x ~ Column r'@ in the context,
+-- so a bare 'Nothing' picks these instances: a list is set as a
+-- 'NonEmpty', never a 'Maybe'.
+
+-- x: a column, staying long or wide in y.
+instance (k ~ A_Lens, HasOption c "x", x ~ Column r) => LabelPx 'AxisX "x" k (Px c r 'Long) (Px c r 'Long) (Maybe (Column r)) (Maybe x) where
+  labelPx = check @(OptionCheck' c "x") (lens (\(Px o _) -> o.x) (\(Px o w) v -> Px o {x = v} w))
+
+instance (k ~ A_Lens, HasOption c "x", x ~ Column r) => LabelPx 'AxisX "x" k (Px c r 'WideY) (Px c r 'WideY) (Maybe (Column r)) (Maybe x) where
+  labelPx = check @(OptionCheck' c "x") (lens (\(Px o _) -> o.x) (\(Px o w) v -> Px o {x = v} w))
+
+instance (k ~ A_Lens, HasOption c "x", x ~ Column r) => LabelPx 'AxisX "x" k (Px c r 'WideX) (Px c r 'Long) (NonEmpty (Column r)) (Maybe x) where
+  labelPx = check @(OptionCheck' c "x") (lens (\(Px _ (WideXs cs)) -> cs) (\(Px o _) v -> Px o {x = v} NoWide))
+
+-- x: a list of columns.
+instance (k ~ A_Lens, HasOption c "x", WideCheck c "x", r ~ r') => LabelPx 'AxisX "x" k (Px c r 'Long) (Px c r 'WideX) (Maybe (Column r)) (NonEmpty (Column r')) where
+  labelPx = check @(WideCheck' c "x") (lens (\(Px o _) -> o.x) (\(Px o _) v -> Px o {x = Nothing} (WideXs v)))
+
+instance (k ~ A_Lens, r ~ r') => LabelPx 'AxisX "x" k (Px c r 'WideX) (Px c r 'WideX) (NonEmpty (Column r)) (NonEmpty (Column r')) where
+  labelPx = lens (\(Px _ (WideXs cs)) -> cs) (\(Px o _) v -> Px o (WideXs v))
+
+instance (k ~ A_Lens, BothWide, r ~ r') => LabelPx 'AxisX "x" k (Px c r 'WideY) (Px c r 'WideBoth) (Maybe (Column r)) (NonEmpty (Column r')) where
+  labelPx = check @BothWide' (lens (\(Px o _) -> o.x) (\(Px o (WideYs ys)) xs -> Px o (WideBoths xs ys)))
+
+-- y, the same.
+instance (k ~ A_Lens, HasOption c "y", y ~ Column r) => LabelPx 'AxisY "y" k (Px c r 'Long) (Px c r 'Long) (Maybe (Column r)) (Maybe y) where
+  labelPx = check @(OptionCheck' c "y") (lens (\(Px o _) -> o.y) (\(Px o w) v -> Px o {y = v} w))
+
+instance (k ~ A_Lens, HasOption c "y", y ~ Column r) => LabelPx 'AxisY "y" k (Px c r 'WideX) (Px c r 'WideX) (Maybe (Column r)) (Maybe y) where
+  labelPx = check @(OptionCheck' c "y") (lens (\(Px o _) -> o.y) (\(Px o w) v -> Px o {y = v} w))
+
+instance (k ~ A_Lens, HasOption c "y", y ~ Column r) => LabelPx 'AxisY "y" k (Px c r 'WideY) (Px c r 'Long) (NonEmpty (Column r)) (Maybe y) where
+  labelPx = check @(OptionCheck' c "y") (lens (\(Px _ (WideYs cs)) -> cs) (\(Px o _) v -> Px o {y = v} NoWide))
+
+instance (k ~ A_Lens, HasOption c "y", WideCheck c "y", r ~ r') => LabelPx 'AxisY "y" k (Px c r 'Long) (Px c r 'WideY) (Maybe (Column r)) (NonEmpty (Column r')) where
+  labelPx = check @(WideCheck' c "y") (lens (\(Px o _) -> o.y) (\(Px o _) v -> Px o {y = Nothing} (WideYs v)))
+
+instance (k ~ A_Lens, r ~ r') => LabelPx 'AxisY "y" k (Px c r 'WideY) (Px c r 'WideY) (NonEmpty (Column r)) (NonEmpty (Column r')) where
+  labelPx = lens (\(Px _ (WideYs cs)) -> cs) (\(Px o _) v -> Px o (WideYs v))
+
+instance (k ~ A_Lens, BothWide, r ~ r') => LabelPx 'AxisY "y" k (Px c r 'WideX) (Px c r 'WideBoth) (Maybe (Column r)) (NonEmpty (Column r')) where
+  labelPx = check @BothWide' (lens (\(Px o _) -> o.y) (\(Px o (WideXs xs)) ys -> Px o (WideBoths xs ys)))
+
+-- | Chart @c@ takes wide-form data for the option @name@.
+type WideCheck (c :: Chart) (name :: Symbol) = WideCheck' c name ~ '()
+
+type family WideCheck' (c :: Chart) (name :: Symbol) :: () where
+  WideCheck' c name =
+    If
+      (Elem c WideCharts)
+      '()
+      (TypeError ('Text "plotlyhs: " ':<>: 'Text (ChartFunction c) ':<>: 'Text " takes one column for #" ':<>: 'Text name ':<>: 'Text ", not a list"))
+
+type BothWide = BothWide' ~ '()
+
+type family BothWide' :: () where
+  BothWide' = TypeError ('Text "plotlyhs: #x and #y cannot both be lists of columns")
+
+-- | The charts that take wide-form data, as plotly.py's cartesian charts.
+type WideCharts =
+  '[ 'ScatterChart,
+     'LineChart,
+     'AreaChart,
+     'BarChart,
+     'FunnelChart,
+     'HistogramChart,
+     'BoxChart,
+     'ViolinChart,
+     'StripChart,
+     'EcdfChart,
+     'DensityHeatmapChart,
+     'DensityContourChart
+   ]
 
 -- | The kinds of chart, one per builder in "Graphics.Plotly.Express".
 data Chart
@@ -583,21 +786,35 @@ data Chart
   | BarChart
   | PieChart
   | FunnelChart
+  | FunnelAreaChart
+  | TimelineChart
   | HistogramChart
   | BoxChart
   | ViolinChart
-  | EcdfChart
   | StripChart
+  | EcdfChart
   | DensityHeatmapChart
   | DensityContourChart
   | Scatter3dChart
+  | Line3dChart
   | ScatterPolarChart
+  | LinePolarChart
+  | BarPolarChart
+  | ScatterTernaryChart
+  | LineTernaryChart
+  | ScatterMatrixChart
   | ParallelCoordinatesChart
+  | ParallelCategoriesChart
   | SunburstChart
   | TreemapChart
-  | TimelineChart
+  | IcicleChart
+  | ScatterGeoChart
+  | LineGeoChart
+  | ChoroplethChart
   | ScatterMapChart
+  | LineMapChart
   | ChoroplethMapChart
+  | DensityMapChart
   | ImshowChart
   deriving stock (Eq, Ord, Show, Enum, Bounded)
 
@@ -611,14 +828,10 @@ type family OptionCheck' (c :: Chart) (name :: Symbol) :: () where
       '()
       (TypeError ('Text "plotlyhs: " ':<>: 'Text (ChartFunction c) ':<>: 'Text " has no option #" ':<>: 'Text name))
 
-type family Elem (x :: Symbol) (xs :: [Symbol]) :: Bool where
+type family Elem (x :: k) (xs :: [k]) :: Bool where
   Elem _ '[] = 'False
   Elem x (x ': _) = 'True
   Elem x (_ ': xs) = Elem x xs
-
-type family (++) (xs :: [k]) (ys :: [k]) :: [k] where
-  '[] ++ ys = ys
-  (x ': xs) ++ ys = x ': (xs ++ ys)
 
 -- | The function that draws a kind of chart, for messages.
 type family ChartFunction (c :: Chart) :: Symbol where
@@ -628,165 +841,112 @@ type family ChartFunction (c :: Chart) :: Symbol where
   ChartFunction 'BarChart = "barOf"
   ChartFunction 'PieChart = "pieOf"
   ChartFunction 'FunnelChart = "funnelOf"
+  ChartFunction 'FunnelAreaChart = "funnelAreaOf"
+  ChartFunction 'TimelineChart = "timelineOf"
   ChartFunction 'HistogramChart = "histogramOf"
   ChartFunction 'BoxChart = "boxOf"
   ChartFunction 'ViolinChart = "violinOf"
-  ChartFunction 'EcdfChart = "ecdfOf"
   ChartFunction 'StripChart = "stripOf"
+  ChartFunction 'EcdfChart = "ecdfOf"
   ChartFunction 'DensityHeatmapChart = "densityHeatmapOf"
   ChartFunction 'DensityContourChart = "densityContourOf"
   ChartFunction 'Scatter3dChart = "scatter3dOf"
+  ChartFunction 'Line3dChart = "line3dOf"
   ChartFunction 'ScatterPolarChart = "scatterPolarOf"
+  ChartFunction 'LinePolarChart = "linePolarOf"
+  ChartFunction 'BarPolarChart = "barPolarOf"
+  ChartFunction 'ScatterTernaryChart = "scatterTernaryOf"
+  ChartFunction 'LineTernaryChart = "lineTernaryOf"
+  ChartFunction 'ScatterMatrixChart = "scatterMatrixOf"
   ChartFunction 'ParallelCoordinatesChart = "parallelCoordinatesOf"
+  ChartFunction 'ParallelCategoriesChart = "parallelCategoriesOf"
   ChartFunction 'SunburstChart = "sunburstOf"
   ChartFunction 'TreemapChart = "treemapOf"
-  ChartFunction 'TimelineChart = "timelineOf"
+  ChartFunction 'IcicleChart = "icicleOf"
+  ChartFunction 'ScatterGeoChart = "scatterGeoOf"
+  ChartFunction 'LineGeoChart = "lineGeoOf"
+  ChartFunction 'ChoroplethChart = "choroplethOf"
   ChartFunction 'ScatterMapChart = "scatterMapOf"
+  ChartFunction 'LineMapChart = "lineMapOf"
   ChartFunction 'ChoroplethMapChart = "choroplethMapOf"
+  ChartFunction 'DensityMapChart = "densityMapOf"
   ChartFunction 'ImshowChart = "imshow"
 
--- | Options every chart takes.
-type Common = '["labels", "title", "subtitle", "template", "width", "height"]
-
-type Hover = '["hoverName", "hoverData", "customData"]
-
-type Facets = '["facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "categoryOrders"]
-
-type Axes = '["logX", "logY", "rangeX", "rangeY"]
-
-type ErrorsXY = '["errorX", "errorXMinus", "errorY", "errorYMinus"]
-
-type Discrete = '["colorDiscreteSequence", "colorDiscreteMap"]
-
-type Continuous = '["colorContinuousScale", "rangeColor", "colorContinuousMidpoint"]
-
-type Symbols = '["symbol", "symbolSequence", "symbolMap"]
-
-type Dashes = '["lineDash", "lineDashSequence", "lineDashMap"]
-
-type Patterns = '["patternShape", "patternShapeSequence", "patternShapeMap"]
-
--- | The options chart @c@ takes, as plotly.py's function does.
+-- | The options chart @c@ takes: plotly.py's function's arguments, but
+-- for trendlines.
 type family ChartOptions (c :: Chart) :: [Symbol] where
   ChartOptions 'ScatterChart =
-    '["x", "y", "color", "size", "text", "orientation", "opacity", "sizeMax", "marginalX", "marginalY", "renderMode"]
-      ++ Symbols
-      ++ Hover
-      ++ Facets
-      ++ ErrorsXY
-      ++ Discrete
-      ++ Continuous
-      ++ Axes
-      ++ Common
+    '["x", "y", "color", "symbol", "size", "hoverName", "hoverData", "customData", "text", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "errorX", "errorXMinus", "errorY", "errorYMinus", "animationFrame", "animationGroup", "categoryOrders", "labels", "orientation", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "sizeMax", "marginalX", "marginalY", "logX", "logY", "rangeX", "rangeY", "renderMode", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'LineChart =
-    '["x", "y", "lineGroup", "color", "text", "orientation", "markers", "lineShape", "renderMode"]
-      ++ Dashes
-      ++ Symbols
-      ++ Hover
-      ++ Facets
-      ++ ErrorsXY
-      ++ Discrete
-      ++ Axes
-      ++ Common
+    '["x", "y", "lineGroup", "color", "lineDash", "symbol", "hoverName", "hoverData", "customData", "text", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "errorX", "errorXMinus", "errorY", "errorYMinus", "animationFrame", "animationGroup", "categoryOrders", "labels", "orientation", "colorDiscreteSequence", "colorDiscreteMap", "lineDashSequence", "lineDashMap", "symbolSequence", "symbolMap", "markers", "logX", "logY", "rangeX", "rangeY", "lineShape", "renderMode", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'AreaChart =
-    '["x", "y", "lineGroup", "color", "text", "orientation", "markers", "lineShape", "groupnorm"]
-      ++ Patterns
-      ++ Symbols
-      ++ Hover
-      ++ Facets
-      ++ Discrete
-      ++ Axes
-      ++ Common
+    '["x", "y", "lineGroup", "color", "patternShape", "symbol", "hoverName", "hoverData", "customData", "text", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "patternShapeSequence", "patternShapeMap", "symbolSequence", "symbolMap", "markers", "orientation", "groupnorm", "logX", "logY", "rangeX", "rangeY", "lineShape", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'BarChart =
-    '["x", "y", "color", "text", "base", "opacity", "orientation", "barmode", "textAuto"]
-      ++ Patterns
-      ++ Hover
-      ++ Facets
-      ++ ErrorsXY
-      ++ Discrete
-      ++ Continuous
-      ++ Axes
-      ++ Common
+    '["x", "y", "color", "patternShape", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "text", "base", "errorX", "errorXMinus", "errorY", "errorYMinus", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "patternShapeSequence", "patternShapeMap", "rangeColor", "colorContinuousMidpoint", "opacity", "orientation", "barmode", "logX", "logY", "rangeX", "rangeY", "textAuto", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'PieChart =
-    '["names", "values", "color", "opacity", "hole"] ++ Hover ++ Facets ++ Discrete ++ Common
+    '["names", "values", "color", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "colorDiscreteSequence", "colorDiscreteMap", "hoverName", "hoverData", "customData", "categoryOrders", "labels", "title", "subtitle", "template", "width", "height", "opacity", "hole"]
   ChartOptions 'FunnelChart =
-    '["x", "y", "color", "text", "opacity", "orientation"] ++ Hover ++ Facets ++ Discrete ++ Axes ++ Common
-  ChartOptions 'HistogramChart =
-    '["x", "y", "color", "marginal", "opacity", "orientation", "barmode", "barnorm", "histnorm", "histfunc", "cumulative", "nbins", "textAuto", "hoverName", "hoverData"]
-      ++ Patterns
-      ++ Facets
-      ++ Discrete
-      ++ Axes
-      ++ Common
-  ChartOptions 'BoxChart =
-    '["x", "y", "color", "orientation", "boxmode", "points", "notched"] ++ Hover ++ Facets ++ Discrete ++ Axes ++ Common
-  ChartOptions 'ViolinChart =
-    '["x", "y", "color", "orientation", "violinmode", "points", "box"] ++ Hover ++ Facets ++ Discrete ++ Axes ++ Common
-  ChartOptions 'EcdfChart =
-    '["x", "y", "color", "text", "markers", "lines", "marginal", "opacity", "orientation", "ecdfnorm", "ecdfmode", "renderMode", "hoverName", "hoverData"]
-      ++ Dashes
-      ++ Symbols
-      ++ Facets
-      ++ Discrete
-      ++ Axes
-      ++ Common
-  ChartOptions 'StripChart =
-    '["x", "y", "color", "orientation", "stripmode"] ++ Hover ++ Facets ++ Discrete ++ Axes ++ Common
-  ChartOptions 'DensityHeatmapChart =
-    '["x", "y", "z", "marginalX", "marginalY", "opacity", "histfunc", "histnorm", "nbinsx", "nbinsy", "textAuto", "hoverName", "hoverData"]
-      ++ Facets
-      ++ Continuous
-      ++ Axes
-      ++ Common
-  ChartOptions 'DensityContourChart =
-    '["x", "y", "z", "color", "marginalX", "marginalY", "histfunc", "histnorm", "nbinsx", "nbinsy", "textAuto", "hoverName", "hoverData"]
-      ++ Facets
-      ++ Discrete
-      ++ Axes
-      ++ Common
-  ChartOptions 'Scatter3dChart =
-    '["x", "y", "z", "color", "size", "text", "errorZ", "errorZMinus", "categoryOrders", "sizeMax", "opacity", "logX", "logY", "logZ", "rangeX", "rangeY", "rangeZ"]
-      ++ Symbols
-      ++ Hover
-      ++ ErrorsXY
-      ++ Discrete
-      ++ Continuous
-      ++ Common
-  ChartOptions 'ScatterPolarChart =
-    '["r", "theta", "color", "size", "text", "categoryOrders", "opacity", "direction", "startAngle", "sizeMax", "rangeR", "rangeTheta", "logR", "renderMode"]
-      ++ Symbols
-      ++ Hover
-      ++ Discrete
-      ++ Continuous
-      ++ Common
-  ChartOptions 'ParallelCoordinatesChart =
-    '["dimensions", "color"] ++ Continuous ++ Common
-  ChartOptions 'SunburstChart =
-    '["names", "values", "parents", "path", "ids", "color", "branchvalues", "maxdepth"] ++ Hover ++ Discrete ++ Continuous ++ Common
-  ChartOptions 'TreemapChart =
-    '["names", "values", "parents", "path", "ids", "color", "branchvalues", "maxdepth"] ++ Hover ++ Discrete ++ Continuous ++ Common
+    '["x", "y", "color", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "text", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "opacity", "orientation", "logX", "logY", "rangeX", "rangeY", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'FunnelAreaChart =
+    '["names", "values", "color", "colorDiscreteSequence", "colorDiscreteMap", "hoverName", "hoverData", "customData", "labels", "title", "subtitle", "template", "width", "height", "opacity"]
   ChartOptions 'TimelineChart =
-    '["y", "color", "text", "opacity", "rangeX", "rangeY"]
-      ++ Patterns
-      ++ Hover
-      ++ Facets
-      ++ Discrete
-      ++ Continuous
-      ++ Common
+    '["y", "color", "patternShape", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "text", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "patternShapeSequence", "patternShapeMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "opacity", "rangeX", "rangeY", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'HistogramChart =
+    '["x", "y", "color", "patternShape", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "patternShapeSequence", "patternShapeMap", "marginal", "opacity", "orientation", "barmode", "barnorm", "histnorm", "logX", "logY", "rangeX", "rangeY", "histfunc", "cumulative", "nbins", "textAuto", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'BoxChart =
+    '["x", "y", "color", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "orientation", "boxmode", "logX", "logY", "rangeX", "rangeY", "points", "notched", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'ViolinChart =
+    '["x", "y", "color", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "orientation", "violinmode", "logX", "logY", "rangeX", "rangeY", "points", "box", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'StripChart =
+    '["x", "y", "color", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "orientation", "stripmode", "logX", "logY", "rangeX", "rangeY", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'EcdfChart =
+    '["x", "y", "color", "text", "lineDash", "symbol", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "animationFrame", "animationGroup", "markers", "lines", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "lineDashSequence", "lineDashMap", "symbolSequence", "symbolMap", "marginal", "opacity", "orientation", "ecdfnorm", "ecdfmode", "renderMode", "logX", "logY", "rangeX", "rangeY", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'DensityHeatmapChart =
+    '["x", "y", "z", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "marginalX", "marginalY", "opacity", "logX", "logY", "rangeX", "rangeY", "histfunc", "histnorm", "nbinsx", "nbinsy", "textAuto", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'DensityContourChart =
+    '["x", "y", "z", "color", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "marginalX", "marginalY", "logX", "logY", "rangeX", "rangeY", "histfunc", "histnorm", "nbinsx", "nbinsy", "textAuto", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'Scatter3dChart =
+    '["x", "y", "z", "color", "symbol", "size", "text", "hoverName", "hoverData", "customData", "errorX", "errorXMinus", "errorY", "errorYMinus", "errorZ", "errorZMinus", "animationFrame", "animationGroup", "categoryOrders", "labels", "sizeMax", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "logX", "logY", "logZ", "rangeX", "rangeY", "rangeZ", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'Line3dChart =
+    '["x", "y", "z", "color", "lineDash", "text", "lineGroup", "symbol", "hoverName", "hoverData", "customData", "errorX", "errorXMinus", "errorY", "errorYMinus", "errorZ", "errorZMinus", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "lineDashSequence", "lineDashMap", "symbolSequence", "symbolMap", "markers", "logX", "logY", "logZ", "rangeX", "rangeY", "rangeZ", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'ScatterPolarChart =
+    '["r", "theta", "color", "symbol", "size", "hoverName", "hoverData", "customData", "text", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "direction", "startAngle", "sizeMax", "rangeR", "rangeTheta", "logR", "renderMode", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'LinePolarChart =
+    '["r", "theta", "color", "lineDash", "hoverName", "hoverData", "customData", "lineGroup", "text", "symbol", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "lineDashSequence", "lineDashMap", "symbolSequence", "symbolMap", "markers", "direction", "startAngle", "lineClose", "lineShape", "renderMode", "rangeR", "rangeTheta", "logR", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'BarPolarChart =
+    '["r", "theta", "color", "patternShape", "hoverName", "hoverData", "customData", "base", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "patternShapeSequence", "patternShapeMap", "rangeColor", "colorContinuousMidpoint", "barnorm", "barmode", "direction", "startAngle", "rangeR", "rangeTheta", "logR", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'ScatterTernaryChart =
+    '["a", "b", "c", "color", "symbol", "size", "text", "hoverName", "hoverData", "customData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "sizeMax", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'LineTernaryChart =
+    '["a", "b", "c", "color", "lineDash", "lineGroup", "symbol", "hoverName", "hoverData", "customData", "text", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "lineDashSequence", "lineDashMap", "symbolSequence", "symbolMap", "markers", "lineShape", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'ScatterMatrixChart =
+    '["dimensions", "color", "symbol", "size", "hoverName", "hoverData", "customData", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "sizeMax", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'ParallelCoordinatesChart =
+    '["dimensions", "color", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'ParallelCategoriesChart =
+    '["dimensions", "color", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'SunburstChart =
+    '["names", "values", "parents", "path", "ids", "color", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "colorDiscreteSequence", "colorDiscreteMap", "hoverName", "hoverData", "customData", "labels", "title", "subtitle", "template", "width", "height", "branchvalues", "maxdepth"]
+  ChartOptions 'TreemapChart =
+    '["names", "values", "parents", "ids", "path", "color", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "colorDiscreteSequence", "colorDiscreteMap", "hoverName", "hoverData", "customData", "labels", "title", "subtitle", "template", "width", "height", "branchvalues", "maxdepth"]
+  ChartOptions 'IcicleChart =
+    '["names", "values", "parents", "path", "ids", "color", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "colorDiscreteSequence", "colorDiscreteMap", "hoverName", "hoverData", "customData", "labels", "title", "subtitle", "template", "width", "height", "branchvalues", "maxdepth"]
+  ChartOptions 'ScatterGeoChart =
+    '["lat", "lon", "locations", "locationmode", "geojson", "featureidkey", "color", "text", "symbol", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "size", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "sizeMax", "projection", "scope", "center", "fitbounds", "basemapVisible", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'LineGeoChart =
+    '["lat", "lon", "locations", "locationmode", "geojson", "featureidkey", "color", "lineDash", "text", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "lineGroup", "symbol", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "lineDashSequence", "lineDashMap", "symbolSequence", "symbolMap", "markers", "projection", "scope", "center", "fitbounds", "basemapVisible", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'ChoroplethChart =
+    '["lat", "lon", "locations", "locationmode", "geojson", "featureidkey", "color", "facetRow", "facetCol", "facetColWrap", "facetRowSpacing", "facetColSpacing", "hoverName", "hoverData", "customData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "projection", "scope", "center", "fitbounds", "basemapVisible", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'ScatterMapChart =
-    '["lat", "lon", "color", "text", "size", "categoryOrders", "opacity", "sizeMax", "zoom", "center", "mapStyle"]
-      ++ Hover
-      ++ Discrete
-      ++ Continuous
-      ++ Common
+    '["lat", "lon", "color", "text", "hoverName", "hoverData", "customData", "size", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "opacity", "sizeMax", "zoom", "center", "mapStyle", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'LineMapChart =
+    '["lat", "lon", "color", "text", "hoverName", "hoverData", "customData", "lineGroup", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "zoom", "center", "mapStyle", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'ChoroplethMapChart =
-    '["geojson", "featureidkey", "locations", "color", "categoryOrders", "opacity", "zoom", "center", "mapStyle"]
-      ++ Hover
-      ++ Discrete
-      ++ Continuous
-      ++ Common
+    '["geojson", "featureidkey", "locations", "color", "hoverName", "hoverData", "customData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "opacity", "zoom", "center", "mapStyle", "title", "subtitle", "template", "width", "height"]
+  ChartOptions 'DensityMapChart =
+    '["lat", "lon", "z", "hoverName", "hoverData", "customData", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "opacity", "zoom", "center", "mapStyle", "radius", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'ImshowChart =
-    '["x", "y", "textAuto", "origin", "aspect"] ++ Continuous ++ Common
+    '["x", "y", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "textAuto", "origin", "aspect", "title", "subtitle", "template", "width", "height"]
 
 -- | A chart known at compile time.
 class KnownChart (c :: Chart) where
@@ -814,15 +974,19 @@ instance KnownChartVal 'PieChart where chartValOf = PieChart
 
 instance KnownChartVal 'FunnelChart where chartValOf = FunnelChart
 
+instance KnownChartVal 'FunnelAreaChart where chartValOf = FunnelAreaChart
+
+instance KnownChartVal 'TimelineChart where chartValOf = TimelineChart
+
 instance KnownChartVal 'HistogramChart where chartValOf = HistogramChart
 
 instance KnownChartVal 'BoxChart where chartValOf = BoxChart
 
 instance KnownChartVal 'ViolinChart where chartValOf = ViolinChart
 
-instance KnownChartVal 'EcdfChart where chartValOf = EcdfChart
-
 instance KnownChartVal 'StripChart where chartValOf = StripChart
+
+instance KnownChartVal 'EcdfChart where chartValOf = EcdfChart
 
 instance KnownChartVal 'DensityHeatmapChart where chartValOf = DensityHeatmapChart
 
@@ -830,19 +994,43 @@ instance KnownChartVal 'DensityContourChart where chartValOf = DensityContourCha
 
 instance KnownChartVal 'Scatter3dChart where chartValOf = Scatter3dChart
 
+instance KnownChartVal 'Line3dChart where chartValOf = Line3dChart
+
 instance KnownChartVal 'ScatterPolarChart where chartValOf = ScatterPolarChart
 
+instance KnownChartVal 'LinePolarChart where chartValOf = LinePolarChart
+
+instance KnownChartVal 'BarPolarChart where chartValOf = BarPolarChart
+
+instance KnownChartVal 'ScatterTernaryChart where chartValOf = ScatterTernaryChart
+
+instance KnownChartVal 'LineTernaryChart where chartValOf = LineTernaryChart
+
+instance KnownChartVal 'ScatterMatrixChart where chartValOf = ScatterMatrixChart
+
 instance KnownChartVal 'ParallelCoordinatesChart where chartValOf = ParallelCoordinatesChart
+
+instance KnownChartVal 'ParallelCategoriesChart where chartValOf = ParallelCategoriesChart
 
 instance KnownChartVal 'SunburstChart where chartValOf = SunburstChart
 
 instance KnownChartVal 'TreemapChart where chartValOf = TreemapChart
 
-instance KnownChartVal 'TimelineChart where chartValOf = TimelineChart
+instance KnownChartVal 'IcicleChart where chartValOf = IcicleChart
+
+instance KnownChartVal 'ScatterGeoChart where chartValOf = ScatterGeoChart
+
+instance KnownChartVal 'LineGeoChart where chartValOf = LineGeoChart
+
+instance KnownChartVal 'ChoroplethChart where chartValOf = ChoroplethChart
 
 instance KnownChartVal 'ScatterMapChart where chartValOf = ScatterMapChart
 
+instance KnownChartVal 'LineMapChart where chartValOf = LineMapChart
+
 instance KnownChartVal 'ChoroplethMapChart where chartValOf = ChoroplethMapChart
+
+instance KnownChartVal 'DensityMapChart where chartValOf = DensityMapChart
 
 instance KnownChartVal 'ImshowChart where chartValOf = ImshowChart
 

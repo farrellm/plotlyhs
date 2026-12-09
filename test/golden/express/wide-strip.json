@@ -1,0 +1,108 @@
+{
+  "data": [
+    {
+      "alignmentgroup": "True",
+      "boxpoints": "all",
+      "fillcolor": "rgba(255,255,255,0)",
+      "hoveron": "points",
+      "hovertemplate": "kind=a<br>value=%{x}<br>variable=%{y}<extra></extra>",
+      "legendgroup": "a",
+      "line": {
+        "color": "rgba(255,255,255,0)"
+      },
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "a",
+      "offsetgroup": "a",
+      "orientation": "h",
+      "pointpos": 0,
+      "showlegend": true,
+      "type": "box",
+      "x": [
+        1,
+        1.5,
+        2,
+        1.8
+      ],
+      "x0": " ",
+      "xaxis": "x",
+      "y": [
+        "good",
+        "good",
+        "bad",
+        "bad"
+      ],
+      "y0": " ",
+      "yaxis": "y"
+    },
+    {
+      "alignmentgroup": "True",
+      "boxpoints": "all",
+      "fillcolor": "rgba(255,255,255,0)",
+      "hoveron": "points",
+      "hovertemplate": "kind=b<br>value=%{x}<br>variable=%{y}<extra></extra>",
+      "legendgroup": "b",
+      "line": {
+        "color": "rgba(255,255,255,0)"
+      },
+      "marker": {
+        "color": "#EF553B"
+      },
+      "name": "b",
+      "offsetgroup": "b",
+      "orientation": "h",
+      "pointpos": 0,
+      "showlegend": true,
+      "type": "box",
+      "x": [
+        1.2,
+        1.9,
+        2.4,
+        2.1
+      ],
+      "x0": " ",
+      "xaxis": "x",
+      "y": [
+        "good",
+        "good",
+        "bad",
+        "bad"
+      ],
+      "y0": " ",
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "boxmode": "group",
+    "legend": {
+      "title": {
+        "text": "kind"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "variable"
+      }
+    }
+  }
+}

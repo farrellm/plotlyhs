@@ -1,0 +1,95 @@
+{
+  "data": [
+    {
+      "a": [
+        0.2,
+        0.1
+      ],
+      "b": [
+        0.3,
+        0.8
+      ],
+      "c": [
+        0.5,
+        0.1
+      ],
+      "hovertemplate": "kind=p<br>a=%{a}<br>b=%{b}<br>c=%{c}<extra></extra>",
+      "legendgroup": "p",
+      "line": {
+        "color": "#636efa",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "p",
+      "showlegend": true,
+      "subplot": "ternary",
+      "type": "scatterternary"
+    },
+    {
+      "a": [
+        0.6
+      ],
+      "b": [
+        0.2
+      ],
+      "c": [
+        0.2
+      ],
+      "hovertemplate": "kind=q<br>a=%{a}<br>b=%{b}<br>c=%{c}<extra></extra>",
+      "legendgroup": "q",
+      "line": {
+        "color": "#636efa",
+        "dash": "dot"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "q",
+      "showlegend": true,
+      "subplot": "ternary",
+      "type": "scatterternary"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "kind"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "ternary": {
+      "aaxis": {
+        "title": {
+          "text": "a"
+        }
+      },
+      "baxis": {
+        "title": {
+          "text": "b"
+        }
+      },
+      "caxis": {
+        "title": {
+          "text": "c"
+        }
+      },
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      }
+    }
+  }
+}
