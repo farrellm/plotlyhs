@@ -260,5 +260,11 @@ unitTests =
        in (length (f ^. #data), toJSON (f ^.. #data % traversed % attr "y")) @?= (1, toJSON (g ^.. #data % traversed % attr "y")),
     testCase "wideValue in long form has no values" $
       let f = scatterOf prices (px & #x ?~ dateC & #y ?~ goodC & #hoverData .~ [wideValue])
-       in toJSON (f ^.. #data % traversed % attr "customdata") @?= toJSON [Just (toJSON (replicate (length prices) [Null]))]
+       in toJSON (f ^.. #data % traversed % attr "customdata") @?= toJSON [Just (toJSON (replicate (length prices) [Null]))],
+    testCase "a wide column named value still melts beside wideValue" $
+      let f = lineOf prices (px & #y .~ (column "value" (.good) :| [badC]) & #hoverData .~ [wideValue])
+       in toJSON (f ^.. #data % traversed % attr "name") @?= toJSON [Just (String "value"), Just (String "bad")],
+    testCase "a wide column listed twice melts once" $
+      toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [goodC, badC])))
+        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC])))
   ]

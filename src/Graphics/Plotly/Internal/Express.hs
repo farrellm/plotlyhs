@@ -73,7 +73,7 @@ tableOf :: Opts (Column a) (TimeColumn a) -> WideCols w (Column a) -> [a] -> (Da
 tableOf o wideCols rs =
   ( DataFrame (map row rs) (map fst used) discretes,
     mapColumns nameOf (.name) o,
-    Wide form varName valName [n | n <- map (.name) wides, n `notElem` map (.name) nonWide]
+    Wide form varName valName [n | n <- nubOrd (map (.name) wides), n `notElem` [c.name | c <- nonWide, c.role == RowData]]
   )
   where
     (form, wides) = wideColumns wideCols
