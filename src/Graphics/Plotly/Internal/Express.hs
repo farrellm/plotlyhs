@@ -21,7 +21,7 @@ import Data.Aeson.KeyMap qualified as KM
 import Data.Bifunctor (bimap)
 import Data.Containers.ListUtils (nubOrd, nubOrdOn)
 import Data.Foldable (toList)
-import Data.List (elemIndex, nub, sortBy, sortOn)
+import Data.List (elemIndex, nub, nubBy, sortBy, sortOn)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (catMaybes, fromMaybe, isJust, isNothing, listToMaybe, mapMaybe)
@@ -430,7 +430,7 @@ makeFigure chart options wide table0 o0 = finish
     grid = uniformGrid kind nRows nCols (gridOptions st kind nRows nCols colLabels rowLabels)
     place (t, (r, c)) = if trace0 == Splom then t else placeTrace False (nRows - r + 1) c grid t
     -- One trendline for all the points, in each subplot with traces, as
-    -- plotly.py adds it last.
+    -- plotly.py adds it last, the last one in the legend.
     overall = case specs of
       main : _
         | st.has "trendline",
@@ -448,7 +448,9 @@ makeFigure chart options wide table0 o0 = finish
                     & attr "showlegend" ?~ Bool False
                     & applyPatch (traceKwargs st spec st.table.rows [] sizeref)
                 used = [rc | (_, rc) <- placed]
-                cells = [(r, c) | r <- [1 .. nRows], c <- [1 .. nCols], (r, c) `elem` used]
+                -- By figure row, from the bottom, as plotly.py's
+                -- add_trace(row="all") walks them.
+                cells = [(r, c) | fr <- [1 .. nRows], let r = nRows - fr + 1, c <- [1 .. nCols], (r, c) `elem` used]
              in [ place (if i == length cells then trace & attr "showlegend" ?~ Bool True else trace, rc)
                 | (i, rc) <- zip [1 :: Int ..] cells
                 ]
@@ -1639,9 +1641,10 @@ marginalAxes st orders g fig =
 
 -- | Images, as plotly.py's @imshow@ draws an array: one, or a stack of
 -- them sliced along their first axis into facets and animation frames by
--- the slicing options, columns of the images' numbers from 0. For a
--- stack with none of them, each image is a column facet named
--- @facet_col@.
+-- the slicing options, columns of the images' numbers from 0. An image's
+-- values in those columns choose its facet and frame, and the first image
+-- with the same values wins. For a stack with none of them, each image is
+-- a column facet named @facet_col@.
 imshowOf :: forall p c w. (Pixel p, KnownChart c) => [[[p]]] -> Px c Int w -> Figure 'NoGrid
 imshowOf slices (Px opts _) = finished
   where
@@ -1665,6 +1668,16 @@ imshowOf slices (Px opts _) = finished
       | wrap > 0 = let nc = max 1 (min wrap nColSlices) in ((nColSlices + nc - 1) `div` nc, nc)
       | otherwise = (nRowSlices, nColSlices)
     faceted = isJust facetColC || isJust facetRowC
+    nFacets = nColSlices * nRowSlices
+    -- Each image under its (frame, facet row, facet column), in the order
+    -- plotly.py's slices come in, with its position in that order.
+    indexIn c vs i = fromMaybe 0 (c >>= \col' -> elemIndex (col'.value i) vs)
+    images =
+      nubBy (\a b -> fst a == fst b) $
+        sortOn fst [((indexIn animC animVals i, indexIn facetRowC rowVals i, indexIn facetColC colVals i), img) | (i, img) <- zip [0 ..] slices]
+    facetOf (_, r, c) = r * nColSlices + c
+    positionOf k@(a, _, _) = a * nFacets + facetOf k
+    frameOf (a, _, _) = a
     -- The shape of the array plotly.py would have.
     channels = channelCount @p
     isColor = channels > 1
@@ -1735,16 +1748,16 @@ imshowOf slices (Px opts _) = finished
               & attr "y" .~ (toJSON . (`coords` height) <$> opts.y)
               & attr "z" ?~ toJSON (map (map pixelJson) img)
               & attr "coloraxis" ?~ "coloraxis"
-              & attr "name" ?~ String (tshow i)
+              & attr "name" ?~ String (tshow (positionOf k))
               & attr "texttemplate" .~ (String . textTemplate "z" <$> opts.textAuto)
-          | (i, img) <- zip [0 :: Int ..] slices
+          | (k, img) <- images
           ]
       | binary =
           [ rawTrace "image"
               & attr "source" ?~ String (pngDataUri opts.binaryCompressionLevel pngColor (bytesOf img))
-              & attr "name" ?~ String (tshow i)
+              & attr "name" ?~ String (tshow (positionOf k))
               & imageCoords
-          | (i, img) <- zip [0 :: Int ..] slices
+          | (k, img) <- images
           ]
       | otherwise =
           [ rawTrace "image"
@@ -1753,7 +1766,7 @@ imshowOf slices (Px opts _) = finished
               & attr "zmax" .~ (if rescale then toJSON . (`vec` 255) <$> zmax else Nothing)
               & attr "colormodel" ?~ (if channels == 3 then "rgb" else "rgba256")
               & imageCoords
-          | img <- slices
+          | (_, img) <- images
           ]
     -- Labels.
     xLabel = nameOf <$> opts.x <|> lookup "x" opts.labels
@@ -1798,13 +1811,14 @@ imshowOf slices (Px opts _) = finished
     st = (initialState (chartVal @c) (chartOptions @c) Image (Wide Long "variable" "value" []) (DataFrame [] [] Set.empty) names {facetColWrap = wrap}) {o = names {facetColWrap = wrap, animationFrame = (.name) <$> animC}}
     facetLabels c vs = [nameOf' <> "=" <> pyStr v | Just col' <- [c], let nameOf' = nameOf col', v <- vs]
     grid = uniformGrid SubplotXY nRows nCols (gridOptions st SubplotXY nRows nCols (facetLabels facetColC colVals) (facetLabels facetRowC rowVals))
-    shown = [(i, t) | (i, t) <- zip [0 :: Int ..] traces, (faceted && i < nRows * nCols) || i == 0]
-    nFacets = nColSlices * nRowSlices
+    -- The first frame's traces, or for an unfaceted stack its first image's.
+    keyed = zip (map fst images) traces
+    shown = [(facetOf k, t) | (k, t) <- keyed, frameOf k == 0, faceted || facetOf k == 0]
     frames
       | isJust animC =
           [ emptyObj
               & #name ?~ pyStr fr
-              & #data .~ Seq.fromList (take nFacets (drop (nFacets * j) traces))
+              & #data .~ Seq.fromList [t | (k, t) <- keyed, frameOf k == j]
               & #layout ?~ applyPatch layoutPatch emptyObj
           | (j, fr) <- zip [0 ..] animVals
           ]

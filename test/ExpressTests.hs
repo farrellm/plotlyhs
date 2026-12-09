@@ -184,6 +184,7 @@ expressFigures =
     ("trendline-ewm", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Ewm (ewm (HalfLife 2)) EwmMean)),
     ("trendline-ewm-var", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Ewm (ewm (Alpha 0.3) & #adjust .~ False & #minPeriods .~ 2) EwmVar)),
     ("trendline-overall", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ smokerC & #trendline ?~ Ols olsOptions & #trendlineScope .~ TrendlineOverall)),
+    ("trendline-overall-rows", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetRow ?~ smokerC & #facetCol ?~ sexC & #trendline ?~ Ols olsOptions & #trendlineScope .~ TrendlineOverall)),
     ("trendline-dates", scatterOf daily (px & #x ?~ column "when" fst & #y ?~ column "level" snd & #trendline ?~ Ols olsOptions)),
     ("trendline-span", scatterOf daily (px & #x ?~ column "when" fst & #y ?~ column "level" snd & #trendline ?~ Rolling (rolling (Within (2 * 86400))) Sum)),
     -- Images.
@@ -196,6 +197,7 @@ expressFigures =
     ("imshow-facets", imshowStack stack (px & #facetColWrap .~ 2)),
     ("imshow-animation", imshowStack stack (px & #animationFrame ?~ column "animation_frame" id & #textAuto ?~ TextAuto)),
     ("imshow-facet-rows", imshowStack stack (px & #facetRow ?~ column "facet_row" id & #binaryString ?~ True)),
+    ("imshow-facets-frames", imshowStack facetMajor (px & #facetCol ?~ column "facet_col" (`div` 2) & #animationFrame ?~ column "animation_frame" (`mod` 2))),
     -- A record's columns, as plotly.py's whole data frame.
     ("wide-columns-of", lineOf pairs (px & #y .~ columnsOf @Pair)),
     ("wide-columns-of-bars", barOf pairs (px & #y .~ columnsOf @Pair & #facetCol ?~ wideVariable))
@@ -213,6 +215,13 @@ rgbaImage = [[RGBA 0.1 0.2 0.3 1, RGBA 0.5 0.5 0.5 0.5], [RGBA 1 0 0 1, RGBA 0 1
 
 stack :: [[[Int]]]
 stack = [[[1, 2], [3, 4]], [[5, 6], [7, 8]], [[9, 10], [11, 12]]]
+
+-- | plotly.py's 2 frames of 2 facets, given facet by facet rather than
+-- frame by frame, so their columns, not their order, place them.
+facetMajor :: [[[Int]]]
+facetMajor = [image (i `mod` 2) (i `div` 2) | i <- [0 .. 3]]
+  where
+    image f c = let b = (f * 2 + c) * 4 in [[b + 1, b + 2], [b + 3, b + 4]]
 
 data Pair = Pair {first :: Double, second :: Double}
   deriving stock (Generic)

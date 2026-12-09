@@ -86,7 +86,7 @@ fitTrendline t isTime xName yName pts = case t of
     keep vals = [v | ((Just _, Just _), v) <- zip pts vals]
     header mode f = "<b>" <> mode <> " " <> f <> " trendline</b><br><br>"
     rows n centered minp agg
-      | n < 1 || minp < 0 = Nothing
+      | n < 1 || minp < 0 || minp > n = Nothing
       | otherwise =
           let total = length ys
               off = if centered then (n - 1) `div` 2 else 0

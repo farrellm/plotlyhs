@@ -292,6 +292,9 @@ def figures():
     out["trendline-overall"] = px.scatter(
         t, x=x, y=y, color="sex", facet_col="smoker", trendline="ols", trendline_scope="overall"
     )
+    out["trendline-overall-rows"] = px.scatter(
+        t, x=x, y=y, facet_row="smoker", facet_col="sex", trendline="ols", trendline_scope="overall"
+    )
     out["trendline-dates"] = px.scatter(daily, x="when", y="level", trendline="ols")
     out["trendline-span"] = px.scatter(
         daily, x="when", y="level", trendline="rolling", trendline_options=dict(window="2D", function="sum")
@@ -306,6 +309,9 @@ def figures():
     out["imshow-facets"] = px.imshow(stack, facet_col=0, facet_col_wrap=2)
     out["imshow-animation"] = px.imshow(stack, animation_frame=0, text_auto=True)
     out["imshow-facet-rows"] = px.imshow(stack, facet_row=0, binary_string=True)
+    out["imshow-facets-frames"] = px.imshow(
+        np.arange(1, 17).reshape(2, 2, 2, 2), animation_frame=0, facet_col=1
+    )
     # A data frame's own wide form.
     out["wide-columns-of"] = px.line(pairs)
     out["wide-columns-of-bars"] = px.bar(pairs, facet_col="variable")
