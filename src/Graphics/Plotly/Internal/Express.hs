@@ -69,13 +69,14 @@ cell = Map.findWithDefault Null
 -- | The data as a table of the columns the options use, in the order
 -- plotly.py adds them to its data frame, and the options naming them;
 -- and the names of wide-form data's columns of variables and values.
-tableOf :: Opts (Column a) (TimeColumn a) -> [a] -> (DataFrame, Opts Text Text, Wide)
-tableOf o rs =
+tableOf :: Opts (Column a) (TimeColumn a) -> WideCols w (Column a) -> [a] -> (DataFrame, Opts Text Text, Wide)
+tableOf o wideCols rs =
   ( DataFrame (map row rs) (map fst used) discretes,
     mapColumns nameOf (.name) o,
-    Wide varName valName [n | n <- map (.name) wides, n `notElem` map (.name) nonWide]
+    Wide form varName valName [n | n <- map (.name) wides, n `notElem` map (.name) nonWide]
   )
   where
+    (form, wides) = wideColumns wideCols
     dataCols = filter ((== RowData) . (.role)) cols
     used = nubOrdOn fst (timeCols <> [(c.name, c.value) | c <- dataCols])
     dataNames = map fst used
@@ -85,7 +86,6 @@ tableOf o rs =
       RowData -> c.name
       WideVariable -> varName
       WideValue -> valName
-    wides = o.xs <> o.ys
     -- The melted values are categories when every wide column is.
     wideDiscrete = [valName | not (null wides), all (.isDiscrete) wides]
     discretes = Set.fromList ([nameOf c | c <- cols, c.isDiscrete] <> wideDiscrete)
@@ -107,11 +107,12 @@ tableOf o rs =
         <> o.path
         <> catMaybes [o.animationFrame, o.facetRow, o.facetCol, o.lineGroup, o.color, o.symbol, o.lineDash, o.patternShape]
 
--- | Wide-form data's column names: of the variables (the wide columns'
--- names), of their values, and the wide columns that are not used
--- otherwise.
+-- | Wide-form data: its form, and its column names: of the variables
+-- (the wide columns' names), of their values, and the wide columns that
+-- are not used otherwise.
 data Wide = Wide
-  { variable :: Text,
+  { form :: Form,
+    variable :: Text,
     value :: Text,
     valueVars :: [Text]
   }
@@ -265,9 +266,9 @@ jsonStr a = case toJSON a of
 
 -- | A chart of kind @c@ from rows.
 chartOf :: forall c a w. (KnownChart c) => [a] -> Px c a w -> Figure 'NoGrid
-chartOf rs (Px opts) = makeFigure (chartVal @c) (chartOptions @c) wide table o
+chartOf rs (Px opts wideCols) = makeFigure (chartVal @c) (chartOptions @c) wide table o
   where
-    (table, o, wide) = tableOf opts rs
+    (table, o, wide) = tableOf opts wideCols rs
 
 -- | The trace type and the patches of trace and layout each chart starts
 -- with, as plotly.py's functions pass them to @make_figure@.
@@ -566,8 +567,8 @@ crossAxis st
        in s {o = s.o {orientation = st.o.orientation <|> Just (if hasX then OrientationH else OrientationV)}}
   where
     indexable = st.trace `elem` [Scatter, Bar, Funnel, Histogram2d, Histogram2dcontour] && not (hist1d st)
-    hasX = isJust st.o.x || not (null st.o.xs)
-    hasY = isJust st.o.y || not (null st.o.ys)
+    hasX = isJust st.o.x || st.wide.form == WideX
+    hasY = isJust st.o.y || st.wide.form == WideY
     other = if hasX then st.o.x else st.o.y
     setAx n s = if hasX then s {o = s.o {y = Just n}} else s {o = s.o {x = Just n}}
     idx = freshName st "index"
@@ -596,10 +597,10 @@ freshName st = escapeName (st.wide.variable : st.wide.value : st.table.columns)
 -- x and y set to them and to the other axis.
 melt :: St -> St
 melt st
-  | null st.o.xs && null st.o.ys = st
+  | st.wide.form == Long = st
   | otherwise = assign
   where
-    isY = not (null st.o.ys)
+    isY = st.wide.form == WideY
     -- The other axis: its column, or the row numbers 'crossAxis' added.
     cross = if isY then st.o.x else st.o.y
     orientV
@@ -1534,7 +1535,7 @@ marginalAxes st orders g fig =
 -- array: its x and y coordinates from the columns of the column and row
 -- numbers, from 0, if given.
 imshowOf :: forall z w. (ToJSON z) => [[z]] -> Px 'ImshowChart Int w -> Figure 'NoGrid
-imshowOf img (Px opts) =
+imshowOf img (Px opts _) =
   forgetGrid laidOut
     & updateAxes 'x' g (\r _ -> r == 1) [("title.text", String l) | Just l <- [xLabel], not (T.null l)]
     & updateAxes 'y' g (\_ c -> c == 1) [("title.text", String l) | Just l <- [yLabel], not (T.null l)]

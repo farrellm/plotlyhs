@@ -23,6 +23,8 @@ module Graphics.Plotly.Internal.Express.Options
     Px (..),
     px,
     Form (..),
+    WideCols (..),
+    wideColumns,
     Opts (..),
     defaultOpts,
     mapColumns,
@@ -187,15 +189,11 @@ data ImageAspect
 -- @col@ is the type of a column ('Column' of the row type) and @time@ of
 -- a column of times ('TimeColumn').
 data Opts col time = Opts
-  { -- | The x coordinates: a column, or with wide-form data a list of
-    -- columns (see 'Form').
+  { -- | The x coordinates. @#x@ also takes a list of columns, for
+    -- wide-form data, which 'Px' keeps apart (see 'WideCols').
     x :: Maybe col,
-    -- | The y coordinates: a column, or a list of columns.
+    -- | The y coordinates, or with @#y@, a list of columns.
     y :: Maybe col,
-    -- | The columns of wide-form x data, set by @#x@ with a list.
-    xs :: [col],
-    -- | The columns of wide-form y data, set by @#y@ with a list.
-    ys :: [col],
     -- | The z coordinates, or the values a density chart aggregates.
     z :: Maybe col,
     -- | The first coordinates of a ternary plot.
@@ -463,8 +461,6 @@ defaultOpts =
   Opts
     { x = Nothing,
       y = Nothing,
-      xs = [],
-      ys = [],
       z = Nothing,
       a = Nothing,
       b = Nothing,
@@ -588,8 +584,6 @@ mapColumns f g o =
   o
     { x = f <$> o.x,
       y = f <$> o.y,
-      xs = f <$> o.xs,
-      ys = f <$> o.ys,
       z = f <$> o.z,
       a = f <$> o.a,
       b = f <$> o.b,
@@ -642,13 +636,28 @@ mapColumns f g o =
 --
 -- Setting @#x@ or @#y@ to a list of columns changes the form (see
 -- 'Form').
-newtype Px (c :: Chart) a (w :: Form) = Px (Opts (Column a) (TimeColumn a))
-
-type role Px nominal representational nominal
+data Px (c :: Chart) a (w :: Form) = Px (Opts (Column a) (TimeColumn a)) (WideCols w (Column a))
 
 -- | No options set, for any chart.
 px :: Px c a 'Long
-px = Px defaultOpts
+px = Px defaultOpts NoWide
+
+-- | The wide-form columns of options of form @w@, set by @#x@ or @#y@
+-- with a list.
+data WideCols (w :: Form) col where
+  NoWide :: WideCols 'Long col
+  WideXs :: NonEmpty col -> WideCols 'WideX col
+  WideYs :: NonEmpty col -> WideCols 'WideY col
+  -- | Lists for both, which setting is a type error.
+  WideBoths :: NonEmpty col -> NonEmpty col -> WideCols 'WideBoth col
+
+-- | The form of wide-form columns and the columns.
+wideColumns :: WideCols w col -> (Form, [col])
+wideColumns = \case
+  NoWide -> (Long, [])
+  WideXs cs -> (WideX, NE.toList cs)
+  WideYs cs -> (WideY, NE.toList cs)
+  WideBoths xs ys -> (WideBoth, NE.toList xs <> NE.toList ys)
 
 -- | The shape of a chart's data, as plotly.py's long and wide forms.
 data Form
@@ -691,7 +700,7 @@ instance
   ) =>
   LabelPx 'NotAxis name k (Px c r w) t u v
   where
-  labelPx = check @(OptionCheck' c name) (lens (\(Px o) -> o) (\_ o -> Px o) % gfield @name)
+  labelPx = check @(OptionCheck' c name) (lens (\(Px o _) -> o) (\(Px _ w) o -> Px o w) % gfield @name)
 
 -- A single column is set as @Maybe x@, with @x ~ Column r'@ in the context,
 -- so a bare 'Nothing' picks these instances: a list is set as a
@@ -699,48 +708,42 @@ instance
 
 -- x: a column, staying long or wide in y.
 instance (k ~ A_Lens, HasOption c "x", x ~ Column r) => LabelPx 'AxisX "x" k (Px c r 'Long) (Px c r 'Long) (Maybe (Column r)) (Maybe x) where
-  labelPx = check @(OptionCheck' c "x") (lens (\(Px o) -> o.x) (\(Px o) v -> Px o {x = v}))
+  labelPx = check @(OptionCheck' c "x") (lens (\(Px o _) -> o.x) (\(Px o w) v -> Px o {x = v} w))
 
 instance (k ~ A_Lens, HasOption c "x", x ~ Column r) => LabelPx 'AxisX "x" k (Px c r 'WideY) (Px c r 'WideY) (Maybe (Column r)) (Maybe x) where
-  labelPx = check @(OptionCheck' c "x") (lens (\(Px o) -> o.x) (\(Px o) v -> Px o {x = v}))
+  labelPx = check @(OptionCheck' c "x") (lens (\(Px o _) -> o.x) (\(Px o w) v -> Px o {x = v} w))
 
 instance (k ~ A_Lens, HasOption c "x", x ~ Column r) => LabelPx 'AxisX "x" k (Px c r 'WideX) (Px c r 'Long) (NonEmpty (Column r)) (Maybe x) where
-  labelPx = check @(OptionCheck' c "x") (lens (\(Px o) -> wideOf o.xs) (\(Px o) v -> Px o {x = v, xs = []}))
+  labelPx = check @(OptionCheck' c "x") (lens (\(Px _ (WideXs cs)) -> cs) (\(Px o _) v -> Px o {x = v} NoWide))
 
 -- x: a list of columns.
 instance (k ~ A_Lens, HasOption c "x", WideCheck c "x", r ~ r') => LabelPx 'AxisX "x" k (Px c r 'Long) (Px c r 'WideX) (Maybe (Column r)) (NonEmpty (Column r')) where
-  labelPx = check @(WideCheck' c "x") (lens (\(Px o) -> o.x) (\(Px o) v -> Px o {x = Nothing, xs = NE.toList v}))
+  labelPx = check @(WideCheck' c "x") (lens (\(Px o _) -> o.x) (\(Px o _) v -> Px o {x = Nothing} (WideXs v)))
 
 instance (k ~ A_Lens, r ~ r') => LabelPx 'AxisX "x" k (Px c r 'WideX) (Px c r 'WideX) (NonEmpty (Column r)) (NonEmpty (Column r')) where
-  labelPx = lens (\(Px o) -> wideOf o.xs) (\(Px o) v -> Px o {xs = NE.toList v})
+  labelPx = lens (\(Px _ (WideXs cs)) -> cs) (\(Px o _) v -> Px o (WideXs v))
 
 instance (k ~ A_Lens, BothWide, r ~ r') => LabelPx 'AxisX "x" k (Px c r 'WideY) (Px c r 'WideBoth) (Maybe (Column r)) (NonEmpty (Column r')) where
-  labelPx = check @BothWide' (lens (\(Px o) -> o.x) (\(Px o) _ -> Px o))
+  labelPx = check @BothWide' (lens (\(Px o _) -> o.x) (\(Px o (WideYs ys)) xs -> Px o (WideBoths xs ys)))
 
 -- y, the same.
 instance (k ~ A_Lens, HasOption c "y", y ~ Column r) => LabelPx 'AxisY "y" k (Px c r 'Long) (Px c r 'Long) (Maybe (Column r)) (Maybe y) where
-  labelPx = check @(OptionCheck' c "y") (lens (\(Px o) -> o.y) (\(Px o) v -> Px o {y = v}))
+  labelPx = check @(OptionCheck' c "y") (lens (\(Px o _) -> o.y) (\(Px o w) v -> Px o {y = v} w))
 
 instance (k ~ A_Lens, HasOption c "y", y ~ Column r) => LabelPx 'AxisY "y" k (Px c r 'WideX) (Px c r 'WideX) (Maybe (Column r)) (Maybe y) where
-  labelPx = check @(OptionCheck' c "y") (lens (\(Px o) -> o.y) (\(Px o) v -> Px o {y = v}))
+  labelPx = check @(OptionCheck' c "y") (lens (\(Px o _) -> o.y) (\(Px o w) v -> Px o {y = v} w))
 
 instance (k ~ A_Lens, HasOption c "y", y ~ Column r) => LabelPx 'AxisY "y" k (Px c r 'WideY) (Px c r 'Long) (NonEmpty (Column r)) (Maybe y) where
-  labelPx = check @(OptionCheck' c "y") (lens (\(Px o) -> wideOf o.ys) (\(Px o) v -> Px o {y = v, ys = []}))
+  labelPx = check @(OptionCheck' c "y") (lens (\(Px _ (WideYs cs)) -> cs) (\(Px o _) v -> Px o {y = v} NoWide))
 
 instance (k ~ A_Lens, HasOption c "y", WideCheck c "y", r ~ r') => LabelPx 'AxisY "y" k (Px c r 'Long) (Px c r 'WideY) (Maybe (Column r)) (NonEmpty (Column r')) where
-  labelPx = check @(WideCheck' c "y") (lens (\(Px o) -> o.y) (\(Px o) v -> Px o {y = Nothing, ys = NE.toList v}))
+  labelPx = check @(WideCheck' c "y") (lens (\(Px o _) -> o.y) (\(Px o _) v -> Px o {y = Nothing} (WideYs v)))
 
 instance (k ~ A_Lens, r ~ r') => LabelPx 'AxisY "y" k (Px c r 'WideY) (Px c r 'WideY) (NonEmpty (Column r)) (NonEmpty (Column r')) where
-  labelPx = lens (\(Px o) -> wideOf o.ys) (\(Px o) v -> Px o {ys = NE.toList v})
+  labelPx = lens (\(Px _ (WideYs cs)) -> cs) (\(Px o _) v -> Px o (WideYs v))
 
 instance (k ~ A_Lens, BothWide, r ~ r') => LabelPx 'AxisY "y" k (Px c r 'WideX) (Px c r 'WideBoth) (Maybe (Column r)) (NonEmpty (Column r')) where
-  labelPx = check @BothWide' (lens (\(Px o) -> o.y) (\(Px o) _ -> Px o))
-
--- | The wide-form columns. Only the instances above set them, always to a
--- 'NonEmpty', and the form @'WideX@ or @'WideY@ records that they are set.
-wideOf :: [col] -> NonEmpty col
-wideOf (c : cs) = c :| cs
-wideOf [] = error "plotlyhs: wide-form columns are empty, which their form rules out"
+  labelPx = check @BothWide' (lens (\(Px o _) -> o.y) (\(Px o (WideXs xs)) ys -> Px o (WideBoths xs ys)))
 
 -- | Chart @c@ takes wide-form data for the option @name@.
 type WideCheck (c :: Chart) (name :: Symbol) = WideCheck' c name ~ '()

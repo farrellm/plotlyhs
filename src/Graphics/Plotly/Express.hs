@@ -174,7 +174,7 @@ funnelAreaOf = chartOf
 -- (@px.timeline@). The start and end columns are required, as plotly.py
 -- requires @x_start@ and @x_end@.
 timelineOf :: [a] -> TimeColumn a -> TimeColumn a -> Px 'TimelineChart a w -> Figure 'NoGrid
-timelineOf rs start end (Px o) = chartOf @'TimelineChart rs (Px o {xStart = Just start, xEnd = Just end})
+timelineOf rs start end (Px o w) = chartOf @'TimelineChart rs (Px o {xStart = Just start, xEnd = Just end} w)
 
 -- | A histogram, binned by plotly.js (@px.histogram@): of x, or of y
 -- for a horizontal one; with both, y (or x) is summed in each bin.
