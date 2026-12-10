@@ -21,3 +21,4 @@ cabal.project.local
 .vscode/*.hie
 cabal.project.local~
 .ghc.environment.*
+__pycache__/
