@@ -116,12 +116,12 @@ badAggregate = \case
   _ -> False
 
 -- | A decay pandas refuses: a negative centre of mass, a span below 1, a
--- half-life not above 0, or a smoothing factor outside (0, 1].
+-- half-life not above 0, or a smoothing factor outside (0, 1]; or NaN.
 badDecay :: Decay -> Bool
 badDecay = \case
-  CenterOfMass c -> not (c >= 0)
-  DecaySpan s -> not (s >= 1)
-  HalfLife h -> not (h > 0)
+  CenterOfMass c -> isNaN c || c < 0
+  DecaySpan s -> isNaN s || s < 1
+  HalfLife h -> isNaN h || h <= 0
   Alpha a -> not (a > 0 && a <= 1)
 
 -- | pandas' name for an aggregate.
