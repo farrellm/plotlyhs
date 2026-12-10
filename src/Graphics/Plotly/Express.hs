@@ -1,4 +1,5 @@
 {-# LANGUAGE DataKinds #-}
+{-# LANGUAGE DuplicateRecordFields #-}
 
 -- |
 -- Whole figures from rows of data in one call, as plotly.py's
@@ -55,12 +56,33 @@
 -- @#animationFrame@ draws a frame per category, with a play button and a
 -- slider; @#animationGroup@ says which marks are the same across frames.
 --
--- Not supported: trendlines, marginal heatmaps, RGB images, and data
--- frames' own wide form (every column of the frame, without @#x@ or @#y@).
+-- == Trendlines
+--
+-- @scatterOf@ fits a line to each trace's points with @#trendline@:
+-- least squares, LOWESS, or pandas' moving windows, matching statsmodels'
+-- and pandas' results:
+--
+-- @
+-- scatterOf tips $ px
+--   & #x ?~ column "total_bill" (.bill)
+--   & #y ?~ column "tip" (.tip)
+--   & #trendline ?~ Ols olsOptions
+-- @
+--
+-- == Images
+--
+-- 'imshow' draws a matrix of numbers as a heatmap and one of t'RGB' or
+-- t'RGBA' colours as an image; 'imshowStack' draws several, as facets or
+-- animation frames.
+--
+-- Not supported: a data frame's own wide form, every column without
+-- @#x@ or @#y@ (give @#y .~ 'columnsOf' \@Row@ instead); JPEG images; and
+-- per-channel @#zmin@ and @#zmax@.
 module Graphics.Plotly.Express
   ( -- * Columns
     Column,
     column,
+    columnsOf,
     discrete,
     wideVariable,
     wideValue,
@@ -77,10 +99,33 @@ module Graphics.Plotly.Express
     EcdfNorm (..),
     EcdfMode (..),
     TextAuto (..),
-    ImageOrigin (..),
-    ImageAspect (..),
     Chart (..),
     ChartOptions,
+
+    -- * Trendlines
+    Trendline (..),
+    TrendlineScope (..),
+    OlsOptions (..),
+    olsOptions,
+    RollingOptions (..),
+    rolling,
+    Window (..),
+    Aggregate (..),
+    EwmOptions (..),
+    ewm,
+    Decay (..),
+    EwmAggregate (..),
+    OlsFit (..),
+    olsFit,
+
+    -- * Images
+    Pixel,
+    Channel,
+    RGB (..),
+    RGBA (..),
+    ImageOrigin (..),
+    ImageAspect (..),
+    ContrastRescaling (..),
 
     -- * Basic charts
     scatterOf,
@@ -103,6 +148,7 @@ module Graphics.Plotly.Express
     densityHeatmapOf,
     densityContourOf,
     imshow,
+    imshowStack,
 
     -- * Many dimensions
     scatterMatrixOf,
@@ -134,10 +180,10 @@ module Graphics.Plotly.Express
   )
 where
 
-import Data.Aeson (ToJSON)
 import Graphics.Plotly.Internal.Core (Figure, FigureGrid (..))
-import Graphics.Plotly.Internal.Express (chartOf, imshowOf)
+import Graphics.Plotly.Internal.Express (chartOf, imshowOf, imshowStackOf)
 import Graphics.Plotly.Internal.Express.Options
+import Graphics.Plotly.Internal.Express.Trendline (OlsFit (..), olsFit)
 
 -- | Points, one trace per category (plotly.py's @px.scatter@). Marginal
 -- plots go above (@#marginalX@) and to the right (@#marginalY@).
@@ -205,12 +251,24 @@ densityHeatmapOf = chartOf
 densityContourOf :: [a] -> Px 'DensityContourChart a w -> Figure 'NoGrid
 densityContourOf = chartOf
 
--- | A matrix as a heatmap with square pixels, row by row from the top
--- (@px.imshow@ of a 2D array). Its rows are the numbers of the matrix's
--- columns and rows, from 0: @#x@ and @#y@ give their coordinates, and
--- titles. @#labels@ may name @"x"@, @"y"@ and @"color"@.
-imshow :: (ToJSON z) => [[z]] -> Px 'ImshowChart Int w -> Figure 'NoGrid
-imshow = imshowOf
+-- | An image, row by row from the top (@px.imshow@): a matrix of numbers
+-- as a heatmap with square pixels, or of t'RGB' or t'RGBA' colours as an
+-- image (by default a PNG; see @#binaryString@). Its rows are the numbers
+-- of the matrix's columns and rows, from 0: @#x@ and @#y@ give their
+-- coordinates, and titles. @#labels@ may name @"x"@, @"y"@ and
+-- @"color"@.
+imshow :: (Pixel p) => [[p]] -> Px 'ImshowChart Int w -> Figure 'NoGrid
+imshow img = imshowOf [img]
+
+-- | A stack of images of the same size (@px.imshow@ of an array sliced
+-- along its first axis): a facet or an animation frame each. Its rows are
+-- the numbers of the images, from 0, as well as the numbers of their
+-- columns and rows: @#facetCol@, @#facetRow@ and @#animationFrame@ are
+-- columns of the images' numbers, which give the images' categories, in
+-- the order the images come in (as plotly.py's slices go). Without any of
+-- them, each image is a column facet, named @facet_col@ as plotly.py's.
+imshowStack :: (Pixel p) => [[[p]]] -> Px 'ImshowStackChart Int w -> Figure 'NoGrid
+imshowStack = imshowStackOf
 
 -- | A scatter plot of each pair of @#dimensions@ (@px.scatter_matrix@).
 scatterMatrixOf :: [a] -> Px 'ScatterMatrixChart a w -> Figure 'NoGrid

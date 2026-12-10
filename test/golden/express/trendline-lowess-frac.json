@@ -1,0 +1,112 @@
+{
+  "data": [
+    {
+      "hovertemplate": "total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        1.66,
+        3.5,
+        3.31,
+        3.61,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>LOWESS trendline</b><br><br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "",
+      "line": {
+        "color": "black"
+      },
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77,
+        10.34,
+        14.78,
+        15.04,
+        16.99,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        26.88
+      ],
+      "xaxis": "x",
+      "y": [
+        1.8752349518102054,
+        1.8461777357746936,
+        1.9434042553191488,
+        1.959999999999999,
+        2.463015075376884,
+        3.4936862516767717,
+        3.419332299991921,
+        3.400630351276419,
+        3.3307549894565414,
+        3.1642256069076176
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}

@@ -41,7 +41,10 @@ typeErrorTests =
     rejects "an Express option the chart does not take" "barOf has no option #symbol" misuse20,
     rejects "another Express option the chart does not take" "pieOf has no option #logX" misuse21,
     rejects "wide-form data for a chart that does not take it" "scatter3dOf takes one column for #x, not a list" misuse22,
-    rejects "wide-form data for both x and y" "#x and #y cannot both be lists of columns" misuse23
+    rejects "wide-form data for both x and y" "#x and #y cannot both be lists of columns" misuse23,
+    rejects "a marginal heatmap on a scatter plot" "MarginalHeatmap is only for densityHeatmapOf, not scatterOf" misuse24,
+    rejects "a trendline on a line chart" "lineOf has no option #trendline" misuse25,
+    rejects "facets of a single image" "imshow has no option #facetCol" misuse26
   ]
 
 -- Each misuse is a binding of its own: a deferred type error is thrown
@@ -115,6 +118,15 @@ misuse22 = toJSON $ Px.scatter3dOf [1 :: Int] (Px.px & #x .~ (Px.column (T.pack 
 
 misuse23 :: Value
 misuse23 = toJSON $ Px.lineOf [1 :: Int] (Px.px & #y .~ (Px.column (T.pack "n") id :| []) & #x .~ (Px.column (T.pack "m") id :| []))
+
+misuse24 :: Value
+misuse24 = toJSON $ Px.scatterOf [1 :: Int] (Px.px & #x ?~ Px.column (T.pack "n") id & #marginalX ?~ Px.MarginalHeatmap)
+
+misuse25 :: Value
+misuse25 = toJSON $ Px.lineOf [1 :: Int] (Px.px & #x ?~ Px.column (T.pack "n") id & #trendline ?~ Px.Ols Px.olsOptions)
+
+misuse26 :: Value
+misuse26 = toJSON $ Px.imshow [[1 :: Int]] (Px.px & #facetCol ?~ Px.column (T.pack "n") id)
 
 -- | The figure, whose JSON this is, does not compile: forcing it throws a
 -- type error that says this.

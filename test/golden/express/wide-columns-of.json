@@ -1,0 +1,91 @@
+{
+  "data": [
+    {
+      "hovertemplate": "variable=first<br>index=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "first",
+      "line": {
+        "color": "#636efa",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "first",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        0,
+        1,
+        2
+      ],
+      "xaxis": "x",
+      "y": [
+        1,
+        1.5,
+        1.2
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "variable=second<br>index=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "second",
+      "line": {
+        "color": "#EF553B",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "second",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        0,
+        1,
+        2
+      ],
+      "xaxis": "x",
+      "y": [
+        2,
+        1.8,
+        2.4
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "variable"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "index"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    }
+  }
+}

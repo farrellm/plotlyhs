@@ -10,6 +10,7 @@
 module Graphics.Plotly.Internal.Express
   ( chartOf,
     imshowOf,
+    imshowStackOf,
   )
 where
 
@@ -18,6 +19,7 @@ import Control.Monad (join)
 import Data.Aeson (ToJSON, Value (..), toJSON)
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
+import Data.ByteString.Builder qualified as B
 import Data.Containers.ListUtils (nubOrd, nubOrdOn)
 import Data.Foldable (toList)
 import Data.List (elemIndex, nub, sortBy, sortOn)
@@ -31,7 +33,10 @@ import Data.Set (Set)
 import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
-import Data.Time (diffLocalTime, nominalDiffTimeToSeconds)
+import Data.Time (LocalTime (..), UTCTime, ZonedTime, diffLocalTime, fromGregorian, midnight, nominalDiffTimeToSeconds, zonedTimeToUTC)
+import Data.Time.Clock.POSIX (utcTimeToPOSIXSeconds)
+import Data.Time.Format.ISO8601 (iso8601ParseM)
+import Data.Word (Word8)
 import Graphics.Plotly.Colors (toColorscale)
 import Graphics.Plotly.Colors.Qualitative qualified as Qualitative
 import Graphics.Plotly.Colors.Sequential qualified as Sequential
@@ -39,6 +44,8 @@ import Graphics.Plotly.Enums
 import Graphics.Plotly.Figure (frame)
 import Graphics.Plotly.Internal.Core
 import Graphics.Plotly.Internal.Express.Options
+import Graphics.Plotly.Internal.Express.Trendline (finite, fitTrendline)
+import Graphics.Plotly.Internal.Png (PngColor (..), pngDataUri)
 import Graphics.Plotly.Internal.Subplots (Sharing (..), SubplotOptions (..), placeTrace, subplotOptions, uniformGrid)
 import Graphics.Plotly.Layout ()
 import Graphics.Plotly.Template.Builtin qualified as Builtin
@@ -69,10 +76,10 @@ cell = Map.findWithDefault Null
 -- | The data as a table of the columns the options use, in the order
 -- plotly.py adds them to its data frame, and the options naming them;
 -- and the names of wide-form data's columns of variables and values.
-tableOf :: Opts (Column a) (TimeColumn a) -> WideCols w (Column a) -> [a] -> (DataFrame, Opts Text Text, Wide)
+tableOf :: Opts (Column a) (TimeColumn a) (Marginal c) -> WideCols w (Column a) -> [a] -> (DataFrame, Opts Text Text MarginalKind, Wide)
 tableOf o wideCols rs =
   ( DataFrame (map row rs) (map fst used) discretes,
-    mapColumns nameOf (.name) o,
+    mapColumns nameOf (.name) marginalKind o,
     Wide form varName valName [n | n <- nubOrd (map (.name) wides), n `notElem` [c.name | c <- nonWide, c.role == RowData]]
   )
   where
@@ -197,7 +204,7 @@ type Ordered = [(Text, Text)]
 
 -- | Everything plotly.py keeps in its @args@, by the column names.
 data St = St
-  { o :: Opts Text Text,
+  { o :: Opts Text Text MarginalKind,
     table :: DataFrame,
     chart :: Chart,
     -- | The main trace type.
@@ -225,7 +232,11 @@ timeline :: St -> Bool
 timeline st = st.chart == TimelineChart
 
 label :: St -> Text -> Text
-label st c = fromMaybe c (lookup c st.o.labels)
+label st = optLabel st.o
+
+-- | A column's label: its name, unless @#labels@ renames it.
+optLabel :: Opts c t m -> Text -> Text
+optLabel o c = fromMaybe c (lookup c o.labels)
 
 -- | A label, with what a histogram does to it, as plotly.py's
 -- @get_decorated_label@: @"sum of y"@, @"count"@, ….
@@ -272,7 +283,7 @@ chartOf rs (Px opts wideCols) = makeFigure (chartVal @c) (chartOptions @c) wide 
 
 -- | The trace type and the patches of trace and layout each chart starts
 -- with, as plotly.py's functions pass them to @make_figure@.
-chartBase :: Chart -> Opts Text Text -> (TraceType, Patch, Patch)
+chartBase :: Chart -> Opts Text Text MarginalKind -> (TraceType, Patch, Patch)
 chartBase c o = case c of
   ScatterChart -> (Scatter, [], [])
   LineChart -> (Scatter, [], [])
@@ -333,6 +344,7 @@ chartBase c o = case c of
   ScatterMatrixChart -> (Splom, [], [("dragmode", "select")])
   ParallelCategoriesChart -> (Parcats, [], [])
   ImshowChart -> (Heatmap, [], [])
+  ImshowStackChart -> (Heatmap, [], [])
   where
     opt :: (ToJSON b) => Maybe b -> Value
     opt = maybe Null toJSON
@@ -351,7 +363,7 @@ chartBase c o = case c of
       ]
 
 -- | A figure for a chart, as plotly.py's @make_figure@ makes it.
-makeFigure :: Chart -> [Text] -> Wide -> DataFrame -> Opts Text Text -> Figure 'NoGrid
+makeFigure :: Chart -> [Text] -> Wide -> DataFrame -> Opts Text Text MarginalKind -> Figure 'NoGrid
 makeFigure chart options wide table0 o0 = finish
   where
     (trace0, tracePatch0, layoutPatch0) = chartBase chart o0
@@ -364,7 +376,7 @@ makeFigure chart options wide table0 o0 = finish
       PieChart -> pieOrder st2 tracePatch0
       _ -> (st2, tracePatch0)
     layoutPatch1
-      | MarginalHistogram `elem` catMaybes [st3.o.marginalX, st3.o.marginalY] = setP "barmode" "overlay" layoutPatch0
+      | HistogramKind `elem` catMaybes [st3.o.marginalX, st3.o.marginalY] = setP "barmode" "overlay" layoutPatch0
       | otherwise = layoutPatch0
     Inferred st specs groupedMappings sizeref showColorbar layoutPatch2 = inferConfig st3 tracePatch1 layoutPatch1
     grouper = case [m.grouper | m <- groupedMappings] of
@@ -400,7 +412,7 @@ makeFigure chart options wide table0 o0 = finish
       | showColorbar =
           let colorvar = if trace0 `elem` [Histogram2d, Densitymap] then st.o.z else st.o.color
               role = if trace0 `elem` [Histogram2d, Densitymap] then "z" else "color"
-           in colorAxisPatch st.continuousScale st.o
+           in colorAxisPatch st.continuousScale (fst <$> st.o.rangeColor, snd <$> st.o.rangeColor) st.o
                 <> [("coloraxis.colorbar.title.text", maybe Null String (decoratedLabel st colorvar role))]
       | otherwise = []
     layoutPatch3 =
@@ -419,9 +431,37 @@ makeFigure chart options wide table0 o0 = finish
     nRows = nRows1 + (if isJust st.o.marginalX then 1 else 0)
     nCols = nCols1 + (if isJust st.o.marginalY then 1 else 0)
     kind = fromMaybe SubplotDomain (traceSubplotKind trace0)
-    grid = uniformGrid kind nRows nCols (gridOptions st kind nRows nCols colLabels rowLabels)
+    grid = uniformGrid kind nRows nCols (gridOptions st.o kind nRows nCols colLabels rowLabels)
     place (t, (r, c)) = if trace0 == Splom then t else placeTrace False (nRows - r + 1) c grid t
-    withTraces = grid & #data .~ Seq.fromList (map place placed)
+    -- One trendline for all the points, in each subplot with traces, as
+    -- plotly.py adds it last, the last one in the legend.
+    overall = case specs of
+      main : _
+        | st.has "trendline",
+          isJust st.o.trendline,
+          st.o.trendlineScope == TrendlineOverall ->
+            let spec0 = trendlineSpec st main.constructor
+                lineColor = case [m | m <- mappings, m.variable == "color", not (null m.sequence_)] of
+                  m : _ | isNothing st.o.trendlineColorOverride -> [("line.color", cycleAt (length m.valMap) m.sequence_)]
+                  _ -> []
+                spec = spec0 {patch = spec0.patch <> lineColor}
+                patch = traceKwargs st spec st.table.rows [] sizeref
+                trace =
+                  rawTrace (traceTypeName spec.constructor)
+                    & attr "name" ?~ "Overall Trendline"
+                    & attr "legendgroup" ?~ "Overall Trendline"
+                    & attr "showlegend" ?~ Bool False
+                    & applyPatch patch
+                used = [rc | (_, rc) <- placed]
+                -- By figure row, from the bottom, as plotly.py's
+                -- add_trace(row="all") walks them.
+                cells = [(r, c) | fr <- [1 .. nRows], let r = nRows - fr + 1, c <- [1 .. nCols], (r, c) `elem` used]
+             in [ place (if i == length cells then trace & attr "showlegend" ?~ Bool True else trace, rc)
+                | not (unfitted spec patch),
+                  (i, rc) <- zip [1 :: Int ..] cells
+                ]
+      _ -> []
+    withTraces = grid & #data .~ Seq.fromList (map place placed <> overall)
     frames
       | length frameGroups > 1 = [frame (pyStr fr) (map place (concat tss)) | (fr, tss) <- frameGroups]
       | otherwise = []
@@ -431,10 +471,10 @@ makeFigure chart options wide table0 o0 = finish
         & #layout %~ applyPatch layoutPatch3
         & #layout % #template .~ st.o.template
         & #frames .~ Seq.fromList frames
-    finish = animationControls st trace0 (map fst frameGroups) (configureAxes st orders (gridInfo laidOut) (forgetGrid laidOut))
+    finish = animationControls (if st.has "animationFrame" then label st <$> st.o.animationFrame else Nothing) (trace0 /= Scatter) (map fst frameGroups) (configureAxes st orders (gridInfo laidOut) (forgetGrid laidOut))
 
 -- | The state before any options are filled in.
-initialState :: Chart -> [Text] -> TraceType -> Wide -> DataFrame -> Opts Text Text -> St
+initialState :: Chart -> [Text] -> TraceType -> Wide -> DataFrame -> Opts Text Text MarginalKind -> St
 initialState chart options trace wide table o =
   St
     { o = o,
@@ -499,25 +539,25 @@ applyDefaults st =
 
 -- | The continuous colour scale: the option's, or the template's, or
 -- viridis.
-continuousScaleFor :: Template -> Opts c t -> [Color]
+continuousScaleFor :: Template -> Opts c t m -> [Color]
 continuousScaleFor tmpl o = case (o.colorContinuousScale, sequentialStops tmpl) of
   (Just cs, _) -> cs
   (Nothing, []) -> Sequential.viridis
   (Nothing, cs) -> cs
 
 -- | The colour axis's scale and range.
-colorAxisPatch :: [Color] -> Opts c t -> Patch
-colorAxisPatch scale o =
+colorAxisPatch :: [Color] -> (Maybe Double, Maybe Double) -> Opts c t m -> Patch
+colorAxisPatch scale (cmin, cmax) o =
   [ ("coloraxis.colorscale", toJSON (toColorscale scale)),
     ("coloraxis.cmid", maybe Null num o.colorContinuousMidpoint),
-    ("coloraxis.cmin", maybe Null (num . fst) o.rangeColor),
-    ("coloraxis.cmax", maybe Null (num . snd) o.rangeColor)
+    ("coloraxis.cmin", maybe Null num cmin),
+    ("coloraxis.cmax", maybe Null num cmax)
   ]
     <> [("coloraxis.autocolorscale", Bool False) | isJust o.colorContinuousScale]
 
 -- | The figure's size, title and subtitle; without a title, the top
 -- margin plotly.py leaves.
-sizeAndTitlePatch :: Template -> Opts c t -> Patch
+sizeAndTitlePatch :: Template -> Opts c t m -> Patch
 sizeAndTitlePatch tmpl o =
   [("height", toJSON h) | Just h <- [o.height]]
     <> [("width", toJSON w) | Just w <- [o.width]]
@@ -945,7 +985,11 @@ fillMapping orders m = case m.grouper >>= (`lookup` orders) of
     head' = fromMaybe Null . listToMaybe
     add vm v
       | any ((== v) . fst) vm = vm
-      | otherwise = vm <> [(v, m.sequence_ !! (length vm `mod` max 1 (length m.sequence_)))]
+      | otherwise = vm <> [(v, cycleAt (length vm) m.sequence_)]
+
+-- | The @i@th of values used in turn, as plotly.py cycles its sequences.
+cycleAt :: Int -> [a] -> a
+cycleAt i vs = vs !! (i `mod` max 1 (length vs))
 
 -- | plotly.py's @make_trace_spec@: the main trace, and the marginal ones.
 traceSpecs :: St -> TraceType -> [Text] -> Patch -> [TraceSpec]
@@ -965,26 +1009,46 @@ traceSpecs st constructor0 attrs patch0 = main : marginals
       | constructor0 == Scatterpolar && webgl = (Scatterpolargl, patch0)
       | otherwise = (constructor0, patch0)
     main = TraceSpec constructor attrs patch Nothing
-    marginals = mapMaybe marginalSpec [("x", st.o.marginalX), ("y", st.o.marginalY)]
+    marginals = mapMaybe marginalSpec [("x", st.o.marginalX), ("y", st.o.marginalY)] <> [trendlineSpec st constructor | st.has "trendline", isJust st.o.trendline, st.o.trendlineScope == TrendlinePerTrace]
     marginalSpec (letter, m) = do
       kind <- m
       let axisMap = [("xaxis", if letter == "x" then "x1" else "x2"), ("yaxis", if letter == "y" then "y1" else "y2")]
           spec = case kind of
-            MarginalHistogram ->
+            HistogramKind ->
               TraceSpec
                 Histogram
                 ([letter, "marginal" <> T.toUpper letter] <> ["z" | isJust st.o.z])
                 ( [("opacity", num 0.5), ("bingroup", String letter)]
                     <> [(k, String v) | (k, v) <- axisMap]
                     <> ( if isJust st.o.z
-                           then [("histfunc", maybe Null toJSON (join st.histfuncArg)), ("orientation", if letter == "x" then "v" else "h")]
+                           then [("histfunc", histfunc), ("orientation", if letter == "x" then "v" else "h")]
                            else []
                        )
                 )
                 (Just letter)
-            MarginalViolin -> TraceSpec Violin [letter, "hoverName", "hoverData"] [("scalegroup", String letter)] (Just letter)
-            MarginalBox -> TraceSpec Box [letter, "hoverName", "hoverData"] [("notched", Bool True)] (Just letter)
-            MarginalRug ->
+            HeatmapKind ->
+              let other = if letter == "x" then "y" else "x"
+                  otherValues = mapMaybe toDouble (maybe [] (`col` st.table.rows) (if letter == "x" then st.o.y else st.o.x))
+                  bins = case otherValues of
+                    [] -> []
+                    vs ->
+                      let lo = minimum vs
+                          hi = maximum vs
+                          spanV = if hi - lo == 0 then 1 else hi - lo
+                          pad = spanV * 0.001
+                       in [(other <> "bins", object' [("start", num (lo - pad)), ("end", num (hi + pad)), ("size", num (spanV + 2 * pad))])]
+               in TraceSpec
+                    Histogram2d
+                    [letter, other, "z"]
+                    ( [("coloraxis", "coloraxis"), ("histfunc", histfunc), (letter <> "bingroup", String letter)]
+                        <> [(k, String v) | (k, v) <- axisMap]
+                        <> bins
+                        <> [("texttemplate", String (textTemplate "z" ta)) | Just ta <- [st.o.textAuto]]
+                    )
+                    (Just letter)
+            ViolinKind -> TraceSpec Violin [letter, "hoverName", "hoverData"] [("scalegroup", String letter)] (Just letter)
+            BoxKind -> TraceSpec Box [letter, "hoverName", "hoverData"] [("notched", Bool True)] (Just letter)
+            RugKind ->
               TraceSpec
                 Box
                 [letter, "hoverName", "hoverData"]
@@ -996,13 +1060,28 @@ traceSpecs st constructor0 attrs patch0 = main : marginals
                   ("marker.symbol", if letter == "x" then "line-ns-open" else "line-ew-open")
                 ]
                 (Just letter)
+          histfunc = maybe Null toJSON (join st.histfuncArg)
           firstColor = case st.continuousScale of
             c : _ -> toJSON c
             [] -> Null
       pure $
-        if "color" `elem` attrs || not (st.has "color")
+        if spec.constructor /= Histogram2d && ("color" `elem` attrs || not (st.has "color"))
           then spec {patch = spec.patch <> [("marker.color", firstColor)]}
           else spec
+
+-- | Whether a trace is a trendline that could not be fitted, which is
+-- left out (where plotly.py raises an error).
+unfitted :: TraceSpec -> Patch -> Bool
+unfitted spec patch = "trendline" `elem` spec.attrs && isNothing (getP "x" patch)
+
+-- | plotly.py's @make_trendline_spec@.
+trendlineSpec :: St -> TraceType -> TraceSpec
+trendlineSpec st constructor =
+  TraceSpec
+    (if constructor == Scattergl then Scattergl else Scatter)
+    ["trendline"]
+    (("mode", "lines") : [("line.color", toJSON c) | Just c <- [st.o.trendlineColorOverride]])
+    Nothing
 
 -- | plotly.py's @get_groups_and_orders@: the groups of rows, keyed by
 -- their value of each grouping column ('Nothing' for none), in order; and
@@ -1042,7 +1121,7 @@ buildTraces st barmode specs mappings groups sizeref = reverse (snd (foldl' step
           frameName = fromMaybe "" (listToMaybe [v | (Just _, v, m) <- pairs, m.variable == "animation_frame"])
           seen = Map.findWithDefault Set.empty (pyStr frameName) seenBy
           grp' = if st.chart == EcdfChart then ecdfRows st grp else grp
-          traces = [oneTrace spec groupName grp grp' mappingLabels traceName (if i > 0 then Set.insert traceName seen else seen) | (i, spec) <- zip [0 :: Int ..] specs]
+          traces = catMaybes [oneTrace spec groupName grp grp' mappingLabels traceName (if i > 0 then Set.insert traceName seen else seen) | (i, spec) <- zip [0 :: Int ..] specs]
           seenBy' = Map.insert (pyStr frameName) (Set.insert traceName seen) seenBy
        in (seenBy', (traces, traceNameLabels, frameName) : acc)
     grouper = map (.grouper) mappings
@@ -1066,7 +1145,7 @@ buildTraces st barmode specs mappings groups sizeref = reverse (snd (foldl' step
                   base3 & attr "marker.color" ?~ c
             _ -> base3
           patch = traceKwargs st spec grp' mappingLabels sizeref
-       in (applyPatch patch base4, rc)
+       in if unfitted spec patch then Nothing else Just (applyPatch patch base4, rc)
     mainConstructor = (.constructor) <$> listToMaybe specs
     applyMapping spec grp (t, (row, colN)) (m, v) =
       let val = fromMaybe Null (lookup v m.valMap)
@@ -1122,11 +1201,28 @@ ecdfRows st grp = final
       EcdfPercent -> map (Map.adjust (\v -> num (fromMaybe 0 (toDouble v) / total * 100)) varC) complemented
       EcdfCount -> complemented
     numOf v = if v == fromInteger (round v) then toJSON (round v :: Integer) else num v
-    nullsLast cmp a b = case (a, b) of
-      (Null, Null) -> EQ
-      (Null, _) -> GT
-      (_, Null) -> LT
-      _ -> cmp a b
+
+-- | Values in order, nulls last.
+nullsLast :: (Value -> Value -> Ordering) -> Value -> Value -> Ordering
+nullsLast cmp a b = case (a, b) of
+  (Null, Null) -> EQ
+  (Null, _) -> GT
+  (_, Null) -> LT
+  _ -> cmp a b
+
+-- | A date or time's seconds since 1970: a local time as if in UTC, as
+-- pandas takes a naive one, and a time with a zone (as aeson writes
+-- 'UTCTime' and 'ZonedTime') at its instant.
+timeSeconds :: Value -> Maybe Double
+timeSeconds = \case
+  String t ->
+    let s = T.unpack t
+        epoch = LocalTime (fromGregorian 1970 1 1) midnight
+        seconds = realToFrac . nominalDiffTimeToSeconds
+        local = (\lt -> seconds (diffLocalTime lt epoch)) <$> (iso8601ParseM s <|> (`LocalTime` midnight) <$> iso8601ParseM s)
+        zoned = seconds . utcTimeToPOSIXSeconds <$> (iso8601ParseM s <|> zonedTimeToUTC <$> (iso8601ParseM s :: Maybe ZonedTime) :: Maybe UTCTime)
+     in local <|> zoned
+  _ -> Nothing
 
 -- | The attributes of a trace from its rows, and its hover template, as
 -- plotly.py's @make_trace_kwargs@ sets them.
@@ -1199,6 +1295,29 @@ traceKwargs st spec grp0 mappingLabels0 sizeref = finalPatch
              in (if null cd' then p else setP "customdata" (rowsOf cd') p, ml', hh, cd')
         | otherwise -> (p, ml, hh, cd)
       "path" -> (p, ml, hh, cd)
+      "trendline"
+        | Just tl <- st.o.trendline,
+          Just xc <- st.o.x,
+          Just yc <- st.o.y,
+          length [() | r <- grp, cell xc r /= Null, cell yc r /= Null] > 1,
+          let xsAll = [v | r <- grp, let v = cell xc r, v /= Null]
+              -- Numbers by value, and dates and times by their instant
+              -- (as pandas sorts them, whatever their zones) as seconds
+              -- since 1970, as plotly.py fits them. Text is a category,
+              -- and has no trendline.
+              isTime = all (isJust . timeSeconds) xsAll,
+          isTime || all (isJust . toDouble) xsAll,
+          let xOf = if isTime then timeSeconds else toDouble
+              sorted = sortBy (\r1 r2 -> nullsLast (comparing xOf) (cell xc r1) (cell xc r2)) grp
+              xsRaw = map (cell xc) sorted
+              pts = [(xOf v, toDouble (cell yc r)) | (r, v) <- zip sorted xsRaw],
+          Just (yOut, hdr) <- fitTrendline tl isTime xc yc pts ->
+            ( p & setP "x" (toJSON [v | (v, (Just _, Just _)) <- zip xsRaw pts]) & setP "y" (toJSON (map (maybe Null num) yOut)),
+              ml & setP (label st xc) "%{x}" & setP (label st yc) "%{y} <b>(trend)</b>",
+              hdr,
+              cd
+            )
+        | otherwise -> (p, ml, hh, cd)
       "marginalX" -> (p, if spec.constructor == Histogram && isNothing st.o.z then setP "count" "%{y}" ml else ml, hh, cd)
       "marginalY" -> (p, if spec.constructor == Histogram && isNothing st.o.z then setP "count" "%{x}" ml else ml, hh, cd)
       _ -> case attrCol a of
@@ -1275,8 +1394,8 @@ tshow = T.pack . show
 -- * The grid and axes
 
 -- | How plotly.py's @init_figure@ lays out the facets and marginal plots.
-gridOptions :: St -> SubplotKind -> Int -> Int -> [Text] -> [Text] -> SubplotOptions
-gridOptions st kind nRows nCols colLabels rowLabels =
+gridOptions :: Opts c t MarginalKind -> SubplotKind -> Int -> Int -> [Text] -> [Text] -> SubplotOptions
+gridOptions o kind nRows nCols colLabels rowLabels =
   subplotOptions
     { sharedXAxes = ShareAll,
       sharedYAxes = ShareAll,
@@ -1290,19 +1409,19 @@ gridOptions st kind nRows nCols colLabels rowLabels =
       columnWidths = Just (\c -> fromMaybe 1 (lookup c (zip [1 ..] widths)))
     }
   where
-    wrap = st.o.facetColWrap
+    wrap = o.facetColWrap
     xy = kind == SubplotXY
-    mainSize m = if m == MarginalHistogram || isJust st.o.color then 0.74 else 0.84
+    mainSize m = if m == HistogramKind || isJust o.color then 0.74 else 0.84
     orDefault d = \case
       Just v | v /= 0 -> v
       _ -> d
     (heights, vSpacing)
-      | xy, Just m <- st.o.marginalX = (replicate (nRows - 1) (mainSize m) <> [1 - mainSize m], 0.01)
-      | wrap > 0 = (replicate nRows 1, orDefault 0.07 st.o.facetRowSpacing)
-      | otherwise = (replicate nRows 1, orDefault 0.03 st.o.facetRowSpacing)
+      | xy, Just m <- o.marginalX = (replicate (nRows - 1) (mainSize m) <> [1 - mainSize m], 0.01)
+      | wrap > 0 = (replicate nRows 1, orDefault 0.07 o.facetRowSpacing)
+      | otherwise = (replicate nRows 1, orDefault 0.03 o.facetRowSpacing)
     (widths, hSpacing)
-      | xy, Just m <- st.o.marginalY = (replicate (nCols - 1) (mainSize m) <> [1 - mainSize m], 0.005)
-      | otherwise = (replicate nCols 1, orDefault 0.02 st.o.facetColSpacing)
+      | xy, Just m <- o.marginalY = (replicate (nCols - 1) (mainSize m) <> [1 - mainSize m], 0.005)
+      | otherwise = (replicate nCols 1, orDefault 0.02 o.facetColSpacing)
     padded = colLabels <> replicate (nRows * nCols - length colLabels) ""
     wrapLabels = [padded !! ((nRows - 1 - i) * nCols + j) | i <- [0 .. nRows - 1], j <- [0 .. nCols - 1]]
 
@@ -1373,11 +1492,10 @@ configureAxes st orders g fig = case st.trace of
 
 -- | The play and stop buttons and the slider of an animation, as
 -- plotly.py's @configure_animation_controls@ makes them.
-animationControls :: St -> TraceType -> [Value] -> Figure 'NoGrid -> Figure 'NoGrid
-animationControls st trace0 frameNames fig = case st.o.animationFrame of
-  Just c
-    | st.has "animationFrame",
-      length frameNames > 1 ->
+animationControls :: Maybe Text -> Bool -> [Value] -> Figure 'NoGrid -> Figure 'NoGrid
+animationControls frameLabel redraw frameNames fig = case frameLabel of
+  Just l
+    | length frameNames > 1 ->
         fig
           & #layout
             %~ applyPatch
@@ -1407,7 +1525,7 @@ animationControls st trace0 frameNames fig = case st.o.animationFrame of
                         [ ("active", num 0),
                           ("yanchor", "top"),
                           ("xanchor", "left"),
-                          ("currentvalue", object' [("prefix", String (label st c <> "="))]),
+                          ("currentvalue", object' [("prefix", String (l <> "="))]),
                           ("pad", object' [("b", num 10), ("t", num 60)]),
                           ("len", num 0.9),
                           ("x", num 0.1),
@@ -1427,7 +1545,7 @@ animationControls st trace0 frameNames fig = case st.o.animationFrame of
     frameArgs :: Double -> Value
     frameArgs d =
       object'
-        [ ("frame", object' [("duration", num d), ("redraw", Bool (trace0 /= Scatter))]),
+        [ ("frame", object' [("duration", num d), ("redraw", Bool redraw)]),
           ("mode", "immediate"),
           ("fromcurrent", Bool True),
           ("transition", object' [("duration", num d), ("easing", "linear")])
@@ -1494,14 +1612,14 @@ marginalAxes st orders g fig =
     & ( case st.o.marginalX of
           Just m ->
             updateAxes 'y' g (\r _ -> r == nRows) [("showticklabels", Bool False), ("showline", Bool False), ("ticks", ""), ("range", Null)]
-              . (if isNothing (templateAt st.tmpl ["layout", "yaxis", "showgrid"]) then updateAxes 'y' g (\r _ -> r == nRows) [("showgrid", Bool (m == MarginalHistogram))] else id)
+              . (if isNothing (templateAt st.tmpl ["layout", "yaxis", "showgrid"]) then updateAxes 'y' g (\r _ -> r == nRows) [("showgrid", Bool (m == HistogramKind))] else id)
               . (if isNothing (templateAt st.tmpl ["layout", "xaxis", "showgrid"]) then updateAxes 'x' g (\r _ -> r == nRows) [("showgrid", Bool True)] else id)
           Nothing -> id
       )
     & ( case st.o.marginalY of
           Just m ->
             updateAxes 'x' g (\_ c -> c == nCols) [("showticklabels", Bool False), ("showline", Bool False), ("ticks", ""), ("range", Null)]
-              . (if isNothing (templateAt st.tmpl ["layout", "xaxis", "showgrid"]) then updateAxes 'x' g (\_ c -> c == nCols) [("showgrid", Bool (m == MarginalHistogram))] else id)
+              . (if isNothing (templateAt st.tmpl ["layout", "xaxis", "showgrid"]) then updateAxes 'x' g (\_ c -> c == nCols) [("showgrid", Bool (m == HistogramKind))] else id)
               . (if isNothing (templateAt st.tmpl ["layout", "yaxis", "showgrid"]) then updateAxes 'y' g (\_ c -> c == nCols) [("showgrid", Bool True)] else id)
           Nothing -> id
       )
@@ -1531,48 +1649,195 @@ marginalAxes st orders g fig =
 
 -- * Images
 
--- | A heatmap of a matrix, row by row, as plotly.py's @imshow@ draws a 2D
--- array: its x and y coordinates from the columns of the column and row
--- numbers, from 0, if given.
-imshowOf :: forall z w. (ToJSON z) => [[z]] -> Px 'ImshowChart Int w -> Figure 'NoGrid
-imshowOf img (Px opts _) =
-  forgetGrid laidOut
-    & updateAxes 'x' g (\r _ -> r == 1) [("title.text", String l) | Just l <- [xLabel], not (T.null l)]
-    & updateAxes 'y' g (\_ c -> c == 1) [("title.text", String l) | Just l <- [yLabel], not (T.null l)]
+-- | A stack of images, as 'imshowOf' draws them; with none of the
+-- slicing options, each image is a column facet named @facet_col@.
+imshowStackOf :: (Pixel p) => [[[p]]] -> Px c Int w -> Figure 'NoGrid
+imshowStackOf imgs (Px o w)
+  | isNothing o.facetCol && isNothing o.facetRow && isNothing o.animationFrame = imshowOf imgs (Px o {facetCol = Just (column "facet_col" id)} w)
+  | otherwise = imshowOf imgs (Px o w)
+
+-- | Images, as plotly.py's @imshow@ draws an array: one, or a stack of
+-- them sliced along their first axis into facets and animation frames by
+-- the slicing options, columns of the images' numbers from 0. An image's
+-- values in those columns choose its facet and frame, and the first image
+-- with the same values wins.
+imshowOf :: forall p c w. (Pixel p) => [[[p]]] -> Px c Int w -> Figure 'NoGrid
+imshowOf slices (Px opts _) = finished
   where
-    nRows = length img
-    nCols = maybe 0 length (listToMaybe img)
+    nSlices = length slices
+    facetColC = opts.facetCol
+    facetRowC = opts.facetRow
+    animC = opts.animationFrame
+    valuesOf :: Maybe (Column Int) -> [Value]
+    valuesOf = maybe [] (\c -> nub [c.value i | i <- [0 .. nSlices - 1]])
+    colVals = valuesOf facetColC
+    rowVals = valuesOf facetRowC
+    animVals = valuesOf animC
+    nameOf c = optLabel opts c.name
+    nColSlices = if isJust facetColC then length colVals else 1
+    nRowSlices = if isJust facetRowC then length rowVals else 1
+    wrap = if isJust facetRowC then 0 else opts.facetColWrap
+    (nRows, nCols)
+      | wrap > 0 = let nc = max 1 (min wrap nColSlices) in ((nColSlices + nc - 1) `div` nc, nc)
+      | otherwise = (nRowSlices, nColSlices)
+    faceted = isJust facetColC || isJust facetRowC
+    nFacets = nColSlices * nRowSlices
+    -- Each image under its (frame, facet row, facet column), in the order
+    -- plotly.py's slices come in, with its position in that order.
+    indexIn c vs i = fromMaybe 0 (c >>= \col' -> elemIndex (col'.value i) vs)
+    images =
+      nubOrdOn fst $
+        sortOn fst [((indexIn animC animVals i, indexIn facetRowC rowVals i, indexIn facetColC colVals i), img) | (i, img) <- zip [0 ..] slices]
+    facetOf (_, r, c) = r * nColSlices + c
+    positionOf k@(a, _, _) = a * nFacets + facetOf k
+    frameOf (a, _, _) = a
+    channels = channelCount @p
+    isColor = channels > 1
+    height = maybe 0 length (listToMaybe slices)
+    width = maybe 0 length (listToMaybe slices >>= listToMaybe)
+    binary = fromMaybe isColor opts.binaryString
+    allValues = concatMap channelValues (concat (concat slices))
+    -- The colour range.
+    (zmin1, zmax1) = case opts.rangeColor of
+      Just (a, b) -> (Just a, Just b)
+      Nothing -> (opts.zmin, opts.zmax)
+    contrast = fromMaybe (if isColor then RescaleInfer else RescaleMinmax) opts.contrastRescaling
+    (zmin, zmax) = case contrast of
+      RescaleMinmax ->
+        let zx = if (isJust zmin1 || binary) && isNothing zmax1 then Just (orZero maximum allValues) else zmax1
+            zn = if (isJust zx || binary) && isNothing zmin1 then Just (orZero minimum allValues) else zmin1
+         in (zn, zx)
+      RescaleInfer ->
+        let zx
+              | isNothing zmax1 = case pixelRange @p of
+                  ByteRange -> Nothing
+                  IntegerRange m -> Just m
+                  FloatRange ->
+                    let m = maximum (0 : filter finite allValues)
+                     in Just (if m <= 1.05 then 1 else if m <= 255 * 1.05 then 255 else if m <= 65535 * 1.05 then 65535 else 2 ^ (32 :: Int))
+              | otherwise = zmax1
+            zn = if isNothing zmin1 && isJust zx then Just 0 else zmin1
+         in (zn, zx)
+    orZero f vs = if null vs then 0 else f vs
+    isHeatmap = not isColor && not binary
+    -- Coordinates.
     coords c n = [c.value i | i <- [0 .. n - 1]]
-    columnLabel c = fromMaybe c.name (lookup c.name opts.labels)
-    xLabel = columnLabel <$> opts.x <|> lookup "x" opts.labels
-    yLabel = columnLabel <$> opts.y <|> lookup "y" opts.labels
+    origin2 c = case (c.value 0, c.value 1) of
+      (Number a, Number b) -> Just (toRealFloat a :: Double, toRealFloat b - toRealFloat a)
+      _ -> Nothing
+    -- The first coordinate and the step between them.
+    ox = opts.x >>= origin2
+    oy = opts.y >>= origin2
+    imageCoords t = t & attr "x0" .~ (num . fst <$> ox) & attr "dx" .~ (num . snd <$> ox) & attr "y0" .~ (num . fst <$> oy) & attr "dy" .~ (num . snd <$> oy)
+    reversedAxis = maybe False ((< 0) . snd)
+    -- Rescaled to bytes, a channel at a time, for a PNG.
+    rescale = isJust zmin && isJust zmax
+    bounds ch = (vec (fromMaybe 0 zmin) 0 !! ch, vec (fromMaybe 0 zmax) 255 !! ch)
+    vec z alpha = [z, z, z, alpha]
+    toByte :: Int -> Double -> Word8
+    toByte ch v
+      | rescale =
+          let (lo, hi) = bounds ch
+              clipped = max lo (min hi v)
+           in if lo /= hi then truncate ((clipped - lo) / (hi - lo) * 255) else truncate (max 0 (min 255 clipped))
+      | otherwise = truncate (max 0 (min 255 v))
+    pixelBytes px' = zipWith toByte [0 ..] (channelValues px')
+    rowsOf img = [foldMap (foldMap B.word8 . pixelBytes) row | row <- img]
+    changed = rescale && or [fromIntegral b /= v | img <- slices, row <- img, px' <- row, (b, v) <- zip (pixelBytes px') (channelValues px')]
+    pngColor = case channels of
+      3 -> PngRgb
+      4 -> PngRgba
+      _ -> PngGrey
+    -- The traces, one per image.
+    traces
+      | isHeatmap =
+          [ rawTrace "heatmap"
+              & attr "x" .~ (toJSON . (`coords` width) <$> opts.x)
+              & attr "y" .~ (toJSON . (`coords` height) <$> opts.y)
+              & attr "z" ?~ toJSON (map (map pixelJson) img)
+              & attr "coloraxis" ?~ "coloraxis"
+              & attr "name" ?~ String (tshow (positionOf k))
+              & attr "texttemplate" .~ (String . textTemplate "z" <$> opts.textAuto)
+          | (k, img) <- images
+          ]
+      | binary =
+          [ rawTrace "image"
+              & attr "source" ?~ String (pngDataUri opts.binaryCompressionLevel pngColor width (rowsOf img))
+              & attr "name" ?~ String (tshow (positionOf k))
+              & imageCoords
+          | (k, img) <- images
+          ]
+      | otherwise =
+          [ rawTrace "image"
+              & attr "z" ?~ toJSON (map (map pixelJson) img)
+              & attr "zmin" .~ (if rescale then toJSON . (`vec` 0) <$> zmin else Nothing)
+              & attr "zmax" .~ (if rescale then toJSON . (`vec` 255) <$> zmax else Nothing)
+              & attr "colormodel" ?~ (if channels == 3 then "rgb" else "rgba256")
+              & imageCoords
+          | (_, img) <- images
+          ]
+    -- Labels.
+    xLabel = nameOf <$> opts.x <|> lookup "x" opts.labels
+    yLabel = nameOf <$> opts.y <|> lookup "y" opts.labels
     colorLabel = fromMaybe "" (lookup "color" opts.labels)
     orDefault d = \case
       Just l | not (T.null l) -> l
       _ -> d
+    -- By the shape of the array plotly.py would have.
+    hoverValue
+      | isHeatmap = "%{z}"
+      | ndim == 2 = "%{z[0]}"
+      | ndim == 3 && lastDim == 3 = "[%{z[0]}, %{z[1]}, %{z[2]}]"
+      | otherwise = "%{z}"
+      where
+        ndim = 2 + length (filter id [isJust facetColC, isJust facetRowC, isJust animC]) + (if isColor then 1 else 0)
+        lastDim = if isColor then channels else width
+    hovertemplate
+      | binary && changed = orDefault "x" xLabel <> ": %{x}<br>" <> orDefault "y" yLabel <> ": %{y}<extra></extra>"
+      | otherwise = orDefault "x" xLabel <> ": %{x}<br>" <> orDefault "y" yLabel <> ": %{y}<br>" <> orDefault "color" (Just colorLabel) <> ": " <> hoverValue <> "<extra></extra>"
+    -- The layout, which animation frames also carry.
     tmpl = fromMaybe Builtin.plotly opts.template
-    heatmap =
-      rawTrace "heatmap"
-        & attr "x" .~ (toJSON . (`coords` nCols) <$> opts.x)
-        & attr "y" .~ (toJSON . (`coords` nRows) <$> opts.y)
-        & attr "z" ?~ toJSON img
-        & attr "coloraxis" ?~ "coloraxis"
-        & attr "name" ?~ "0"
-        & attr "texttemplate" .~ (String . textTemplate "z" <$> opts.textAuto)
-        & attr "hovertemplate" ?~ String (orDefault "x" xLabel <> ": %{x}<br>" <> orDefault "y" yLabel <> ": %{y}<br>" <> orDefault "color" (Just colorLabel) <> ": %{z}<extra></extra>")
     layoutPatch =
-      [("yaxis.autorange", if opts.origin == OriginLower then Bool True else "reversed")]
-        <> ( if opts.aspect == AspectEqual
-               then [("xaxis.scaleanchor", "y"), ("xaxis.constrain", "domain"), ("yaxis.constrain", "domain")]
-               else []
-           )
-        <> colorAxisPatch (continuousScaleFor tmpl opts) opts
-        <> [("coloraxis.colorbar.title.text", String colorLabel) | not (T.null colorLabel)]
+      ( if isHeatmap
+          then
+            [("yaxis.autorange", if opts.origin == OriginLower then Bool True else "reversed")]
+              <> ( if opts.aspect == AspectEqual
+                     then [("xaxis.scaleanchor", "y"), ("xaxis.constrain", "domain"), ("yaxis.constrain", "domain")]
+                     else []
+                 )
+              <> colorAxisPatch (continuousScaleFor tmpl opts) (zmin, zmax) opts
+              <> [("coloraxis.colorbar.title.text", String colorLabel) | not (T.null colorLabel)]
+          else
+            [("yaxis.autorange", Bool True) | opts.origin == OriginLower || reversedAxis oy]
+              <> [("xaxis.autorange", "reversed") | reversedAxis ox]
+      )
         <> sizeAndTitlePatch tmpl opts
-    grid = uniformGrid SubplotXY 1 1 subplotOptions {sharedXAxes = ShareAll, sharedYAxes = ShareAll, startCell = BottomLeft, horizontalSpacing = Just 0.02, verticalSpacing = Just 0.03}
+    -- The grid, as plotly.py's @init_figure@ makes it.
+    facetLabels c vs = [nameOf col' <> "=" <> pyStr v | Just col' <- [c], v <- vs]
+    gridOpts = (mapColumns id id marginalKind opts) {facetColWrap = wrap}
+    grid = uniformGrid SubplotXY nRows nCols (gridOptions gridOpts SubplotXY nRows nCols (facetLabels facetColC colVals) (facetLabels facetRowC rowVals))
+    -- The first frame's traces, or for an unfaceted stack its first image's.
+    keyed = zip (map fst images) traces
+    shown = [(facetOf k, t) | (k, t) <- keyed, frameOf k == 0, faceted || facetOf k == 0]
+    frames
+      | isJust animC =
+          [ emptyObj
+              & #name ?~ pyStr fr
+              & #data .~ Seq.fromList [t | (k, t) <- keyed, frameOf k == j]
+              & #layout ?~ applyPatch layoutPatch emptyObj
+          | (j, fr) <- zip [0 ..] animVals
+          ]
+      | otherwise = []
     laidOut =
       grid
-        & #data %~ (Seq.|> placeTrace False 1 1 grid heatmap)
+        & #data .~ Seq.fromList [placeTrace False (nRows - i `div` nCols) (i `mod` nCols + 1) grid (t & attr "hovertemplate" ?~ String hovertemplate) | (i, t) <- shown]
+        & #layout % #annotations % traversed %~ (#font .~ emptyObj)
         & #layout %~ applyPatch layoutPatch
         & #layout % #template .~ opts.template
+        & #frames .~ Seq.fromList frames
     g = gridInfo laidOut
+    finished =
+      forgetGrid laidOut
+        & updateAxes 'x' g (\r _ -> r == 1) [("title.text", String l) | Just l <- [xLabel], not (T.null l)]
+        & updateAxes 'y' g (\_ cl -> cl == 1) [("title.text", String l) | Just l <- [yLabel], not (T.null l)]
+        & animationControls (nameOf <$> animC) True (map (String . pyStr) animVals)

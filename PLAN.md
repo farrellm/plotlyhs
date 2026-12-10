@@ -279,14 +279,32 @@ Progress:
     stop buttons and slider; `#animationGroup` sets `ids`.
   - 36 more goldens (79 in all) are checked against plotly.express, and
     type-error tests cover wide-form misuse.
-- Not supported:
-  - Trendlines: least squares, lowess and the pandas windows would have to
-    match statsmodels and pandas to within 1e-9.
-  - RGB and RGBA images in `imshow`: plotly.express encodes them as PNGs
-    with PIL.
-  - Marginal heatmaps (`marginal_x="heatmap"`, new in plotly.py 7.1), and
-    a data frame's own wide form (all its columns, with no `x` or `y`),
-    which has no counterpart for rows of a record type.
+- Follow-up: trendlines, colour images, marginal heatmaps and whole
+  records.
+  - Trendlines (`#trendline` on `scatterOf`): `Ols`, `Lowess`, `Rolling`,
+    `Expanding` and `Ewm`, with typed options in place of plotly.express's
+    `trendline_options` dictionary. `Graphics.Plotly.Internal.Express.Trendline`
+    ports statsmodels' OLS (closed form) and LOWESS (its Cython, line by
+    line) and pandas' window aggregates, checked against them to within
+    1e-11 before porting; the hover headers use ports of Python's `%g` and
+    `%f`. `TrendlineOverall` adds one trendline to each subplot with traces.
+    LOWESS with tied x values depends on numpy's unstable sort, and with a
+    tiny `frac` on rounding noise, so the goldens use distinct x values.
+  - `imshow` takes any `Pixel` type: numbers (by numpy dtype through
+    `Channel`), `RGB` and `RGBA`. Colour images are PNGs by default
+    (`Graphics.Plotly.Internal.Png`, zlib), with plotly.express's rescaling;
+    the check compares PNGs by their pixels. `imshowStack` (its own
+    `ImshowStackChart`) slices a stack into facets and animation frames by
+    columns of the images' numbers.
+  - `Marginal c` is a GADT indexed by the chart: `MarginalHeatmap` needs
+    `'DensityHeatmapChart`, with a custom type error elsewhere. `Opts` has a
+    third parameter, the marginal type.
+  - `columnsOf @Row` (via `Generic`) stands in for a data frame's own wide
+    form: `lineOf rows (px & #y .~ columnsOf @Row)` matches `px.line(df)`.
+  - 26 more goldens (105 in all) match plotly.express.
+- Not supported: per-channel `zmin`/`zmax`, JPEG images, `ewm` sums
+  (pandas refuses them without `adjust`), and `px.get_trendline_results`'s
+  statsmodels objects (`olsFit` gives the parameters and R²).
 
 ## Phase 5 — Quality and docs
 

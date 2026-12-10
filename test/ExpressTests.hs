@@ -10,6 +10,8 @@ module ExpressTests (expressTests) where
 import Data.Aeson (Value (..), object, toJSON, (.=))
 import Data.Text (Text)
 import Data.Time (LocalTime (..), fromGregorian, midnight)
+import Data.Word (Word8)
+import GHC.Generics (Generic)
 import Golden (prettyJson)
 import Graphics.Plotly
 import Graphics.Plotly.Colors.Sequential qualified as Sequential
@@ -166,8 +168,66 @@ expressFigures =
     ("choropleth", choroplethOf countries (px & #locations ?~ column "iso" fst3 & #color ?~ column "value" snd3 & #center ?~ (40, -100))),
     ("choropleth-geojson", choroplethOf regions (px & #geojson ?~ geo & #locations ?~ column "id" fst & #color ?~ column "value" snd & #locationmode ?~ LocationmodeGeojsonId)),
     ("line-map", lineMapOf places (px & #lat ?~ column "lat" fst3 & #lon ?~ column "lon" snd3 & #zoom ?~ 2)),
-    ("density-map", densityMapOf places (px & #lat ?~ column "lat" fst3 & #lon ?~ column "lon" snd3 & #z ?~ column "pop" thd3 & #radius ?~ 20 & #mapStyle ?~ "open-street-map"))
+    ("density-map", densityMapOf places (px & #lat ?~ column "lat" fst3 & #lon ?~ column "lon" snd3 & #z ?~ column "pop" thd3 & #radius ?~ 20 & #mapStyle ?~ "open-street-map")),
+    -- Marginal heatmaps.
+    ("density-heatmap-marginal-heatmaps", densityHeatmapOf tips (px & #x ?~ billC & #y ?~ tipC & #marginalX ?~ MarginalHeatmap & #marginalY ?~ MarginalHeatmap & #textAuto ?~ TextAuto)),
+    ("density-heatmap-marginal-z", densityHeatmapOf tips (px & #x ?~ billC & #y ?~ tipC & #z ?~ partyC & #marginalY ?~ MarginalHeatmap & #marginalX ?~ MarginalHistogram)),
+    -- Trendlines.
+    ("trendline-ols", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #trendline ?~ Ols olsOptions)),
+    ("trendline-ols-log", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Ols (olsOptions & #addConstant .~ False & #logX .~ True & #logY .~ True))),
+    ("trendline-lowess", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Lowess 0.6666666 & #marginalX ?~ MarginalBox)),
+    ("trendline-lowess-frac", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Lowess 0.5 & #trendlineColorOverride ?~ "black")),
+    ("trendline-rolling", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Rolling (rolling (Rows 3)) Mean)),
+    ("trendline-rolling-centered", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Rolling (rolling (CenteredRows 4) & #minPeriods ?~ 1) (Std 1))),
+    ("trendline-expanding", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ smokerC & #trendline ?~ Expanding 1 Median)),
+    ("trendline-expanding-quantile", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Expanding 2 (Quantile 0.25))),
+    ("trendline-ewm", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Ewm (ewm (HalfLife 2)) EwmMean)),
+    ("trendline-ewm-var", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Ewm (ewm (Alpha 0.3) & #adjust .~ False & #minPeriods .~ 2) EwmVar)),
+    ("trendline-overall", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ smokerC & #trendline ?~ Ols olsOptions & #trendlineScope .~ TrendlineOverall)),
+    ("trendline-overall-rows", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetRow ?~ smokerC & #facetCol ?~ sexC & #trendline ?~ Ols olsOptions & #trendlineScope .~ TrendlineOverall)),
+    ("trendline-dates", scatterOf daily (px & #x ?~ column "when" fst & #y ?~ column "level" snd & #trendline ?~ Ols olsOptions)),
+    ("trendline-span", scatterOf daily (px & #x ?~ column "when" fst & #y ?~ column "level" snd & #trendline ?~ Rolling (rolling (Within (2 * 86400))) Sum)),
+    -- Images.
+    ("imshow-rgb", imshow rgbImage px),
+    ("imshow-rgb-values", imshow rgbImage (px & #binaryString ?~ False & #origin .~ OriginLower)),
+    ("imshow-rgba", imshow rgbaImage (px & #binaryString ?~ False & #x ?~ column "x" (\i -> 10 - 2 * i))),
+    ("imshow-rgba-png", imshow rgbaImage (px & #labels .~ [("color", "c")])),
+    ("imshow-grey-png", imshow [[1, 2, 3], [4, 5, 6 :: Int]] (px & #binaryString ?~ True & #binaryCompressionLevel .~ 9)),
+    ("imshow-zmin", imshow [[1, 2, 3], [4, 5, 6 :: Double]] (px & #zmin ?~ 2 & #title ?~ "Clipped")),
+    ("imshow-facets", imshowStack stack (px & #facetColWrap .~ 2)),
+    ("imshow-animation", imshowStack stack (px & #animationFrame ?~ column "animation_frame" id & #textAuto ?~ TextAuto)),
+    ("imshow-facet-rows", imshowStack stack (px & #facetRow ?~ column "facet_row" id & #binaryString ?~ True)),
+    ("imshow-facets-frames", imshowStack facetMajor (px & #facetCol ?~ column "facet_col" (`div` 2) & #animationFrame ?~ column "animation_frame" (`mod` 2))),
+    -- A record's columns, as plotly.py's whole data frame.
+    ("wide-columns-of", lineOf pairs (px & #y .~ columnsOf @Pair)),
+    ("wide-columns-of-bars", barOf pairs (px & #y .~ columnsOf @Pair & #facetCol ?~ wideVariable))
   ]
+
+-- | Levels on days, some missing.
+daily :: [(LocalTime, Double)]
+daily = [(LocalTime (fromGregorian 2024 1 d) midnight, v) | (d, v) <- [(1, 1.0), (2, 1.5), (4, 1.2), (5, 2.5), (8, 2.0), (9, 2.2)]]
+
+rgbImage :: [[RGB Word8]]
+rgbImage = [[RGB 255 0 0, RGB 0 255 0, RGB 0 0 255], [RGB 10 20 30, RGB 200 100 50, RGB 0 0 0]]
+
+rgbaImage :: [[RGBA Double]]
+rgbaImage = [[RGBA 0.1 0.2 0.3 1, RGBA 0.5 0.5 0.5 0.5], [RGBA 1 0 0 1, RGBA 0 1 0 0.2]]
+
+stack :: [[[Int]]]
+stack = [[[1, 2], [3, 4]], [[5, 6], [7, 8]], [[9, 10], [11, 12]]]
+
+-- | plotly.py's 2 frames of 2 facets, given facet by facet rather than
+-- frame by frame, so their columns, not their order, place them.
+facetMajor :: [[[Int]]]
+facetMajor = [slice (i `mod` 2) (i `div` 2) | i <- [0 .. 3]]
+  where
+    slice f c = let b = (f * 2 + c) * 4 in [[b + 1, b + 2], [b + 3, b + 4]]
+
+data Pair = Pair {first :: Double, second :: Double}
+  deriving stock (Generic)
+
+pairs :: [Pair]
+pairs = [Pair 1 2, Pair 1.5 1.8, Pair 1.2 2.4]
 
 fst3 :: (a, b, c) -> a
 fst3 (a, _, _) = a
@@ -266,5 +326,20 @@ unitTests =
        in toJSON (f ^.. #data % traversed % attr "name") @?= toJSON [Just (String "value"), Just (String "bad")],
     testCase "a wide column listed twice melts once" $
       toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [goodC, badC])))
-        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC])))
+        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
+    testCase "text x has no trendline, even if it reads as numbers" $
+      let pts = [("9", 1), ("10", 2), ("11", 4 :: Double)] :: [(Text, Double)]
+          f = scatterOf pts (px & #x ?~ column "x" fst & #y ?~ column "y" snd & #trendline ?~ Lowess 0.6666666)
+       in length (f ^. #data) @?= 1,
+    testCase "numbers are fitted in order of value" $
+      let pts = [(10, 2), (9, 1), (11, 4 :: Double)] :: [(Double, Double)]
+          f = scatterOf pts (px & #x ?~ column "x" fst & #y ?~ column "y" snd & #trendline ?~ Rolling (rolling (Rows 2)) Sum)
+       in toJSON (f ^.. #data % traversed % attr "x") @?= toJSON [Just (toJSON (map fst pts)), Just (toJSON [9, 10, 11 :: Double])],
+    testCase "an unfitted trendline leaves no trace" $
+      let f = scatterOf tips (px & #x ?~ billC & #y ?~ partyC & #color ?~ sexC & #trendline ?~ Rolling (rolling (Within 86400)) Sum)
+       in length (f ^. #data) @?= 2,
+    testCase "an unfitted overall trendline leaves no trace" $
+      let f = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetCol ?~ sexC & #trendline ?~ Rolling (rolling (Within 86400)) Sum & #trendlineScope .~ TrendlineOverall)
+          g = scatterOf ([(-1, 1), (2, 3)] :: [(Double, Double)]) (px & #x ?~ column "x" fst & #y ?~ column "y" snd & #trendline ?~ Ols (olsOptions & #logX .~ True) & #trendlineScope .~ TrendlineOverall)
+       in (length (f ^. #data), length (g ^. #data)) @?= (2, 1)
   ]

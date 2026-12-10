@@ -1,0 +1,247 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Female",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        16.99,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        3.12,
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Female<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Female",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        24.59
+      ],
+      "xaxis": "x2",
+      "y": [
+        3.61
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Male",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        10.34,
+        23.68,
+        25.29
+      ],
+      "xaxis": "x",
+      "y": [
+        1.66,
+        3.31,
+        4.71
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Male",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        21.01,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x2",
+      "y": [
+        3.5,
+        2,
+        1.96
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.122696 * total_bill + 0.512045<br>R<sup>2</sup>=0.504967<br><br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "Overall Trendline",
+      "line": {
+        "color": "#00cc96"
+      },
+      "mode": "lines",
+      "name": "Overall Trendline",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77,
+        10.34,
+        14.78,
+        15.04,
+        16.99,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        26.88
+      ],
+      "xaxis": "x",
+      "y": [
+        1.588088890538374,
+        1.780721622740115,
+        2.3254918972469496,
+        2.35739285926762,
+        2.596650074422649,
+        3.089888025665324,
+        3.417486366416055,
+        3.529139733488402,
+        3.6150269389286684,
+        3.810113591285846
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.122696 * total_bill + 0.512045<br>R<sup>2</sup>=0.504967<br><br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "Overall Trendline",
+      "line": {
+        "color": "#00cc96"
+      },
+      "mode": "lines",
+      "name": "Overall Trendline",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        8.77,
+        10.34,
+        14.78,
+        15.04,
+        16.99,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        26.88
+      ],
+      "xaxis": "x2",
+      "y": [
+        1.588088890538374,
+        1.780721622740115,
+        2.3254918972469496,
+        2.35739285926762,
+        2.596650074422649,
+        3.089888025665324,
+        3.417486366416055,
+        3.529139733488402,
+        3.6150269389286684,
+        3.810113591285846
+      ],
+      "yaxis": "y2"
+    }
+  ],
+  "layout": {
+    "annotations": [
+      {
+        "showarrow": false,
+        "text": "smoker=No",
+        "x": 0.245,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "smoker=Yes",
+        "x": 0.755,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      }
+    ],
+    "legend": {
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.49
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.51,
+        1
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        1
+      ],
+      "matches": "y",
+      "showticklabels": false
+    }
+  }
+}

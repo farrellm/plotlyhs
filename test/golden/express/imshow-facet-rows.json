@@ -1,0 +1,116 @@
+{
+  "data": [
+    {
+      "hovertemplate": "x: %{x}<br>y: %{y}<extra></extra>",
+      "name": "0",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4XmNgEGfQcwUAAQMAi/4GfrsAAAAASUVORK5CYII=",
+      "type": "image",
+      "xaxis": "x3",
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "x: %{x}<br>y: %{y}<extra></extra>",
+      "name": "1",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4XmOIKWboXgQABVYB/ZYb3J0AAAAASUVORK5CYII=",
+      "type": "image",
+      "xaxis": "x2",
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "x: %{x}<br>y: %{y}<extra></extra>",
+      "name": "2",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4XmPYeYHh+X8ACbADcLPG7q8AAAAASUVORK5CYII=",
+      "type": "image",
+      "xaxis": "x",
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "annotations": [
+      {
+        "showarrow": false,
+        "text": "facet_row=2",
+        "textangle": 90,
+        "x": 0.98,
+        "xanchor": "left",
+        "xref": "paper",
+        "y": 0.15666666666666665,
+        "yanchor": "middle",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "facet_row=1",
+        "textangle": 90,
+        "x": 0.98,
+        "xanchor": "left",
+        "xref": "paper",
+        "y": 0.4999999999999999,
+        "yanchor": "middle",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "facet_row=0",
+        "textangle": 90,
+        "x": 0.98,
+        "xanchor": "left",
+        "xref": "paper",
+        "y": 0.8433333333333332,
+        "yanchor": "middle",
+        "yref": "paper"
+      }
+    ],
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.98
+      ]
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0,
+        0.98
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "xaxis3": {
+      "anchor": "y3",
+      "domain": [
+        0,
+        0.98
+      ],
+      "matches": "x",
+      "showticklabels": false
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        0.3133333333333333
+      ]
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0.34333333333333327,
+        0.6566666666666665
+      ],
+      "matches": "y"
+    },
+    "yaxis3": {
+      "anchor": "x3",
+      "domain": [
+        0.6866666666666665,
+        0.9999999999999998
+      ],
+      "matches": "y"
+    }
+  }
+}

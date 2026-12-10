@@ -1,0 +1,67 @@
+{
+  "data": [
+    {
+      "colormodel": "rgb",
+      "hovertemplate": "x: %{x}<br>y: %{y}<br>color: [%{z[0]}, %{z[1]}, %{z[2]}]<extra></extra>",
+      "type": "image",
+      "xaxis": "x",
+      "yaxis": "y",
+      "z": [
+        [
+          [
+            255,
+            0,
+            0
+          ],
+          [
+            0,
+            255,
+            0
+          ],
+          [
+            0,
+            0,
+            255
+          ]
+        ],
+        [
+          [
+            10,
+            20,
+            30
+          ],
+          [
+            200,
+            100,
+            50
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  ],
+  "layout": {
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ]
+    },
+    "yaxis": {
+      "anchor": "x",
+      "autorange": true,
+      "domain": [
+        0,
+        1
+      ]
+    }
+  }
+}

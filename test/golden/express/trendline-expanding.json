@@ -1,0 +1,149 @@
+{
+  "data": [
+    {
+      "hovertemplate": "smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        16.99,
+        10.34,
+        23.68,
+        25.29,
+        26.88,
+        14.78
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        1.66,
+        3.31,
+        4.71,
+        3.12,
+        3.23
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>Expanding median trendline</b><br><br>smoker=No<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "No",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        10.34,
+        14.78,
+        16.99,
+        23.68,
+        25.29,
+        26.88
+      ],
+      "xaxis": "x",
+      "y": [
+        1.66,
+        2.445,
+        1.66,
+        2.445,
+        3.23,
+        3.175
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Yes",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        21.01,
+        24.59,
+        8.77,
+        15.04
+      ],
+      "xaxis": "x",
+      "y": [
+        3.5,
+        3.61,
+        2,
+        1.96
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>Expanding median trendline</b><br><br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "Yes",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77,
+        15.04,
+        21.01,
+        24.59
+      ],
+      "xaxis": "x",
+      "y": [
+        2,
+        1.98,
+        2,
+        2.75
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "smoker"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}
