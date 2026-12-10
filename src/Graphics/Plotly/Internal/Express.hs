@@ -1300,12 +1300,17 @@ traceKwargs st spec grp0 mappingLabels0 sizeref = finalPatch
           Just xc <- st.o.x,
           Just yc <- st.o.y,
           length [() | r <- grp, cell xc r /= Null, cell yc r /= Null] > 1,
-          let sorted = sortBy (\r1 r2 -> nullsLast compareValue (cell xc r1) (cell xc r2)) grp
-              xsRaw = map (cell xc) sorted
-              -- Dates as seconds since 1970, as plotly.py fits them, and
+          let -- Dates as seconds since 1970, as plotly.py fits them, and
               -- text as the number it reads as.
+              isTime = and [v == Null || isJust (timeSeconds v) | r <- grp, let v = cell xc r]
+              -- Times by their instant, as pandas sorts them, whatever
+              -- their zones.
+              byX r1 r2
+                | isTime = nullsLast (comparing timeSeconds) (cell xc r1) (cell xc r2)
+                | otherwise = nullsLast compareValue (cell xc r1) (cell xc r2)
+              sorted = sortBy byX grp
+              xsRaw = map (cell xc) sorted
               secs = map timeSeconds xsRaw
-              isTime = and [v == Null || isJust t | (v, t) <- zip xsRaw secs]
               pts = [(numberOf v <|> t, numberOf (cell yc r)) | (r, v, t) <- zip3 sorted xsRaw secs],
           Just (yOut, hdr) <- fitTrendline tl isTime xc yc pts ->
             ( p & setP "x" (toJSON [v | (v, (Just _, Just _)) <- zip xsRaw pts]) & setP "y" (toJSON (map (maybe Null num) yOut)),

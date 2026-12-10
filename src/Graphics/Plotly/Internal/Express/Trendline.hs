@@ -77,6 +77,7 @@ fitTrendline t isTime xName yName pts = case t of
     pure (keep vals, header "Rolling" (aggName agg))
   Expanding minp agg ->
     pure (keep (windowed minp agg yv [(0, i + 1) | i <- [0 .. U.length yv - 1]]), header "Expanding" (aggName agg))
+  Ewm opts _ | badDecay opts.decay -> Nothing
   Ewm opts agg ->
     let com = comOf opts.decay
         out = case agg of
@@ -113,6 +114,15 @@ badAggregate :: Aggregate -> Bool
 badAggregate = \case
   Quantile q -> not (q >= 0 && q <= 1)
   _ -> False
+
+-- | A decay pandas refuses: a negative centre of mass, a span below 1, a
+-- half-life not above 0, or a smoothing factor outside (0, 1].
+badDecay :: Decay -> Bool
+badDecay = \case
+  CenterOfMass c -> not (c >= 0)
+  DecaySpan s -> not (s >= 1)
+  HalfLife h -> not (h > 0)
+  Alpha a -> not (a > 0 && a <= 1)
 
 -- | pandas' name for an aggregate.
 aggName :: Aggregate -> Text
@@ -173,10 +183,11 @@ windowed minp agg vals bounds = case agg of
                     | otherwise -> r
                 )
       | otherwise = Nothing
-    -- pandas' calc_var.
+    -- pandas' calc_var: 0 for one value, or a run of equal ones.
     varOf :: Int -> VarState -> Maybe Double
     varOf ddof st
-      | st.n >= fromIntegral (max 1 minp) && st.n > fromIntegral ddof = Just (st.squares / (st.n - fromIntegral ddof))
+      | st.n >= fromIntegral (max 1 minp) && st.n > fromIntegral ddof =
+          Just (if st.n == 1 || fromIntegral st.same >= st.n then 0 else st.squares / (st.n - fromIntegral ddof))
       | otherwise = Nothing
     ordered :: (OrderState -> Double) -> OrderState -> Maybe Double
     ordered f st = if enough st.count then Just (f st) else Nothing
@@ -253,20 +264,23 @@ sumAcc = Acc {fresh = SumState 0 0 0 0 0 0, enter, leave, unstable = const False
     signBit v = if v < 0 || isNegativeZero v then 1 else 0
 
 -- | A running variance, as pandas' add_var and remove_var keep it:
--- Welford's method, with Kahan summation of the mean.
+-- Welford's method, with Kahan summation of the mean; and the run of
+-- equal values last entered.
 data VarState = VarState
   { n :: !Double,
     mean :: !Double,
     squares :: !Double,
     enterError :: !Double,
     leaveError :: !Double,
-    lostPrecision :: !Bool
+    lostPrecision :: !Bool,
+    same :: !Int,
+    prev :: !Double
   }
 
 varAcc :: Acc VarState
 varAcc =
   Acc
-    { fresh = const (VarState 0 0 0 0 0 False),
+    { fresh = VarState 0 0 0 0 0 False 0,
       enter,
       leave,
       unstable = (.lostPrecision),
@@ -282,7 +296,7 @@ varAcc =
               t = y - st.mean
               mean' = st.mean + t / n'
               squares' = st.squares + (v - prevMean) * (v - mean')
-           in VarState n' mean' squares' (t + st.mean - y) st.leaveError (st.lostPrecision || cancelled st.squares squares')
+           in VarState n' mean' squares' (t + st.mean - y) st.leaveError (st.lostPrecision || cancelled st.squares squares') (if v == st.prev then st.same + 1 else 1) v
     leave _ v st
       | isNaN v = st
       | st.n - 1 == 0 = st {n = 0, mean = 0, squares = 0, lostPrecision = False}
@@ -293,7 +307,7 @@ varAcc =
               t = y - st.mean
               mean' = st.mean - t / n'
               squares' = st.squares - (v - prevMean) * (v - mean')
-           in VarState n' mean' squares' st.enterError (t + st.mean - y) (st.lostPrecision || cancelled st.squares squares')
+           in VarState n' mean' squares' st.enterError (t + st.mean - y) (st.lostPrecision || cancelled st.squares squares') st.same st.prev
     -- Fewer than about 3 significant digits left, as pandas' InvCondTol.
     cancelled before after = before * (2.220446049250313e-16 * 1e3) > after
 

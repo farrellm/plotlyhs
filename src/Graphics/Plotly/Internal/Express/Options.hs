@@ -463,7 +463,7 @@ rolling w = RollingOptions {window = w, minPeriods = Nothing}
 data Window
   = -- | This many, ending at each point.
     Rows Int
-  | -- | This many, around each point (one more after it than before for
+  | -- | This many, around each point (one more before it than after for
     -- an even number).
     CenteredRows Int
   | -- | Those within this time up to each point: for dates on the x axis.
