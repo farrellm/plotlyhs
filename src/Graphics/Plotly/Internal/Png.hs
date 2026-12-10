@@ -28,23 +28,20 @@ data PngColor
     PngRgba
   deriving stock (Eq, Show)
 
--- | A PNG of rows of pixels, each a byte per channel, as a base64 data URI,
--- compressed at a zlib level from 0 to 9.
-pngDataUri :: Int -> PngColor -> [[[Word8]]] -> Text
-pngDataUri level color rows =
+-- | A PNG as a base64 data URI, compressed at a zlib level from 0 to 9,
+-- of this many pixels across and rows of them, each a byte per channel.
+pngDataUri :: Int -> PngColor -> Int -> [B.Builder] -> Text
+pngDataUri level color width rows =
   "data:image/png;base64," <> TE.decodeLatin1 (Base64.encode (BL.toStrict png))
   where
     height = length rows
-    width = case rows of
-      r : _ -> length r
-      [] -> 0
     colorType :: Word8
     colorType = case color of
       PngGrey -> 0
       PngRgb -> 2
       PngRgba -> 6
     -- Each row starts with filter type 0, none.
-    raw = B.toLazyByteString (foldMap (\r -> B.word8 0 <> foldMap (foldMap B.word8) r) rows)
+    raw = B.toLazyByteString (foldMap (B.word8 0 <>) rows)
     params = defaultCompressParams {compressLevel = compressionLevel (max 0 (min 9 level))}
     png =
       B.toLazyByteString $

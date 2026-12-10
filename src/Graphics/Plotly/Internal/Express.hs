@@ -19,6 +19,7 @@ import Control.Monad (join)
 import Data.Aeson (ToJSON, Value (..), toJSON)
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
+import Data.ByteString.Builder qualified as B
 import Data.Containers.ListUtils (nubOrd, nubOrdOn)
 import Data.Foldable (toList)
 import Data.List (elemIndex, nub, sortBy, sortOn)
@@ -1737,7 +1738,7 @@ imshowOf slices (Px opts _) = finished
            in if lo /= hi then truncate ((clipped - lo) / (hi - lo) * 255) else truncate (max 0 (min 255 clipped))
       | otherwise = truncate (max 0 (min 255 v))
     pixelBytes px' = zipWith toByte [0 ..] (channelValues px')
-    bytesOf = map (map pixelBytes)
+    rowsOf img = [foldMap (foldMap B.word8 . pixelBytes) row | row <- img]
     changed = rescale && or [fromIntegral b /= v | img <- slices, row <- img, px' <- row, (b, v) <- zip (pixelBytes px') (channelValues px')]
     pngColor = case channels of
       3 -> PngRgb
@@ -1757,7 +1758,7 @@ imshowOf slices (Px opts _) = finished
           ]
       | binary =
           [ rawTrace "image"
-              & attr "source" ?~ String (pngDataUri opts.binaryCompressionLevel pngColor (bytesOf img))
+              & attr "source" ?~ String (pngDataUri opts.binaryCompressionLevel pngColor width (rowsOf img))
               & attr "name" ?~ String (tshow (positionOf k))
               & imageCoords
           | (k, img) <- images

@@ -1,3 +1,6 @@
+{-# LANGUAGE DuplicateRecordFields #-}
+{-# LANGUAGE MultiWayIf #-}
+{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE OverloadedStrings #-}
 
@@ -15,11 +18,12 @@ where
 import Control.Monad (forM_, guard, unless, when)
 import Control.Monad.ST (runST)
 import Data.List (sort)
-import Data.Maybe (catMaybes, fromMaybe, isJust)
+import Data.Maybe (fromMaybe, isJust)
+import Data.Set (Set)
+import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Time (nominalDiffTimeToSeconds)
-import Data.Vector qualified as V
 import Data.Vector.Unboxed qualified as U
 import Data.Vector.Unboxed.Mutable qualified as UM
 import Graphics.Plotly.Internal.Express.Options
@@ -72,7 +76,7 @@ fitTrendline t isTime xName yName pts = case t of
         | otherwise -> Nothing
     pure (keep vals, header "Rolling" (aggName agg))
   Expanding minp agg ->
-    pure (keep [aggregate minp agg (window 0 (i + 1)) | i <- [0 .. length ys - 1]], header "Expanding" (aggName agg))
+    pure (keep (windowed minp agg yv [(0, i + 1) | i <- [0 .. U.length yv - 1]]), header "Expanding" (aggName agg))
   Ewm opts agg ->
     let com = comOf opts.decay
         out = case agg of
@@ -82,26 +86,24 @@ fitTrendline t isTime xName yName pts = case t of
      in Just (keep out, header "Exponentially Weighted" (case agg of EwmMean -> "mean"; EwmStd -> "std"; EwmVar -> "var"))
   where
     ys = map snd pts
-    ysV = V.fromList ys
-    -- The y values from index s up to e.
-    window s e = V.toList (V.slice s (e - s) ysV)
+    -- The y values, NaN for none, as pandas has them.
+    yv = U.fromList (map (fromMaybe nan) ys)
     -- The values at points with both coordinates.
     keep vals = [v | ((Just _, Just _), v) <- zip pts vals]
     header mode f = "<b>" <> mode <> " " <> f <> " trendline</b><br><br>"
     rows n centered minp agg
       | n < 1 || minp < 0 || minp > n = Nothing
       | otherwise =
-          let total = length ys
+          let total = U.length yv
               off = if centered then (n - 1) `div` 2 else 0
-              bounds i = (max 0 (i + 1 + off - n), min total (i + 1 + off))
-           in Just [aggregate minp agg (uncurry window (bounds i)) | i <- [0 .. total - 1]]
+           in Just (windowed minp agg yv [(max 0 (i + 1 + off - n), min total (i + 1 + off)) | i <- [0 .. total - 1]])
     -- The points with x within d before each one, as x is in order: the
     -- window's start only moves forward.
     spanWindows d minp agg =
       let xs = U.fromList [x | (Just x, _) <- pts]
           start lo i = until (\j -> j > i || xs U.! j > xs U.! i - d) (+ 1) lo
           starts = drop 1 (scanl start 0 [0 .. U.length xs - 1])
-       in [aggregate minp agg (window s (max s (i + 1))) | (i, s) <- zip [0 ..] starts]
+       in windowed minp agg yv [(s, max s (i + 1)) | (i, s) <- zip [0 ..] starts]
 
 finite :: Double -> Bool
 finite v = not (isNaN v || isInfinite v)
@@ -124,43 +126,198 @@ aggName = \case
   Var _ -> "var"
   Quantile _ -> "quantile"
 
--- | A window's aggregate, if it has at least @minp@ values (and for all
--- but a sum, at least one).
-aggregate :: Int -> Aggregate -> [Maybe Double] -> Maybe Double
-aggregate minp agg window
-  | nobs < (case agg of Sum -> minp; _ -> max 1 minp) = Nothing
-  | otherwise = case agg of
-      Mean -> Just (sum vs / n)
-      Sum -> Just (sum vs)
-      Median -> Just (median vs)
-      Minimum -> Just (minimum vs)
-      Maximum -> Just (maximum vs)
-      Std ddof -> sqrt <$> variance ddof
-      Var ddof -> variance ddof
-      Quantile q ->
-        let s = sorted vs
-            idx = q * fromIntegral (nobs - 1)
-            lo = floor idx :: Int
-         in Just (if idx == fromIntegral lo then s U.! lo else s U.! lo + (s U.! (lo + 1) - s U.! lo) * (idx - fromIntegral lo))
-  where
-    vs = catMaybes window
-    nobs = length vs
-    n = fromIntegral nobs
-    variance ddof
-      | nobs <= ddof = Nothing
-      | nobs == 1 = Just 0
-      | otherwise =
-          let m = sum vs / n
-           in Just (max 0 (sum [(v - m) ^ (2 :: Int) | v <- vs] / fromIntegral (nobs - ddof)))
+-- * Windows
 
--- | Values in order, to index.
-sorted :: [Double] -> U.Vector Double
-sorted = U.fromList . sort
+-- | An aggregate of each window of values (NaN for none), from index s up
+-- to e, if it has at least @minp@ values (and for all but a sum, at least
+-- one), as pandas' @roll_*@ functions compute them. Windows only move
+-- forward, so each updates the last one's state when they overlap.
+windowed :: Int -> Aggregate -> U.Vector Double -> [(Int, Int)] -> [Maybe Double]
+windowed minp agg vals bounds = case agg of
+  Sum -> map sumOf (slide sumAcc)
+  Mean -> map meanOf (slide sumAcc)
+  Var ddof -> map (varOf ddof) (slide varAcc)
+  -- As pandas' zsqrt: a variance rounded below 0 is 0.
+  Std ddof -> map (fmap (\v -> if v < 0 then 0 else sqrt v) . varOf ddof) (slide varAcc)
+  Median -> map (ordered (\st -> let h = st.count `div` 2 in if odd st.count then nth st h else (nth st (h - 1) + nth st h) / 2)) (slide orderAcc)
+  Minimum -> map (ordered (`nth` 0)) (slide orderAcc)
+  Maximum -> map (ordered (\st -> nth st (st.count - 1))) (slide orderAcc)
+  Quantile q ->
+    map
+      ( ordered $ \st ->
+          let idx = q * fromIntegral (st.count - 1)
+              lo = floor idx :: Int
+           in if idx == fromIntegral lo then nth st lo else nth st lo + (nth st (lo + 1) - nth st lo) * (idx - fromIntegral lo)
+      )
+      (slide orderAcc)
+  where
+    slide :: Acc s -> [s]
+    slide acc = slideWindows acc vals bounds
+    enough nobs = nobs >= max 1 minp
+    -- pandas' calc_sum, with the sum of a run of one value exact.
+    sumOf :: SumState -> Maybe Double
+    sumOf st
+      | st.count == 0 && minp <= 0 = Just 0
+      | st.count >= minp = Just (if st.same >= st.count then st.prev * fromIntegral st.count else st.total)
+      | otherwise = Nothing
+    -- pandas' calc_mean, keeping the sign of values of one sign.
+    meanOf :: SumState -> Maybe Double
+    meanOf st
+      | enough st.count =
+          let r = st.total / fromIntegral st.count
+           in Just
+                ( if
+                    | st.same >= st.count -> st.prev
+                    | st.negatives == 0 && r < 0 -> 0
+                    | st.negatives == st.count && r > 0 -> 0
+                    | otherwise -> r
+                )
+      | otherwise = Nothing
+    -- pandas' calc_var.
+    varOf :: Int -> VarState -> Maybe Double
+    varOf ddof st
+      | st.n >= fromIntegral (max 1 minp) && st.n > fromIntegral ddof = Just (st.squares / (st.n - fromIntegral ddof))
+      | otherwise = Nothing
+    ordered :: (OrderState -> Double) -> OrderState -> Maybe Double
+    ordered f st = if enough st.count then Just (f st) else Nothing
+    nth st i = fst (Set.elemAt i st.values)
+
+-- | How a window's state changes as values, by their index, enter and
+-- leave it.
+data Acc s = Acc
+  { -- | The state of an empty window, from its first value.
+    fresh :: Double -> s,
+    enter :: Int -> Double -> s -> s,
+    leave :: Int -> Double -> s -> s,
+    -- | Whether the state has lost too much precision to update, and is
+    -- computed again from the window's values.
+    unstable :: s -> Bool,
+    -- | The state, so computed.
+    settle :: s -> s
+  }
+
+-- | The state of each window, as pandas' @roll_*@ functions walk windows
+-- that only move forward: from the last window's state, by values leaving
+-- and then entering, unless the two do not overlap.
+slideWindows :: Acc s -> U.Vector Double -> [(Int, Int)] -> [s]
+slideWindows acc vals = go Nothing
+  where
+    at j = vals U.! j
+    from s e = acc.settle (foldl' (\st j -> acc.enter j (at j) st) (acc.fresh (if s < U.length vals then at s else nan)) [s .. e - 1])
+    go _ [] = []
+    go prev ((s, e) : more) =
+      let st = case prev of
+            Just (s0, e0, st0)
+              | s < e0 ->
+                  let left = foldl' (\x j -> acc.leave j (at j) x) st0 [s0 .. s - 1]
+                      entered = foldl' (\x j -> acc.enter j (at j) x) left [e0 .. e - 1]
+                   in if acc.unstable entered then from s e else entered
+            _ -> from s e
+       in st : go (Just (s, e, st)) more
+
+-- | A running sum, as pandas' add_sum and add_mean keep it: Kahan
+-- summation, with errors apart for values entering and leaving; the
+-- count of negative values; and the run of equal values last entered.
+data SumState = SumState
+  { count :: !Int,
+    total :: !Double,
+    negatives :: !Int,
+    enterError :: !Double,
+    leaveError :: !Double,
+    same :: !Int,
+    prev :: !Double
+  }
+
+sumAcc :: Acc SumState
+sumAcc = Acc {fresh = SumState 0 0 0 0 0 0, enter, leave, unstable = const False, settle = id}
+  where
+    enter _ v st
+      | isNaN v = st
+      | otherwise =
+          let y = v - st.enterError
+              t = st.total + y
+           in st
+                { count = st.count + 1,
+                  total = t,
+                  enterError = t - st.total - y,
+                  negatives = st.negatives + signBit v,
+                  same = if v == st.prev then st.same + 1 else 1,
+                  prev = v
+                }
+    leave _ v st
+      | isNaN v = st
+      | otherwise =
+          let y = -v - st.leaveError
+              t = st.total + y
+           in st {count = st.count - 1, total = t, leaveError = t - st.total - y, negatives = st.negatives - signBit v}
+    signBit v = if v < 0 || isNegativeZero v then 1 else 0
+
+-- | A running variance, as pandas' add_var and remove_var keep it:
+-- Welford's method, with Kahan summation of the mean.
+data VarState = VarState
+  { n :: !Double,
+    mean :: !Double,
+    squares :: !Double,
+    enterError :: !Double,
+    leaveError :: !Double,
+    lostPrecision :: !Bool
+  }
+
+varAcc :: Acc VarState
+varAcc =
+  Acc
+    { fresh = const (VarState 0 0 0 0 0 False),
+      enter,
+      leave,
+      unstable = (.lostPrecision),
+      settle = \st -> st {lostPrecision = False}
+    }
+  where
+    enter _ v st
+      | isNaN v = st
+      | otherwise =
+          let n' = st.n + 1
+              prevMean = st.mean - st.enterError
+              y = v - st.enterError
+              t = y - st.mean
+              mean' = st.mean + t / n'
+              squares' = st.squares + (v - prevMean) * (v - mean')
+           in VarState n' mean' squares' (t + st.mean - y) st.leaveError (st.lostPrecision || cancelled st.squares squares')
+    leave _ v st
+      | isNaN v = st
+      | st.n - 1 == 0 = st {n = 0, mean = 0, squares = 0, lostPrecision = False}
+      | otherwise =
+          let n' = st.n - 1
+              prevMean = st.mean - st.leaveError
+              y = v - st.leaveError
+              t = y - st.mean
+              mean' = st.mean - t / n'
+              squares' = st.squares - (v - prevMean) * (v - mean')
+           in VarState n' mean' squares' st.enterError (t + st.mean - y) (st.lostPrecision || cancelled st.squares squares')
+    -- Fewer than about 3 significant digits left, as pandas' InvCondTol.
+    cancelled before after = before * (2.220446049250313e-16 * 1e3) > after
+
+-- | The values of a window in order, each with its index to keep equal
+-- values apart, as pandas' skiplist has them.
+data OrderState = OrderState {count :: !Int, values :: !(Set (Double, Int))}
+
+orderAcc :: Acc OrderState
+orderAcc = Acc {fresh = const (OrderState 0 Set.empty), enter, leave, unstable = const False, settle = id}
+  where
+    enter j v st
+      | isNaN v = st
+      | otherwise = OrderState (st.count + 1) (Set.insert (v, j) st.values)
+    leave j v st
+      | isNaN v = st
+      | otherwise = OrderState (st.count - 1) (Set.delete (v, j) st.values)
+
+nan :: Double
+nan = 0 / 0
 
 -- | The middle value, or the mean of the middle two.
 median :: [Double] -> Double
 median vs =
-  let s = sorted vs
+  let s = U.fromList (sort vs)
       h = U.length s `div` 2
    in if odd (U.length s) then s U.! h else (s U.! (h - 1) + s U.! h) / 2
 
