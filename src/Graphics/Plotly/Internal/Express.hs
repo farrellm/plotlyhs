@@ -10,6 +10,7 @@
 module Graphics.Plotly.Internal.Express
   ( chartOf,
     imshowOf,
+    imshowStackOf,
   )
 where
 
@@ -18,10 +19,9 @@ import Control.Monad (join)
 import Data.Aeson (ToJSON, Value (..), toJSON)
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
-import Data.Bifunctor (bimap)
 import Data.Containers.ListUtils (nubOrd, nubOrdOn)
 import Data.Foldable (toList)
-import Data.List (elemIndex, nub, nubBy, sortBy, sortOn)
+import Data.List (elemIndex, nub, sortBy, sortOn)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (catMaybes, fromMaybe, isJust, isNothing, listToMaybe, mapMaybe)
@@ -43,7 +43,7 @@ import Graphics.Plotly.Enums
 import Graphics.Plotly.Figure (frame)
 import Graphics.Plotly.Internal.Core
 import Graphics.Plotly.Internal.Express.Options
-import Graphics.Plotly.Internal.Express.Trendline (fitTrendline)
+import Graphics.Plotly.Internal.Express.Trendline (finite, fitTrendline)
 import Graphics.Plotly.Internal.Png (PngColor (..), pngDataUri)
 import Graphics.Plotly.Internal.Subplots (Sharing (..), SubplotOptions (..), placeTrace, subplotOptions, uniformGrid)
 import Graphics.Plotly.Layout ()
@@ -232,7 +232,11 @@ timeline :: St -> Bool
 timeline st = st.chart == TimelineChart
 
 label :: St -> Text -> Text
-label st c = fromMaybe c (lookup c st.o.labels)
+label st = optLabel st.o
+
+-- | A column's label: its name, unless @#labels@ renames it.
+optLabel :: Opts c t m -> Text -> Text
+optLabel o c = fromMaybe c (lookup c o.labels)
 
 -- | A label, with what a histogram does to it, as plotly.py's
 -- @get_decorated_label@: @"sum of y"@, @"count"@, ….
@@ -408,7 +412,7 @@ makeFigure chart options wide table0 o0 = finish
       | showColorbar =
           let colorvar = if trace0 `elem` [Histogram2d, Densitymap] then st.o.z else st.o.color
               role = if trace0 `elem` [Histogram2d, Densitymap] then "z" else "color"
-           in colorAxisPatch st.continuousScale st.o
+           in colorAxisPatch st.continuousScale (fst <$> st.o.rangeColor, snd <$> st.o.rangeColor) st.o
                 <> [("coloraxis.colorbar.title.text", maybe Null String (decoratedLabel st colorvar role))]
       | otherwise = []
     layoutPatch3 =
@@ -427,7 +431,7 @@ makeFigure chart options wide table0 o0 = finish
     nRows = nRows1 + (if isJust st.o.marginalX then 1 else 0)
     nCols = nCols1 + (if isJust st.o.marginalY then 1 else 0)
     kind = fromMaybe SubplotDomain (traceSubplotKind trace0)
-    grid = uniformGrid kind nRows nCols (gridOptions st kind nRows nCols colLabels rowLabels)
+    grid = uniformGrid kind nRows nCols (gridOptions st.o kind nRows nCols colLabels rowLabels)
     place (t, (r, c)) = if trace0 == Splom then t else placeTrace False (nRows - r + 1) c grid t
     -- One trendline for all the points, in each subplot with traces, as
     -- plotly.py adds it last, the last one in the legend.
@@ -438,7 +442,7 @@ makeFigure chart options wide table0 o0 = finish
           st.o.trendlineScope == TrendlineOverall ->
             let spec0 = trendlineSpec st main.constructor
                 lineColor = case [m | m <- mappings, m.variable == "color", not (null m.sequence_)] of
-                  m : _ | isNothing st.o.trendlineColorOverride -> [("line.color", m.sequence_ !! (length m.valMap `mod` length m.sequence_))]
+                  m : _ | isNothing st.o.trendlineColorOverride -> [("line.color", cycleAt (length m.valMap) m.sequence_)]
                   _ -> []
                 spec = spec0 {patch = spec0.patch <> lineColor}
                 trace =
@@ -540,12 +544,12 @@ continuousScaleFor tmpl o = case (o.colorContinuousScale, sequentialStops tmpl) 
   (Nothing, cs) -> cs
 
 -- | The colour axis's scale and range.
-colorAxisPatch :: [Color] -> Opts c t m -> Patch
-colorAxisPatch scale o =
+colorAxisPatch :: [Color] -> (Maybe Double, Maybe Double) -> Opts c t m -> Patch
+colorAxisPatch scale (cmin, cmax) o =
   [ ("coloraxis.colorscale", toJSON (toColorscale scale)),
     ("coloraxis.cmid", maybe Null num o.colorContinuousMidpoint),
-    ("coloraxis.cmin", maybe Null (num . fst) o.rangeColor),
-    ("coloraxis.cmax", maybe Null (num . snd) o.rangeColor)
+    ("coloraxis.cmin", maybe Null num cmin),
+    ("coloraxis.cmax", maybe Null num cmax)
   ]
     <> [("coloraxis.autocolorscale", Bool False) | isJust o.colorContinuousScale]
 
@@ -979,7 +983,11 @@ fillMapping orders m = case m.grouper >>= (`lookup` orders) of
     head' = fromMaybe Null . listToMaybe
     add vm v
       | any ((== v) . fst) vm = vm
-      | otherwise = vm <> [(v, m.sequence_ !! (length vm `mod` max 1 (length m.sequence_)))]
+      | otherwise = vm <> [(v, cycleAt (length vm) m.sequence_)]
+
+-- | The @i@th of values used in turn, as plotly.py cycles its sequences.
+cycleAt :: Int -> [a] -> a
+cycleAt i vs = vs !! (i `mod` max 1 (length vs))
 
 -- | plotly.py's @make_trace_spec@: the main trace, and the marginal ones.
 traceSpecs :: St -> TraceType -> [Text] -> Patch -> [TraceSpec]
@@ -1033,7 +1041,7 @@ traceSpecs st constructor0 attrs patch0 = main : marginals
                     ( [("coloraxis", "coloraxis"), ("histfunc", histfunc), (letter <> "bingroup", String letter)]
                         <> [(k, String v) | (k, v) <- axisMap]
                         <> bins
-                        <> [("texttemplate", String ("%{z" <> (case ta of TextAuto -> ""; TextFormat f -> ":" <> f) <> "}")) | Just ta <- [st.o.textAuto]]
+                        <> [("texttemplate", String (textTemplate "z" ta)) | Just ta <- [st.o.textAuto]]
                     )
                     (Just letter)
             ViolinKind -> TraceSpec Violin [letter, "hoverName", "hoverData"] [("scalegroup", String letter)] (Just letter)
@@ -1195,17 +1203,11 @@ nullsLast cmp a b = case (a, b) of
   (_, Null) -> LT
   _ -> cmp a b
 
--- | A trendline's x as a number: dates as seconds since 1970, as
--- plotly.py fits them, and text as the number it reads as.
-trendX :: Value -> Maybe Double
-trendX v = numberOf v <|> timeSeconds v
-
 -- | A number, or text that reads as one.
 numberOf :: Value -> Maybe Double
 numberOf = \case
-  Number n -> Just (toRealFloat n)
   String t -> readMaybe (T.unpack t)
-  _ -> Nothing
+  v -> toDouble v
 
 -- | A date or time's seconds since 1970: a local time as if in UTC, as
 -- pandas takes a naive one, and a time with a zone (as aeson writes
@@ -1299,8 +1301,11 @@ traceKwargs st spec grp0 mappingLabels0 sizeref = finalPatch
           length [() | r <- grp, cell xc r /= Null, cell yc r /= Null] > 1,
           let sorted = sortBy (\r1 r2 -> nullsLast compareValue (cell xc r1) (cell xc r2)) grp
               xsRaw = map (cell xc) sorted
-              isTime = all (\v -> v == Null || isJust (timeSeconds v)) xsRaw
-              pts = [(trendX (cell xc r), numberOf (cell yc r)) | r <- sorted],
+              -- Dates as seconds since 1970, as plotly.py fits them, and
+              -- text as the number it reads as.
+              secs = map timeSeconds xsRaw
+              isTime = and [v == Null || isJust t | (v, t) <- zip xsRaw secs]
+              pts = [(numberOf v <|> t, numberOf (cell yc r)) | (r, v, t) <- zip3 sorted xsRaw secs],
           Just (yOut, hdr) <- fitTrendline tl isTime xc yc pts ->
             ( p & setP "x" (toJSON [v | (v, (Just _, Just _)) <- zip xsRaw pts]) & setP "y" (toJSON (map (maybe Null num) yOut)),
               ml & setP (label st xc) "%{x}" & setP (label st yc) "%{y} <b>(trend)</b>",
@@ -1384,8 +1389,8 @@ tshow = T.pack . show
 -- * The grid and axes
 
 -- | How plotly.py's @init_figure@ lays out the facets and marginal plots.
-gridOptions :: St -> SubplotKind -> Int -> Int -> [Text] -> [Text] -> SubplotOptions
-gridOptions st kind nRows nCols colLabels rowLabels =
+gridOptions :: Opts c t MarginalKind -> SubplotKind -> Int -> Int -> [Text] -> [Text] -> SubplotOptions
+gridOptions o kind nRows nCols colLabels rowLabels =
   subplotOptions
     { sharedXAxes = ShareAll,
       sharedYAxes = ShareAll,
@@ -1399,19 +1404,19 @@ gridOptions st kind nRows nCols colLabels rowLabels =
       columnWidths = Just (\c -> fromMaybe 1 (lookup c (zip [1 ..] widths)))
     }
   where
-    wrap = st.o.facetColWrap
+    wrap = o.facetColWrap
     xy = kind == SubplotXY
-    mainSize m = if m == HistogramKind || isJust st.o.color then 0.74 else 0.84
+    mainSize m = if m == HistogramKind || isJust o.color then 0.74 else 0.84
     orDefault d = \case
       Just v | v /= 0 -> v
       _ -> d
     (heights, vSpacing)
-      | xy, Just m <- st.o.marginalX = (replicate (nRows - 1) (mainSize m) <> [1 - mainSize m], 0.01)
-      | wrap > 0 = (replicate nRows 1, orDefault 0.07 st.o.facetRowSpacing)
-      | otherwise = (replicate nRows 1, orDefault 0.03 st.o.facetRowSpacing)
+      | xy, Just m <- o.marginalX = (replicate (nRows - 1) (mainSize m) <> [1 - mainSize m], 0.01)
+      | wrap > 0 = (replicate nRows 1, orDefault 0.07 o.facetRowSpacing)
+      | otherwise = (replicate nRows 1, orDefault 0.03 o.facetRowSpacing)
     (widths, hSpacing)
-      | xy, Just m <- st.o.marginalY = (replicate (nCols - 1) (mainSize m) <> [1 - mainSize m], 0.005)
-      | otherwise = (replicate nCols 1, orDefault 0.02 st.o.facetColSpacing)
+      | xy, Just m <- o.marginalY = (replicate (nCols - 1) (mainSize m) <> [1 - mainSize m], 0.005)
+      | otherwise = (replicate nCols 1, orDefault 0.02 o.facetColSpacing)
     padded = colLabels <> replicate (nRows * nCols - length colLabels) ""
     wrapLabels = [padded !! ((nRows - 1 - i) * nCols + j) | i <- [0 .. nRows - 1], j <- [0 .. nCols - 1]]
 
@@ -1639,19 +1644,23 @@ marginalAxes st orders g fig =
 
 -- * Images
 
+-- | A stack of images, as 'imshowOf' draws them; with none of the
+-- slicing options, each image is a column facet named @facet_col@.
+imshowStackOf :: (Pixel p) => [[[p]]] -> Px c Int w -> Figure 'NoGrid
+imshowStackOf imgs (Px o w)
+  | isNothing o.facetCol && isNothing o.facetRow && isNothing o.animationFrame = imshowOf imgs (Px o {facetCol = Just (column "facet_col" id)} w)
+  | otherwise = imshowOf imgs (Px o w)
+
 -- | Images, as plotly.py's @imshow@ draws an array: one, or a stack of
 -- them sliced along their first axis into facets and animation frames by
 -- the slicing options, columns of the images' numbers from 0. An image's
 -- values in those columns choose its facet and frame, and the first image
--- with the same values wins. For a stack with none of them, each image is
--- a column facet named @facet_col@.
-imshowOf :: forall p c w. (Pixel p, KnownChart c) => [[[p]]] -> Px c Int w -> Figure 'NoGrid
+-- with the same values wins.
+imshowOf :: forall p c w. (Pixel p) => [[[p]]] -> Px c Int w -> Figure 'NoGrid
 imshowOf slices (Px opts _) = finished
   where
-    stacked = chartVal @c == ImshowStackChart
     nSlices = length slices
-    defaultFacet = stacked && isNothing opts.facetCol && isNothing opts.facetRow && isNothing opts.animationFrame
-    facetColC = if defaultFacet then Just (column "facet_col" id) else opts.facetCol
+    facetColC = opts.facetCol
     facetRowC = opts.facetRow
     animC = opts.animationFrame
     valuesOf :: Maybe (Column Int) -> [Value]
@@ -1659,8 +1668,7 @@ imshowOf slices (Px opts _) = finished
     colVals = valuesOf facetColC
     rowVals = valuesOf facetRowC
     animVals = valuesOf animC
-    nameOf c = fromMaybe c.name (lookup c.name opts.labels)
-    sliceDims = length (filter id [isJust facetColC, isJust facetRowC, isJust animC])
+    nameOf c = optLabel opts c.name
     nColSlices = if isJust facetColC then length colVals else 1
     nRowSlices = if isJust facetRowC then length rowVals else 1
     wrap = if isJust facetRowC then 0 else opts.facetColWrap
@@ -1673,29 +1681,26 @@ imshowOf slices (Px opts _) = finished
     -- plotly.py's slices come in, with its position in that order.
     indexIn c vs i = fromMaybe 0 (c >>= \col' -> elemIndex (col'.value i) vs)
     images =
-      nubBy (\a b -> fst a == fst b) $
+      nubOrdOn fst $
         sortOn fst [((indexIn animC animVals i, indexIn facetRowC rowVals i, indexIn facetColC colVals i), img) | (i, img) <- zip [0 ..] slices]
     facetOf (_, r, c) = r * nColSlices + c
     positionOf k@(a, _, _) = a * nFacets + facetOf k
     frameOf (a, _, _) = a
-    -- The shape of the array plotly.py would have.
     channels = channelCount @p
     isColor = channels > 1
     height = maybe 0 length (listToMaybe slices)
     width = maybe 0 length (listToMaybe slices >>= listToMaybe)
-    ndim = 2 + sliceDims + (if isColor then 1 else 0)
-    lastDim = if isColor then channels else width
-    binary = fromMaybe (ndim >= 3 + sliceDims) opts.binaryString
+    binary = fromMaybe isColor opts.binaryString
     allValues = concatMap channelValues (concat (concat slices))
     -- The colour range.
     (zmin1, zmax1) = case opts.rangeColor of
       Just (a, b) -> (Just a, Just b)
       Nothing -> (opts.zmin, opts.zmax)
-    contrast = fromMaybe (if ndim == 2 + sliceDims then RescaleMinmax else RescaleInfer) opts.contrastRescaling
+    contrast = fromMaybe (if isColor then RescaleInfer else RescaleMinmax) opts.contrastRescaling
     (zmin, zmax) = case contrast of
       RescaleMinmax ->
-        let zx = if (isJust zmin1 || binary) && isNothing zmax1 then Just (maximumOr allValues) else zmax1
-            zn = if (isJust zx || binary) && isNothing zmin1 then Just (minimumOr allValues) else zmin1
+        let zx = if (isJust zmin1 || binary) && isNothing zmax1 then Just (orZero maximum allValues) else zmax1
+            zn = if (isJust zx || binary) && isNothing zmin1 then Just (orZero minimum allValues) else zmin1
          in (zn, zx)
       RescaleInfer ->
         let zx
@@ -1703,26 +1708,23 @@ imshowOf slices (Px opts _) = finished
                   ByteRange -> Nothing
                   IntegerRange m -> Just m
                   FloatRange ->
-                    let m = maximum (0 : filter (\v -> not (isNaN v || isInfinite v)) allValues)
+                    let m = maximum (0 : filter finite allValues)
                      in Just (if m <= 1.05 then 1 else if m <= 255 * 1.05 then 255 else if m <= 65535 * 1.05 then 65535 else 2 ^ (32 :: Int))
               | otherwise = zmax1
             zn = if isNothing zmin1 && isJust zx then Just 0 else zmin1
          in (zn, zx)
-    maximumOr vs = case vs of
-      [] -> 0
-      _ -> maximum vs
-    minimumOr vs = case vs of
-      [] -> 0
-      _ -> minimum vs
-    isHeatmap = ndim == 2 + sliceDims && not binary
+    orZero f vs = if null vs then 0 else f vs
+    isHeatmap = not isColor && not binary
     -- Coordinates.
     coords c n = [c.value i | i <- [0 .. n - 1]]
     origin2 c = case (c.value 0, c.value 1) of
       (Number a, Number b) -> Just (toRealFloat a :: Double, toRealFloat b - toRealFloat a)
       _ -> Nothing
-    (x0, dx) = maybe (Nothing, Nothing) (bimap Just Just) (opts.x >>= origin2)
-    (y0, dy) = maybe (Nothing, Nothing) (bimap Just Just) (opts.y >>= origin2)
-    imageCoords t = t & attr "x0" .~ (num <$> x0) & attr "dx" .~ (num <$> dx) & attr "y0" .~ (num <$> y0) & attr "dy" .~ (num <$> dy)
+    -- The first coordinate and the step between them.
+    ox = opts.x >>= origin2
+    oy = opts.y >>= origin2
+    imageCoords t = t & attr "x0" .~ (num . fst <$> ox) & attr "dx" .~ (num . snd <$> ox) & attr "y0" .~ (num . fst <$> oy) & attr "dy" .~ (num . snd <$> oy)
+    reversedAxis = maybe False ((< 0) . snd)
     -- Rescaled to bytes, a channel at a time, for a PNG.
     rescale = isJust zmin && isJust zmax
     bounds ch = (vec (fromMaybe 0 zmin) 0 !! ch, vec (fromMaybe 0 zmax) 255 !! ch)
@@ -1734,8 +1736,9 @@ imshowOf slices (Px opts _) = finished
               clipped = max lo (min hi v)
            in if lo /= hi then truncate ((clipped - lo) / (hi - lo) * 255) else truncate (max 0 (min 255 clipped))
       | otherwise = truncate (max 0 (min 255 v))
-    bytesOf img = [[zipWith toByte [0 ..] (channelValues px') | px' <- row] | row <- img]
-    changed = rescale && or [fromIntegral b /= v | img <- slices, row <- img, px' <- row, (b, v) <- zip (zipWith toByte [0 ..] (channelValues px')) (channelValues px')]
+    pixelBytes px' = zipWith toByte [0 ..] (channelValues px')
+    bytesOf = map (map pixelBytes)
+    changed = rescale && or [fromIntegral b /= v | img <- slices, row <- img, px' <- row, (b, v) <- zip (pixelBytes px') (channelValues px')]
     pngColor = case channels of
       3 -> PngRgb
       4 -> PngRgba
@@ -1775,17 +1778,20 @@ imshowOf slices (Px opts _) = finished
     orDefault d = \case
       Just l | not (T.null l) -> l
       _ -> d
+    -- By the shape of the array plotly.py would have.
     hoverValue
       | isHeatmap = "%{z}"
       | ndim == 2 = "%{z[0]}"
       | ndim == 3 && lastDim == 3 = "[%{z[0]}, %{z[1]}, %{z[2]}]"
       | otherwise = "%{z}"
+      where
+        ndim = 2 + length (filter id [isJust facetColC, isJust facetRowC, isJust animC]) + (if isColor then 1 else 0)
+        lastDim = if isColor then channels else width
     hovertemplate
       | binary && changed = orDefault "x" xLabel <> ": %{x}<br>" <> orDefault "y" yLabel <> ": %{y}<extra></extra>"
       | otherwise = orDefault "x" xLabel <> ": %{x}<br>" <> orDefault "y" yLabel <> ": %{y}<br>" <> orDefault "color" (Just colorLabel) <> ": " <> hoverValue <> "<extra></extra>"
     -- The layout, which animation frames also carry.
     tmpl = fromMaybe Builtin.plotly opts.template
-    scale = continuousScaleFor tmpl opts
     layoutPatch =
       ( if isHeatmap
           then
@@ -1794,23 +1800,17 @@ imshowOf slices (Px opts _) = finished
                      then [("xaxis.scaleanchor", "y"), ("xaxis.constrain", "domain"), ("yaxis.constrain", "domain")]
                      else []
                  )
-              <> [ ("coloraxis.colorscale", toJSON (toColorscale scale)),
-                   ("coloraxis.cmid", maybe Null num opts.colorContinuousMidpoint),
-                   ("coloraxis.cmin", maybe Null num zmin),
-                   ("coloraxis.cmax", maybe Null num zmax)
-                 ]
-              <> [("coloraxis.autocolorscale", Bool False) | isJust opts.colorContinuousScale]
+              <> colorAxisPatch (continuousScaleFor tmpl opts) (zmin, zmax) opts
               <> [("coloraxis.colorbar.title.text", String colorLabel) | not (T.null colorLabel)]
           else
-            [("yaxis.autorange", Bool True) | opts.origin == OriginLower || maybe False (< 0) dy]
-              <> [("xaxis.autorange", "reversed") | maybe False (< 0) dx]
+            [("yaxis.autorange", Bool True) | opts.origin == OriginLower || reversedAxis oy]
+              <> [("xaxis.autorange", "reversed") | reversedAxis ox]
       )
         <> sizeAndTitlePatch tmpl opts
     -- The grid, as plotly.py's @init_figure@ makes it.
-    names = mapColumns (.name) (.name) marginalKind opts
-    st = (initialState (chartVal @c) (chartOptions @c) Image (Wide Long "variable" "value" []) (DataFrame [] [] Set.empty) names {facetColWrap = wrap}) {o = names {facetColWrap = wrap, animationFrame = (.name) <$> animC}}
-    facetLabels c vs = [nameOf' <> "=" <> pyStr v | Just col' <- [c], let nameOf' = nameOf col', v <- vs]
-    grid = uniformGrid SubplotXY nRows nCols (gridOptions st SubplotXY nRows nCols (facetLabels facetColC colVals) (facetLabels facetRowC rowVals))
+    facetLabels c vs = [nameOf col' <> "=" <> pyStr v | Just col' <- [c], v <- vs]
+    gridOpts = (mapColumns id id marginalKind opts) {facetColWrap = wrap}
+    grid = uniformGrid SubplotXY nRows nCols (gridOptions gridOpts SubplotXY nRows nCols (facetLabels facetColC colVals) (facetLabels facetRowC rowVals))
     -- The first frame's traces, or for an unfaceted stack its first image's.
     keyed = zip (map fst images) traces
     shown = [(facetOf k, t) | (k, t) <- keyed, frameOf k == 0, faceted || facetOf k == 0]

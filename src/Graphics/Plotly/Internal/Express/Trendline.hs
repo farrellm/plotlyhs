@@ -8,18 +8,18 @@ module Graphics.Plotly.Internal.Express.Trendline
   ( fitTrendline,
     OlsFit (..),
     olsFit,
-    pyG,
-    pyF,
+    finite,
   )
 where
 
-import Control.Monad (forM_, unless, when)
+import Control.Monad (forM_, guard, unless, when)
 import Control.Monad.ST (runST)
 import Data.List (sort)
 import Data.Maybe (catMaybes, fromMaybe, isJust)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Time (nominalDiffTimeToSeconds)
+import Data.Vector qualified as V
 import Data.Vector.Unboxed qualified as U
 import Data.Vector.Unboxed.Mutable qualified as UM
 import Graphics.Plotly.Internal.Express.Options
@@ -32,8 +32,8 @@ import Graphics.Plotly.Internal.Express.Options
 fitTrendline :: Trendline -> Bool -> Text -> Text -> [(Maybe Double, Maybe Double)] -> Maybe ([Maybe Double], Text)
 fitTrendline t isTime xName yName pts = case t of
   Ols opts -> do
-    _ <- if opts.logY && any (maybe False (<= 0)) ys then Nothing else Just ()
-    _ <- if opts.logX && any (maybe False (<= 0) . fst) pts then Nothing else Just ()
+    guard (not (opts.logY && any (maybe False (<= 0)) ys))
+    guard (not (opts.logX && any (maybe False (<= 0) . fst) pts))
     let tx = if opts.logX then logBase 10 else id
         ty = if opts.logY then logBase 10 else id
         xl = if opts.logX then "log10(" <> xName <> ")" else xName
@@ -72,7 +72,7 @@ fitTrendline t isTime xName yName pts = case t of
         | otherwise -> Nothing
     pure (keep vals, header "Rolling" (aggName agg))
   Expanding minp agg ->
-    pure (keep [aggregate minp agg (take (i + 1) ys) | i <- [0 .. length ys - 1]], header "Expanding" (aggName agg))
+    pure (keep [aggregate minp agg (window 0 (i + 1)) | i <- [0 .. length ys - 1]], header "Expanding" (aggName agg))
   Ewm opts agg ->
     let com = comOf opts.decay
         out = case agg of
@@ -82,6 +82,9 @@ fitTrendline t isTime xName yName pts = case t of
      in Just (keep out, header "Exponentially Weighted" (case agg of EwmMean -> "mean"; EwmStd -> "std"; EwmVar -> "var"))
   where
     ys = map snd pts
+    ysV = V.fromList ys
+    -- The y values from index s up to e.
+    window s e = V.toList (V.slice s (e - s) ysV)
     -- The values at points with both coordinates.
     keep vals = [v | ((Just _, Just _), v) <- zip pts vals]
     header mode f = "<b>" <> mode <> " " <> f <> " trendline</b><br><br>"
@@ -91,10 +94,14 @@ fitTrendline t isTime xName yName pts = case t of
           let total = length ys
               off = if centered then (n - 1) `div` 2 else 0
               bounds i = (max 0 (i + 1 + off - n), min total (i + 1 + off))
-           in Just [aggregate minp agg (take (e - s) (drop s ys)) | i <- [0 .. total - 1], let (s, e) = bounds i]
+           in Just [aggregate minp agg (uncurry window (bounds i)) | i <- [0 .. total - 1]]
+    -- The points with x within d before each one, as x is in order: the
+    -- window's start only moves forward.
     spanWindows d minp agg =
-      let xs = [x | (Just x, _) <- pts]
-       in [aggregate minp agg [y | (j, x', y) <- zip3 [0 :: Int ..] xs ys, j <= i, x' > x - d] | (i, x) <- zip [0 ..] xs]
+      let xs = U.fromList [x | (Just x, _) <- pts]
+          start lo i = until (\j -> j > i || xs U.! j > xs U.! i - d) (+ 1) lo
+          starts = drop 1 (scanl start 0 [0 .. U.length xs - 1])
+       in [aggregate minp agg (window s (max s (i + 1))) | (i, s) <- zip [0 ..] starts]
 
 finite :: Double -> Bool
 finite v = not (isNaN v || isInfinite v)
@@ -125,19 +132,16 @@ aggregate minp agg window
   | otherwise = case agg of
       Mean -> Just (sum vs / n)
       Sum -> Just (sum vs)
-      Median ->
-        let s = sort vs
-            h = nobs `div` 2
-         in Just (if odd nobs then s !! h else (s !! (h - 1) + s !! h) / 2)
+      Median -> Just (median vs)
       Minimum -> Just (minimum vs)
       Maximum -> Just (maximum vs)
       Std ddof -> sqrt <$> variance ddof
       Var ddof -> variance ddof
       Quantile q ->
-        let s = sort vs
+        let s = sorted vs
             idx = q * fromIntegral (nobs - 1)
             lo = floor idx :: Int
-         in Just (if idx == fromIntegral lo then s !! lo else s !! lo + (s !! (lo + 1) - s !! lo) * (idx - fromIntegral lo))
+         in Just (if idx == fromIntegral lo then s U.! lo else s U.! lo + (s U.! (lo + 1) - s U.! lo) * (idx - fromIntegral lo))
   where
     vs = catMaybes window
     nobs = length vs
@@ -148,6 +152,17 @@ aggregate minp agg window
       | otherwise =
           let m = sum vs / n
            in Just (max 0 (sum [(v - m) ^ (2 :: Int) | v <- vs] / fromIntegral (nobs - ddof)))
+
+-- | Values in order, to index.
+sorted :: [Double] -> U.Vector Double
+sorted = U.fromList . sort
+
+-- | The middle value, or the mean of the middle two.
+median :: [Double] -> Double
+median vs =
+  let s = sorted vs
+      h = U.length s `div` 2
+   in if odd (U.length s) then s U.! h else (s U.! (h - 1) + s U.! h) / 2
 
 -- | pandas' centre of mass for a decay.
 comOf :: Decay -> Double
@@ -272,7 +287,7 @@ olsWith withConstant pts
 -- | statsmodels' LOWESS, robustified three times, of points in order of
 -- x: the smoothed y at each point.
 lowess :: Double -> [Double] -> [Double] -> [Double]
-lowess frac xl yl = U.toList (fit (rw (fit (rw (fit (rw (fit (U.replicate n 1))))))))
+lowess frac xl yl = U.toList (iterate (fit . rw) (fit (U.replicate n 1)) !! 3)
   where
     xv = U.fromList xl
     yv = U.fromList yl
@@ -284,10 +299,6 @@ lowess frac xl yl = U.toList (fit (rw (fit (rw (fit (rw (fit (U.replicate n 1)))
           med = median (U.toList res)
           scaled = if med == 0 then U.map (\r -> if r > 0 then 1 else 0) res else U.map (/ (6 * med)) res
        in U.map (\s -> let t = min 1 s in (1 - t * t) * (1 - t * t)) scaled
-    median vs =
-      let srt = sort vs
-          h = length srt `div` 2
-       in if odd (length srt) then srt !! h else (srt !! (h - 1) + srt !! h) / 2
     -- One pass: the fit at every point, from residual weights.
     fit :: U.Vector Double -> U.Vector Double
     fit weights = runST $ do

@@ -317,8 +317,11 @@ class Pixel p where
 
 -- | The type of a pixel's channels: a number type.
 class (Real c, ToJSON c) => Channel c where
-  -- | The range of the type, as numpy's dtype gives it.
+  -- | The range of the type, as numpy's dtype gives it: by default an
+  -- integer type's, up to its 'maxBound'.
   channelRange :: ChannelRange
+  default channelRange :: (Bounded c, Integral c) => ChannelRange
+  channelRange = IntegerRange (fromIntegral (maxBound @c))
 
 -- | The range of a type of channel.
 data ChannelRange
@@ -340,23 +343,23 @@ data RGBA c = RGBA c c c c
 
 instance Channel Word8 where channelRange = ByteRange
 
-instance Channel Word16 where channelRange = IntegerRange 65535
+instance Channel Word16
 
-instance Channel Word32 where channelRange = IntegerRange 4294967295
+instance Channel Word32
 
-instance Channel Word64 where channelRange = IntegerRange 18446744073709551615
+instance Channel Word64
 
-instance Channel Word where channelRange = IntegerRange 18446744073709551615
+instance Channel Word
 
-instance Channel Int8 where channelRange = IntegerRange 127
+instance Channel Int8
 
-instance Channel Int16 where channelRange = IntegerRange 32767
+instance Channel Int16
 
-instance Channel Int32 where channelRange = IntegerRange 2147483647
+instance Channel Int32
 
-instance Channel Int64 where channelRange = IntegerRange 9223372036854775807
+instance Channel Int64
 
-instance Channel Int where channelRange = IntegerRange 9223372036854775807
+instance Channel Int
 
 instance Channel Double where channelRange = FloatRange
 

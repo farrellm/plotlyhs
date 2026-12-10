@@ -44,7 +44,7 @@ pngDataUri level color rows =
       PngRgb -> 2
       PngRgba -> 6
     -- Each row starts with filter type 0, none.
-    raw = BL.pack (concat [0 : concat r | r <- rows])
+    raw = B.toLazyByteString (foldMap (\r -> B.word8 0 <> foldMap (foldMap B.word8) r) rows)
     params = defaultCompressParams {compressLevel = compressionLevel (max 0 (min 9 level))}
     png =
       B.toLazyByteString $

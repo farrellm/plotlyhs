@@ -181,7 +181,7 @@ module Graphics.Plotly.Express
 where
 
 import Graphics.Plotly.Internal.Core (Figure, FigureGrid (..))
-import Graphics.Plotly.Internal.Express (chartOf, imshowOf)
+import Graphics.Plotly.Internal.Express (chartOf, imshowOf, imshowStackOf)
 import Graphics.Plotly.Internal.Express.Options
 import Graphics.Plotly.Internal.Express.Trendline (OlsFit (..), olsFit)
 
@@ -268,7 +268,7 @@ imshow img = imshowOf [img]
 -- the order the images come in (as plotly.py's slices go). Without any of
 -- them, each image is a column facet, named @facet_col@ as plotly.py's.
 imshowStack :: (Pixel p) => [[[p]]] -> Px 'ImshowStackChart Int w -> Figure 'NoGrid
-imshowStack = imshowOf
+imshowStack = imshowStackOf
 
 -- | A scatter plot of each pair of @#dimensions@ (@px.scatter_matrix@).
 scatterMatrixOf :: [a] -> Px 'ScatterMatrixChart a w -> Figure 'NoGrid
