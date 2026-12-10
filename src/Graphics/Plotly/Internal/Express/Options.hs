@@ -404,6 +404,10 @@ instance (Channel c) => Pixel (RGBA c) where
 -- | A line through each trace's points, fitted to them, as plotly.py's
 -- @trendline@ and @trendline_options@. Points without both an x and a y
 -- are left out, and dates on the x axis are fitted as seconds since 1970.
+-- The x values must all be numbers or all dates and times; text is a
+-- category, even text that reads as a number. A trendline that cannot be
+-- fitted (text x, fewer than two points, or options the points do not
+-- allow) leaves no trace, where plotly.py raises an error.
 data Trendline
   = -- | Ordinary least squares, as statsmodels' @OLS@.
     Ols OlsOptions

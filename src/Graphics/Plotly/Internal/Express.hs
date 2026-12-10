@@ -51,7 +51,6 @@ import Graphics.Plotly.Layout ()
 import Graphics.Plotly.Template.Builtin qualified as Builtin
 import Graphics.Plotly.Types (AxisId (..), Color (..), Template (..), subplotIdText)
 import Optics.Core
-import Text.Read (readMaybe)
 
 -- * Tables
 
@@ -446,18 +445,20 @@ makeFigure chart options wide table0 o0 = finish
                   m : _ | isNothing st.o.trendlineColorOverride -> [("line.color", cycleAt (length m.valMap) m.sequence_)]
                   _ -> []
                 spec = spec0 {patch = spec0.patch <> lineColor}
+                patch = traceKwargs st spec st.table.rows [] sizeref
                 trace =
                   rawTrace (traceTypeName spec.constructor)
                     & attr "name" ?~ "Overall Trendline"
                     & attr "legendgroup" ?~ "Overall Trendline"
                     & attr "showlegend" ?~ Bool False
-                    & applyPatch (traceKwargs st spec st.table.rows [] sizeref)
+                    & applyPatch patch
                 used = [rc | (_, rc) <- placed]
                 -- By figure row, from the bottom, as plotly.py's
                 -- add_trace(row="all") walks them.
                 cells = [(r, c) | fr <- [1 .. nRows], let r = nRows - fr + 1, c <- [1 .. nCols], (r, c) `elem` used]
              in [ place (if i == length cells then trace & attr "showlegend" ?~ Bool True else trace, rc)
-                | (i, rc) <- zip [1 :: Int ..] cells
+                | not (unfitted spec patch),
+                  (i, rc) <- zip [1 :: Int ..] cells
                 ]
       _ -> []
     withTraces = grid & #data .~ Seq.fromList (map place placed <> overall)
@@ -1068,6 +1069,11 @@ traceSpecs st constructor0 attrs patch0 = main : marginals
           then spec {patch = spec.patch <> [("marker.color", firstColor)]}
           else spec
 
+-- | Whether a trace is a trendline that could not be fitted, which is
+-- left out (where plotly.py raises an error).
+unfitted :: TraceSpec -> Patch -> Bool
+unfitted spec patch = "trendline" `elem` spec.attrs && isNothing (getP "x" patch)
+
 -- | plotly.py's @make_trendline_spec@.
 trendlineSpec :: St -> TraceType -> TraceSpec
 trendlineSpec st constructor =
@@ -1115,7 +1121,7 @@ buildTraces st barmode specs mappings groups sizeref = reverse (snd (foldl' step
           frameName = fromMaybe "" (listToMaybe [v | (Just _, v, m) <- pairs, m.variable == "animation_frame"])
           seen = Map.findWithDefault Set.empty (pyStr frameName) seenBy
           grp' = if st.chart == EcdfChart then ecdfRows st grp else grp
-          traces = [oneTrace spec groupName grp grp' mappingLabels traceName (if i > 0 then Set.insert traceName seen else seen) | (i, spec) <- zip [0 :: Int ..] specs]
+          traces = catMaybes [oneTrace spec groupName grp grp' mappingLabels traceName (if i > 0 then Set.insert traceName seen else seen) | (i, spec) <- zip [0 :: Int ..] specs]
           seenBy' = Map.insert (pyStr frameName) (Set.insert traceName seen) seenBy
        in (seenBy', (traces, traceNameLabels, frameName) : acc)
     grouper = map (.grouper) mappings
@@ -1139,7 +1145,7 @@ buildTraces st barmode specs mappings groups sizeref = reverse (snd (foldl' step
                   base3 & attr "marker.color" ?~ c
             _ -> base3
           patch = traceKwargs st spec grp' mappingLabels sizeref
-       in (applyPatch patch base4, rc)
+       in if unfitted spec patch then Nothing else Just (applyPatch patch base4, rc)
     mainConstructor = (.constructor) <$> listToMaybe specs
     applyMapping spec grp (t, (row, colN)) (m, v) =
       let val = fromMaybe Null (lookup v m.valMap)
@@ -1203,12 +1209,6 @@ nullsLast cmp a b = case (a, b) of
   (Null, _) -> GT
   (_, Null) -> LT
   _ -> cmp a b
-
--- | A number, or text that reads as one.
-numberOf :: Value -> Maybe Double
-numberOf = \case
-  String t -> readMaybe (T.unpack t)
-  v -> toDouble v
 
 -- | A date or time's seconds since 1970: a local time as if in UTC, as
 -- pandas takes a naive one, and a time with a zone (as aeson writes
@@ -1300,18 +1300,17 @@ traceKwargs st spec grp0 mappingLabels0 sizeref = finalPatch
           Just xc <- st.o.x,
           Just yc <- st.o.y,
           length [() | r <- grp, cell xc r /= Null, cell yc r /= Null] > 1,
-          let -- Dates as seconds since 1970, as plotly.py fits them, and
-              -- text as the number it reads as.
-              isTime = and [v == Null || isJust (timeSeconds v) | r <- grp, let v = cell xc r]
-              -- Times by their instant, as pandas sorts them, whatever
-              -- their zones.
-              byX r1 r2
-                | isTime = nullsLast (comparing timeSeconds) (cell xc r1) (cell xc r2)
-                | otherwise = nullsLast compareValue (cell xc r1) (cell xc r2)
-              sorted = sortBy byX grp
+          let xsAll = [v | r <- grp, let v = cell xc r, v /= Null]
+              -- Numbers by value, and dates and times by their instant
+              -- (as pandas sorts them, whatever their zones) as seconds
+              -- since 1970, as plotly.py fits them. Text is a category,
+              -- and has no trendline.
+              isTime = all (isJust . timeSeconds) xsAll,
+          isTime || all (isJust . toDouble) xsAll,
+          let xOf = if isTime then timeSeconds else toDouble
+              sorted = sortBy (\r1 r2 -> nullsLast (comparing xOf) (cell xc r1) (cell xc r2)) grp
               xsRaw = map (cell xc) sorted
-              secs = map timeSeconds xsRaw
-              pts = [(numberOf v <|> t, numberOf (cell yc r)) | (r, v, t) <- zip3 sorted xsRaw secs],
+              pts = [(xOf v, toDouble (cell yc r)) | (r, v) <- zip sorted xsRaw],
           Just (yOut, hdr) <- fitTrendline tl isTime xc yc pts ->
             ( p & setP "x" (toJSON [v | (v, (Just _, Just _)) <- zip xsRaw pts]) & setP "y" (toJSON (map (maybe Null num) yOut)),
               ml & setP (label st xc) "%{x}" & setP (label st yc) "%{y} <b>(trend)</b>",

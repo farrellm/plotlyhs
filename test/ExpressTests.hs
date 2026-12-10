@@ -326,5 +326,20 @@ unitTests =
        in toJSON (f ^.. #data % traversed % attr "name") @?= toJSON [Just (String "value"), Just (String "bad")],
     testCase "a wide column listed twice melts once" $
       toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [goodC, badC])))
-        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC])))
+        @?= toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
+    testCase "text x has no trendline, even if it reads as numbers" $
+      let pts = [("9", 1), ("10", 2), ("11", 4 :: Double)] :: [(Text, Double)]
+          f = scatterOf pts (px & #x ?~ column "x" fst & #y ?~ column "y" snd & #trendline ?~ Lowess 0.6666666)
+       in length (f ^. #data) @?= 1,
+    testCase "numbers are fitted in order of value" $
+      let pts = [(10, 2), (9, 1), (11, 4 :: Double)] :: [(Double, Double)]
+          f = scatterOf pts (px & #x ?~ column "x" fst & #y ?~ column "y" snd & #trendline ?~ Rolling (rolling (Rows 2)) Sum)
+       in toJSON (f ^.. #data % traversed % attr "x") @?= toJSON [Just (toJSON (map fst pts)), Just (toJSON [9, 10, 11 :: Double])],
+    testCase "an unfitted trendline leaves no trace" $
+      let f = scatterOf tips (px & #x ?~ billC & #y ?~ partyC & #color ?~ sexC & #trendline ?~ Rolling (rolling (Within 86400)) Sum)
+       in length (f ^. #data) @?= 2,
+    testCase "an unfitted overall trendline leaves no trace" $
+      let f = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetCol ?~ sexC & #trendline ?~ Rolling (rolling (Within 86400)) Sum & #trendlineScope .~ TrendlineOverall)
+          g = scatterOf ([(-1, 1), (2, 3)] :: [(Double, Double)]) (px & #x ?~ column "x" fst & #y ?~ column "y" snd & #trendline ?~ Ols (olsOptions & #logX .~ True) & #trendlineScope .~ TrendlineOverall)
+       in (length (f ^. #data), length (g ^. #data)) @?= (2, 1)
   ]
