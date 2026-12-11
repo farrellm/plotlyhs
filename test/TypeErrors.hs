@@ -44,7 +44,8 @@ typeErrorTests =
     rejects "wide-form data for both x and y" "#x and #y cannot both be lists of columns" misuse23,
     rejects "a marginal heatmap on a scatter plot" "MarginalHeatmap is only for densityHeatmapOf, not scatterOf" misuse24,
     rejects "a trendline on a line chart" "lineOf has no option #trendline" misuse25,
-    rejects "facets of a single image" "imshow has no option #facetCol" misuse26
+    rejects "facets of a single image" "imshow has no option #facetCol" misuse26,
+    rejects "dimensions as an option" "scatterMatrixOf has no option #dimensions" misuse27
   ]
 
 -- Each misuse is a binding of its own: a deferred type error is thrown
@@ -127,6 +128,9 @@ misuse25 = toJSON $ Px.lineOf [1 :: Int] (Px.px & #x ?~ Px.column (T.pack "n") i
 
 misuse26 :: Value
 misuse26 = toJSON $ Px.imshow [[1 :: Int]] (Px.px & #facetCol ?~ Px.column (T.pack "n") id)
+
+misuse27 :: Value
+misuse27 = toJSON $ Px.scatterMatrixOf [1 :: Int] (Px.column (T.pack "n") id :| []) (Px.px & #dimensions .~ [Px.column (T.pack "m") id])
 
 -- | The figure, whose JSON this is, does not compile: forcing it throws a
 -- type error that says this.
