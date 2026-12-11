@@ -59,7 +59,9 @@ Unreleased
 * Express: `columnsOf @Row`, a column per field of a record, as plotly.express takes a whole frame
 * Express: breaking: `scatterMatrixOf`, `parallelCoordinatesOf` and `parallelCategoriesOf` take
   their dimensions as a `NonEmpty (Column a)` argument in place of the `#dimensions` option, which
-  drew an empty chart when left out
+  drew an empty chart when left out. This only ensures that a column is given:
+  `parallelCoordinatesOf` still leaves out columns of categories, as plotly.py does, so a chart
+  given only those is empty
 * `Graphics.Plotly.Figure`: trace selectors and traversals (`traces`, `tracesOf`, `updateTraces`,
   `updateTracesOf`, `forEachTrace`), `updateLayout`, `updateXAxes` and `updateYAxes` by cell
   (`inRow @2`, `atCell @1 @2`, checked against the grid at compile time; `primaryY` and

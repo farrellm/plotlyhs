@@ -279,8 +279,10 @@ scatterMatrixOf :: [a] -> NonEmpty (Column a) -> Px 'ScatterMatrixChart a w -> F
 scatterMatrixOf rs dims (Px o w) = chartOf @'ScatterMatrixChart rs (Px o {dimensions = toList dims} w)
 
 -- | Parallel coordinates of the continuous columns among those given
--- (@px.parallel_coordinates@). Columns of categories are left out: draw
--- those with 'parallelCategoriesOf'.
+-- (@px.parallel_coordinates@). Columns of categories are left out, as in
+-- plotly.py: draw those with 'parallelCategoriesOf'. The 'NonEmpty' only
+-- ensures that a column is given, so if every column given holds categories,
+-- the chart is empty.
 parallelCoordinatesOf :: [a] -> NonEmpty (Column a) -> Px 'ParallelCoordinatesChart a w -> Figure 'NoGrid
 parallelCoordinatesOf rs dims (Px o w) = chartOf @'ParallelCoordinatesChart rs (Px o {dimensions = toList dims} w)
 
