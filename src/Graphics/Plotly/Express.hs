@@ -180,6 +180,8 @@ module Graphics.Plotly.Express
   )
 where
 
+import Data.Foldable (toList)
+import Data.List.NonEmpty (NonEmpty)
 import Graphics.Plotly.Internal.Core (Figure, FigureGrid (..))
 import Graphics.Plotly.Internal.Express (chartOf, imshowOf, imshowStackOf)
 import Graphics.Plotly.Internal.Express.Options
@@ -270,18 +272,23 @@ imshow img = imshowOf [img]
 imshowStack :: (Pixel p) => [[[p]]] -> Px 'ImshowStackChart Int w -> Figure 'NoGrid
 imshowStack = imshowStackOf
 
--- | A scatter plot of each pair of @#dimensions@ (@px.scatter_matrix@).
-scatterMatrixOf :: [a] -> Px 'ScatterMatrixChart a w -> Figure 'NoGrid
-scatterMatrixOf = chartOf
+-- | A scatter plot of each pair of the columns given
+-- (@px.scatter_matrix@). plotly.py uses every column of the data frame when
+-- none are given; rows have no such list, so at least one is required.
+scatterMatrixOf :: [a] -> NonEmpty (Column a) -> Px 'ScatterMatrixChart a w -> Figure 'NoGrid
+scatterMatrixOf rs dims (Px o w) = chartOf @'ScatterMatrixChart rs (Px o {dimensions = toList dims} w)
 
--- | Parallel coordinates of the @#dimensions@, the continuous ones
--- (@px.parallel_coordinates@).
-parallelCoordinatesOf :: [a] -> Px 'ParallelCoordinatesChart a w -> Figure 'NoGrid
-parallelCoordinatesOf = chartOf
+-- | Parallel coordinates of the continuous columns among those given
+-- (@px.parallel_coordinates@). Columns of categories are left out, as in
+-- plotly.py: draw those with 'parallelCategoriesOf'. The 'NonEmpty' only
+-- ensures that a column is given, so if every column given holds categories,
+-- the chart is empty.
+parallelCoordinatesOf :: [a] -> NonEmpty (Column a) -> Px 'ParallelCoordinatesChart a w -> Figure 'NoGrid
+parallelCoordinatesOf rs dims (Px o w) = chartOf @'ParallelCoordinatesChart rs (Px o {dimensions = toList dims} w)
 
--- | Parallel categories of the @#dimensions@ (@px.parallel_categories@).
-parallelCategoriesOf :: [a] -> Px 'ParallelCategoriesChart a w -> Figure 'NoGrid
-parallelCategoriesOf = chartOf
+-- | Parallel categories of the columns given (@px.parallel_categories@).
+parallelCategoriesOf :: [a] -> NonEmpty (Column a) -> Px 'ParallelCategoriesChart a w -> Figure 'NoGrid
+parallelCategoriesOf rs dims (Px o w) = chartOf @'ParallelCategoriesChart rs (Px o {dimensions = toList dims} w)
 
 -- | A sunburst of a hierarchy, by @#path@ or by @#ids@ and @#parents@
 -- (@px.sunburst@).

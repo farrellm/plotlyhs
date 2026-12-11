@@ -481,7 +481,7 @@ initialState chart options trace wide table o =
       table = table,
       chart = chart,
       trace = trace,
-      has = (`Set.member` Set.fromList options),
+      has = (`Set.member` Set.fromList (options <> argumentOptions)),
       histfuncArg = if "histfunc" `elem` options then Just o.histfunc else Nothing,
       histnormArg = if "histnorm" `elem` options then jsonStr <$> o.histnorm else Nothing,
       orient = Nothing,
@@ -494,6 +494,11 @@ initialState chart options trace wide table o =
       patternSeq = [],
       wide = wide
     }
+  where
+    -- Options the builder takes as arguments, not from 'Opts'.
+    argumentOptions
+      | chart `elem` [ScatterMatrixChart, ParallelCoordinatesChart, ParallelCategoriesChart] = ["dimensions"]
+      | otherwise = []
 
 -- | A value in a template, by its path.
 templateAt :: Template -> [Text] -> Maybe Value

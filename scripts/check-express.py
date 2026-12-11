@@ -63,9 +63,12 @@ NOT_TAKEN = {
     "density_heatmap": {"orientation"},
     # timelineOf takes them as arguments, as plotly.py requires them.
     "timeline": {"x_start", "x_end"},
-    # It limits the data frame's own columns, used without dimensions,
-    # which plotlyhs does not take.
-    "parallel_categories": {"dimensions_max_cardinality"},
+    # The builders take the dimensions as an argument, since rows have no
+    # list of every column to fall back to. dimensions_max_cardinality
+    # limits that fallback.
+    "scatter_matrix": {"dimensions"},
+    "parallel_coordinates": {"dimensions"},
+    "parallel_categories": {"dimensions", "dimensions_max_cardinality"},
     # imshow takes one image; imshowStack, a stack of them.
     "imshow": IMAGE | SLICING,
     "imshow_stack": IMAGE,

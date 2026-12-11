@@ -566,7 +566,9 @@ data Opts col time marginal = Opts
     -- | Columns from the root of a hierarchy to its leaves, in place of
     -- 'ids', 'names' and 'parents'. Values are summed up the hierarchy.
     path :: [col],
-    -- | The columns of a parallel coordinates plot.
+    -- | The columns of a scatter matrix or a parallel coordinates or
+    -- categories plot: set by 'Graphics.Plotly.Express.scatterMatrixOf'
+    -- and the like, not an option.
     dimensions :: [col],
     -- | Where bars start.
     base :: Maybe col,
@@ -1295,11 +1297,11 @@ type family ChartOptions (c :: Chart) :: [Symbol] where
   ChartOptions 'LineTernaryChart =
     '["a", "b", "c", "color", "lineDash", "lineGroup", "symbol", "hoverName", "hoverData", "customData", "text", "animationFrame", "animationGroup", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "lineDashSequence", "lineDashMap", "symbolSequence", "symbolMap", "markers", "lineShape", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'ScatterMatrixChart =
-    '["dimensions", "color", "symbol", "size", "hoverName", "hoverData", "customData", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "sizeMax", "title", "subtitle", "template", "width", "height"]
+    '["color", "symbol", "size", "hoverName", "hoverData", "customData", "categoryOrders", "labels", "colorDiscreteSequence", "colorDiscreteMap", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "symbolSequence", "symbolMap", "opacity", "sizeMax", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'ParallelCoordinatesChart =
-    '["dimensions", "color", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "title", "subtitle", "template", "width", "height"]
+    '["color", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'ParallelCategoriesChart =
-    '["dimensions", "color", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "title", "subtitle", "template", "width", "height"]
+    '["color", "labels", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "title", "subtitle", "template", "width", "height"]
   ChartOptions 'SunburstChart =
     '["names", "values", "parents", "path", "ids", "color", "colorContinuousScale", "rangeColor", "colorContinuousMidpoint", "colorDiscreteSequence", "colorDiscreteMap", "hoverName", "hoverData", "customData", "labels", "title", "subtitle", "template", "width", "height", "branchvalues", "maxdepth"]
   ChartOptions 'TreemapChart =
