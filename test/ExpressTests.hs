@@ -7,8 +7,9 @@
 -- plotly.py always sets (see @scripts/check-express.py@).
 module ExpressTests (expressTests) where
 
-import Data.Aeson (Value (..), object, toJSON, (.=))
+import Data.Aeson (ToJSON, Value (..), object, toJSON, (.=))
 import Data.Text (Text)
+import Data.Text qualified as T
 import Data.Time (LocalTime (..), fromGregorian, midnight)
 import Data.Word (Word8)
 import GHC.Generics (Generic)
@@ -203,6 +204,17 @@ expressFigures =
     ("wide-columns-of-bars", barOf pairs (px & #y .~ columnsOf @Pair & #facetCol ?~ wideVariable))
   ]
 
+-- | A number that 'KindOf' doesn't know.
+newtype Score = Score Int
+  deriving newtype (ToJSON)
+
+-- | A record of each kind of column.
+data Reading = Reading {label :: Text, level :: Double, at :: LocalTime, count :: Maybe Int}
+  deriving stock (Generic)
+
+readings :: [Reading]
+readings = [Reading "a" 1.5 (LocalTime (fromGregorian 2024 1 1) midnight) (Just 3), Reading "b" 2 (LocalTime (fromGregorian 2024 1 2) midnight) Nothing]
+
 -- | Levels on days, some missing.
 daily :: [(LocalTime, Double)]
 daily = [(LocalTime (fromGregorian 2024 1 d) midnight, v) | (d, v) <- [(1, 1.0), (2, 1.5), (4, 1.2), (5, 2.5), (8, 2.0), (9, 2.2)]]
@@ -300,6 +312,13 @@ unitTests =
   [ testCase "a column of numbers can be categories" $
       let f = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ discrete partyC)
        in length (f ^. #data) @?= 3,
+    testCase "a kind set on a later copy of a column wins" $
+      let f = scatterOf tips (px & #x ?~ partyC & #y ?~ tipC & #color ?~ discrete partyC)
+          g = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #hoverData .~ [partyC] & #color ?~ discrete partyC)
+       in (length (f ^. #data), length (g ^. #data)) @?= (3, 3),
+    testCase "the first kind set on a column wins" $
+      let f = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #hoverData .~ [numeric partyC] & #color ?~ discrete partyC)
+       in length (f ^. #data) @?= 1,
     testCase "a column of numbers colours by a scale" $
       length (scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ partyC) ^. #data) @?= 1,
     testCase "an empty colour sequence is the default one" $
@@ -307,7 +326,22 @@ unitTests =
           g = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #colorDiscreteSequence ?~ [] & #symbolSequence ?~ [])
        in toJSON g @?= toJSON f,
     testCase "no rows still makes a figure" $
-      length (scatterOf [] (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ dayC) ^. #data) @?= 1,
+      -- plotly.py draws no trace for no rows of categories, and one
+      -- for no rows of numbers.
+      ( length (scatterOf [] (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ dayC) ^. #data),
+        length (scatterOf [] (px & #x ?~ billC & #y ?~ tipC & #color ?~ partyC) ^. #data)
+      )
+        @?= (0, 1),
+    testCase "a newtype over a number is categories unless marked numeric" $
+      let score = column "score" (Score . (.party))
+       in ( length (scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ score) ^. #data),
+            length (scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ numeric score) ^. #data)
+          )
+            @?= (3, 1),
+    testCase "columnsOf takes each field's kind" $
+      -- Parallel coordinates keep only the columns of numbers.
+      toJSON (parallelCoordinatesOf readings (columnsOf @Reading) px)
+        @?= toJSON (parallelCoordinatesOf readings (column "level" (.level) :| [column "count" (.count)]) px),
     testCase "Nothing clears an axis" $
       toJSON (lineOf prices (px & #x ?~ dateC & #y ?~ goodC & #x .~ Nothing))
         @?= toJSON (lineOf prices (px & #y ?~ goodC)),
@@ -331,6 +365,10 @@ unitTests =
       let pts = [("9", 1), ("10", 2), ("11", 4 :: Double)] :: [(Text, Double)]
           f = scatterOf pts (px & #x ?~ column "x" fst & #y ?~ column "y" snd & #trendline ?~ Lowess 0.6666666)
        in length (f ^. #data) @?= 1,
+    testCase "text dates are fitted only when marked temporal" $
+      let pts = [("2024-01-0" <> T.pack (show d), v) | (d, v) <- [(1 :: Int, 1), (2, 2), (4, 4 :: Double)]] :: [(Text, Double)]
+          f mark = scatterOf pts (px & #x ?~ mark (column "x" fst) & #y ?~ column "y" snd & #trendline ?~ Ols olsOptions)
+       in (length (f id ^. #data), length (f temporal ^. #data)) @?= (1, 2),
     testCase "numbers are fitted in order of value" $
       let pts = [(10, 2), (9, 1), (11, 4 :: Double)] :: [(Double, Double)]
           f = scatterOf pts (px & #x ?~ column "x" fst & #y ?~ column "y" snd & #trendline ?~ Rolling (rolling (Rows 2)) Sum)
