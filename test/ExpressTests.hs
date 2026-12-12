@@ -312,6 +312,13 @@ unitTests =
   [ testCase "a column of numbers can be categories" $
       let f = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ discrete partyC)
        in length (f ^. #data) @?= 3,
+    testCase "a kind set on a later copy of a column wins" $
+      let f = scatterOf tips (px & #x ?~ partyC & #y ?~ tipC & #color ?~ discrete partyC)
+          g = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #hoverData .~ [partyC] & #color ?~ discrete partyC)
+       in (length (f ^. #data), length (g ^. #data)) @?= (3, 3),
+    testCase "the first kind set on a column wins" $
+      let f = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #hoverData .~ [numeric partyC] & #color ?~ discrete partyC)
+       in length (f ^. #data) @?= 1,
     testCase "a column of numbers colours by a scale" $
       length (scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ partyC) ^. #data) @?= 1,
     testCase "an empty colour sequence is the default one" $

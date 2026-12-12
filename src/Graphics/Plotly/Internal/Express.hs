@@ -93,8 +93,13 @@ tableOf o wideCols rs =
     (form, wides) = wideColumns wideCols
     dataCols = filter ((== RowData) . (.role)) cols
     used = nubOrdOn fst (timeCols <> [(c.name, c.value) | c <- dataCols])
-    -- The first column of a name is the one used, as for its values.
-    kinds = Map.fromListWith (\_ first -> first) (timeKinds <> [(c.name, c.kind) | c <- dataCols] <> [(varName, Categorical), (valName, wideKind)])
+    -- A kind set by hand wins over one taken from the type; otherwise
+    -- the first column of a name is the one used, as for its values.
+    kinds =
+      Map.map snd $
+        Map.fromListWith
+          (\later first -> if fst later && not (fst first) then later else first)
+          ([(n, (True, k)) | (n, k) <- timeKinds] <> [(c.name, (c.kindSet, c.kind)) | c <- dataCols] <> [(varName, (True, Categorical)), (valName, (True, wideKind))])
     dataNames = map fst used
     varName = escapeName dataNames "variable"
     valName = escapeName dataNames "value"
