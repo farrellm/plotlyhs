@@ -358,6 +358,9 @@ unitTests =
     testCase "a wide column named value still melts beside wideValue" $
       let f = lineOf prices (px & #y .~ (column "value" (.good) :| [badC]) & #hoverData .~ [wideValue])
        in toJSON (f ^.. #data % traversed % attr "name") @?= toJSON [Just (String "value"), Just (String "bad")],
+    testCase "a kind set on wideValue wins over the kind of the wide columns" $
+      let f c = scatterOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #color ?~ c)
+       in (length (f wideValue ^. #data), length (f (discrete wideValue) ^. #data)) @?= (1, 8),
     testCase "a wide column listed twice melts once" $
       toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [goodC, badC])))
         @?= toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),

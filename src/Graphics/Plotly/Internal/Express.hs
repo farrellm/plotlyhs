@@ -99,7 +99,13 @@ tableOf o wideCols rs =
       Map.map snd $
         Map.fromListWith
           (\later first -> if fst later && not (fst first) then later else first)
-          ([(n, (True, k)) | (n, k) <- timeKinds] <> [(c.name, (c.kindSet, c.kind)) | c <- dataCols] <> [(varName, (True, Categorical)), (valName, (True, wideKind))])
+          ( [(n, (True, k)) | (n, k) <- timeKinds]
+              <> [(c.name, (c.kindSet, c.kind)) | c <- dataCols]
+              -- 'discrete', 'numeric' or 'temporal' on 'wideVariable' or
+              -- 'wideValue' wins over the kind the melt gives them.
+              <> [(nameOf c, (True, c.kind)) | c <- cols, c.role /= RowData, c.kindSet]
+              <> [(varName, (True, Categorical)), (valName, (True, wideKind))]
+          )
     dataNames = map fst used
     varName = escapeName dataNames "variable"
     valName = escapeName dataNames "value"
