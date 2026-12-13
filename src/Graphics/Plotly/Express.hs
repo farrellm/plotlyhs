@@ -29,6 +29,9 @@
 -- dashes and patterns by a column of categories make a trace per
 -- category, in a legend group; colouring by a column of numbers uses a
 -- colour scale. @#facetRow@ and @#facetCol@ draw a subplot per category.
+-- Whether a column is numbers, dates and times, or categories comes from
+-- the type of its values ('KindOf'), not the values themselves: a
+-- newtype over a number is a category unless marked 'numeric'.
 --
 -- Each builder takes only plotly.py's options for it: setting another
 -- (@#symbol@ on a bar chart) is a type error.
@@ -83,7 +86,12 @@ module Graphics.Plotly.Express
     Column,
     column,
     columnsOf,
+    ColumnValue,
+    KindOf,
+    ColumnKind (..),
     discrete,
+    numeric,
+    temporal,
     wideVariable,
     wideValue,
     TimeColumn,

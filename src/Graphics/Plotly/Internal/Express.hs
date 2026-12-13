@@ -29,7 +29,6 @@ import Data.Maybe (catMaybes, fromMaybe, isJust, isNothing, listToMaybe, mapMayb
 import Data.Ord (comparing)
 import Data.Scientific (FPFormat (..), Scientific, base10Exponent, coefficient, floatingOrInteger, formatScientific, fromFloatDigits, toRealFloat)
 import Data.Sequence qualified as Seq
-import Data.Set (Set)
 import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
@@ -57,14 +56,22 @@ import Optics.Core
 -- | A row: values by column name. A missing column is null.
 type Row = Map Text Value
 
--- | The data as rows of named columns, and the columns to treat as
--- categories whatever their values.
+-- | The data as rows of named columns, and each column's kind. A column
+-- without one is a category.
 data DataFrame = DataFrame
   { rows :: [Row],
     -- | The columns, in order.
     columns :: [Text],
-    discreteColumns :: Set Text
+    kinds :: Map Text ColumnKind
   }
+
+-- | A column's kind.
+kindIn :: DataFrame -> Text -> ColumnKind
+kindIn t c = Map.findWithDefault Categorical c t.kinds
+
+-- | The data with a column added, of a kind, with a value per row.
+addColumn :: Text -> ColumnKind -> [Value] -> DataFrame -> DataFrame
+addColumn n k vs t = t {rows = zipWith (Map.insert n) vs t.rows, columns = t.columns <> [n], kinds = Map.insert n k t.kinds}
 
 -- | A column's values.
 col :: Text -> [Row] -> [Value]
@@ -78,14 +85,26 @@ cell = Map.findWithDefault Null
 -- and the names of wide-form data's columns of variables and values.
 tableOf :: Opts (Column a) (TimeColumn a) (Marginal c) -> WideCols w (Column a) -> [a] -> (DataFrame, Opts Text Text MarginalKind, Wide)
 tableOf o wideCols rs =
-  ( DataFrame (map row rs) (map fst used) discretes,
+  ( DataFrame (map row rs) (map fst used) kinds,
     mapColumns nameOf (.name) marginalKind o,
-    Wide form varName valName [n | n <- nubOrd (map (.name) wides), n `notElem` [c.name | c <- nonWide, c.role == RowData]]
+    Wide form varName valName valueVars
   )
   where
     (form, wides) = wideColumns wideCols
     dataCols = filter ((== RowData) . (.role)) cols
-    used = nubOrdOn fst (timeCols <> [(c.name, c.value) | c <- dataCols])
+    used = nubOrdOn fst ([(n, f) | (n, _, f) <- timeCols] <> [(c.name, c.value) | c <- dataCols])
+    -- A kind set by hand (or by the timeline) wins over one taken from
+    -- the type; otherwise the first column of a name is the one used, as
+    -- for its values. 'discrete', 'numeric' or 'temporal' on
+    -- 'wideVariable' or 'wideValue' wins over the kind the melt gives them.
+    firstWins = Map.fromListWith (\_ first -> first)
+    kinds =
+      firstWins [(nameOf c, k) | c <- cols, c.role /= RowData, Just k <- [c.setKind]]
+        `Map.union` dataKinds
+        `Map.union` Map.fromList [(varName, Categorical), (valName, wideKind)]
+    dataKinds =
+      firstWins ([(n, k) | (n, k, _) <- timeCols] <> [(c.name, k) | c <- dataCols, Just k <- [c.setKind]])
+        `Map.union` firstWins [(c.name, c.typeKind) | c <- dataCols]
     dataNames = map fst used
     varName = escapeName dataNames "variable"
     valName = escapeName dataNames "value"
@@ -93,16 +112,20 @@ tableOf o wideCols rs =
       RowData -> c.name
       WideVariable -> varName
       WideValue -> valName
-    -- The melted values are categories when every wide column is.
-    wideDiscrete = [valName | not (null wides), all (.isDiscrete) wides]
-    discretes = Set.fromList ([nameOf c | c <- cols, c.isDiscrete] <> wideDiscrete)
+    -- The wide columns that melt: those no other option uses.
+    valueVars = [n | n <- nubOrd (map (.name) wides), n `notElem` [c.name | c <- nonWide, c.role == RowData]]
+    -- The melted values have the kind every column that melts has, and
+    -- are categories if they differ.
+    wideKind = case nub [Map.findWithDefault Categorical n dataKinds | n <- valueVars] of
+      [k] -> k
+      _ -> Categorical
     row a = Map.fromList [(n, f a) | (n, f) <- used]
     -- A timeline's start, and its end as the milliseconds from the start,
     -- as plotly.py rewrites them.
     timeCols = case (o.xStart, o.xEnd) of
       (Just s, Just e) ->
-        [ (s.name, toJSON . s.time),
-          (e.name, \a -> Number (fromFloatDigits (realToFrac (nominalDiffTimeToSeconds (diffLocalTime (e.time a) (s.time a))) * 1000 :: Double)))
+        [ (s.name, Temporal, toJSON . s.time),
+          (e.name, Numeric, \a -> Number (fromFloatDigits (realToFrac (nominalDiffTimeToSeconds (diffLocalTime (e.time a) (s.time a))) * 1000 :: Double)))
         ]
       _ -> []
     cols = nonWide <> wides
@@ -147,15 +170,9 @@ showNumber n = case floatingOrInteger n :: Either Double Integer of
   where
     e = base10Exponent n + length (show (abs (coefficient n))) - 1
 
--- | Whether a column is continuous: numbers, not marked as categories.
+-- | Whether a column is continuous: numbers.
 continuous :: DataFrame -> Text -> Bool
-continuous t c =
-  not (c `Set.member` t.discreteColumns)
-    && all isNumber (filter (/= Null) (col c t.rows))
-  where
-    isNumber = \case
-      Number _ -> True
-      _ -> False
+continuous t c = kindIn t c == Numeric
 
 -- | The values of a column, without repeats, in the order they appear.
 uniques :: Text -> [Row] -> [Value]
@@ -683,14 +700,11 @@ melt st
 
 -- | A column of 1s, named @n@.
 addConstant :: Text -> St -> St
-addConstant n st = st {table = st.table {rows = map (Map.insert n (num' 1)) st.table.rows, columns = st.table.columns <> [n]}}
-  where
-    num' :: Int -> Value
-    num' = toJSON
+addConstant n st = st {table = addColumn n Numeric (repeat (toJSON (1 :: Int))) st.table}
 
 -- | A column of row numbers, from 0.
 addIndex :: Text -> St -> St
-addIndex n st = st {table = st.table {rows = zipWith (Map.insert n . toJSON) [0 :: Int ..] st.table.rows, columns = st.table.columns <> [n]}}
+addIndex n st = st {table = addColumn n Numeric (map toJSON [0 :: Int ..]) st.table}
 
 -- | Rows sorted by the order of their names, as plotly.py's
 -- @process_dataframe_pie@ sorts them when the names have an order.
@@ -717,7 +731,13 @@ pieOrder st patch = case st.o.names of
 hierarchyFrame :: St -> St
 hierarchyFrame st =
   st
-    { table = st.table {rows = sortedTrees, columns = ["labels", "parent", "id"] <> others <> [countCol]},
+    { table =
+        DataFrame
+          { rows = sortedTrees,
+            columns = ["labels", "parent", "id"] <> others <> [countCol],
+            -- Sums and means are numbers; the rest is text.
+            kinds = Map.fromList ((countCol, Numeric) : [(c, Numeric) | Just c <- [continuousColor]])
+          },
       o =
         st.o
           { path = [],
@@ -1304,18 +1324,24 @@ traceKwargs st spec grp0 mappingLabels0 sizeref = finalPatch
         | Just tl <- st.o.trendline,
           Just xc <- st.o.x,
           Just yc <- st.o.y,
+          -- Numbers by value, and dates and times by their instant (as
+          -- pandas sorts them, whatever their zones) as seconds since
+          -- 1970, as plotly.py fits them. Categories have no trendline,
+          -- where plotly.py raises.
+          continuous st.table yc,
+          Just (isTime, xOf) <- case kindIn st.table xc of
+            Numeric -> Just (False, toDouble)
+            Temporal -> Just (True, timeSeconds)
+            Categorical -> Nothing,
           length [() | r <- grp, cell xc r /= Null, cell yc r /= Null] > 1,
-          let xsAll = [v | r <- grp, let v = cell xc r, v /= Null]
-              -- Numbers by value, and dates and times by their instant
-              -- (as pandas sorts them, whatever their zones) as seconds
-              -- since 1970, as plotly.py fits them. Text is a category,
-              -- and has no trendline.
-              isTime = all (isJust . timeSeconds) xsAll,
-          isTime || all (isJust . toDouble) xsAll,
-          let xOf = if isTime then timeSeconds else toDouble
-              sorted = sortBy (\r1 r2 -> nullsLast (comparing xOf) (cell xc r1) (cell xc r2)) grp
-              xsRaw = map (cell xc) sorted
-              pts = [(xOf v, toDouble (cell yc r)) | (r, v) <- zip sorted xsRaw],
+          -- Each row's x, and its value to fit by, read once.
+          let keyed = [(r, v, xOf v) | r <- grp, let v = cell xc r],
+          -- A column marked numeric or temporal whose values aren't.
+          and [isJust k | (_, v, k) <- keyed, v /= Null],
+          -- Nulls last, in their order.
+          let sorted = sortOn (\(_, _, k) -> (isNothing k, k)) keyed
+              xsRaw = [v | (_, v, _) <- sorted]
+              pts = [(k, toDouble (cell yc r)) | (r, _, k) <- sorted],
           Just (yOut, hdr) <- fitTrendline tl isTime xc yc pts ->
             ( p & setP "x" (toJSON [v | (v, (Just _, Just _)) <- zip xsRaw pts]) & setP "y" (toJSON (map (maybe Null num) yOut)),
               ml & setP (label st xc) "%{x}" & setP (label st yc) "%{y} <b>(trend)</b>",

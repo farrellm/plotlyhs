@@ -62,6 +62,11 @@ Unreleased
   drew an empty chart when left out. This only ensures that a column is given:
   `parallelCoordinatesOf` still leaves out columns of categories, as plotly.py does, so a chart
   given only those is empty
+* Express: breaking: a column's kind (numbers, dates and times, or categories) comes from the type
+  of its values (`KindOf`), not the values. A newtype over a number, or a `Value`, is now a column
+  of categories: mark it `numeric`. ISO 8601 text is no longer fitted as dates by trendlines unless
+  marked `temporal`, and a trendline on a column of categories draws nothing, where plotly.py raises.
+  A function polymorphic in a column's value type needs a `ColumnValue b` constraint to call `column`
 * `Graphics.Plotly.Figure`: trace selectors and traversals (`traces`, `tracesOf`, `updateTraces`,
   `updateTracesOf`, `forEachTrace`), `updateLayout`, `updateXAxes` and `updateYAxes` by cell
   (`inRow @2`, `atCell @1 @2`, checked against the grid at compile time; `primaryY` and
