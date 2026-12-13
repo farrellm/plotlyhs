@@ -87,7 +87,7 @@ tableOf :: Opts (Column a) (TimeColumn a) (Marginal c) -> WideCols w (Column a) 
 tableOf o wideCols rs =
   ( DataFrame (map row rs) (map fst used) kinds,
     mapColumns nameOf (.name) marginalKind o,
-    Wide form varName valName [n | n <- nubOrd (map (.name) wides), n `notElem` [c.name | c <- nonWide, c.role == RowData]]
+    Wide form varName valName valueVars
   )
   where
     (form, wides) = wideColumns wideCols
@@ -112,9 +112,11 @@ tableOf o wideCols rs =
       RowData -> c.name
       WideVariable -> varName
       WideValue -> valName
-    -- The melted values have the kind every wide column has, and are
-    -- categories if they differ.
-    wideKind = case nub [Map.findWithDefault Categorical c.name dataKinds | c <- wides] of
+    -- The wide columns that melt: those no other option uses.
+    valueVars = [n | n <- nubOrd (map (.name) wides), n `notElem` [c.name | c <- nonWide, c.role == RowData]]
+    -- The melted values have the kind every column that melts has, and
+    -- are categories if they differ.
+    wideKind = case nub [Map.findWithDefault Categorical n dataKinds | n <- valueVars] of
       [k] -> k
       _ -> Categorical
     row a = Map.fromList [(n, f a) | (n, f) <- used]

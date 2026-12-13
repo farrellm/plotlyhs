@@ -361,6 +361,11 @@ unitTests =
     testCase "a kind set on wideValue wins over the kind of the wide columns" $
       let f c = scatterOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #color ?~ c)
        in (length (f wideValue ^. #data), length (f (discrete wideValue) ^. #data)) @?= (1, 8),
+    testCase "the kind of a wide column used elsewhere does not change the melted values" $
+      -- good is the color, so only bad melts: its numbers are the bars, not counts.
+      let f = barOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]) & #color ?~ discrete goodC)
+          g = barOf prices (px & #x ?~ dateC & #y ?~ badC & #color ?~ discrete goodC)
+       in toJSON (f ^.. #data % traversed % attr "y") @?= toJSON (g ^.. #data % traversed % attr "y"),
     testCase "a wide column listed twice melts once" $
       toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [goodC, badC])))
         @?= toJSON (lineOf prices (px & #x ?~ dateC & #y .~ (goodC :| [badC]))),
