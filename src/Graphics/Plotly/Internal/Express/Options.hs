@@ -114,10 +114,10 @@ import Optics.Core
 data Column a = Column
   { name :: Text,
     value :: a -> Value,
-    kind :: ColumnKind,
-    -- | Whether 'kind' was set by 'discrete', 'numeric' or 'temporal'
-    -- rather than taken from the type.
-    kindSet :: Bool,
+    -- | The kind of its values' type.
+    typeKind :: ColumnKind,
+    -- | The kind set by 'discrete', 'numeric' or 'temporal', if any.
+    setKind :: Maybe ColumnKind,
     role :: ColumnRole
   }
 
@@ -192,7 +192,7 @@ data ColumnRole
 
 -- | A column named @n@ with the values of a function of each row.
 column :: forall b a. (ColumnValue b) => Text -> (a -> b) -> Column a
-column n f = Column n (toJSON . f) (kindOf @b) False RowData
+column n f = Column n (toJSON . f) (kindOf @b) Nothing RowData
 
 -- | A column per field of a record type, named by the field, in order: as
 -- plotly.py takes a whole data frame. For wide-form data,
@@ -206,26 +206,26 @@ column n f = Column n (toJSON . f) (kindOf @b) False RowData
 -- lineOf prices (px & #y .~ columnsOf \@Price)
 -- @
 columnsOf :: forall a. (Generic a, GColumns (Rep a)) => NonEmpty (Column a)
-columnsOf = (\(n, f, k) -> Column n (f . from) k False RowData) <$> gcolumns @(Rep a)
+columnsOf = (\(n, k, f) -> Column n (f . from) k Nothing RowData) <$> gcolumns @(Rep a)
 
 -- | The named fields of a record's generic representation, with their
 -- kinds: at least one.
 class GColumns (f :: Type -> Type) where
-  gcolumns :: NonEmpty (Text, f p -> Value, ColumnKind)
+  gcolumns :: NonEmpty (Text, ColumnKind, f p -> Value)
 
 instance (GColumns f) => GColumns (D1 m f) where
-  gcolumns = (\(n, g, k) -> (n, g . unM1, k)) <$> gcolumns @f
+  gcolumns = fmap (. unM1) <$> gcolumns @f
 
 instance (GColumns f) => GColumns (C1 m f) where
-  gcolumns = (\(n, g, k) -> (n, g . unM1, k)) <$> gcolumns @f
+  gcolumns = fmap (. unM1) <$> gcolumns @f
 
 instance (GColumns f, GColumns g) => GColumns (f :*: g) where
   gcolumns =
-    ((\(n, h, k) -> (n, h . (\(a :*: _) -> a), k)) <$> gcolumns @f)
-      <> ((\(n, h, k) -> (n, h . (\(_ :*: b) -> b), k)) <$> gcolumns @g)
+    (fmap (. (\(a :*: _) -> a)) <$> gcolumns @f)
+      <> (fmap (. (\(_ :*: b) -> b)) <$> gcolumns @g)
 
 instance (KnownSymbol name, ColumnValue t) => GColumns (S1 ('MetaSel ('Just name) su ss ds) (Rec0 t)) where
-  gcolumns = (T.pack (symbolVal (Proxy @name)), toJSON . unK1 . unM1, kindOf @t) :| []
+  gcolumns = (T.pack (symbolVal (Proxy @name)), kindOf @t, toJSON . unK1 . unM1) :| []
 
 instance (Unsatisfiable ('Text "plotlyhs: columnsOf needs a record type, with named fields")) => GColumns (S1 ('MetaSel 'Nothing su ss ds) f) where
   gcolumns = unsatisfiable
@@ -243,28 +243,28 @@ instance (Unsatisfiable ('Text "plotlyhs: columnsOf needs a record with at least
 -- Without wide-form data it has no values: colouring or splitting by it
 -- draws everything as one group, named @None@.
 wideVariable :: Column a
-wideVariable = Column (T.pack "variable") (const Null) Categorical False WideVariable
+wideVariable = Column (T.pack "variable") (const Null) Categorical Nothing WideVariable
 
 -- | With wide-form data, the column of the values of the wide-form
 -- columns, named @value@. Without wide-form data it has no values: its
 -- hover labels, say, are all null.
 wideValue :: Column a
-wideValue = Column (T.pack "value") (const Null) Categorical False WideValue
+wideValue = Column (T.pack "value") (const Null) Categorical Nothing WideValue
 
 -- | The same column, as categories even if its values are numbers.
 discrete :: Column a -> Column a
-discrete c = c {kind = Categorical, kindSet = True}
+discrete c = c {setKind = Just Categorical}
 
 -- | The same column, as numbers: for a type 'KindOf' doesn't know, such
 -- as a newtype over a number.
 numeric :: Column a -> Column a
-numeric c = c {kind = Numeric, kindSet = True}
+numeric c = c {setKind = Just Numeric}
 
 -- | The same column, as dates or times: for a type 'KindOf' doesn't know,
 -- such as ISO 8601 text. Values that aren't dates or times give no
 -- trendline.
 temporal :: Column a -> Column a
-temporal c = c {kind = Temporal, kindSet = True}
+temporal c = c {setKind = Just Temporal}
 
 -- | A column of times, for 'Graphics.Plotly.Express.timelineOf'.
 data TimeColumn a = TimeColumn
