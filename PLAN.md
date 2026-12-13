@@ -311,6 +311,34 @@ Progress:
 - In the tests, validate the emitted JSON against the schema (keys, enum
   values, value types) in Haskell. In CI, also run plotly.js's
   `Plotly.validate` under Node.
+
+  Progress:
+
+  - `test/Validate.hs` checks JSON against `plot-schema.json`, following
+    plotly.js's coercion rules: keys (subplot objects such as `xaxis2`
+    included), containers and arrays of them, and each value kind
+    (enumerations and their regexes, flag lists, ranges of numbers and
+    integers, colours as tinycolor reads them, colour scales, subplot ids,
+    info arrays). Trace types' layout attributes are merged in, as the
+    generated `Layout` has them. It is stricter than plotly.js where
+    plotlyhs should never rely on leniency: meta keys are not attributes,
+    `arrayOk` arrays are checked element by element, numbers are never
+    strings.
+  - The `schema` test group checks every JSON golden (130 files) with it,
+    and has tests that it finds each kind of mistake.
+  - `scripts/validate-plotly.js` runs `Plotly.validate` from the vendored
+    bundle in plain Node (a vm context with a stub DOM, no npm packages),
+    in its own CI job. It fails on everything but the codes that depend on
+    defaults (`unused`, `invisible`, `dynamic`; `--all` shows them). It
+    works around two plotly.js 4.1.2 bugs: `Plotly.validate` throws on any
+    `layout.legend`, so the legend is checked as `legend2`; and it checks a
+    `subplotid` without its `regex`, so it refuses every `coloraxis`
+    reference. A trace type's layout attribute without a trace of that type
+    (plotly.express's `layout.barmode` on a polar bar chart) is not a
+    failure.
+  - Every golden passes both. One thing found that matches plotly.py, so
+    stays: plotly.express's marginal plots set an axis to match itself
+    (`xaxis2.matches: "x2"`), which plotly.js ignores with a warning.
 - Add an `examples/` gallery executable with at least one example per trace
   type and per Express function. It generates `docs/index.html`, and CI checks
   that the committed copy is current.

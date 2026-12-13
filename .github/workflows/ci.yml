@@ -89,6 +89,21 @@ jobs:
             (cd "$dir" && cabal check)
           done
 
+  # plotly.js's own Plotly.validate, from the vendored bundle, on the
+  # goldens; the build job's tests check that the goldens are current.
+  plotly-validate:
+    name: Plotly.validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate the goldens with plotly.js
+        run: node scripts/validate-plotly.js
+
   lint:
     name: Lint and format
     runs-on: ubuntu-latest
