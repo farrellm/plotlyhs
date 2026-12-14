@@ -111,9 +111,13 @@ function validate(Plotly, schema, layoutKeys, fig) {
   const data = fig.data || [];
   const layout = { ...(fig.layout || {}) };
 
-  // plotly.js 4.1.2's Plotly.validate throws on any layout.legend (its full
-  // layout's legend is not a plain object). A numbered legend is checked the
-  // same way, so check layout.legend as legend2, on its own.
+  // Plotly.validate (plotly.js 4.1.2 to 4.3.1 at least) throws on a
+  // layout.legend when the legend is hidden, as it is with one trace: the
+  // defaults set the full layout's legend to undefined, and validate then
+  // checks the container as if it were a value
+  // (https://github.com/plotly/plotly.js/issues/8262). So check
+  // layout.legend on its own, as legend2 with a trace to show it, which is
+  // checked against the same attributes.
   const legend = layout.legend;
   delete layout.legend;
   let errors = Plotly.validate(data, layout) || [];
@@ -130,9 +134,11 @@ function validate(Plotly, schema, layoutKeys, fig) {
 
   return errors.filter((e) => {
     const keys = Array.isArray(e.path) ? e.path : [];
-    // plotly.js 4.1.2 checks a subplotid against its default, ignoring the
+    // Plotly.validate checks a subplotid against its default, ignoring the
     // attribute's regex, so it refuses every coloraxis reference, though
-    // plotly.js reads them (its coercion uses the regex).
+    // plotly.js reads them (its coercion uses the regex)
+    // (https://github.com/plotly/plotly.js/issues/8263, first reported as
+    // #4940).
     if (e.code === "value") {
       const trace = e.container === "data" ? schema.traces[data[e.trace].type || "scatter"] : undefined;
       const attrs = e.container === "data" ? trace && trace.attributes : schema.layout.layoutAttributes;

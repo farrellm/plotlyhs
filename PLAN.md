@@ -330,10 +330,12 @@ Progress:
     bundle in plain Node (a vm context with a stub DOM, no npm packages),
     in its own CI job. It fails on everything but the codes that depend on
     defaults (`unused`, `invisible`, `dynamic`; `--all` shows them). It
-    works around two plotly.js 4.1.2 bugs: `Plotly.validate` throws on any
-    `layout.legend`, so the legend is checked as `legend2`; and it checks a
-    `subplotid` without its `regex`, so it refuses every `coloraxis`
-    reference. A trace type's layout attribute without a trace of that type
+    works around two bugs in `Plotly.validate`, still in plotly.js 4.3.1:
+    it throws on a `layout.legend` when the legend is hidden (as with one
+    trace), so the legend is checked on its own as `legend2`
+    (plotly/plotly.js#8262); and it checks a `subplotid` without its
+    `regex`, so it refuses every `coloraxis` reference
+    (plotly/plotly.js#8263, first reported as #4940 and closed as stale). A trace type's layout attribute without a trace of that type
     (plotly.express's `layout.barmode` on a polar bar chart) is not a
     failure.
   - Every golden passes both. One thing found that matches plotly.py, so
