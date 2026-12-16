@@ -55,7 +55,7 @@ validatorTests schema =
     finds "a number out of range" (fig [trace' ["opacity" .= (2 :: Int)]] []) ["data[0].opacity"],
     finds "a fraction for an integer" (fig [] ["legend" .= object ["tracegroupgap" .= (0 :: Int)], "xaxis" .= object ["nticks" .= (1.5 :: Double)]]) ["layout.xaxis.nticks"],
     finds "a bad colour" (fig [trace' ["marker" .= object ["color" .= ("rgb(1,2)" :: String)]]] []) ["data[0].marker.color"],
-    passes "colours plotly.js reads" (fig [trace' ["marker" .= object ["color" .= (["#abc", "rgba(1, 2, 3, 0.5)", "Red", "hsl(120,50%,50%)", "transparent"] :: [String])]]] []),
+    passes "colours plotly.js reads" (fig [trace' ["marker" .= object ["color" .= (["#abc", "rgba(1, 2, 3, 0.5)", "Red", "hsl(120,50%,50%)", "rgba(0, 0, 0, .5)", "transparent"] :: [String])]]] []),
     finds "a bad colour in an array" (fig [trace' ["marker" .= object ["color" .= [String "red", String "nope", Number 3]]]] []) ["data[0].marker.color[1]"],
     finds "an unknown colour scale" (fig [trace' ["marker" .= object ["colorscale" .= ("Plasma" :: String)]]] []) ["data[0].marker.colorscale"],
     finds "a colour scale that does not end at 1" (fig [trace' ["marker" .= object ["colorscale" .= [[Number 0, String "red"], [Number 0.5, String "blue"]]]]] []) ["data[0].marker.colorscale"],

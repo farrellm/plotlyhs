@@ -159,7 +159,8 @@ frame s types i (Object o) = concatMap part (KM.toList o)
     part ("layout", l) = container (schemaLayout s) (path <> [Field "layout"]) l
     part (k, v) = container (schemaFrame s) path (Object (KM.singleton k v))
     targets = case KM.lookup "traces" o of
-      Just (Array ns) -> [n | Number x <- toList ns, n <- [truncate x]] <> repeat (-1)
+      -- Keep one target per entry, so a bad entry does not shift the rest.
+      Just (Array ns) -> [case x of Number n -> truncate n; _ -> -1 | x <- toList ns] <> repeat (-1)
       _ -> [0 ..]
     frameTrace j target t@(Object to)
       | KM.member "type" to = trace s (path <> [Field "data", Index j]) t
@@ -399,9 +400,14 @@ isColor raw
       _ -> False
   where
     s = T.toLower (T.strip raw)
-    isNumberArg a = case TR.signed TR.rational (fromMaybe a (T.stripSuffix "%" a)) of
+    -- tinycolor reads CSS numbers, which may start with a point (@.5@).
+    isNumberArg a = case TR.signed TR.rational (leadingZero (fromMaybe a (T.stripSuffix "%" a))) of
       Right (_ :: Double, "") -> True
       _ -> False
+    leadingZero n = case T.uncons n of
+      Just (c, rest) | c `elem` ['+', '-'] -> T.cons c (leadingZero rest)
+      Just ('.', _) -> "0" <> n
+      _ -> n
 
 cssColors :: Set.Set Text
 cssColors =
