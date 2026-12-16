@@ -7,10 +7,10 @@ module SchemaTests (schemaTests) where
 import Data.Aeson (Value (..), eitherDecodeFileStrict, object, (.=))
 import Data.Aeson.KeyMap qualified as KM
 import Data.Aeson.Types (Pair)
-import Data.List (isSuffixOf, sort)
+import Data.List (sort)
 import Data.Text qualified as T
-import System.Directory (listDirectory)
 import Test.Tasty
+import Test.Tasty.Golden (findByExtension)
 import Test.Tasty.HUnit
 import Validate
 
@@ -22,15 +22,13 @@ notPlotly = ["test/golden/raw.json"]
 schemaTests :: IO TestTree
 schemaTests = do
   schema <- readSchema "vendor/plotly.js/plot-schema.json"
-  files <- concat <$> traverse jsonFiles ["test/golden", "test/golden/figures", "test/golden/express"]
+  files <- sort <$> findByExtension [".json"] "test/golden"
   pure $
     testGroup
       "schema"
       [ testGroup "goldens" [golden schema f | f <- files, f `notElem` notPlotly],
         testGroup "validator" (validatorTests schema)
       ]
-  where
-    jsonFiles dir = map ((dir <> "/") <>) . sort . filter (".json" `isSuffixOf`) <$> listDirectory dir
 
 -- | A golden is a figure, a trace (it has a @type@) or a layout.
 golden :: Schema -> FilePath -> TestTree

@@ -31,7 +31,7 @@ import Data.Aeson.KeyMap qualified as KM
 import Data.Char (isDigit, isHexDigit, isSpace)
 import Data.Foldable (asum, toList)
 import Data.List (nub)
-import Data.Maybe (fromMaybe, mapMaybe)
+import Data.Maybe (fromMaybe, listToMaybe, mapMaybe)
 import Data.Scientific (Scientific, isInteger)
 import Data.Set qualified as Set
 import Data.Text (Text)
@@ -74,10 +74,10 @@ parseSchema v = do
     -- A trace type's layout attributes, and the layout object they belong
     -- in: a polar trace's go in @polar@, as plotly.js merges them.
     traceLayoutAttrs t = do
-      attrs <- either (const Nothing) Just (objectAt ["layoutAttributes"] t)
-      pure (either (const Nothing) Just (stringAt ["attributes", "subplot", "dflt"] t), attrs)
-    mergeInto layout (Nothing, attrs) = KM.union layout attrs
-    mergeInto layout (Just subplot, attrs) = case KM.lookup (Key.fromText subplot) layout of
+      Object attrs <- at ["layoutAttributes"] t
+      pure ([d | Just (String d) <- [at ["attributes", "subplot", "dflt"] t]], attrs)
+    mergeInto layout ([], attrs) = KM.union layout attrs
+    mergeInto layout (subplot : _, attrs) = case KM.lookup (Key.fromText subplot) layout of
       Just (Object o) -> KM.insert (Key.fromText subplot) (Object (KM.union o attrs)) layout
       _ -> layout
 
@@ -85,11 +85,6 @@ objectAt :: [Key] -> Value -> Either String Object
 objectAt path v = case at path v of
   Just (Object o) -> Right o
   _ -> Left ("plot-schema.json has no object at " <> show path)
-
-stringAt :: [Key] -> Value -> Either String Text
-stringAt path v = case at path v of
-  Just (String s) -> Right s
-  _ -> Left ("plot-schema.json has no string at " <> show path)
 
 at :: [Key] -> Value -> Maybe Value
 at [] v = Just v
@@ -119,10 +114,10 @@ validateFigure s (Object o) = concatMap part (KM.toList o)
     part ("data", Array ts) = concat (zipWith (\i t -> trace s [Field "data", Index i] t) [0 ..] (toList ts))
     part ("layout", l) = container (schemaLayout s) [Field "layout"] l
     part ("config", c) = container (schemaConfig s) [Field "config"] c
-    part ("frames", Array fs) = concat (zipWith (frame s traceTypes) [0 ..] (toList fs))
+    part ("frames", Array fs) = concat (zipWith (frame s traces) [0 ..] (toList fs))
     part (k, v) = issue [Field k] ("not part of a figure, or not of the right kind: " <> describe v)
-    traceTypes = case KM.lookup "data" o of
-      Just (Array ts) -> [fromMaybe "scatter" (traceType t) | t <- toList ts]
+    traces = case KM.lookup "data" o of
+      Just (Array ts) -> toList ts
       _ -> []
 validateFigure _ v = issue [] ("a figure must be an object, not " <> describe v)
 
@@ -133,10 +128,6 @@ validateTrace s = trace s []
 -- | Checks a layout.
 validateLayout :: Schema -> Value -> [Issue]
 validateLayout s = container (schemaLayout s) []
-
-traceType :: Value -> Maybe Text
-traceType (Object t) | Just (String ty) <- KM.lookup "type" t = Just ty
-traceType _ = Nothing
 
 trace :: Schema -> [Seg] -> Value -> [Issue]
 trace s path (Object o) = case KM.lookup "type" o of
@@ -150,24 +141,26 @@ trace s path (Object o) = case KM.lookup "type" o of
 trace _ path v = issue path ("a trace must be an object, not " <> describe v)
 
 -- | A frame's traces are partial: one without a type has the type of the
--- trace it changes (by @traces@, or else by position).
-frame :: Schema -> [Text] -> Int -> Value -> [Issue]
-frame s types i (Object o) = concatMap part (KM.toList o)
+-- figure's trace it changes (by @traces@, or else by position).
+frame :: Schema -> [Value] -> Int -> Value -> [Issue]
+frame s traces i (Object o) = concatMap part (KM.toList o)
   where
     path = [Field "frames", Index i]
     part ("data", Array ts) = concat (zipWith3 frameTrace [0 ..] targets (toList ts))
     part ("layout", l) = container (schemaLayout s) (path <> [Field "layout"]) l
     part (k, v) = container (schemaFrame s) path (Object (KM.singleton k v))
+    -- The type of each entry's target. Keep one per entry, so a bad entry
+    -- does not shift the rest.
     targets = case KM.lookup "traces" o of
-      -- Keep one target per entry, so a bad entry does not shift the rest.
-      Just (Array ns) -> [case x of Number n -> truncate n; _ -> -1 | x <- toList ns] <> repeat (-1)
-      _ -> [0 ..]
-    frameTrace j target t@(Object to)
-      | KM.member "type" to = trace s (path <> [Field "data", Index j]) t
-      | target >= 0,
-        target < length types =
-          trace s (path <> [Field "data", Index j]) (Object (KM.insert "type" (String (types !! target)) to))
-    frameTrace j _ t = trace s (path <> [Field "data", Index j]) t
+      Just (Array ns) -> [typeOf =<< index x | x <- toList ns] <> repeat Nothing
+      _ -> map typeOf traces <> repeat Nothing
+    index (Number n) | isInteger n, n >= 0 = listToMaybe (drop (truncate n) traces)
+    index _ = Nothing
+    typeOf (Object t) = Just (fromMaybe (String "scatter") (KM.lookup "type" t))
+    typeOf _ = Nothing
+    frameTrace j target t = trace s (path <> [Field "data", Index j]) (withType target t)
+    withType (Just ty) (Object to) | not (KM.member "type" to) = Object (KM.insert "type" ty to)
+    withType _ t = t
 frame _ _ i v = issue [Field "frames", Index i] ("a frame must be an object, not " <> describe v)
 
 -- | Checks an object's keys against a container in the schema.
@@ -186,19 +179,19 @@ attribute :: Object -> Key -> Maybe Object
 attribute node k = case KM.lookup k node of
   Just (Object d) | isAttribute d -> Just d
   _ -> do
-    (base, _) <- splitCounter (Key.toText k)
+    base <- counterBase (Key.toText k)
     Object d <- KM.lookup (Key.fromText base) node
     guard (KM.lookup "_isSubplotObj" d == Just (Bool True))
     pure d
   where
     isAttribute d = KM.member "valType" d || KM.lookup "role" d == Just (String "object")
 
--- | Splits @xaxis12@ into @xaxis@ and @12@. The number is never 0 or 1.
-splitCounter :: Text -> Maybe (Text, Text)
-splitCounter t = do
+-- | @xaxis@ of @xaxis12@. The number is never 0 or 1.
+counterBase :: Text -> Maybe Text
+counterBase t = do
   let (base, n) = T.span (not . isDigit) t
-  guard (not (T.null base) && validCounter n && not (T.null n))
-  pure (base, n)
+  guard (not (T.null base) && not (T.null n) && validCounter n)
+  pure base
 
 -- | @([2-9]|[1-9][0-9]+)?@
 validCounter :: Text -> Bool
@@ -278,7 +271,6 @@ valid ty def v = case ty of
         Nothing
     | otherwise -> bad "flags joined by +"
   "subplotid" -> case v of
-    String s | s `elem` [d | Just (String d) <- [KM.lookup "dflt" def]] -> Nothing
     String s
       | Just (String d) <- KM.lookup "dflt" def,
         Just n <- T.stripPrefix d s,
@@ -295,9 +287,10 @@ valid ty def v = case ty of
     listOf k = case KM.lookup k def of
       Just (Array xs) -> toList xs
       _ -> []
-    showValues = case splitAt 8 (listOf "values") of
-      (vs, []) -> T.intercalate ", " (map describe vs)
-      (vs, more) -> T.intercalate ", " (map describe vs) <> " (and " <> T.pack (show (length more)) <> " more)"
+    showValues =
+      let (vs, more) = splitAt 8 (listOf "values")
+       in T.intercalate ", " (map describe vs)
+            <> if null more then "" else " (and " <> T.pack (show (length more)) <> " more)"
     inRange n
       | Just lo <- bound "min", n < lo = bad ("a number ≥ " <> T.pack (show lo))
       | Just hi <- bound "max", n > hi = bad ("a number ≤ " <> T.pack (show hi))
@@ -337,43 +330,39 @@ infoArray def v = case v of
       _ -> const False
     items = KM.lookup "items" def
     check xs
-      | twoD xs = firstJust (zipWith row [0 ..] xs)
+      | twoD xs = asum (zipWith row [0 ..] xs)
       | otherwise = row1 (itemList items) xs
     row i (Array ys) = row1 (rowItems i) (toList ys)
     row _ y = Just ("expected an array of arrays, got " <> describe y)
     rowItems i = case items of
-      Just (Array rows) | (Array r : _) <- drop i (toList rows) -> Just (map Just (toList r))
+      Just (Array rows) | (Array r : _) <- drop i (toList rows) -> Just (toList r)
       Just (Array rows) | (Array _ : _) <- toList rows -> Just []
       _ -> itemList items
     -- The item for each position: a list of them, or one for every position.
-    itemList (Just (Array is)) = Just (map Just (toList is))
+    itemList (Just (Array is)) = Just (toList is)
     itemList _ = Nothing
-    row1 Nothing ys = firstJust (map (element (items >>= asObject)) ys)
+    row1 Nothing ys = asum (map (element items) ys)
     row1 (Just is) ys
       | not freeLength, length ys /= length is = Just ("expected " <> T.pack (show (length is)) <> " values, got " <> T.pack (show (length ys)))
       | length ys > length is = Just ("expected at most " <> T.pack (show (length is)) <> " values, got " <> T.pack (show (length ys)))
-      | otherwise = firstJust (zipWith element (map (>>= asObject) is) ys)
+      | otherwise = asum (zipWith (element . Just) is ys)
     element _ Null = Nothing
-    element (Just item) y | Just (String ty) <- KM.lookup "valType" item = valid ty item y
+    element (Just (Object item)) y | Just (String ty) <- KM.lookup "valType" item = valid ty item y
     element _ _ = Just "has an item the schema does not describe"
-    asObject (Object o) = Just o
-    asObject _ = Nothing
-    firstJust = asum
 
 -- | A colour scale given as stops: at least two @[position, colour]@ pairs,
 -- the positions running from 0 to 1 without going back.
 validScale :: [Value] -> Bool
 validScale stops =
   length stops >= 2
-    && all colorPair pairs
-    && fmap fst (take 1 pairs) == [0]
-    && fmap fst (take 1 (reverse pairs)) == [1]
-    && and (zipWith (<=) ps (drop 1 ps))
     && length pairs == length stops
+    && all (colorValue . snd) pairs
+    && take 1 ps == [0]
+    && take 1 (reverse ps) == [1]
+    && and (zipWith (<=) ps (drop 1 ps))
   where
     pairs = [(p, c) | Array s <- stops, [Number p, c] <- [toList s]]
     ps = map fst pairs
-    colorPair (_, c) = colorValue c
 
 colorValue :: Value -> Bool
 colorValue (String s) = isColor s

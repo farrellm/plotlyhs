@@ -52,62 +52,53 @@ function loadPlotly() {
   vm.runInContext(fs.readFileSync(bundle, "utf8"), context, { filename: bundle });
   const Plotly = context.Plotly;
 
-  // Plotly.validate builds the schema on every call, which takes a second,
-  // and merges trace types' layout attributes into the one it builds. So
-  // build it once, and give each call its own copy, made in the bundle's
-  // realm.
-  const json = JSON.stringify(Plotly.PlotSchema.get());
-  const parse = vm.runInContext("JSON.parse", context);
-  Plotly.PlotSchema.get = () => parse(json);
+  // Plotly.validate builds the schema on every call, which takes a second, so
+  // build it once, with the work-arounds below, and share it.
+  const schema = Plotly.PlotSchema.get();
+  mergeTraceLayouts(schema);
+  fillSubplotDefaults(schema);
+  Plotly.PlotSchema.get = () => schema;
   return Plotly;
+}
+
+// Plotly.validate knows a trace type's layout attributes only when the figure
+// has a trace of that type; plotlyhs's Layout has them all. So merge them all
+// in, as Plotly.validate merges one type's: into the layout, or for a trace
+// type with subplots (polar's barpolar) into that subplot's object. Merging
+// them again, as each call does, changes nothing.
+function mergeTraceLayouts(schema) {
+  const layout = schema.layout.layoutAttributes;
+  for (const trace of Object.values(schema.traces)) {
+    if (!trace.layoutAttributes) continue;
+    const subplot = trace.attributes.subplot;
+    Object.assign(subplot ? layout[subplot.dflt] : layout, trace.layoutAttributes);
+  }
+}
+
+// Plotly.validate checks a subplotid against its default, ignoring the
+// attribute's regex, so it refuses every coloraxis reference (whose default is
+// null), though plotly.js reads them (its coercion uses the regex)
+// (https://github.com/plotly/plotly.js/issues/8263, first reported as #4940).
+// So give each such attribute the default its regex counts from. (For splom's
+// xaxes and yaxes, that also refuses the regex's " domain" suffix, which an
+// axis list never has.)
+function fillSubplotDefaults(node) {
+  if (!node || typeof node !== "object") return;
+  if (node.valType === "subplotid" && node.dflt == null && typeof node.regex === "string") {
+    node.dflt = /^\/\^([a-z]+)/.exec(node.regex)[1];
+  }
+  for (const child of Object.values(node)) fillSubplotDefaults(child);
 }
 
 function goldenFiles(dir) {
   return fs
-    .readdirSync(dir, { withFileTypes: true })
-    .flatMap((e) => {
-      const p = path.join(dir, e.name);
-      if (e.isDirectory()) return goldenFiles(p);
-      return e.name.endsWith(".json") ? [p] : [];
-    })
+    .readdirSync(dir, { recursive: true })
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => path.join(dir, f))
     .sort();
 }
 
-// The schema attribute at a path of Plotly.validate's, or undefined.
-function attributeAt(node, keys) {
-  for (const key of keys) {
-    if (!node) return undefined;
-    if (typeof key === "number") {
-      if (!node.items) return node; // an arrayOk attribute's element
-      if (Array.isArray(node.items)) node = node.items[key];
-      else if (node.valType) node = node.items;
-      else node = Object.values(node.items)[0];
-    } else {
-      node = node[key] ?? node[key.replace(/\d+$/, "")];
-    }
-  }
-  return node;
-}
-
-function valueAt(value, keys) {
-  return keys.reduce((v, k) => (v == null ? v : v[k]), value);
-}
-
-// The layout keys a trace type adds, by the layout object they go in ("" for
-// the layout itself). plotly.js knows them only when the figure has a trace
-// of that type; plotlyhs's Layout has them all.
-function traceLayoutKeys(schema) {
-  const keys = new Map();
-  for (const trace of Object.values(schema.traces)) {
-    if (!trace.layoutAttributes) continue;
-    const parent = trace.attributes.subplot ? trace.attributes.subplot.dflt : "";
-    if (!keys.has(parent)) keys.set(parent, new Set());
-    for (const k of Object.keys(trace.layoutAttributes)) keys.get(parent).add(k);
-  }
-  return keys;
-}
-
-function validate(Plotly, schema, layoutKeys, fig) {
+function validate(Plotly, fig) {
   const data = fig.data || [];
   const layout = { ...(fig.layout || {}) };
 
@@ -120,7 +111,7 @@ function validate(Plotly, schema, layoutKeys, fig) {
   // checked against the same attributes.
   const legend = layout.legend;
   delete layout.legend;
-  let errors = Plotly.validate(data, layout) || [];
+  const errors = Plotly.validate(data, layout) || [];
   if (legend !== undefined) {
     const legendErrors =
       Plotly.validate([{ type: "scatter", x: [0], y: [0], legend: "legend2" }], { legend2: legend }) || [];
@@ -132,30 +123,7 @@ function validate(Plotly, schema, layoutKeys, fig) {
     }
   }
 
-  return errors.filter((e) => {
-    const keys = Array.isArray(e.path) ? e.path : [];
-    // Plotly.validate checks a subplotid against its default, ignoring the
-    // attribute's regex, so it refuses every coloraxis reference, though
-    // plotly.js reads them (its coercion uses the regex)
-    // (https://github.com/plotly/plotly.js/issues/8263, first reported as
-    // #4940).
-    if (e.code === "value") {
-      const trace = e.container === "data" ? schema.traces[data[e.trace].type || "scatter"] : undefined;
-      const attrs = e.container === "data" ? trace && trace.attributes : schema.layout.layoutAttributes;
-      const attr = attributeAt(attrs, keys);
-      const v = valueAt(e.container === "data" ? data[e.trace] : fig.layout, keys);
-      if (attr && attr.valType === "subplotid" && attr.regex && typeof v === "string") {
-        if (new RegExp(attr.regex.slice(1, -1)).test(v)) return false;
-      }
-    }
-    // A trace type's layout attribute, without a trace of that type.
-    if (e.code === "schema" && e.container === "layout") {
-      const parent = keys.length === 2 ? String(keys[0]).replace(/\d+$/, "") : "";
-      const key = keys[keys.length - 1];
-      if (keys.length <= 2 && layoutKeys.has(parent) && layoutKeys.get(parent).has(key)) return false;
-    }
-    return true;
-  });
+  return errors;
 }
 
 function main() {
@@ -171,9 +139,7 @@ function main() {
       );
 
   const Plotly = loadPlotly();
-  const schema = Plotly.PlotSchema.get();
-  const layoutKeys = traceLayoutKeys(schema);
-  const counts = {};
+  const ignored = {};
   let failed = 0;
 
   for (const file of files) {
@@ -182,12 +148,15 @@ function main() {
     const fig = json.data ? json : json.type ? { data: [json] } : { data: [], layout: json };
     let errors;
     try {
-      errors = validate(Plotly, schema, layoutKeys, fig);
+      errors = validate(Plotly, fig);
     } catch (e) {
       errors = [{ code: "exception", msg: `Plotly.validate threw: ${e.message}` }];
     }
-    const failures = errors.filter((e) => !notFailures.has(e.code));
-    for (const e of errors) counts[e.code] = (counts[e.code] || 0) + 1;
+    const failures = [];
+    for (const e of errors) {
+      if (notFailures.has(e.code)) ignored[e.code] = (ignored[e.code] || 0) + 1;
+      else failures.push(e);
+    }
     if (failures.length) {
       failed++;
       console.log(`${path.relative(root, file)}:`);
@@ -195,13 +164,12 @@ function main() {
     }
   }
 
-  const ignored = Object.entries(counts)
-    .filter(([code]) => notFailures.has(code))
+  const notFailed = Object.entries(ignored)
     .map(([code, n]) => `${n} ${code}`)
     .join(", ");
   console.log(
     `Plotly.validate (plotly.js ${Plotly.version}): ${files.length - failed} of ${files.length} files pass` +
-      (ignored ? ` (not failures: ${ignored})` : ""),
+      (notFailed ? ` (not failures: ${notFailed})` : ""),
   );
   process.exit(failed ? 1 : 0);
 }

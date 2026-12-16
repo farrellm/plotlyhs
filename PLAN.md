@@ -335,9 +335,12 @@ Progress:
     trace), so the legend is checked on its own as `legend2`
     (plotly/plotly.js#8262); and it checks a `subplotid` without its
     `regex`, so it refuses every `coloraxis` reference
-    (plotly/plotly.js#8263, first reported as #4940 and closed as stale). A trace type's layout attribute without a trace of that type
-    (plotly.express's `layout.barmode` on a polar bar chart) is not a
-    failure.
+    (plotly/plotly.js#8263, first reported as #4940 and closed as stale),
+    so the script gives such attributes the default their regex counts
+    from. It also merges every trace type's layout attributes in, which
+    `Plotly.validate` knows only for the figure's own trace types
+    (plotly.express sets `layout.barmode` on a polar bar chart). Both
+    changes are made once, to a schema that every call shares.
   - Every golden passes both. One thing found that matches plotly.py, so
     stays: plotly.express's marginal plots set an axis to match itself
     (`xaxis2.matches: "x2"`), which plotly.js ignores with a warning.
