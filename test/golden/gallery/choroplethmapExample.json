@@ -1,0 +1,136 @@
+{
+  "data": [
+    {
+      "geojson": {
+        "features": [
+          {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    6,
+                    36
+                  ],
+                  [
+                    14,
+                    36
+                  ],
+                  [
+                    14,
+                    44
+                  ],
+                  [
+                    6,
+                    44
+                  ],
+                  [
+                    6,
+                    36
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "id": "north",
+            "properties": {
+              "name": "north"
+            },
+            "type": "Feature"
+          },
+          {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    6,
+                    26
+                  ],
+                  [
+                    14,
+                    26
+                  ],
+                  [
+                    14,
+                    34
+                  ],
+                  [
+                    6,
+                    34
+                  ],
+                  [
+                    6,
+                    26
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "id": "south",
+            "properties": {
+              "name": "south"
+            },
+            "type": "Feature"
+          },
+          {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    16,
+                    31
+                  ],
+                  [
+                    24,
+                    31
+                  ],
+                  [
+                    24,
+                    39
+                  ],
+                  [
+                    16,
+                    39
+                  ],
+                  [
+                    16,
+                    31
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "id": "east",
+            "properties": {
+              "name": "east"
+            },
+            "type": "Feature"
+          }
+        ],
+        "type": "FeatureCollection"
+      },
+      "locations": [
+        "north",
+        "south",
+        "east"
+      ],
+      "marker": {
+        "opacity": 0.6
+      },
+      "type": "choroplethmap",
+      "z": [
+        3,
+        7,
+        5
+      ]
+    }
+  ],
+  "layout": {
+    "map": {
+      "center": {
+        "lat": 35,
+        "lon": 15
+      },
+      "zoom": 2.5
+    }
+  }
+}

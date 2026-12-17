@@ -1,0 +1,132 @@
+{
+  "data": [
+    {
+      "branchvalues": "total",
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "hovertemplate": "labels=%{label}<br>total_bill=%{value}<br>parent=%{parent}<br>id=%{id}<extra></extra>",
+      "ids": [
+        "Sun/Female/No",
+        "Sun/Male/No",
+        "Sat/Male/No",
+        "Sat/Female/No",
+        "Sat/Male/Yes",
+        "Thur/Male/No",
+        "Thur/Male/Yes",
+        "Thur/Female/No",
+        "Fri/Male/Yes",
+        "Fri/Male/No",
+        "Fri/Female/Yes",
+        "Fri/Female/No",
+        "Sun/Female",
+        "Sun/Male",
+        "Sat/Male",
+        "Sat/Female",
+        "Thur/Male",
+        "Thur/Female",
+        "Fri/Male",
+        "Fri/Female",
+        "Sun",
+        "Sat",
+        "Thur",
+        "Fri"
+      ],
+      "labels": [
+        "No",
+        "No",
+        "No",
+        "No",
+        "Yes",
+        "No",
+        "Yes",
+        "No",
+        "Yes",
+        "No",
+        "Yes",
+        "No",
+        "Female",
+        "Male",
+        "Male",
+        "Female",
+        "Male",
+        "Female",
+        "Male",
+        "Female",
+        "Sun",
+        "Sat",
+        "Thur",
+        "Fri"
+      ],
+      "name": "",
+      "parents": [
+        "Sun/Female",
+        "Sun/Male",
+        "Sat/Male",
+        "Sat/Female",
+        "Sat/Male",
+        "Thur/Male",
+        "Thur/Male",
+        "Thur/Female",
+        "Fri/Male",
+        "Fri/Male",
+        "Fri/Female",
+        "Fri/Female",
+        "Sun",
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Thur",
+        "Fri",
+        "Fri",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "type": "sunburst",
+      "values": [
+        118.97,
+        227.78,
+        381.28999999999996,
+        134.79999999999998,
+        112.66,
+        177.07,
+        52.120000000000005,
+        44.9,
+        129.46,
+        34.95,
+        48.800000000000004,
+        22.75,
+        118.97,
+        227.78,
+        493.95,
+        134.79999999999998,
+        229.19,
+        44.9,
+        164.41,
+        71.55,
+        346.75,
+        628.7499999999999,
+        274.09,
+        235.95999999999998
+      ]
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "data": [
+    {
+      "labels": [
+        "Fruit",
+        "Apples",
+        "Pears",
+        "Vegetables",
+        "Carrots",
+        "Leeks",
+        "Kale"
+      ],
+      "parents": [
+        "",
+        "Fruit",
+        "Fruit",
+        "",
+        "Vegetables",
+        "Vegetables",
+        "Vegetables"
+      ],
+      "textinfo": "label+value",
+      "type": "treemap",
+      "values": [
+        0,
+        30,
+        20,
+        0,
+        25,
+        10,
+        15
+      ]
+    }
+  ],
+  "layout": {}
+}

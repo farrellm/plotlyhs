@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "labels": [
+        "All",
+        "Fruit",
+        "Apples",
+        "Pears",
+        "Vegetables",
+        "Carrots",
+        "Leeks"
+      ],
+      "parents": [
+        "",
+        "All",
+        "Fruit",
+        "Fruit",
+        "All",
+        "Vegetables",
+        "Vegetables"
+      ],
+      "type": "icicle",
+      "values": [
+        0,
+        0,
+        30,
+        20,
+        0,
+        25,
+        10
+      ]
+    }
+  ],
+  "layout": {}
+}

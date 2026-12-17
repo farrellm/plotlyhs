@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "hovertemplate": "office=Montreal<br>visitors=%{x}<br>stage=%{y}<extra></extra>",
+      "legendgroup": "Montreal",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "Montreal",
+      "orientation": "h",
+      "showlegend": true,
+      "type": "funnel",
+      "x": [
+        120,
+        60,
+        30,
+        12
+      ],
+      "xaxis": "x",
+      "y": [
+        "Visit",
+        "Sign-up",
+        "Trial",
+        "Purchase"
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "office=Toronto<br>visitors=%{x}<br>stage=%{y}<extra></extra>",
+      "legendgroup": "Toronto",
+      "marker": {
+        "color": "#EF553B"
+      },
+      "name": "Toronto",
+      "orientation": "h",
+      "showlegend": true,
+      "type": "funnel",
+      "x": [
+        150,
+        90,
+        35,
+        20
+      ],
+      "xaxis": "x",
+      "y": [
+        "Visit",
+        "Sign-up",
+        "Trial",
+        "Purchase"
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "office"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "visitors"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "stage"
+      }
+    }
+  }
+}

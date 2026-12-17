@@ -352,6 +352,31 @@ Progress:
 - Add an `examples/` gallery executable with at least one example per trace
   type and per Express function. It generates `docs/index.html`, and CI checks
   that the committed copy is current.
+
+  Progress:
+
+  - `plotlyhs-examples` (an executable in `plotlyhs.cabal`, sources under
+    `examples/`) writes `docs/index.html`: 92 examples, each a top-level
+    binding shown beside its plot. There is one example per trace type (47),
+    six of the figure helpers (subplots, shared and secondary axes, shapes,
+    templates, colours, animation), and 39 Express examples, covering every
+    builder.
+    - `$(example 'binding "Title")` names each example's binding, so a
+      misspelt name does not compile. The page shows the binding's source,
+      embedded with `file-embed`, and uses its Haddock comment as the
+      description.
+    - The page loads the pinned CDN bundle. It draws each plot when it comes
+      near the window and purges it when it leaves, since the page has more
+      WebGL plots than browsers allow contexts.
+  - The golden suite's `gallery` group compares `docs/index.html` with the
+    page (`--accept` rewrites it, as the executable does). It also writes each
+    example's JSON as a golden under `test/golden/gallery/`, so both the
+    Haskell schema check and `Plotly.validate` check every example. It tests
+    that every `TraceType` is drawn and that every builder exported by
+    `Graphics.Plotly.Express` is called.
+  - Rendered in headless Chrome, all but the 7 tile-map examples draw. Tile
+    maps do not draw in headless Chrome here, not even a minimal plotly.js
+    one, so those 7 are checked by the validators only.
 - Haddock coverage target: 100%, since descriptions come from the schema.
 - Test GHC 9.6, 9.8, 9.10 and 9.12 in a CI matrix, with base bounds widened to
   match.

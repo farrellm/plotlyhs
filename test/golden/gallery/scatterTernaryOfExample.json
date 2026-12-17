@@ -1,0 +1,139 @@
+{
+  "data": [
+    {
+      "a": [
+        0.7,
+        0.6
+      ],
+      "b": [
+        0.2,
+        0.25
+      ],
+      "c": [
+        0.1,
+        0.15
+      ],
+      "hovertemplate": "soil=sandy<br>sand=%{a}<br>silt=%{b}<br>clay=%{c}<extra></extra>",
+      "legendgroup": "sandy",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "sandy",
+      "showlegend": true,
+      "subplot": "ternary",
+      "type": "scatterternary"
+    },
+    {
+      "a": [
+        0.2,
+        0.15
+      ],
+      "b": [
+        0.6,
+        0.7
+      ],
+      "c": [
+        0.2,
+        0.15
+      ],
+      "hovertemplate": "soil=silty<br>sand=%{a}<br>silt=%{b}<br>clay=%{c}<extra></extra>",
+      "legendgroup": "silty",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "silty",
+      "showlegend": true,
+      "subplot": "ternary",
+      "type": "scatterternary"
+    },
+    {
+      "a": [
+        0.2,
+        0.1
+      ],
+      "b": [
+        0.25,
+        0.3
+      ],
+      "c": [
+        0.55,
+        0.6
+      ],
+      "hovertemplate": "soil=clay<br>sand=%{a}<br>silt=%{b}<br>clay=%{c}<extra></extra>",
+      "legendgroup": "clay",
+      "marker": {
+        "color": "#00cc96",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "clay",
+      "showlegend": true,
+      "subplot": "ternary",
+      "type": "scatterternary"
+    },
+    {
+      "a": [
+        0.4
+      ],
+      "b": [
+        0.4
+      ],
+      "c": [
+        0.2
+      ],
+      "hovertemplate": "soil=loam<br>sand=%{a}<br>silt=%{b}<br>clay=%{c}<extra></extra>",
+      "legendgroup": "loam",
+      "marker": {
+        "color": "#ab63fa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "loam",
+      "showlegend": true,
+      "subplot": "ternary",
+      "type": "scatterternary"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "soil"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "ternary": {
+      "aaxis": {
+        "title": {
+          "text": "sand"
+        }
+      },
+      "baxis": {
+        "title": {
+          "text": "silt"
+        }
+      },
+      "caxis": {
+        "title": {
+          "text": "clay"
+        }
+      },
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

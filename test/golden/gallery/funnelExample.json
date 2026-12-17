@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "type": "funnel",
+      "x": [
+        39,
+        27.4,
+        20.6,
+        11,
+        2
+      ],
+      "y": [
+        "Website visit",
+        "Downloads",
+        "Potential customers",
+        "Requested price",
+        "Invoice sent"
+      ]
+    }
+  ],
+  "layout": {}
+}

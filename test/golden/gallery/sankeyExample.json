@@ -1,0 +1,42 @@
+{
+  "data": [
+    {
+      "link": {
+        "source": [
+          0,
+          1,
+          2,
+          3,
+          3
+        ],
+        "target": [
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "value": [
+          40,
+          30,
+          20,
+          50,
+          40
+        ]
+      },
+      "node": {
+        "label": [
+          "Coal",
+          "Gas",
+          "Solar",
+          "Electricity",
+          "Homes",
+          "Industry"
+        ],
+        "pad": 20
+      },
+      "type": "sankey"
+    }
+  ],
+  "layout": {}
+}

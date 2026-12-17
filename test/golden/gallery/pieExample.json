@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "hole": 0.4,
+      "labels": [
+        "Oxygen",
+        "Hydrogen",
+        "Carbon dioxide",
+        "Nitrogen"
+      ],
+      "type": "pie",
+      "values": [
+        4500,
+        2500,
+        1053,
+        500
+      ]
+    }
+  ],
+  "layout": {}
+}

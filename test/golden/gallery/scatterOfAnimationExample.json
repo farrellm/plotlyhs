@@ -1,0 +1,738 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+      "legendgroup": "Female",
+      "marker": {
+        "color": "#636efa",
+        "size": [
+          2,
+          4,
+          4,
+          2,
+          3,
+          3
+        ],
+        "sizemode": "area",
+        "sizeref": 1.0e-2,
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Female",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        16.99,
+        24.59,
+        35.26,
+        14.83,
+        10.33,
+        16.97
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        3.61,
+        5,
+        3.02,
+        1.67,
+        3.5
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "sex=Male<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+      "legendgroup": "Male",
+      "marker": {
+        "color": "#EF553B",
+        "size": [
+          3,
+          3,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          4,
+          2,
+          3
+        ],
+        "sizemode": "area",
+        "sizeref": 1.0e-2,
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Male",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78,
+        10.27,
+        15.42,
+        18.43,
+        21.58,
+        16.29
+      ],
+      "xaxis": "x",
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23,
+        1.71,
+        1.57,
+        3,
+        3.92,
+        3.71
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "frames": [
+    {
+      "data": [
+        {
+          "hovertemplate": "sex=Female<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+          "legendgroup": "Female",
+          "marker": {
+            "color": "#636efa",
+            "size": [
+              2,
+              4,
+              4,
+              2,
+              3,
+              3
+            ],
+            "sizemode": "area",
+            "sizeref": 1.0e-2,
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "Female",
+          "orientation": "v",
+          "showlegend": true,
+          "type": "scatter",
+          "x": [
+            16.99,
+            24.59,
+            35.26,
+            14.83,
+            10.33,
+            16.97
+          ],
+          "xaxis": "x",
+          "y": [
+            1.01,
+            3.61,
+            5,
+            3.02,
+            1.67,
+            3.5
+          ],
+          "yaxis": "y"
+        },
+        {
+          "hovertemplate": "sex=Male<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+          "legendgroup": "Male",
+          "marker": {
+            "color": "#EF553B",
+            "size": [
+              3,
+              3,
+              2,
+              4,
+              2,
+              4,
+              2,
+              2,
+              2,
+              2,
+              4,
+              2,
+              3
+            ],
+            "sizemode": "area",
+            "sizeref": 1.0e-2,
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "Male",
+          "orientation": "v",
+          "showlegend": true,
+          "type": "scatter",
+          "x": [
+            10.34,
+            21.01,
+            23.68,
+            25.29,
+            8.77,
+            26.88,
+            15.04,
+            14.78,
+            10.27,
+            15.42,
+            18.43,
+            21.58,
+            16.29
+          ],
+          "xaxis": "x",
+          "y": [
+            1.66,
+            3.5,
+            3.31,
+            4.71,
+            2,
+            3.12,
+            1.96,
+            3.23,
+            1.71,
+            1.57,
+            3,
+            3.92,
+            3.71
+          ],
+          "yaxis": "y"
+        }
+      ],
+      "name": "Sun"
+    },
+    {
+      "data": [
+        {
+          "hovertemplate": "sex=Female<br>day=Sat<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+          "legendgroup": "Female",
+          "marker": {
+            "color": "#636efa",
+            "size": [
+              2,
+              2,
+              2,
+              2,
+              4,
+              3,
+              2
+            ],
+            "sizemode": "area",
+            "sizeref": 1.0e-2,
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "Female",
+          "orientation": "v",
+          "showlegend": true,
+          "type": "scatter",
+          "x": [
+            20.29,
+            15.77,
+            19.65,
+            15.06,
+            20.69,
+            16.93,
+            26.41
+          ],
+          "xaxis": "x",
+          "y": [
+            2.75,
+            2.23,
+            3,
+            3,
+            2.45,
+            3.07,
+            1.5
+          ],
+          "yaxis": "y"
+        },
+        {
+          "hovertemplate": "sex=Male<br>day=Sat<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+          "legendgroup": "Male",
+          "marker": {
+            "color": "#EF553B",
+            "size": [
+              3,
+              2,
+              4,
+              2,
+              4,
+              2,
+              2,
+              2,
+              2,
+              4,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              2,
+              4,
+              2,
+              2,
+              2,
+              4,
+              3
+            ],
+            "sizemode": "area",
+            "sizeref": 1.0e-2,
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "Male",
+          "orientation": "v",
+          "showlegend": true,
+          "type": "scatter",
+          "x": [
+            20.65,
+            17.92,
+            39.42,
+            19.82,
+            17.81,
+            13.37,
+            12.69,
+            21.7,
+            9.55,
+            18.35,
+            17.78,
+            24.06,
+            16.31,
+            18.69,
+            31.27,
+            16.04,
+            38.01,
+            11.24,
+            48.27,
+            20.29,
+            13.81,
+            11.02,
+            18.29,
+            17.59
+          ],
+          "xaxis": "x",
+          "y": [
+            3.35,
+            4.08,
+            7.58,
+            3.18,
+            2.34,
+            2,
+            2,
+            4.3,
+            1.45,
+            2.5,
+            3.27,
+            3.6,
+            2,
+            2.31,
+            5,
+            2.24,
+            3,
+            1.76,
+            6.73,
+            3.21,
+            2,
+            1.98,
+            3.76,
+            2.64
+          ],
+          "yaxis": "y"
+        }
+      ],
+      "name": "Sat"
+    },
+    {
+      "data": [
+        {
+          "hovertemplate": "sex=Female<br>day=Thur<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+          "legendgroup": "Female",
+          "marker": {
+            "color": "#636efa",
+            "size": [
+              1,
+              4
+            ],
+            "sizemode": "area",
+            "sizeref": 1.0e-2,
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "Female",
+          "orientation": "v",
+          "showlegend": true,
+          "type": "scatter",
+          "x": [
+            10.07,
+            34.83
+          ],
+          "xaxis": "x",
+          "y": [
+            1.83,
+            5.17
+          ],
+          "yaxis": "y"
+        },
+        {
+          "hovertemplate": "sex=Male<br>day=Thur<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+          "legendgroup": "Male",
+          "marker": {
+            "color": "#EF553B",
+            "size": [
+              4,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "sizemode": "area",
+            "sizeref": 1.0e-2,
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "Male",
+          "orientation": "v",
+          "showlegend": true,
+          "type": "scatter",
+          "x": [
+            27.2,
+            22.76,
+            17.29,
+            19.44,
+            16.66,
+            32.68,
+            15.98,
+            13.03,
+            18.28,
+            24.71,
+            21.16
+          ],
+          "xaxis": "x",
+          "y": [
+            4,
+            3,
+            2.71,
+            3,
+            3.4,
+            5,
+            2.03,
+            2,
+            4,
+            5.85,
+            3
+          ],
+          "yaxis": "y"
+        }
+      ],
+      "name": "Thur"
+    },
+    {
+      "data": [
+        {
+          "hovertemplate": "sex=Female<br>day=Fri<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+          "legendgroup": "Female",
+          "marker": {
+            "color": "#636efa",
+            "size": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "sizemode": "area",
+            "sizeref": 1.0e-2,
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "Female",
+          "orientation": "v",
+          "showlegend": true,
+          "type": "scatter",
+          "x": [
+            5.75,
+            16.32,
+            22.75,
+            11.35,
+            15.38
+          ],
+          "xaxis": "x",
+          "y": [
+            1,
+            4.3,
+            3.25,
+            2.5,
+            3
+          ],
+          "yaxis": "y"
+        },
+        {
+          "hovertemplate": "sex=Male<br>day=Fri<br>total_bill=%{x}<br>tip=%{y}<br>size=%{marker.size}<extra></extra>",
+          "legendgroup": "Male",
+          "marker": {
+            "color": "#EF553B",
+            "size": [
+              2,
+              2,
+              4,
+              2,
+              2,
+              2,
+              2
+            ],
+            "sizemode": "area",
+            "sizeref": 1.0e-2,
+            "symbol": "circle"
+          },
+          "mode": "markers",
+          "name": "Male",
+          "orientation": "v",
+          "showlegend": true,
+          "type": "scatter",
+          "x": [
+            28.97,
+            22.49,
+            40.17,
+            27.28,
+            12.03,
+            21.01,
+            12.46
+          ],
+          "xaxis": "x",
+          "y": [
+            3,
+            3.5,
+            4.73,
+            4,
+            1.5,
+            3,
+            1.5
+          ],
+          "yaxis": "y"
+        }
+      ],
+      "name": "Fri"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "itemsizing": "constant",
+      "title": {
+        "text": "sex"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "sliders": [
+      {
+        "active": 0,
+        "currentvalue": {
+          "prefix": "day="
+        },
+        "len": 0.9,
+        "pad": {
+          "b": 10,
+          "t": 60
+        },
+        "steps": [
+          {
+            "args": [
+              [
+                "Sun"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "Sun",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "Sat"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "Sat",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "Thur"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "Thur",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                "Fri"
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "Fri",
+            "method": "animate"
+          }
+        ],
+        "x": 0.1,
+        "xanchor": "left",
+        "y": 0,
+        "yanchor": "top"
+      }
+    ],
+    "updatemenus": [
+      {
+        "buttons": [
+          {
+            "args": [
+              null,
+              {
+                "frame": {
+                  "duration": 500,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 500,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "&#9654;",
+            "method": "animate"
+          },
+          {
+            "args": [
+              [
+                null
+              ],
+              {
+                "frame": {
+                  "duration": 0,
+                  "redraw": false
+                },
+                "fromcurrent": true,
+                "mode": "immediate",
+                "transition": {
+                  "duration": 0,
+                  "easing": "linear"
+                }
+              }
+            ],
+            "label": "&#9724;",
+            "method": "animate"
+          }
+        ],
+        "direction": "left",
+        "pad": {
+          "r": 10,
+          "t": 70
+        },
+        "showactive": false,
+        "type": "buttons",
+        "x": 0.1,
+        "xanchor": "right",
+        "y": 0,
+        "yanchor": "top"
+      }
+    ],
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "range": [
+        0,
+        50
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "title": {
+        "text": "tip"
+      }
+    }
+  }
+}

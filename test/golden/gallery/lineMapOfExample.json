@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "hovertemplate": "<b>%{hovertext}</b><br><br>lat=%{lat}<br>lon=%{lon}<extra></extra>",
+      "hovertext": [
+        "Montreal",
+        "Toronto",
+        "Vancouver",
+        "Calgary"
+      ],
+      "lat": [
+        45.5,
+        43.65,
+        49.28,
+        51.05
+      ],
+      "legendgroup": "",
+      "line": {
+        "color": "#636efa"
+      },
+      "lon": [
+        -73.57,
+        -79.38,
+        -123.12,
+        -114.07
+      ],
+      "mode": "lines",
+      "name": "",
+      "showlegend": false,
+      "subplot": "map",
+      "type": "scattermap"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "map": {
+      "center": {
+        "lat": 48,
+        "lon": -98
+      },
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "zoom": 2
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

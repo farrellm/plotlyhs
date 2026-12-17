@@ -1,0 +1,53 @@
+{
+  "data": [
+    {
+      "name": "11–14 m/s",
+      "r": [
+        77.5,
+        72.5,
+        70,
+        45
+      ],
+      "theta": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ],
+      "type": "barpolar"
+    },
+    {
+      "name": "8–11 m/s",
+      "r": [
+        57.5,
+        50,
+        45,
+        35
+      ],
+      "theta": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ],
+      "type": "barpolar"
+    },
+    {
+      "name": "5–8 m/s",
+      "r": [
+        40,
+        30,
+        30,
+        35
+      ],
+      "theta": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ],
+      "type": "barpolar"
+    }
+  ],
+  "layout": {}
+}

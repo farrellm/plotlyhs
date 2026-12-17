@@ -1,0 +1,53 @@
+{
+  "data": [
+    {
+      "marker": {
+        "size": 10
+      },
+      "mode": "lines+markers",
+      "name": "lines and markers",
+      "type": "scatter",
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "y": [
+        1,
+        6,
+        3,
+        6,
+        1
+      ]
+    },
+    {
+      "fill": "tozeroy",
+      "line": {
+        "shape": "spline"
+      },
+      "name": "filled spline",
+      "type": "scatter",
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "y": [
+        4,
+        2,
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "layout": {
+    "title": {
+      "text": "Scatter"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "labels": [
+        "Visits",
+        "Sign-ups",
+        "Trials",
+        "Purchases"
+      ],
+      "type": "funnelarea",
+      "values": [
+        500,
+        260,
+        120,
+        45
+      ]
+    }
+  ],
+  "layout": {}
+}

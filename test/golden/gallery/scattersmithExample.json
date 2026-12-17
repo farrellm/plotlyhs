@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "imag": [
+        0.5,
+        1,
+        2,
+        0,
+        -1
+      ],
+      "mode": "lines+markers",
+      "real": [
+        0.5,
+        1,
+        2,
+        3,
+        1
+      ],
+      "type": "scattersmith"
+    }
+  ],
+  "layout": {}
+}
