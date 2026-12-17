@@ -112,6 +112,9 @@ Unreleased
   `attrKeys` lists the attributes that are set
 * Skipping empty cells stops looking once every target cell is drawn on; while one is empty, each
   `addHLine` still looks through all the figure's traces, shapes, annotations and images
+* Tests check every JSON golden against plotly.js's schema (keys, enumeration values, value
+  types), and CI runs plotly.js's own `Plotly.validate` on them (`scripts/validate-plotly.js`,
+  which needs only Node)
 
 0.1.1
 

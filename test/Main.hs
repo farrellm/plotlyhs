@@ -26,6 +26,7 @@ import Graphics.Plotly.Lucid qualified as Lucid
 import Graphics.Plotly.Version (plotlyJsVersion)
 import Lucid qualified
 import Optics.Core
+import SchemaTests (schemaTests)
 import System.Directory (getTemporaryDirectory, removeFile)
 import System.Environment (lookupEnv)
 import System.IO (hClose, openTempFile)
@@ -40,10 +41,11 @@ main = do
   -- Without a Chrome the image tests are skipped, except on CI.
   chrome <- findChrome
   ci <- lookupEnv "CI"
-  defaultMain (tests (imageTests chrome (ci == Just "true")))
+  schema <- schemaTests
+  defaultMain (tests (imageTests chrome (ci == Just "true")) schema)
 
-tests :: [TestTree] -> TestTree
-tests images =
+tests :: [TestTree] -> TestTree -> TestTree
+tests images schema =
   testGroup
     "plotlyhs"
     [ testGroup "json" jsonTests,
@@ -54,7 +56,8 @@ tests images =
       testGroup "round trips" roundTrips,
       testGroup "figures" figureTests,
       testGroup "express" expressTests,
-      testGroup "type errors" typeErrorTests
+      testGroup "type errors" typeErrorTests,
+      schema
     ]
 
 jsonTests :: [TestTree]

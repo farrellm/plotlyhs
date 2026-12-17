@@ -27,7 +27,7 @@ module PlotlyGen.Schema
   )
 where
 
-import Control.Monad (forM, guard, unless, when)
+import Control.Monad (foldM, forM, guard, unless, when)
 import Data.Aeson (Value (..))
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap (KeyMap)
@@ -239,21 +239,20 @@ readSchema schema = do
           traceSubplot = subplot,
           traceAttrs = obj
         }
-  -- Trace types add layout attributes (barmode, boxgap, …); barpolar's
-  -- belong to each polar subplot.
-  let traceLayoutAttrs dest =
-        [ (Key.toText k, a)
-        | (t, v) <- KM.toList traces,
-          ["polar" | Key.toText t == "barpolar"] == (dest :: [Text]),
+  -- Trace types add layout attributes (barmode, boxgap, …). A trace type
+  -- drawn on subplots of its own kind (barpolar, whose @subplot@ defaults to
+  -- @polar@) adds them to each of those subplots, as plotly.js does.
+  let traceLayoutAttrs =
+        [ (dest, (Key.toText k, a))
+        | v <- KM.elems traces,
+          let dest = either (const Nothing) Just (objectAt ["attributes", "subplot"] v) >>= textAt "dflt",
           Right o <- [objectAt ["layoutAttributes"] v],
           (k, a) <- KM.toList o
         ]
-  layoutAttrs' <- mergeAttrs [] layoutAttrs (traceLayoutAttrs [])
-  layoutAttrs'' <- case KM.lookup "polar" layoutAttrs' of
-    Just (Object polar) -> do
-      polar' <- mergeAttrs ["polar"] polar (traceLayoutAttrs ["polar"])
-      pure (KM.insert "polar" (Object polar') layoutAttrs')
-    _ -> Left "layout has no polar object"
+      into dest = [a | (d, a) <- traceLayoutAttrs, d == dest]
+      subplots = nub [d | (Just d, _) <- traceLayoutAttrs]
+  layoutAttrs' <- mergeAttrs [] layoutAttrs (into Nothing)
+  layoutAttrs'' <- foldM (mergeSubplot (into . Just)) layoutAttrs' subplots
   layout <- overrideLayout <$> parseObj ["layout"] layoutAttrs''
   config <- parseObj ["config"] configAttrs
   frame <- overrideFrame <$> parseObj ["frame"] frameAttrs
@@ -263,6 +262,14 @@ readSchema schema = do
   when (length (nub paths) /= length paths) $
     Left "two objects share a path"
   pure s
+
+-- | Add trace-contributed attributes to a subplot object of the layout.
+mergeSubplot :: (Text -> [(Text, Value)]) -> KeyMap Value -> Text -> Either String (KeyMap Value)
+mergeSubplot attrs layout subplot = case KM.lookup (Key.fromText subplot) layout of
+  Just (Object o) -> do
+    o' <- mergeAttrs [subplot] o (attrs subplot)
+    pure (KM.insert (Key.fromText subplot) (Object o') layout)
+  _ -> Left ("layout has no " <> T.unpack subplot <> " object for trace layout attributes")
 
 -- | Add trace-contributed attributes to an object. An attribute contributed
 -- twice must be defined the same way both times.

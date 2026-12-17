@@ -311,6 +311,44 @@ Progress:
 - In the tests, validate the emitted JSON against the schema (keys, enum
   values, value types) in Haskell. In CI, also run plotly.js's
   `Plotly.validate` under Node.
+
+  Progress:
+
+  - `test/Validate.hs` checks JSON against `plot-schema.json`, following
+    plotly.js's coercion rules: keys (subplot objects such as `xaxis2`
+    included), containers and arrays of them, and each value kind
+    (enumerations and their regexes, flag lists, ranges of numbers and
+    integers, colours, colour scales, subplot ids, info arrays).
+    Trace types' layout attributes are merged in, as the generated `Layout`
+    has them. It is stricter than plotly.js where
+    plotlyhs should never rely on leniency: meta keys are not attributes,
+    `arrayOk` arrays are checked element by element, numbers are never
+    strings.
+  - The `schema` test group checks every JSON golden (130 files) with it,
+    and has tests that it finds each kind of mistake.
+  - `scripts/validate-plotly.js` runs `Plotly.validate` from the vendored
+    bundle in plain Node (a vm context with a stub DOM, no npm packages),
+    in its own CI job. It fails on everything but the codes that depend on
+    defaults (`unused`, `invisible`, `dynamic`; `--all` shows them), after
+    checking the values of `unused` attributes again, since it calls an
+    invalid value with no default to fall back on `unused` too. It
+    works around two bugs in `Plotly.validate`, still in plotly.js 4.3.1:
+    it throws on a `layout.legend` when the legend is hidden (as with one
+    trace), so the legend is checked on its own as `legend2`
+    (plotly/plotly.js#8262); and it checks a `subplotid` without its
+    `regex`, so it refuses every `coloraxis` reference
+    (plotly/plotly.js#8263, first reported as #4940 and closed as stale),
+    so the script gives such attributes the default their regex counts
+    from. A third, seen in the vendored 4.1.2: it reads a pattern shape's
+    value `"/"` as an empty regex, so it accepts any shape, and the script
+    writes that value as a regex for `/`. It also merges every trace type's
+    layout attributes in, which `Plotly.validate` knows only for the
+    figure's own trace types (plotly.express sets `layout.barmode` on a
+    polar bar chart). These
+    changes are made once, to a schema that every call shares.
+  - Every golden passes both. One thing found that matches plotly.py, so
+    stays: plotly.express's marginal plots set an axis to match itself
+    (`xaxis2.matches: "x2"`), which plotly.js ignores with a warning.
 - Add an `examples/` gallery executable with at least one example per trace
   type and per Express function. It generates `docs/index.html`, and CI checks
   that the committed copy is current.

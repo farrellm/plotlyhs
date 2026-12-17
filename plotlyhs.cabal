@@ -198,7 +198,9 @@ test-suite golden
     ExpressTests
     FigureTests
     Golden
+    SchemaTests
     TypeErrors
+    Validate
 
   build-depends:
     , aeson
@@ -210,6 +212,7 @@ test-suite golden
     , directory
     , lucid
     , optics-core
+    , scientific
     , plotlyhs
     , plotlyhs:blaze
     , plotlyhs:lucid
