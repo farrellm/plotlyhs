@@ -28,7 +28,7 @@ import Data.Aeson (Object, Value (..), eitherDecodeFileStrict)
 import Data.Aeson.Key (Key)
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
-import Data.Char (isDigit, isHexDigit, isSpace)
+import Data.Char (isDigit, isHexDigit)
 import Data.Foldable (asum, toList)
 import Data.List (nub)
 import Data.Maybe (fromMaybe, listToMaybe, mapMaybe)
@@ -373,24 +373,31 @@ colorscaleNames :: [Text]
 colorscaleNames =
   ["Greys", "YlGnBu", "Greens", "YlOrRd", "Bluered", "RdBu", "Reds", "Blues", "Picnic", "Rainbow", "Portland", "Jet", "Hot", "Blackbody", "Earth", "Electric", "Viridis", "Cividis"]
 
--- | A colour as plotly.js's tinycolor reads one: a CSS name, a hex code, or
--- @rgb@, @rgba@, @hsl@, @hsla@, @hsv@ or @hsva@ of three or four numbers.
+-- | A colour plotly.js reads: a CSS name, a hex code, or @rgb@, @rgba@,
+-- @hsl@ or @hsla@ in CSS's comma-separated form, with an optional alpha. The
+-- values of an @rgb@ are all numbers or all percentages, and an @hsl@'s last
+-- two are percentages. plotly.js no longer reads @hsv@. It does read CSS's
+-- newer forms (@rgb(1 2 3 / 0.5)@, @oklch@), which plotlyhs never writes.
 isColor :: Text -> Bool
 isColor raw
   | Just hex <- T.stripPrefix "#" s = T.length hex `elem` [3, 4, 6, 8] && T.all isHexDigit hex
   | s `Set.member` cssColors = True
   | otherwise = case T.breakOn "(" s of
       (fn, rest)
-        | fn `elem` ["rgb", "rgba", "hsl", "hsla", "hsv", "hsva"],
-          Just inner <- T.stripPrefix "(" rest >>= T.stripSuffix ")" . T.stripEnd,
-          args <- filter (not . T.null) (T.split (\c -> c == ',' || isSpace c) inner),
-          length args `elem` [3, 4] ->
-            all isNumberArg args
+        | Just inner <- T.stripPrefix "(" rest >>= T.stripSuffix ")",
+          a : b : c : alpha <- map T.strip (T.splitOn "," inner),
+          length alpha <= 1,
+          all (\x -> isNumber x || isPercent x) alpha ->
+            case fn of
+              _ | fn `elem` ["rgb", "rgba"] -> all isNumber [a, b, c] || all isPercent [a, b, c]
+              _ | fn `elem` ["hsl", "hsla"] -> isNumber a && isPercent b && isPercent c
+              _ -> False
       _ -> False
   where
     s = T.toLower (T.strip raw)
-    -- tinycolor reads CSS numbers, which may start with a point (@.5@).
-    isNumberArg a = case TR.signed TR.rational (leadingZero (fromMaybe a (T.stripSuffix "%" a))) of
+    isPercent = maybe False isNumber . T.stripSuffix "%"
+    -- CSS numbers may start with a point (@.5@).
+    isNumber a = case TR.signed TR.rational (leadingZero a) of
       Right (_ :: Double, "") -> True
       _ -> False
     leadingZero n = case T.uncons n of
