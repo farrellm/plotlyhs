@@ -329,7 +329,7 @@ scatterMapOfExample =
       & #color ?~ column "country" (.country)
       & #hoverName ?~ column "city" (.name)
       & #zoom ?~ 2
-      & #center ?~ (42, -95)
+      & #center ?~ (34, -95)
 
 -- | A route on a tile map.
 lineMapOfExample :: Figure 'NoGrid
@@ -364,4 +364,4 @@ densityMapOfExample =
       & #z ?~ column "population" (.population)
       & #radius ?~ 30
       & #zoom ?~ 2
-      & #center ?~ (40, -95)
+      & #center ?~ (34, -95)
