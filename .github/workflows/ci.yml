@@ -127,7 +127,7 @@ jobs:
 
       # src-gen holds plotlyhs-gen's output, which neither tool checks.
       - name: hlint
-        run: hlint src src-lucid src-blaze test plotlyhs-gen plotlyhs-jupyter
+        run: hlint src src-lucid src-blaze test examples plotlyhs-gen plotlyhs-jupyter
 
       # ormolu reads default-extensions from the cabal file; never --no-cabal.
       - name: ormolu

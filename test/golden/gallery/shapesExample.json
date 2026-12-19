@@ -1,0 +1,152 @@
+{
+  "data": [
+    {
+      "name": "north",
+      "type": "scatter",
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "xaxis": "x",
+      "y": [
+        3,
+        5,
+        4,
+        7,
+        6
+      ],
+      "yaxis": "y"
+    },
+    {
+      "name": "south",
+      "type": "scatter",
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "xaxis": "x2",
+      "y": [
+        2,
+        4,
+        8,
+        5,
+        3
+      ],
+      "yaxis": "y2"
+    }
+  ],
+  "layout": {
+    "annotations": [
+      {
+        "showarrow": false,
+        "text": "target",
+        "x": 1,
+        "xanchor": "right",
+        "xref": "x domain",
+        "y": 6,
+        "yanchor": "bottom",
+        "yref": "y"
+      },
+      {
+        "showarrow": false,
+        "text": "target",
+        "x": 1,
+        "xanchor": "right",
+        "xref": "x2 domain",
+        "y": 6,
+        "yanchor": "bottom",
+        "yref": "y2"
+      },
+      {
+        "showarrow": true,
+        "text": "peak",
+        "x": 4,
+        "y": 7
+      }
+    ],
+    "shapes": [
+      {
+        "line": {
+          "dash": "dash"
+        },
+        "type": "line",
+        "x0": 0,
+        "x1": 1,
+        "xref": "x domain",
+        "y0": 6,
+        "y1": 6,
+        "yref": "y"
+      },
+      {
+        "line": {
+          "dash": "dash"
+        },
+        "type": "line",
+        "x0": 0,
+        "x1": 1,
+        "xref": "x2 domain",
+        "y0": 6,
+        "y1": 6,
+        "yref": "y2"
+      },
+      {
+        "fillcolor": "lightgreen",
+        "opacity": 0.3,
+        "type": "rect",
+        "x0": 2,
+        "x1": 3,
+        "xref": "x",
+        "y0": 0,
+        "y1": 1,
+        "yref": "y domain"
+      },
+      {
+        "fillcolor": "lightgreen",
+        "opacity": 0.3,
+        "type": "rect",
+        "x0": 2,
+        "x1": 3,
+        "xref": "x2",
+        "y0": 0,
+        "y1": 1,
+        "yref": "y2 domain"
+      }
+    ],
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.45
+      ]
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.55,
+        1
+      ]
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ]
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        1
+      ],
+      "matches": "y",
+      "showticklabels": false
+    }
+  }
+}

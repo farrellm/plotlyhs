@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "delta": {
+        "reference": 380
+      },
+      "gauge": {
+        "axis": {
+          "range": [
+            0,
+            500
+          ]
+        },
+        "steps": [
+          {
+            "color": "lightgray",
+            "range": [
+              0,
+              250
+            ]
+          },
+          {
+            "color": "gray",
+            "range": [
+              250,
+              400
+            ]
+          }
+        ]
+      },
+      "mode": "gauge+number+delta",
+      "title": {
+        "text": "Speed"
+      },
+      "type": "indicator",
+      "value": 420
+    }
+  ],
+  "layout": {}
+}

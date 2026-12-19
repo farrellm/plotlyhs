@@ -1,0 +1,608 @@
+{
+  "data": [
+    {
+      "hovertemplate": "sex=Female<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Female, No",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        16.99,
+        24.59,
+        35.26,
+        14.83,
+        10.33,
+        16.97,
+        20.29,
+        15.77,
+        19.65,
+        15.06,
+        20.69,
+        16.93,
+        26.41,
+        10.07,
+        34.83,
+        22.75
+      ],
+      "xaxis": "x",
+      "y": [
+        1.01,
+        3.61,
+        5,
+        3.02,
+        1.67,
+        3.5,
+        2.75,
+        2.23,
+        3,
+        3,
+        2.45,
+        3.07,
+        1.5,
+        1.83,
+        5.17,
+        3.25
+      ],
+      "yaxis": "y"
+    },
+    {
+      "bingroup": "x",
+      "hovertemplate": "sex=Female<br>smoker=No<br>total_bill=%{x}<br>count=%{y}<extra></extra>",
+      "legendgroup": "Female, No",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "Female, No",
+      "opacity": 0.5,
+      "showlegend": false,
+      "type": "histogram",
+      "x": [
+        16.99,
+        24.59,
+        35.26,
+        14.83,
+        10.33,
+        16.97,
+        20.29,
+        15.77,
+        19.65,
+        15.06,
+        20.69,
+        16.93,
+        26.41,
+        10.07,
+        34.83,
+        22.75
+      ],
+      "xaxis": "x3",
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "sex=Female<br>smoker=No<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "name": "Female, No",
+      "notched": true,
+      "showlegend": false,
+      "type": "box",
+      "xaxis": "x2",
+      "y": [
+        1.01,
+        3.61,
+        5,
+        3.02,
+        1.67,
+        3.5,
+        2.75,
+        2.23,
+        3,
+        3,
+        2.45,
+        3.07,
+        1.5,
+        1.83,
+        5.17,
+        3.25
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "sex=Female<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, Yes",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "diamond"
+      },
+      "mode": "markers",
+      "name": "Female, Yes",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        5.75,
+        16.32,
+        11.35,
+        15.38
+      ],
+      "xaxis": "x",
+      "y": [
+        1,
+        4.3,
+        2.5,
+        3
+      ],
+      "yaxis": "y"
+    },
+    {
+      "bingroup": "x",
+      "hovertemplate": "sex=Female<br>smoker=Yes<br>total_bill=%{x}<br>count=%{y}<extra></extra>",
+      "legendgroup": "Female, Yes",
+      "marker": {
+        "color": "#636efa"
+      },
+      "name": "Female, Yes",
+      "opacity": 0.5,
+      "showlegend": false,
+      "type": "histogram",
+      "x": [
+        5.75,
+        16.32,
+        11.35,
+        15.38
+      ],
+      "xaxis": "x3",
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "sex=Female<br>smoker=Yes<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Female, Yes",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "diamond"
+      },
+      "name": "Female, Yes",
+      "notched": true,
+      "showlegend": false,
+      "type": "box",
+      "xaxis": "x2",
+      "y": [
+        1,
+        4.3,
+        2.5,
+        3
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=No<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, No",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Male, No",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78,
+        10.27,
+        15.42,
+        18.43,
+        21.58,
+        16.29,
+        20.65,
+        17.92,
+        39.42,
+        19.82,
+        17.81,
+        13.37,
+        12.69,
+        21.7,
+        9.55,
+        18.35,
+        17.78,
+        24.06,
+        16.31,
+        18.69,
+        31.27,
+        16.04,
+        48.27,
+        17.59,
+        27.2,
+        22.76,
+        17.29,
+        16.66,
+        15.98,
+        13.03,
+        18.28,
+        24.71,
+        21.16,
+        22.49,
+        12.46
+      ],
+      "xaxis": "x",
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23,
+        1.71,
+        1.57,
+        3,
+        3.92,
+        3.71,
+        3.35,
+        4.08,
+        7.58,
+        3.18,
+        2.34,
+        2,
+        2,
+        4.3,
+        1.45,
+        2.5,
+        3.27,
+        3.6,
+        2,
+        2.31,
+        5,
+        2.24,
+        6.73,
+        2.64,
+        4,
+        3,
+        2.71,
+        3.4,
+        2.03,
+        2,
+        4,
+        5.85,
+        3,
+        3.5,
+        1.5
+      ],
+      "yaxis": "y"
+    },
+    {
+      "bingroup": "x",
+      "hovertemplate": "sex=Male<br>smoker=No<br>total_bill=%{x}<br>count=%{y}<extra></extra>",
+      "legendgroup": "Male, No",
+      "marker": {
+        "color": "#EF553B"
+      },
+      "name": "Male, No",
+      "opacity": 0.5,
+      "showlegend": false,
+      "type": "histogram",
+      "x": [
+        10.34,
+        21.01,
+        23.68,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78,
+        10.27,
+        15.42,
+        18.43,
+        21.58,
+        16.29,
+        20.65,
+        17.92,
+        39.42,
+        19.82,
+        17.81,
+        13.37,
+        12.69,
+        21.7,
+        9.55,
+        18.35,
+        17.78,
+        24.06,
+        16.31,
+        18.69,
+        31.27,
+        16.04,
+        48.27,
+        17.59,
+        27.2,
+        22.76,
+        17.29,
+        16.66,
+        15.98,
+        13.03,
+        18.28,
+        24.71,
+        21.16,
+        22.49,
+        12.46
+      ],
+      "xaxis": "x3",
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=No<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, No",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "name": "Male, No",
+      "notched": true,
+      "showlegend": false,
+      "type": "box",
+      "xaxis": "x2",
+      "y": [
+        1.66,
+        3.5,
+        3.31,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23,
+        1.71,
+        1.57,
+        3,
+        3.92,
+        3.71,
+        3.35,
+        4.08,
+        7.58,
+        3.18,
+        2.34,
+        2,
+        2,
+        4.3,
+        1.45,
+        2.5,
+        3.27,
+        3.6,
+        2,
+        2.31,
+        5,
+        2.24,
+        6.73,
+        2.64,
+        4,
+        3,
+        2.71,
+        3.4,
+        2.03,
+        2,
+        4,
+        5.85,
+        3,
+        3.5,
+        1.5
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=Yes<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "diamond"
+      },
+      "mode": "markers",
+      "name": "Male, Yes",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        38.01,
+        11.24,
+        20.29,
+        13.81,
+        11.02,
+        18.29,
+        19.44,
+        32.68,
+        28.97,
+        40.17,
+        27.28,
+        12.03,
+        21.01
+      ],
+      "xaxis": "x",
+      "y": [
+        3,
+        1.76,
+        3.21,
+        2,
+        1.98,
+        3.76,
+        3,
+        5,
+        3,
+        4.73,
+        4,
+        1.5,
+        3
+      ],
+      "yaxis": "y"
+    },
+    {
+      "bingroup": "x",
+      "hovertemplate": "sex=Male<br>smoker=Yes<br>total_bill=%{x}<br>count=%{y}<extra></extra>",
+      "legendgroup": "Male, Yes",
+      "marker": {
+        "color": "#EF553B"
+      },
+      "name": "Male, Yes",
+      "opacity": 0.5,
+      "showlegend": false,
+      "type": "histogram",
+      "x": [
+        38.01,
+        11.24,
+        20.29,
+        13.81,
+        11.02,
+        18.29,
+        19.44,
+        32.68,
+        28.97,
+        40.17,
+        27.28,
+        12.03,
+        21.01
+      ],
+      "xaxis": "x3",
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "sex=Male<br>smoker=Yes<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Male, Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "diamond"
+      },
+      "name": "Male, Yes",
+      "notched": true,
+      "showlegend": false,
+      "type": "box",
+      "xaxis": "x2",
+      "y": [
+        3,
+        1.76,
+        3.21,
+        2,
+        1.98,
+        3.76,
+        3,
+        5,
+        3,
+        4.73,
+        4,
+        1.5,
+        3
+      ],
+      "yaxis": "y2"
+    }
+  ],
+  "layout": {
+    "barmode": "overlay",
+    "legend": {
+      "title": {
+        "text": "sex, smoker"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.7363
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.7413,
+        1
+      ],
+      "matches": "x2",
+      "showgrid": false,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    },
+    "xaxis3": {
+      "anchor": "y3",
+      "domain": [
+        0,
+        0.7363
+      ],
+      "matches": "x",
+      "showgrid": true,
+      "showticklabels": false
+    },
+    "xaxis4": {
+      "anchor": "y4",
+      "domain": [
+        0.7413,
+        1
+      ],
+      "matches": "x2",
+      "showgrid": false,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        0.7326
+      ],
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        0.7326
+      ],
+      "matches": "y",
+      "showgrid": true,
+      "showticklabels": false
+    },
+    "yaxis3": {
+      "anchor": "x3",
+      "domain": [
+        0.7426,
+        1
+      ],
+      "matches": "y3",
+      "showgrid": true,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    },
+    "yaxis4": {
+      "anchor": "x4",
+      "domain": [
+        0.7426,
+        1
+      ],
+      "matches": "y3",
+      "showgrid": true,
+      "showline": false,
+      "showticklabels": false,
+      "ticks": ""
+    }
+  }
+}

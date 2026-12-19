@@ -1,0 +1,111 @@
+{
+  "data": [
+    {
+      "name": "temperature",
+      "type": "scatter",
+      "x": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun"
+      ],
+      "xaxis": "x",
+      "y": [
+        12,
+        14,
+        19,
+        23,
+        25,
+        21
+      ],
+      "yaxis": "y"
+    },
+    {
+      "name": "rain",
+      "opacity": 0.4,
+      "type": "bar",
+      "x": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun"
+      ],
+      "xaxis": "x",
+      "y": [
+        80,
+        62,
+        45,
+        20,
+        12,
+        30
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "name": "sunshine",
+      "type": "scatter",
+      "x": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun"
+      ],
+      "xaxis": "x2",
+      "y": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        8
+      ],
+      "yaxis": "y3"
+    }
+  ],
+  "layout": {
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.94
+      ],
+      "matches": "x2",
+      "showticklabels": false
+    },
+    "xaxis2": {
+      "anchor": "y3",
+      "domain": [
+        0,
+        0.94
+      ]
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0.525,
+        1
+      ]
+    },
+    "yaxis2": {
+      "anchor": "x",
+      "overlaying": "y",
+      "side": "right",
+      "title": {
+        "text": "rain (mm)"
+      }
+    },
+    "yaxis3": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        0.475
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "data": [
+    {
+      "colorbar": {
+        "title": {
+          "text": "Life expectancy"
+        }
+      },
+      "colorscale": "Viridis",
+      "locations": [
+        "CAN",
+        "USA",
+        "MEX",
+        "BRA",
+        "ARG",
+        "FRA",
+        "DEU",
+        "CHN",
+        "IND",
+        "AUS"
+      ],
+      "type": "choropleth",
+      "z": [
+        82.3,
+        78.5,
+        75,
+        75.9,
+        76.6,
+        82.7,
+        81,
+        78.2,
+        70.8,
+        83.1
+      ]
+    }
+  ],
+  "layout": {}
+}

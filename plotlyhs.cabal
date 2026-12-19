@@ -188,15 +188,49 @@ library blaze
     , plotlyhs
     , text
 
+-- Writes the gallery of examples, docs/index.html. The golden test suite
+-- checks that the committed page is current.
+executable plotlyhs-examples
+  import:           warnings
+  default-language: GHC2024
+  hs-source-dirs:   examples/app examples
+  main-is:          Main.hs
+  other-modules:
+    Gallery
+    Gallery.Data
+    Gallery.Example
+    Gallery.Express
+    Gallery.Figures
+    Gallery.Traces
+
+  build-depends:
+    , aeson
+    , base
+    , bytestring
+    , containers
+    , file-embed
+    , optics-core
+    , plotlyhs
+    , template-haskell
+    , text
+    , time
+
 test-suite golden
   import:           warnings
   default-language: GHC2024
   type:             exitcode-stdio-1.0
-  hs-source-dirs:   test
+  hs-source-dirs:   test examples
   main-is:          Main.hs
   other-modules:
     ExpressTests
     FigureTests
+    Gallery
+    Gallery.Data
+    Gallery.Example
+    Gallery.Express
+    Gallery.Figures
+    Gallery.Traces
+    GalleryTests
     Golden
     SchemaTests
     TypeErrors
@@ -210,6 +244,7 @@ test-suite golden
     , bytestring
     , containers
     , directory
+    , file-embed
     , lucid
     , optics-core
     , scientific
@@ -219,5 +254,6 @@ test-suite golden
     , tasty         ^>=1.5
     , tasty-golden  ^>=2.3.5
     , tasty-hunit   ^>=0.10.2
+    , template-haskell
     , text
     , time

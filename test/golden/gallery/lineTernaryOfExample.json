@@ -1,0 +1,82 @@
+{
+  "data": [
+    {
+      "a": [
+        0.7,
+        0.6,
+        0.2,
+        0.15,
+        0.2,
+        0.1,
+        0.4
+      ],
+      "b": [
+        0.2,
+        0.25,
+        0.6,
+        0.7,
+        0.25,
+        0.3,
+        0.4
+      ],
+      "c": [
+        0.1,
+        0.15,
+        0.2,
+        0.15,
+        0.55,
+        0.6,
+        0.2
+      ],
+      "hovertemplate": "sand=%{a}<br>silt=%{b}<br>clay=%{c}<extra></extra>",
+      "legendgroup": "",
+      "line": {
+        "color": "#636efa",
+        "dash": "solid"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines+markers",
+      "name": "",
+      "showlegend": false,
+      "subplot": "ternary",
+      "type": "scatterternary"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "ternary": {
+      "aaxis": {
+        "title": {
+          "text": "sand"
+        }
+      },
+      "baxis": {
+        "title": {
+          "text": "silt"
+        }
+      },
+      "caxis": {
+        "title": {
+          "text": "clay"
+        }
+      },
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

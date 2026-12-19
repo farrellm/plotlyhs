@@ -1,0 +1,114 @@
+{
+  "data": [
+    {
+      "coloraxis": "coloraxis",
+      "hovertemplate": "day: %{x}<br>time: %{y}<br>color: %{z}<extra></extra>",
+      "name": "0",
+      "texttemplate": "%{z}",
+      "type": "heatmap",
+      "x": [
+        "Mon",
+        "Tue",
+        "Wed"
+      ],
+      "xaxis": "x",
+      "y": [
+        "Morning",
+        "Afternoon",
+        "Evening"
+      ],
+      "yaxis": "y",
+      "z": [
+        [
+          1,
+          20,
+          30
+        ],
+        [
+          20,
+          1,
+          60
+        ],
+        [
+          30,
+          60,
+          1
+        ]
+      ]
+    }
+  ],
+  "layout": {
+    "coloraxis": {
+      "autocolorscale": false,
+      "colorscale": [
+        [
+          0,
+          "#440154"
+        ],
+        [
+          0.1111111111111111,
+          "#482878"
+        ],
+        [
+          0.2222222222222222,
+          "#3e4989"
+        ],
+        [
+          0.3333333333333333,
+          "#31688e"
+        ],
+        [
+          0.4444444444444444,
+          "#26828e"
+        ],
+        [
+          0.5555555555555556,
+          "#1f9e89"
+        ],
+        [
+          0.6666666666666666,
+          "#35b779"
+        ],
+        [
+          0.7777777777777778,
+          "#6ece58"
+        ],
+        [
+          0.8888888888888888,
+          "#b5de2b"
+        ],
+        [
+          1,
+          "#fde725"
+        ]
+      ]
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "constrain": "domain",
+      "domain": [
+        0,
+        1
+      ],
+      "scaleanchor": "y",
+      "title": {
+        "text": "day"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "autorange": "reversed",
+      "constrain": "domain",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "time"
+      }
+    }
+  }
+}

@@ -16,6 +16,7 @@ import Data.Text.Encoding qualified as TE
 import Data.Text.Lazy.Encoding qualified as TLE
 import ExpressTests (expressTests)
 import FigureTests (figureTests)
+import GalleryTests (galleryTests)
 import Golden
 import Graphics.Plotly
 import Graphics.Plotly.Blaze qualified as Blaze
@@ -56,6 +57,7 @@ tests images schema =
       testGroup "round trips" roundTrips,
       testGroup "figures" figureTests,
       testGroup "express" expressTests,
+      testGroup "gallery" galleryTests,
       testGroup "type errors" typeErrorTests,
       schema
     ]

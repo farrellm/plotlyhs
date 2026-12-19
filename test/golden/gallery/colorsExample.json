@@ -1,0 +1,130 @@
+{
+  "data": [
+    {
+      "marker": {
+        "color": "rgb(127, 60, 141)"
+      },
+      "type": "bar",
+      "x": [
+        "bold 1"
+      ],
+      "y": [
+        1
+      ]
+    },
+    {
+      "marker": {
+        "color": "rgb(17, 165, 121)"
+      },
+      "type": "bar",
+      "x": [
+        "bold 2"
+      ],
+      "y": [
+        1
+      ]
+    },
+    {
+      "marker": {
+        "color": "rgb(57, 105, 172)"
+      },
+      "type": "bar",
+      "x": [
+        "bold 3"
+      ],
+      "y": [
+        1
+      ]
+    },
+    {
+      "marker": {
+        "color": "rgb(242, 183, 1)"
+      },
+      "type": "bar",
+      "x": [
+        "bold 4"
+      ],
+      "y": [
+        1
+      ]
+    },
+    {
+      "marker": {
+        "color": "rgb(231, 63, 116)"
+      },
+      "type": "bar",
+      "x": [
+        "bold 5"
+      ],
+      "y": [
+        1
+      ]
+    },
+    {
+      "marker": {
+        "color": "rgb(68, 1, 84)"
+      },
+      "type": "bar",
+      "x": [
+        "viridis 1"
+      ],
+      "y": [
+        1
+      ]
+    },
+    {
+      "marker": {
+        "color": "rgb(59, 81, 138)"
+      },
+      "type": "bar",
+      "x": [
+        "viridis 2"
+      ],
+      "y": [
+        1
+      ]
+    },
+    {
+      "marker": {
+        "color": "rgb(34, 144, 140)"
+      },
+      "type": "bar",
+      "x": [
+        "viridis 3"
+      ],
+      "y": [
+        1
+      ]
+    },
+    {
+      "marker": {
+        "color": "rgb(96, 200, 96)"
+      },
+      "type": "bar",
+      "x": [
+        "viridis 4"
+      ],
+      "y": [
+        1
+      ]
+    },
+    {
+      "marker": {
+        "color": "rgb(253, 231, 37)"
+      },
+      "type": "bar",
+      "x": [
+        "viridis 5"
+      ],
+      "y": [
+        1
+      ]
+    }
+  ],
+  "layout": {
+    "showlegend": false,
+    "yaxis": {
+      "visible": false
+    }
+  }
+}

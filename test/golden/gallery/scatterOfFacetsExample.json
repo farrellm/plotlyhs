@@ -1,0 +1,696 @@
+{
+  "data": [
+    {
+      "hovertemplate": "smoker=No<br>day=Thur<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        27.2,
+        22.76,
+        17.29,
+        16.66,
+        10.07,
+        15.98,
+        34.83,
+        13.03,
+        18.28,
+        24.71,
+        21.16
+      ],
+      "xaxis": "x",
+      "y": [
+        4,
+        3,
+        2.71,
+        3.4,
+        1.83,
+        2.03,
+        5.17,
+        2,
+        4,
+        5.85,
+        3
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.148363 * total_bill + 0.368893<br>R<sup>2</sup>=0.633354<br><br>smoker=No<br>day=Thur<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "No",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        10.07,
+        13.03,
+        15.98,
+        16.66,
+        17.29,
+        18.28,
+        21.16,
+        22.76,
+        24.71,
+        27.2,
+        34.83
+      ],
+      "xaxis": "x",
+      "y": [
+        1.8629102570793763,
+        2.302065311301458,
+        2.739736733583601,
+        2.840623705499485,
+        2.934092517715671,
+        3.0809720797696785,
+        3.508258078472245,
+        3.7456391888625595,
+        4.0349474171507556,
+        4.404371770195683,
+        5.536382940369496
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "smoker=Yes<br>day=Thur<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Yes",
+      "orientation": "v",
+      "showlegend": true,
+      "type": "scatter",
+      "x": [
+        19.44,
+        32.68
+      ],
+      "xaxis": "x",
+      "y": [
+        3,
+        5
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.151057 * total_bill + 0.0634441<br>R<sup>2</sup>=1.000000<br><br>smoker=Yes<br>day=Thur<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "Yes",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        19.44,
+        32.68
+      ],
+      "xaxis": "x",
+      "y": [
+        2.9999999999999996,
+        5
+      ],
+      "yaxis": "y"
+    },
+    {
+      "hovertemplate": "smoker=No<br>day=Fri<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        22.49,
+        22.75,
+        12.46
+      ],
+      "xaxis": "x2",
+      "y": [
+        3.5,
+        3.25,
+        1.5
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.183985 * total_bill + -0.788637<br>R<sup>2</sup>=0.981316<br><br>smoker=No<br>day=Fri<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "No",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        12.46,
+        22.49,
+        22.75
+      ],
+      "xaxis": "x2",
+      "y": [
+        1.5038108936900332,
+        3.3491765535752145,
+        3.397012552734751
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "smoker=Yes<br>day=Fri<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Yes",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        28.97,
+        5.75,
+        16.32,
+        40.17,
+        27.28,
+        12.03,
+        21.01,
+        11.35,
+        15.38
+      ],
+      "xaxis": "x2",
+      "y": [
+        3,
+        1,
+        4.3,
+        4.73,
+        4,
+        1.5,
+        3,
+        2.5,
+        3
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.089588 * total_bill + 1.22889<br>R<sup>2</sup>=0.604292<br><br>smoker=Yes<br>day=Fri<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "Yes",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        5.75,
+        11.35,
+        12.03,
+        15.38,
+        16.32,
+        21.01,
+        27.28,
+        28.97,
+        40.17
+      ],
+      "xaxis": "x2",
+      "y": [
+        1.744024695091616,
+        2.245717489079305,
+        2.3066373283492387,
+        2.6067571247525887,
+        2.690969843743379,
+        3.1111375587080694,
+        3.672854311976428,
+        3.8242580301619986,
+        4.827643618137377
+      ],
+      "yaxis": "y2"
+    },
+    {
+      "hovertemplate": "smoker=No<br>day=Sat<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        20.65,
+        17.92,
+        20.29,
+        15.77,
+        39.42,
+        19.82,
+        17.81,
+        13.37,
+        12.69,
+        21.7,
+        19.65,
+        9.55,
+        18.35,
+        15.06,
+        20.69,
+        17.78,
+        24.06,
+        16.31,
+        16.93,
+        18.69,
+        31.27,
+        16.04,
+        26.41,
+        48.27,
+        17.59
+      ],
+      "xaxis": "x3",
+      "y": [
+        3.35,
+        4.08,
+        2.75,
+        2.23,
+        7.58,
+        3.18,
+        2.34,
+        2,
+        2,
+        4.3,
+        3,
+        1.45,
+        2.5,
+        3,
+        2.45,
+        3.27,
+        3.6,
+        2,
+        3.07,
+        2.31,
+        5,
+        2.24,
+        1.5,
+        6.73,
+        2.64
+      ],
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.150305 * total_bill + 0.0399694<br>R<sup>2</sup>=0.719752<br><br>smoker=No<br>day=Sat<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "No",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        9.55,
+        12.69,
+        13.37,
+        15.06,
+        15.77,
+        16.04,
+        16.31,
+        16.93,
+        17.59,
+        17.78,
+        17.81,
+        17.92,
+        18.35,
+        18.69,
+        19.65,
+        19.82,
+        20.29,
+        20.65,
+        20.69,
+        21.7,
+        24.06,
+        26.41,
+        31.27,
+        39.42,
+        48.27
+      ],
+      "xaxis": "x3",
+      "y": [
+        1.475379516430986,
+        1.9473363490558058,
+        2.049543561216595,
+        2.303558544380909,
+        2.410274898254674,
+        2.4508571736714577,
+        2.491439449088242,
+        2.584628377823079,
+        2.683829495508551,
+        2.7123873930240654,
+        2.716896534737041,
+        2.733430054351287,
+        2.7980610855706094,
+        2.849164691651004,
+        2.993457226466235,
+        3.0190090295064325,
+        3.0896522496763894,
+        3.1437619502321015,
+        3.1497741391827363,
+        3.301581910186261,
+        3.6563010582737054,
+        4.009517159123492,
+        4.7399981166256016,
+        5.964981615317413,
+        7.295178420645328
+      ],
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "smoker=Yes<br>day=Sat<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "Yes",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        38.01,
+        11.24,
+        20.29,
+        13.81,
+        11.02,
+        18.29
+      ],
+      "xaxis": "x3",
+      "y": [
+        3,
+        1.76,
+        3.21,
+        2,
+        1.98,
+        3.76
+      ],
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.043129 * total_bill + 1.80852<br>R<sup>2</sup>=0.287535<br><br>smoker=Yes<br>day=Sat<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "Yes",
+      "marker": {
+        "color": "#EF553B",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "Yes",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        11.02,
+        11.24,
+        13.81,
+        18.29,
+        20.29,
+        38.01
+      ],
+      "xaxis": "x3",
+      "y": [
+        2.2837964307199603,
+        2.2932848001107997,
+        2.404126206176511,
+        2.5973439101354168,
+        2.6836018136885,
+        3.4478468391688146
+      ],
+      "yaxis": "y3"
+    },
+    {
+      "hovertemplate": "smoker=No<br>day=Sun<br>total_bill=%{x}<br>tip=%{y}<extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "markers",
+      "name": "No",
+      "orientation": "v",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        16.99,
+        10.34,
+        21.01,
+        23.68,
+        24.59,
+        25.29,
+        8.77,
+        26.88,
+        15.04,
+        14.78,
+        10.27,
+        35.26,
+        15.42,
+        18.43,
+        14.83,
+        21.58,
+        10.33,
+        16.29,
+        16.97
+      ],
+      "xaxis": "x4",
+      "y": [
+        1.01,
+        1.66,
+        3.5,
+        3.31,
+        3.61,
+        4.71,
+        2,
+        3.12,
+        1.96,
+        3.23,
+        1.71,
+        5,
+        1.57,
+        3,
+        3.02,
+        3.92,
+        1.67,
+        3.71,
+        3.5
+      ],
+      "yaxis": "y4"
+    },
+    {
+      "hovertemplate": "<b>OLS trendline</b><br>tip = 0.126531 * total_bill + 0.596608<br>R<sup>2</sup>=0.591549<br><br>smoker=No<br>day=Sun<br>total_bill=%{x}<br>tip=%{y} <b>(trend)</b><extra></extra>",
+      "legendgroup": "No",
+      "marker": {
+        "color": "#636efa",
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "No",
+      "showlegend": false,
+      "type": "scatter",
+      "x": [
+        8.77,
+        10.27,
+        10.33,
+        10.34,
+        14.78,
+        14.83,
+        15.04,
+        15.42,
+        16.29,
+        16.97,
+        16.99,
+        18.43,
+        21.01,
+        21.58,
+        23.68,
+        24.59,
+        25.29,
+        26.88,
+        35.26
+      ],
+      "xaxis": "x4",
+      "y": [
+        1.7062803281613776,
+        1.8960760790352436,
+        1.9036679090701982,
+        1.904933214076024,
+        2.4667286366626673,
+        2.473055161691796,
+        2.499626566814137,
+        2.5477081570355162,
+        2.6577896925423588,
+        2.7438304329385113,
+        2.746361042950163,
+        2.928564963789074,
+        3.2550136552921236,
+        3.3271360406241923,
+        3.592850091847605,
+        3.70799284737775,
+        3.796564197785554,
+        3.997747693711852,
+        5.0580732885938495
+      ],
+      "yaxis": "y4"
+    }
+  ],
+  "layout": {
+    "annotations": [
+      {
+        "showarrow": false,
+        "text": "day=Thur",
+        "x": 0.1175,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "day=Fri",
+        "x": 0.3725,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "day=Sat",
+        "x": 0.6275,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      },
+      {
+        "showarrow": false,
+        "text": "day=Sun",
+        "x": 0.8824999999999998,
+        "xanchor": "center",
+        "xref": "paper",
+        "y": 1,
+        "yanchor": "bottom",
+        "yref": "paper"
+      }
+    ],
+    "legend": {
+      "title": {
+        "text": "smoker"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        0.235
+      ],
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis2": {
+      "anchor": "y2",
+      "domain": [
+        0.255,
+        0.49
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis3": {
+      "anchor": "y3",
+      "domain": [
+        0.51,
+        0.745
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "xaxis4": {
+      "anchor": "y4",
+      "domain": [
+        0.7649999999999999,
+        0.9999999999999999
+      ],
+      "matches": "x",
+      "title": {
+        "text": "total_bill"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "tip"
+      }
+    },
+    "yaxis2": {
+      "anchor": "x2",
+      "domain": [
+        0,
+        1
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis3": {
+      "anchor": "x3",
+      "domain": [
+        0,
+        1
+      ],
+      "matches": "y",
+      "showticklabels": false
+    },
+    "yaxis4": {
+      "anchor": "x4",
+      "domain": [
+        0,
+        1
+      ],
+      "matches": "y",
+      "showticklabels": false
+    }
+  }
+}

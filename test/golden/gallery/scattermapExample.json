@@ -1,0 +1,37 @@
+{
+  "data": [
+    {
+      "lat": [
+        45.5,
+        43.65,
+        49.28,
+        51.05
+      ],
+      "lon": [
+        -73.57,
+        -79.38,
+        -123.12,
+        -114.07
+      ],
+      "marker": {
+        "size": 14
+      },
+      "text": [
+        "Montreal",
+        "Toronto",
+        "Vancouver",
+        "Calgary"
+      ],
+      "type": "scattermap"
+    }
+  ],
+  "layout": {
+    "map": {
+      "center": {
+        "lat": 50,
+        "lon": -98
+      },
+      "zoom": 2
+    }
+  }
+}

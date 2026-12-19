@@ -1,0 +1,117 @@
+{
+  "data": [
+    {
+      "fillpattern": {
+        "shape": ""
+      },
+      "hovertemplate": "variable=alpha<br>date=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "alpha",
+      "line": {
+        "color": "#636efa"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "alpha",
+      "orientation": "v",
+      "showlegend": true,
+      "stackgroup": "1",
+      "type": "scatter",
+      "x": [
+        "2024-01-01",
+        "2024-02-01",
+        "2024-03-01",
+        "2024-04-01",
+        "2024-05-01",
+        "2024-06-01",
+        "2024-07-01",
+        "2024-08-01"
+      ],
+      "xaxis": "x",
+      "y": [
+        100,
+        104,
+        103,
+        109,
+        112,
+        108,
+        115,
+        121
+      ],
+      "yaxis": "y"
+    },
+    {
+      "fillpattern": {
+        "shape": ""
+      },
+      "hovertemplate": "variable=beta<br>date=%{x}<br>value=%{y}<extra></extra>",
+      "legendgroup": "beta",
+      "line": {
+        "color": "#EF553B"
+      },
+      "marker": {
+        "symbol": "circle"
+      },
+      "mode": "lines",
+      "name": "beta",
+      "orientation": "v",
+      "showlegend": true,
+      "stackgroup": "1",
+      "type": "scatter",
+      "x": [
+        "2024-01-01",
+        "2024-02-01",
+        "2024-03-01",
+        "2024-04-01",
+        "2024-05-01",
+        "2024-06-01",
+        "2024-07-01",
+        "2024-08-01"
+      ],
+      "xaxis": "x",
+      "y": [
+        100,
+        98,
+        101,
+        97,
+        103,
+        108,
+        106,
+        111
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "title": {
+        "text": "variable"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "date"
+      }
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "value"
+      }
+    }
+  }
+}

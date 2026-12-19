@@ -1,0 +1,143 @@
+{
+  "data": [
+    {
+      "hovertemplate": "<b>%{hovertext}</b><br><br>country=Canada<br>population=%{marker.size}<br>lat=%{lat}<br>lon=%{lon}<extra></extra>",
+      "hovertext": [
+        "Montreal",
+        "Toronto",
+        "Vancouver",
+        "Calgary"
+      ],
+      "lat": [
+        45.5,
+        43.65,
+        49.28,
+        51.05
+      ],
+      "legendgroup": "Canada",
+      "lon": [
+        -73.57,
+        -79.38,
+        -123.12,
+        -114.07
+      ],
+      "marker": {
+        "color": "#636efa",
+        "size": [
+          1.8,
+          2.8,
+          0.7,
+          1.3
+        ],
+        "sizemode": "area",
+        "sizeref": 2.3e-2
+      },
+      "mode": "markers",
+      "name": "Canada",
+      "showlegend": true,
+      "subplot": "map",
+      "type": "scattermap"
+    },
+    {
+      "hovertemplate": "<b>%{hovertext}</b><br><br>country=United States<br>population=%{marker.size}<br>lat=%{lat}<br>lon=%{lon}<extra></extra>",
+      "hovertext": [
+        "New York",
+        "Chicago",
+        "Denver",
+        "Los Angeles",
+        "Seattle"
+      ],
+      "lat": [
+        40.71,
+        41.88,
+        39.74,
+        34.05,
+        47.61
+      ],
+      "legendgroup": "United States",
+      "lon": [
+        -74.01,
+        -87.63,
+        -104.99,
+        -118.24,
+        -122.33
+      ],
+      "marker": {
+        "color": "#EF553B",
+        "size": [
+          8.3,
+          2.7,
+          0.7,
+          3.9,
+          0.7
+        ],
+        "sizemode": "area",
+        "sizeref": 2.3e-2
+      },
+      "mode": "markers",
+      "name": "United States",
+      "showlegend": true,
+      "subplot": "map",
+      "type": "scattermap"
+    },
+    {
+      "hovertemplate": "<b>%{hovertext}</b><br><br>country=Mexico<br>population=%{marker.size}<br>lat=%{lat}<br>lon=%{lon}<extra></extra>",
+      "hovertext": [
+        "Mexico City",
+        "Monterrey"
+      ],
+      "lat": [
+        19.43,
+        25.69
+      ],
+      "legendgroup": "Mexico",
+      "lon": [
+        -99.13,
+        -100.32
+      ],
+      "marker": {
+        "color": "#00cc96",
+        "size": [
+          9.2,
+          1.1
+        ],
+        "sizemode": "area",
+        "sizeref": 2.3e-2
+      },
+      "mode": "markers",
+      "name": "Mexico",
+      "showlegend": true,
+      "subplot": "map",
+      "type": "scattermap"
+    }
+  ],
+  "layout": {
+    "legend": {
+      "itemsizing": "constant",
+      "title": {
+        "text": "country"
+      },
+      "tracegroupgap": 0
+    },
+    "map": {
+      "center": {
+        "lat": 34,
+        "lon": -95
+      },
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "zoom": 2
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

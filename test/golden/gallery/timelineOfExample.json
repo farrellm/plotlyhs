@@ -1,0 +1,92 @@
+{
+  "data": [
+    {
+      "base": [
+        "2024-01-01T00:00:00",
+        "2024-04-01T00:00:00"
+      ],
+      "hovertemplate": "team=Product<br>start=%{base}<br>finish=%{x}<br>task=%{y}<extra></extra>",
+      "legendgroup": "Product",
+      "marker": {
+        "color": "#636efa",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "Product",
+      "orientation": "h",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        1641600000,
+        777600000
+      ],
+      "xaxis": "x",
+      "y": [
+        "Design",
+        "Launch"
+      ],
+      "yaxis": "y"
+    },
+    {
+      "base": [
+        "2024-01-15T00:00:00",
+        "2024-03-01T00:00:00"
+      ],
+      "hovertemplate": "team=Engineering<br>start=%{base}<br>finish=%{x}<br>task=%{y}<extra></extra>",
+      "legendgroup": "Engineering",
+      "marker": {
+        "color": "#EF553B",
+        "pattern": {
+          "shape": ""
+        }
+      },
+      "name": "Engineering",
+      "orientation": "h",
+      "showlegend": true,
+      "textposition": "auto",
+      "type": "bar",
+      "x": [
+        4752000000,
+        2592000000
+      ],
+      "xaxis": "x",
+      "y": [
+        "Build",
+        "Test"
+      ],
+      "yaxis": "y"
+    }
+  ],
+  "layout": {
+    "barmode": "overlay",
+    "legend": {
+      "title": {
+        "text": "team"
+      },
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    },
+    "xaxis": {
+      "anchor": "y",
+      "domain": [
+        0,
+        1
+      ],
+      "type": "date"
+    },
+    "yaxis": {
+      "anchor": "x",
+      "domain": [
+        0,
+        1
+      ],
+      "title": {
+        "text": "task"
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "data": [
+    {
+      "branchvalues": "total",
+      "customdata": [
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "domain": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "hovertemplate": "labels=%{label}<br>total_bill=%{value}<br>parent=%{parent}<br>id=%{id}<br>sex=%{customdata[0]}<extra></extra>",
+      "ids": [
+        "Female/Sun",
+        "Male/Sun",
+        "Male/Sat",
+        "Female/Sat",
+        "Male/Thur",
+        "Female/Thur",
+        "Male/Fri",
+        "Female/Fri",
+        "Female",
+        "Male"
+      ],
+      "labels": [
+        "Sun",
+        "Sun",
+        "Sat",
+        "Sat",
+        "Thur",
+        "Thur",
+        "Fri",
+        "Fri",
+        "Female",
+        "Male"
+      ],
+      "marker": {
+        "colors": [
+          "#636efa",
+          "#636efa",
+          "#636efa",
+          "#636efa",
+          "#636efa",
+          "#636efa",
+          "#636efa",
+          "#636efa",
+          "#636efa",
+          "#636efa"
+        ]
+      },
+      "name": "",
+      "parents": [
+        "Female",
+        "Male",
+        "Male",
+        "Female",
+        "Male",
+        "Female",
+        "Male",
+        "Female",
+        "",
+        ""
+      ],
+      "type": "icicle",
+      "values": [
+        118.97,
+        227.78,
+        493.95,
+        134.79999999999998,
+        229.19,
+        44.9,
+        164.41,
+        71.55,
+        370.22,
+        1115.33
+      ]
+    }
+  ],
+  "layout": {
+    "legend": {
+      "tracegroupgap": 0
+    },
+    "margin": {
+      "t": 60
+    }
+  }
+}

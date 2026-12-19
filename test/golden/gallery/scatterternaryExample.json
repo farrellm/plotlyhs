@@ -1,0 +1,55 @@
+{
+  "data": [
+    {
+      "a": [
+        0.7,
+        0.2,
+        0.1,
+        0.4
+      ],
+      "b": [
+        0.2,
+        0.6,
+        0.3,
+        0.4
+      ],
+      "c": [
+        0.1,
+        0.2,
+        0.6,
+        0.2
+      ],
+      "marker": {
+        "size": 12
+      },
+      "mode": "markers+text",
+      "text": [
+        "sandy",
+        "silty",
+        "clay",
+        "loam"
+      ],
+      "textposition": "top center",
+      "type": "scatterternary"
+    }
+  ],
+  "layout": {
+    "ternary": {
+      "aaxis": {
+        "title": {
+          "text": "sand"
+        }
+      },
+      "baxis": {
+        "title": {
+          "text": "silt"
+        }
+      },
+      "caxis": {
+        "title": {
+          "text": "clay"
+        }
+      }
+    }
+  }
+}

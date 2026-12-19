@@ -1,0 +1,38 @@
+{
+  "data": [
+    {
+      "lat": [
+        40.71,
+        51.51,
+        35.68
+      ],
+      "line": {
+        "width": 2
+      },
+      "lon": [
+        -74.01,
+        -0.13,
+        139.69
+      ],
+      "mode": "lines+markers",
+      "text": [
+        "New York",
+        "London",
+        "Tokyo"
+      ],
+      "type": "scattergeo"
+    }
+  ],
+  "layout": {
+    "geo": {
+      "projection": {
+        "rotation": {
+          "lat": 60,
+          "lon": 20
+        },
+        "type": "orthographic"
+      },
+      "showocean": true
+    }
+  }
+}

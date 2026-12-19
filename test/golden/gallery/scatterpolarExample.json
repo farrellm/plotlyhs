@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "fill": "toself",
+      "r": [
+        39,
+        28,
+        8,
+        7,
+        28,
+        39
+      ],
+      "theta": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "A"
+      ],
+      "type": "scatterpolar"
+    }
+  ],
+  "layout": {}
+}

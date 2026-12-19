@@ -1,0 +1,32 @@
+{
+  "data": [
+    {
+      "cells": {
+        "align": "left",
+        "values": [
+          [
+            "scatter",
+            "pie",
+            "scatter3d"
+          ],
+          [
+            "xy",
+            "domain",
+            "scene"
+          ]
+        ]
+      },
+      "header": {
+        "fill": {
+          "color": "paleturquoise"
+        },
+        "values": [
+          "Trace type",
+          "Subplot"
+        ]
+      },
+      "type": "table"
+    }
+  ],
+  "layout": {}
+}
