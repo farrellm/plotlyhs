@@ -18,5 +18,9 @@
       ]
     }
   ],
-  "layout": {}
+  "layout": {
+    "yaxis": {
+      "automargin": "left"
+    }
+  }
 }

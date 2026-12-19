@@ -27,6 +27,7 @@
     "geo": {
       "projection": {
         "rotation": {
+          "lat": 60,
           "lon": 20
         },
         "type": "orthographic"

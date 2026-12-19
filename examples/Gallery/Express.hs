@@ -114,7 +114,7 @@ areaOfExample =
       & #x ?~ column "date" (.date)
       & #y .~ (column "alpha" (.alpha) :| [column "beta" (.beta)])
 
--- | Bars summed by category, stacked by colour.
+-- | Bars summed by category, grouped by colour.
 barOfExample :: Figure 'NoGrid
 barOfExample =
   barOf tips $
@@ -138,7 +138,7 @@ funnelOfExample =
       & #y ?~ column "stage" (.stage)
       & #color ?~ column "office" (.office)
 
--- | The same totals as a funnel of areas.
+-- | Shares of the total bill by day, as a funnel of areas.
 funnelAreaOfExample :: Figure 'NoGrid
 funnelAreaOfExample = funnelAreaOf tips (px & #names ?~ dayC & #values ?~ billC)
 

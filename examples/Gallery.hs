@@ -20,7 +20,8 @@ import Data.Aeson (toJSON)
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
 import Data.FileEmbed (embedStringFile)
-import Data.List (dropWhileEnd, isPrefixOf)
+import Data.List (dropWhileEnd, isPrefixOf, nub, sort)
+import Data.Maybe (fromMaybe)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Gallery.Example (Example (..))
@@ -51,9 +52,11 @@ sections =
           "An example of each of plotly.js's trace types. Every attribute in \
           \plotly.js's schema has a typed optic, named as in plotly.js: \
           \<code>scatter &amp; #marker % #color ?~ One \"red\"</code>. \
-          \An attribute left unset is left out of the JSON, and takes plotly.js's default.",
-        sectionPrelude = Just imports,
-        sectionSource = $(embedStringFile "examples/Gallery/Traces.hs"),
+          \An attribute left unset is left out of the JSON, and takes plotly.js's default. \
+          \The last example's <code>regions</code> and <code>regionShapes</code> are \
+          \with the data sets under <a href=\"#express\">Express</a>.",
+        sectionPrelude = Just (escape (preamble [traces])),
+        sectionSource = traces,
         sectionExamples = Traces.examples
       },
     Section
@@ -65,8 +68,8 @@ sections =
           \<code>Graphics.Plotly.Template</code> and <code>Graphics.Plotly.Colors</code>. \
           \A figure's type says where its subplots are, so a trace placed in a cell \
           \that does not exist, or that is of the wrong kind, does not compile.",
-        sectionPrelude = Nothing,
-        sectionSource = $(embedStringFile "examples/Gallery/Figures.hs"),
+        sectionPrelude = Just (escape (preamble [figures])),
+        sectionSource = figures,
         sectionExamples = Figures.examples
       },
     Section
@@ -78,18 +81,30 @@ sections =
           \A <code>Column</code> names a column and reads it from a row. \
           \Each builder takes only the options plotly.express takes for it: \
           \setting another is a type error. The examples use these data sets:",
-        sectionPrelude = Just (escape (declarations $(embedStringFile "examples/Gallery/Data.hs"))),
-        sectionSource = $(embedStringFile "examples/Gallery/Express.hs"),
+        sectionPrelude = Just (escape (preamble [express, dataSets] <> "\n" <> declarations dataSets)),
+        sectionSource = express,
         sectionExamples = Express.examples
       }
   ]
   where
-    imports =
-      escape
-        "{-# LANGUAGE OverloadedLabels #-}\n\
-        \{-# LANGUAGE OverloadedStrings #-}\n\n\
-        \import Graphics.Plotly\n\
-        \import Optics.Core"
+    traces = $(embedStringFile "examples/Gallery/Traces.hs")
+    figures = $(embedStringFile "examples/Gallery/Figures.hs")
+    express = $(embedStringFile "examples/Gallery/Express.hs")
+    dataSets = $(embedStringFile "examples/Gallery/Data.hs")
+
+-- | The language extensions and imports that code from these modules needs,
+-- without those that only serve the gallery. Each import is one line.
+preamble :: [Text] -> Text
+preamble srcs = T.unlines (pragmas <> [""] <> filter (not . redundant) imports)
+  where
+    ls = nub (sort (concatMap T.lines srcs))
+    pragmas =
+      "{-# LANGUAGE GHC2024 #-}"
+        : [l | l <- ls, "{-# LANGUAGE " `T.isPrefixOf` l, not ("TemplateHaskell" `T.isInfixOf` l)]
+    imports = [l | l <- ls, "import " `T.isPrefixOf` l, not ("import Gallery." `T.isPrefixOf` l)]
+    -- An import list from a module that is also imported whole.
+    redundant l = case T.breakOn " (" l of
+      (whole, list) -> not (T.null list) && whole `elem` imports
 
 -- | The declarations of a module: what follows its imports.
 declarations :: Text -> Text
@@ -111,7 +126,8 @@ exampleSource src ex = case break (isSignature . T.unpack) ls of
     name = exampleName ex
     ls = T.lines src
     isSignature l = (T.unpack name <> " ::") `isPrefixOf` l
-    description = haddock . T.unwords . map (T.strip . T.dropWhile (`elem` ['-', '|']))
+    description = haddock . T.unwords . map (T.strip . uncomment)
+    uncomment l = fromMaybe (T.drop 2 l) (T.stripPrefix "-- |" l)
 
 -- | Haddock's @code@ markup as HTML, the rest escaped.
 haddock :: Text -> Text
@@ -183,7 +199,7 @@ galleryHtml =
         "<h2>" <> escape (sectionTitle s) <> "</h2>",
         "<p>" <> sectionIntro s <> "</p>"
       ]
-        <> maybe [] (\p -> ["<pre><code>" <> p <> "</code></pre>"]) (sectionPrelude s)
+        <> maybe [] (\p -> ["<pre><code>" <> T.stripEnd p <> "</code></pre>"]) (sectionPrelude s)
         <> concatMap (exampleHtml (sectionSource s)) (sectionExamples s)
         <> ["</section>"]
     exampleHtml src ex =

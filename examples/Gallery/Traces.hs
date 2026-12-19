@@ -100,7 +100,7 @@ scatterglExample =
   where
     xs = [0 .. 999 :: Double]
 
--- | Grouped bars, one horizontal set of bars per trace.
+-- | Grouped bars, one set of bars per trace.
 barExample :: Figure 'NoGrid
 barExample =
   figure
@@ -241,6 +241,7 @@ funnelExample =
           & #y ?~ dataArray ["Website visit", "Downloads", "Potential customers", "Requested price", "Invoice sent" :: Text]
           & #x ?~ dataArray [39, 27.4, 20.6, 11, 2 :: Double]
     ]
+    & #layout % #yaxis % #automargin ?~ Flags (AutomarginLeft :| [])
 
 -- | A funnel drawn as areas, like a pie.
 funnelareaExample :: Figure 'NoGrid
@@ -496,7 +497,7 @@ scattersmithExample =
 carpetExample :: Figure 'NoGrid
 carpetExample = figure [someTrace carpetGrid]
 
--- | The carpet the next two examples draw on.
+-- The carpet the next two examples draw on as well.
 carpetGrid :: Trace Carpet
 carpetGrid =
   carpet
@@ -668,6 +669,7 @@ scattergeoExample =
     ]
     & #layout % #geo % #projection % #type ?~ GeoProjectionTypeOrthographic
     & #layout % #geo % #projection % #rotation % #lon ?~ 20
+    & #layout % #geo % #projection % #rotation % #lat ?~ 60
     & #layout % #geo % #showocean ?~ True
 
 -- | Countries coloured by a value, located by ISO code.
