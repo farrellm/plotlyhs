@@ -132,3 +132,29 @@ jobs:
       # ormolu reads default-extensions from the cabal file; never --no-cabal.
       - name: ormolu
         run: ormolu --mode check $(git ls-files '*.hs' ':!:src-gen')
+
+  # Publishes docs/, the examples gallery, at
+  # https://farrellm.github.io/plotlyhs/. The build job's tests check that the
+  # committed page is current, so there is nothing to generate here. The
+  # repository's Pages source must be set to "GitHub Actions".
+  deploy-gallery:
+    name: Deploy the examples gallery
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: [build, plotly-validate, lint]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - uses: actions/deploy-pages@v5
+        id: deployment

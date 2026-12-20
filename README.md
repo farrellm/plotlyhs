@@ -6,7 +6,8 @@ This is a fork of plotlyhs, the library begun by @glutamate.
 
 ## Example
 
-For more, [see the examples page](https://farrellm.github.io/plotlyhs/)
+For more, see the [examples gallery](https://farrellm.github.io/plotlyhs/): every
+trace type, subplots and Express charts, each with its source.
 
 ```haskell
 {-# LANGUAGE OverloadedLabels #-}
