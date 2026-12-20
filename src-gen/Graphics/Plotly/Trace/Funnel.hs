@@ -32,6 +32,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "alignmentgr
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "cliponaxis" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = field "cliponaxis"
 
+-- | The @funnel.connector@ object. Attributes: @fillcolor@, @line@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "funnel.connector", b ~ Obj "funnel.connector") => LabelOptic "connector" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = nested "connector"
 
@@ -55,6 +56,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "dy" k (
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags FunnelHoverinfo FunnelHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags FunnelHoverinfo FunnelHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @funnel.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "funnel.hoverlabel", b ~ Obj "funnel.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = nested "hoverlabel"
 
@@ -78,7 +80,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "i
 instance (k ~ A_Lens, a ~ Maybe Xperiodalignment, b ~ Maybe Xperiodalignment) => LabelOptic "insidetextanchor" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = field "insidetextanchor"
 
--- | Sets the font used for @text@ lying inside the bar.
+-- | Sets the font used for @text@ lying inside the bar. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "funnel.insidetextfont", b ~ Obj "funnel.insidetextfont") => LabelOptic "insidetextfont" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = nested "insidetextfont"
 
@@ -90,6 +92,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = field "legendgroup"
 
+-- | The @funnel.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "funnel.legendgrouptitle", b ~ Obj "funnel.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -101,6 +104,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = field "legendwidth"
 
+-- | The @funnel.marker@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorbar@, @colorscale@, @line@, @opacity@, @reversescale@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "funnel.marker", b ~ Obj "funnel.marker") => LabelOptic "marker" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = nested "marker"
 
@@ -128,7 +132,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity
 instance (k ~ A_Lens, a ~ Maybe Orientation, b ~ Maybe Orientation) => LabelOptic "orientation" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = field "orientation"
 
--- | Sets the font used for @text@ lying outside the bar.
+-- | Sets the font used for @text@ lying outside the bar. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "funnel.outsidetextfont", b ~ Obj "funnel.outsidetextfont") => LabelOptic "outsidetextfont" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = nested "outsidetextfont"
 
@@ -148,7 +152,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "textangle" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = field "textangle"
 
--- | Sets the font used for @text@.
+-- | Sets the font used for @text@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "funnel.textfont", b ~ Obj "funnel.textfont") => LabelOptic "textfont" k (Trace 'Funnel) (Trace 'Funnel) a b where
   labelOptic = nested "textfont"
 
@@ -248,6 +252,7 @@ instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "zorder" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor" k (Obj "funnel.connector") (Obj "funnel.connector") a b where
   labelOptic = field "fillcolor"
 
+-- | The @funnel.connector.line@ object. Attributes: @color@, @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "funnel.connector.line", b ~ Obj "funnel.connector.line") => LabelOptic "line" k (Obj "funnel.connector") (Obj "funnel.connector") a b where
   labelOptic = nested "line"
 
@@ -279,7 +284,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "funnel.hoverlabel") (Obj "funnel.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "funnel.hoverlabel.font", b ~ Obj "funnel.hoverlabel.font") => LabelOptic "font" k (Obj "funnel.hoverlabel") (Obj "funnel.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -291,6 +296,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "funnel.hoverlabel") (Obj "funnel.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @funnel.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "funnel.hoverlabel.font") (Obj "funnel.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -306,7 +312,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "funnel.hoverlabel.font") (Obj "funnel.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @funnel.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "funnel.hoverlabel.font") (Obj "funnel.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -326,6 +332,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "funnel.hoverlabel.font") (Obj "funnel.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @funnel.insidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "funnel.insidetextfont") (Obj "funnel.insidetextfont") a b where
   labelOptic = field "color"
 
@@ -341,7 +348,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "funnel.insidetextfont") (Obj "funnel.insidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @funnel.insidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "funnel.insidetextfont") (Obj "funnel.insidetextfont") a b where
   labelOptic = field "size"
 
@@ -361,7 +368,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "funnel.insidetextfont") (Obj "funnel.insidetextfont") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "funnel.legendgrouptitle.font", b ~ Obj "funnel.legendgrouptitle.font") => LabelOptic "font" k (Obj "funnel.legendgrouptitle") (Obj "funnel.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -369,6 +376,7 @@ instance (k ~ A_Lens, a ~ Obj "funnel.legendgrouptitle.font", b ~ Obj "funnel.le
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "funnel.legendgrouptitle") (Obj "funnel.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @funnel.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "funnel.legendgrouptitle.font") (Obj "funnel.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -384,7 +392,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "funnel.legendgrouptitle.font") (Obj "funnel.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @funnel.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "funnel.legendgrouptitle.font") (Obj "funnel.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -432,6 +440,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "funnel.marker") (Obj "funnel.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @funnel.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "funnel.marker.colorbar", b ~ Obj "funnel.marker.colorbar") => LabelOptic "colorbar" k (Obj "funnel.marker") (Obj "funnel.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -439,6 +448,7 @@ instance (k ~ A_Lens, a ~ Obj "funnel.marker.colorbar", b ~ Obj "funnel.marker.c
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Obj "funnel.marker") (Obj "funnel.marker") a b where
   labelOptic = field "colorscale"
 
+-- | The @funnel.marker.line@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorscale@, @reversescale@, @width@.
 instance (k ~ A_Lens, a ~ Obj "funnel.marker.line", b ~ Obj "funnel.marker.line") => LabelOptic "line" k (Obj "funnel.marker") (Obj "funnel.marker") a b where
   labelOptic = nested "line"
 
@@ -546,7 +556,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "funnel.marker.colorbar") (Obj "funnel.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "funnel.marker.colorbar.tickfont", b ~ Obj "funnel.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "funnel.marker.colorbar") (Obj "funnel.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -554,6 +564,7 @@ instance (k ~ A_Lens, a ~ Obj "funnel.marker.colorbar.tickfont", b ~ Obj "funnel
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "funnel.marker.colorbar") (Obj "funnel.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @funnel.marker.colorbar.tickformatstops@ array, of @funnel.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "funnel.marker.colorbar.tickformatstop"), b ~ Seq (Obj "funnel.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "funnel.marker.colorbar") (Obj "funnel.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -601,6 +612,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "funnel.marker.colorbar") (Obj "funnel.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @funnel.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "funnel.marker.colorbar.title", b ~ Obj "funnel.marker.colorbar.title") => LabelOptic "title" k (Obj "funnel.marker.colorbar") (Obj "funnel.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -636,6 +648,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "funnel.marker.colorbar") (Obj "funnel.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @funnel.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "funnel.marker.colorbar.tickfont") (Obj "funnel.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -651,7 +664,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "funnel.marker.colorbar.tickfont") (Obj "funnel.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @funnel.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "funnel.marker.colorbar.tickfont") (Obj "funnel.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -691,7 +704,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "funnel.marker.colorbar.tickformatstop") (Obj "funnel.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "funnel.marker.colorbar.title.font", b ~ Obj "funnel.marker.colorbar.title.font") => LabelOptic "font" k (Obj "funnel.marker.colorbar.title") (Obj "funnel.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -703,6 +716,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "funnel.marker.colorbar.title") (Obj "funnel.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @funnel.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "funnel.marker.colorbar.title.font") (Obj "funnel.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -718,7 +732,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "funnel.marker.colorbar.title.font") (Obj "funnel.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @funnel.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "funnel.marker.colorbar.title.font") (Obj "funnel.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -778,6 +792,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "reversescal
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "width" k (Obj "funnel.marker.line") (Obj "funnel.marker.line") a b where
   labelOptic = field "width"
 
+-- | The @funnel.outsidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "funnel.outsidetextfont") (Obj "funnel.outsidetextfont") a b where
   labelOptic = field "color"
 
@@ -793,7 +808,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "funnel.outsidetextfont") (Obj "funnel.outsidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @funnel.outsidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "funnel.outsidetextfont") (Obj "funnel.outsidetextfont") a b where
   labelOptic = field "size"
 
@@ -813,6 +828,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "funnel.outsidetextfont") (Obj "funnel.outsidetextfont") a b where
   labelOptic = field "weight"
 
+-- | The @funnel.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "funnel.textfont") (Obj "funnel.textfont") a b where
   labelOptic = field "color"
 
@@ -828,7 +844,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "funnel.textfont") (Obj "funnel.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @funnel.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "funnel.textfont") (Obj "funnel.textfont") a b where
   labelOptic = field "size"
 

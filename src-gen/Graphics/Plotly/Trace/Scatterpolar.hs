@@ -56,6 +56,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags BarpolarHoverinfo BarpolarHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags BarpolarHoverinfo BarpolarHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @scatterpolar.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.hoverlabel", b ~ Obj "scatterpolar.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = nested "hoverlabel"
 
@@ -87,6 +88,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = field "legendgroup"
 
+-- | The @scatterpolar.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.legendgrouptitle", b ~ Obj "scatterpolar.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -98,9 +100,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = field "legendwidth"
 
+-- | The @scatterpolar.line@ object. Attributes: @backoff@, @color@, @dash@, @shape@, @smoothing@, @width@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.line", b ~ Obj "scatterpolar.line") => LabelOptic "line" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = nested "line"
 
+-- | The @scatterpolar.marker@ object. Attributes: @angle@, @angleref@, @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorbar@, @colorscale@, @gradient@, @line@, @maxdisplayed@, @opacity@, @reversescale@, @showscale@, @size@, @sizemin@, @sizemode@, @sizeref@, @standoff@, @symbol@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.marker", b ~ Obj "scatterpolar.marker") => LabelOptic "marker" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = nested "marker"
 
@@ -128,6 +132,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "r
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "r0" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = field "r0"
 
+-- | The @scatterpolar.selected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.selected", b ~ Obj "scatterpolar.selected") => LabelOptic "selected" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = nested "selected"
 
@@ -147,7 +152,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "s
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "text" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = field "text"
 
--- | Sets the text font.
+-- | Sets the text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.textfont", b ~ Obj "scatterpolar.textfont") => LabelOptic "textfont" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = nested "textfont"
 
@@ -183,6 +188,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "uid" k (Tra
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = field "uirevision"
 
+-- | The @scatterpolar.unselected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.unselected", b ~ Obj "scatterpolar.unselected") => LabelOptic "unselected" k (Trace 'Scatterpolar) (Trace 'Scatterpolar) a b where
   labelOptic = nested "unselected"
 
@@ -202,7 +208,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "scatterpolar.hoverlabel") (Obj "scatterpolar.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.hoverlabel.font", b ~ Obj "scatterpolar.hoverlabel.font") => LabelOptic "font" k (Obj "scatterpolar.hoverlabel") (Obj "scatterpolar.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -214,6 +220,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "scatterpolar.hoverlabel") (Obj "scatterpolar.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @scatterpolar.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "scatterpolar.hoverlabel.font") (Obj "scatterpolar.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -229,7 +236,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "scatterpolar.hoverlabel.font") (Obj "scatterpolar.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scatterpolar.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "scatterpolar.hoverlabel.font") (Obj "scatterpolar.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -249,7 +256,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "scatterpolar.hoverlabel.font") (Obj "scatterpolar.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.legendgrouptitle.font", b ~ Obj "scatterpolar.legendgrouptitle.font") => LabelOptic "font" k (Obj "scatterpolar.legendgrouptitle") (Obj "scatterpolar.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -257,6 +264,7 @@ instance (k ~ A_Lens, a ~ Obj "scatterpolar.legendgrouptitle.font", b ~ Obj "sca
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "scatterpolar.legendgrouptitle") (Obj "scatterpolar.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @scatterpolar.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "scatterpolar.legendgrouptitle.font") (Obj "scatterpolar.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -272,7 +280,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "scatterpolar.legendgrouptitle.font") (Obj "scatterpolar.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scatterpolar.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "scatterpolar.legendgrouptitle.font") (Obj "scatterpolar.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -352,6 +360,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "scatterpolar.marker") (Obj "scatterpolar.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @scatterpolar.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.marker.colorbar", b ~ Obj "scatterpolar.marker.colorbar") => LabelOptic "colorbar" k (Obj "scatterpolar.marker") (Obj "scatterpolar.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -359,9 +368,11 @@ instance (k ~ A_Lens, a ~ Obj "scatterpolar.marker.colorbar", b ~ Obj "scatterpo
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Obj "scatterpolar.marker") (Obj "scatterpolar.marker") a b where
   labelOptic = field "colorscale"
 
+-- | The @scatterpolar.marker.gradient@ object. Attributes: @color@, @type@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.marker.gradient", b ~ Obj "scatterpolar.marker.gradient") => LabelOptic "gradient" k (Obj "scatterpolar.marker") (Obj "scatterpolar.marker") a b where
   labelOptic = nested "gradient"
 
+-- | The @scatterpolar.marker.line@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorscale@, @dash@, @reversescale@, @width@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.marker.line", b ~ Obj "scatterpolar.marker.line") => LabelOptic "line" k (Obj "scatterpolar.marker") (Obj "scatterpolar.marker") a b where
   labelOptic = nested "line"
 
@@ -497,7 +508,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "scatterpolar.marker.colorbar") (Obj "scatterpolar.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.marker.colorbar.tickfont", b ~ Obj "scatterpolar.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "scatterpolar.marker.colorbar") (Obj "scatterpolar.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -505,6 +516,7 @@ instance (k ~ A_Lens, a ~ Obj "scatterpolar.marker.colorbar.tickfont", b ~ Obj "
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "scatterpolar.marker.colorbar") (Obj "scatterpolar.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @scatterpolar.marker.colorbar.tickformatstops@ array, of @scatterpolar.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "scatterpolar.marker.colorbar.tickformatstop"), b ~ Seq (Obj "scatterpolar.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "scatterpolar.marker.colorbar") (Obj "scatterpolar.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -552,6 +564,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "scatterpolar.marker.colorbar") (Obj "scatterpolar.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @scatterpolar.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.marker.colorbar.title", b ~ Obj "scatterpolar.marker.colorbar.title") => LabelOptic "title" k (Obj "scatterpolar.marker.colorbar") (Obj "scatterpolar.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -587,6 +600,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "scatterpolar.marker.colorbar") (Obj "scatterpolar.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @scatterpolar.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "scatterpolar.marker.colorbar.tickfont") (Obj "scatterpolar.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -602,7 +616,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "scatterpolar.marker.colorbar.tickfont") (Obj "scatterpolar.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scatterpolar.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "scatterpolar.marker.colorbar.tickfont") (Obj "scatterpolar.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -642,7 +656,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "scatterpolar.marker.colorbar.tickformatstop") (Obj "scatterpolar.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.marker.colorbar.title.font", b ~ Obj "scatterpolar.marker.colorbar.title.font") => LabelOptic "font" k (Obj "scatterpolar.marker.colorbar.title") (Obj "scatterpolar.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -654,6 +668,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "scatterpolar.marker.colorbar.title") (Obj "scatterpolar.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @scatterpolar.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "scatterpolar.marker.colorbar.title.font") (Obj "scatterpolar.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -669,7 +684,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "scatterpolar.marker.colorbar.title.font") (Obj "scatterpolar.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scatterpolar.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "scatterpolar.marker.colorbar.title.font") (Obj "scatterpolar.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -741,9 +756,11 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "reversescal
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "width" k (Obj "scatterpolar.marker.line") (Obj "scatterpolar.marker.line") a b where
   labelOptic = field "width"
 
+-- | The @scatterpolar.selected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.selected.marker", b ~ Obj "scatterpolar.selected.marker") => LabelOptic "marker" k (Obj "scatterpolar.selected") (Obj "scatterpolar.selected") a b where
   labelOptic = nested "marker"
 
+-- | The @scatterpolar.selected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.selected.textfont", b ~ Obj "scatterpolar.selected.textfont") => LabelOptic "textfont" k (Obj "scatterpolar.selected") (Obj "scatterpolar.selected") a b where
   labelOptic = nested "textfont"
 
@@ -763,6 +780,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "scatterpolar.selected.textfont") (Obj "scatterpolar.selected.textfont") a b where
   labelOptic = field "color"
 
+-- | The @scatterpolar.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "scatterpolar.textfont") (Obj "scatterpolar.textfont") a b where
   labelOptic = field "color"
 
@@ -778,7 +796,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "scatterpolar.textfont") (Obj "scatterpolar.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scatterpolar.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "scatterpolar.textfont") (Obj "scatterpolar.textfont") a b where
   labelOptic = field "size"
 
@@ -798,9 +816,11 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "scatterpolar.textfont") (Obj "scatterpolar.textfont") a b where
   labelOptic = field "weight"
 
+-- | The @scatterpolar.unselected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.unselected.marker", b ~ Obj "scatterpolar.unselected.marker") => LabelOptic "marker" k (Obj "scatterpolar.unselected") (Obj "scatterpolar.unselected") a b where
   labelOptic = nested "marker"
 
+-- | The @scatterpolar.unselected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "scatterpolar.unselected.textfont", b ~ Obj "scatterpolar.unselected.textfont") => LabelOptic "textfont" k (Obj "scatterpolar.unselected") (Obj "scatterpolar.unselected") a b where
   labelOptic = nested "textfont"
 

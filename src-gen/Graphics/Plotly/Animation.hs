@@ -22,6 +22,7 @@ import Optics.Core (A_Lens, LabelOptic (..))
 instance (k ~ A_Lens, a ~ Maybe AnimationDirection, b ~ Maybe AnimationDirection) => LabelOptic "direction" k (Obj "animation") (Obj "animation") a b where
   labelOptic = field "direction"
 
+-- | The @animation.frame@ object. Attributes: @duration@, @redraw@.
 instance (k ~ A_Lens, a ~ Obj "animation.frame", b ~ Obj "animation.frame") => LabelOptic "frame" k (Obj "animation") (Obj "animation") a b where
   labelOptic = nested "frame"
 
@@ -33,6 +34,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "fromcurrent
 instance (k ~ A_Lens, a ~ Maybe AnimationMode, b ~ Maybe AnimationMode) => LabelOptic "mode" k (Obj "animation") (Obj "animation") a b where
   labelOptic = field "mode"
 
+-- | The @animation.transition@ object. Attributes: @duration@, @easing@, @ordering@.
 instance (k ~ A_Lens, a ~ Obj "animation.transition", b ~ Obj "animation.transition") => LabelOptic "transition" k (Obj "animation") (Obj "animation") a b where
   labelOptic = nested "transition"
 

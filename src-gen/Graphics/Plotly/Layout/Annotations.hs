@@ -82,7 +82,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "captureeven
 instance (k ~ A_Lens, a ~ Maybe Clicktoshow, b ~ Maybe Clicktoshow) => LabelOptic "clicktoshow" k (Obj "layout.annotation") (Obj "layout.annotation") a b where
   labelOptic = field "clicktoshow"
 
--- | Sets the annotation text font.
+-- | Sets the annotation text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.annotation.font", b ~ Obj "layout.annotation.font") => LabelOptic "font" k (Obj "layout.annotation") (Obj "layout.annotation") a b where
   labelOptic = nested "font"
 
@@ -90,6 +90,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.annotation.font", b ~ Obj "layout.annotati
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "height" k (Obj "layout.annotation") (Obj "layout.annotation") a b where
   labelOptic = field "height"
 
+-- | The @layout.annotation.hoverlabel@ object. Attributes: @bgcolor@, @bordercolor@, @font@.
 instance (k ~ A_Lens, a ~ Obj "layout.annotation.hoverlabel", b ~ Obj "layout.annotation.hoverlabel") => LabelOptic "hoverlabel" k (Obj "layout.annotation") (Obj "layout.annotation") a b where
   labelOptic = nested "hoverlabel"
 
@@ -189,6 +190,7 @@ instance (k ~ A_Lens, a ~ Maybe (AxisRef 'Y), b ~ Maybe (AxisRef 'Y)) => LabelOp
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "yshift" k (Obj "layout.annotation") (Obj "layout.annotation") a b where
   labelOptic = field "yshift"
 
+-- | The @layout.annotation.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.annotation.font") (Obj "layout.annotation.font") a b where
   labelOptic = field "color"
 
@@ -204,7 +206,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.annotation.font") (Obj "layout.annotation.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.annotation.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.annotation.font") (Obj "layout.annotation.font") a b where
   labelOptic = field "size"
 
@@ -232,10 +234,11 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bgcolor" 
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bordercolor" k (Obj "layout.annotation.hoverlabel") (Obj "layout.annotation.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the hover label text font. By default uses the global hover font and size, with color from @hoverlabel.bordercolor@.
+-- | Sets the hover label text font. By default uses the global hover font and size, with color from @hoverlabel.bordercolor@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.annotation.hoverlabel.font", b ~ Obj "layout.annotation.hoverlabel.font") => LabelOptic "font" k (Obj "layout.annotation.hoverlabel") (Obj "layout.annotation.hoverlabel") a b where
   labelOptic = nested "font"
 
+-- | The @layout.annotation.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.annotation.hoverlabel.font") (Obj "layout.annotation.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -251,7 +254,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.annotation.hoverlabel.font") (Obj "layout.annotation.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.annotation.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.annotation.hoverlabel.font") (Obj "layout.annotation.hoverlabel.font") a b where
   labelOptic = field "size"
 

@@ -36,6 +36,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "base" k
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "cliponaxis" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "cliponaxis"
 
+-- | The @waterfall.connector@ object. Attributes: @line@, @mode@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.connector", b ~ Obj "waterfall.connector") => LabelOptic "connector" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = nested "connector"
 
@@ -47,6 +48,7 @@ instance (k ~ A_Lens, a ~ Maybe Constraintext, b ~ Maybe Constraintext) => Label
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "customdata"
 
+-- | The @waterfall.decreasing@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.decreasing", b ~ Obj "waterfall.decreasing") => LabelOptic "decreasing" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = nested "decreasing"
 
@@ -62,6 +64,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "dy" k (
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags WaterfallHoverinfo WaterfallHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags WaterfallHoverinfo WaterfallHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @waterfall.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.hoverlabel", b ~ Obj "waterfall.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = nested "hoverlabel"
 
@@ -81,6 +84,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "ids" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "ids"
 
+-- | The @waterfall.increasing@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.increasing", b ~ Obj "waterfall.increasing") => LabelOptic "increasing" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = nested "increasing"
 
@@ -88,7 +92,7 @@ instance (k ~ A_Lens, a ~ Obj "waterfall.increasing", b ~ Obj "waterfall.increas
 instance (k ~ A_Lens, a ~ Maybe Xperiodalignment, b ~ Maybe Xperiodalignment) => LabelOptic "insidetextanchor" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "insidetextanchor"
 
--- | Sets the font used for @text@ lying inside the bar.
+-- | Sets the font used for @text@ lying inside the bar. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.insidetextfont", b ~ Obj "waterfall.insidetextfont") => LabelOptic "insidetextfont" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = nested "insidetextfont"
 
@@ -100,6 +104,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "legendgroup"
 
+-- | The @waterfall.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.legendgrouptitle", b ~ Obj "waterfall.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -139,7 +144,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity
 instance (k ~ A_Lens, a ~ Maybe Orientation, b ~ Maybe Orientation) => LabelOptic "orientation" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "orientation"
 
--- | Sets the font used for @text@ lying outside the bar.
+-- | Sets the font used for @text@ lying outside the bar. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.outsidetextfont", b ~ Obj "waterfall.outsidetextfont") => LabelOptic "outsidetextfont" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = nested "outsidetextfont"
 
@@ -159,7 +164,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "textangle" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "textangle"
 
--- | Sets the font used for @text@.
+-- | Sets the font used for @text@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.textfont", b ~ Obj "waterfall.textfont") => LabelOptic "textfont" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = nested "textfont"
 
@@ -179,6 +184,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "texttemplatefallback" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "texttemplatefallback"
 
+-- | The @waterfall.totals@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.totals", b ~ Obj "waterfall.totals") => LabelOptic "totals" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = nested "totals"
 
@@ -258,6 +264,7 @@ instance (k ~ A_Lens, a ~ Maybe Xperiodalignment, b ~ Maybe Xperiodalignment) =>
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "zorder" k (Trace 'Waterfall) (Trace 'Waterfall) a b where
   labelOptic = field "zorder"
 
+-- | The @waterfall.connector.line@ object. Attributes: @color@, @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.connector.line", b ~ Obj "waterfall.connector.line") => LabelOptic "line" k (Obj "waterfall.connector") (Obj "waterfall.connector") a b where
   labelOptic = nested "line"
 
@@ -281,6 +288,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "dash" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "waterfall.connector.line") (Obj "waterfall.connector.line") a b where
   labelOptic = field "width"
 
+-- | The @waterfall.decreasing.marker@ object. Attributes: @color@, @line@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.decreasing.marker", b ~ Obj "waterfall.decreasing.marker") => LabelOptic "marker" k (Obj "waterfall.decreasing") (Obj "waterfall.decreasing") a b where
   labelOptic = nested "marker"
 
@@ -288,6 +296,7 @@ instance (k ~ A_Lens, a ~ Obj "waterfall.decreasing.marker", b ~ Obj "waterfall.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "waterfall.decreasing.marker") (Obj "waterfall.decreasing.marker") a b where
   labelOptic = field "color"
 
+-- | The @waterfall.decreasing.marker.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.decreasing.marker.line", b ~ Obj "waterfall.decreasing.marker.line") => LabelOptic "line" k (Obj "waterfall.decreasing.marker") (Obj "waterfall.decreasing.marker") a b where
   labelOptic = nested "line"
 
@@ -311,7 +320,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "waterfall.hoverlabel") (Obj "waterfall.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.hoverlabel.font", b ~ Obj "waterfall.hoverlabel.font") => LabelOptic "font" k (Obj "waterfall.hoverlabel") (Obj "waterfall.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -323,6 +332,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "waterfall.hoverlabel") (Obj "waterfall.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @waterfall.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "waterfall.hoverlabel.font") (Obj "waterfall.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -338,7 +348,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "waterfall.hoverlabel.font") (Obj "waterfall.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @waterfall.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "waterfall.hoverlabel.font") (Obj "waterfall.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -358,6 +368,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "waterfall.hoverlabel.font") (Obj "waterfall.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @waterfall.increasing.marker@ object. Attributes: @color@, @line@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.increasing.marker", b ~ Obj "waterfall.increasing.marker") => LabelOptic "marker" k (Obj "waterfall.increasing") (Obj "waterfall.increasing") a b where
   labelOptic = nested "marker"
 
@@ -365,6 +376,7 @@ instance (k ~ A_Lens, a ~ Obj "waterfall.increasing.marker", b ~ Obj "waterfall.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "waterfall.increasing.marker") (Obj "waterfall.increasing.marker") a b where
   labelOptic = field "color"
 
+-- | The @waterfall.increasing.marker.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.increasing.marker.line", b ~ Obj "waterfall.increasing.marker.line") => LabelOptic "line" k (Obj "waterfall.increasing.marker") (Obj "waterfall.increasing.marker") a b where
   labelOptic = nested "line"
 
@@ -376,6 +388,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "waterfall.increasing.marker.line") (Obj "waterfall.increasing.marker.line") a b where
   labelOptic = field "width"
 
+-- | The @waterfall.insidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "waterfall.insidetextfont") (Obj "waterfall.insidetextfont") a b where
   labelOptic = field "color"
 
@@ -391,7 +404,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "waterfall.insidetextfont") (Obj "waterfall.insidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @waterfall.insidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "waterfall.insidetextfont") (Obj "waterfall.insidetextfont") a b where
   labelOptic = field "size"
 
@@ -411,7 +424,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "waterfall.insidetextfont") (Obj "waterfall.insidetextfont") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.legendgrouptitle.font", b ~ Obj "waterfall.legendgrouptitle.font") => LabelOptic "font" k (Obj "waterfall.legendgrouptitle") (Obj "waterfall.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -419,6 +432,7 @@ instance (k ~ A_Lens, a ~ Obj "waterfall.legendgrouptitle.font", b ~ Obj "waterf
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "waterfall.legendgrouptitle") (Obj "waterfall.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @waterfall.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "waterfall.legendgrouptitle.font") (Obj "waterfall.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -434,7 +448,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "waterfall.legendgrouptitle.font") (Obj "waterfall.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @waterfall.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "waterfall.legendgrouptitle.font") (Obj "waterfall.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -454,6 +468,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "waterfall.legendgrouptitle.font") (Obj "waterfall.legendgrouptitle.font") a b where
   labelOptic = field "weight"
 
+-- | The @waterfall.outsidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "waterfall.outsidetextfont") (Obj "waterfall.outsidetextfont") a b where
   labelOptic = field "color"
 
@@ -469,7 +484,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "waterfall.outsidetextfont") (Obj "waterfall.outsidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @waterfall.outsidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "waterfall.outsidetextfont") (Obj "waterfall.outsidetextfont") a b where
   labelOptic = field "size"
 
@@ -489,6 +504,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "waterfall.outsidetextfont") (Obj "waterfall.outsidetextfont") a b where
   labelOptic = field "weight"
 
+-- | The @waterfall.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "waterfall.textfont") (Obj "waterfall.textfont") a b where
   labelOptic = field "color"
 
@@ -504,7 +520,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "waterfall.textfont") (Obj "waterfall.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @waterfall.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "waterfall.textfont") (Obj "waterfall.textfont") a b where
   labelOptic = field "size"
 
@@ -524,6 +540,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "waterfall.textfont") (Obj "waterfall.textfont") a b where
   labelOptic = field "weight"
 
+-- | The @waterfall.totals.marker@ object. Attributes: @color@, @line@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.totals.marker", b ~ Obj "waterfall.totals.marker") => LabelOptic "marker" k (Obj "waterfall.totals") (Obj "waterfall.totals") a b where
   labelOptic = nested "marker"
 
@@ -531,6 +548,7 @@ instance (k ~ A_Lens, a ~ Obj "waterfall.totals.marker", b ~ Obj "waterfall.tota
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "waterfall.totals.marker") (Obj "waterfall.totals.marker") a b where
   labelOptic = field "color"
 
+-- | The @waterfall.totals.marker.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "waterfall.totals.marker.line", b ~ Obj "waterfall.totals.marker.line") => LabelOptic "line" k (Obj "waterfall.totals.marker") (Obj "waterfall.totals.marker") a b where
   labelOptic = nested "line"
 

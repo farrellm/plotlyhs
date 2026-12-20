@@ -32,6 +32,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "a
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "a0" k (Trace 'Carpet) (Trace 'Carpet) a b where
   labelOptic = field "a0"
 
+-- | The @carpet.aaxis@ object. Attributes: @arraydtick@, @arraytick0@, @autorange@, @autotypenumbers@, @categoryarray@, @categoryorder@, @cheatertype@, @color@, @dtick@, @endline@, @endlinecolor@, @endlinewidth@, @exponentformat@, @fixedrange@, @gridcolor@, @griddash@, @gridwidth@, @labelalias@, @labelpadding@, @labelprefix@, @labelsuffix@, @linecolor@, @linewidth@, @minexponent@, @minorgridcolor@, @minorgridcount@, @minorgriddash@, @minorgridwidth@, @nticks@, @range@, @rangemode@, @separatethousands@, @showexponent@, @showgrid@, @showline@, @showticklabels@, @showtickprefix@, @showticksuffix@, @smoothing@, @startline@, @startlinecolor@, @startlinewidth@, @tick0@, @tickangle@, @tickfont@, @tickformat@, @tickformatstops@, @tickmode@, @tickprefix@, @ticksuffix@, @ticktext@, @tickvals@, @title@, @type@.
 instance (k ~ A_Lens, a ~ Obj "carpet.aaxis", b ~ Obj "carpet.aaxis") => LabelOptic "aaxis" k (Trace 'Carpet) (Trace 'Carpet) a b where
   labelOptic = nested "aaxis"
 
@@ -43,6 +44,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "b
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "b0" k (Trace 'Carpet) (Trace 'Carpet) a b where
   labelOptic = field "b0"
 
+-- | The @carpet.baxis@ object. Attributes: @arraydtick@, @arraytick0@, @autorange@, @autotypenumbers@, @categoryarray@, @categoryorder@, @cheatertype@, @color@, @dtick@, @endline@, @endlinecolor@, @endlinewidth@, @exponentformat@, @fixedrange@, @gridcolor@, @griddash@, @gridwidth@, @labelalias@, @labelpadding@, @labelprefix@, @labelsuffix@, @linecolor@, @linewidth@, @minexponent@, @minorgridcolor@, @minorgridcount@, @minorgriddash@, @minorgridwidth@, @nticks@, @range@, @rangemode@, @separatethousands@, @showexponent@, @showgrid@, @showline@, @showticklabels@, @showtickprefix@, @showticksuffix@, @smoothing@, @startline@, @startlinecolor@, @startlinewidth@, @tick0@, @tickangle@, @tickfont@, @tickformat@, @tickformatstops@, @tickmode@, @tickprefix@, @ticksuffix@, @ticktext@, @tickvals@, @title@, @type@.
 instance (k ~ A_Lens, a ~ Obj "carpet.baxis", b ~ Obj "carpet.baxis") => LabelOptic "baxis" k (Trace 'Carpet) (Trace 'Carpet) a b where
   labelOptic = nested "baxis"
 
@@ -70,7 +72,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "da" k (
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "db" k (Trace 'Carpet) (Trace 'Carpet) a b where
   labelOptic = field "db"
 
--- | The default font used for axis & tick labels on this carpet
+-- | The default font used for axis & tick labels on this carpet. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "carpet.font", b ~ Obj "carpet.font") => LabelOptic "font" k (Trace 'Carpet) (Trace 'Carpet) a b where
   labelOptic = nested "font"
 
@@ -82,6 +84,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "i
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "legend" k (Trace 'Carpet) (Trace 'Carpet) a b where
   labelOptic = field "legend"
 
+-- | The @carpet.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "carpet.legendgrouptitle", b ~ Obj "carpet.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Carpet) (Trace 'Carpet) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -161,7 +164,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe AaxisCategoryorder, b ~ Maybe AaxisCategoryorder) => LabelOptic "categoryorder" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = field "categoryorder"
 
--- | (Default: @\"value\"@.)
+-- | The @carpet.aaxis.cheatertype@ attribute. (Default: @\"value\"@.)
 instance (k ~ A_Lens, a ~ Maybe Cheatertype, b ~ Maybe Cheatertype) => LabelOptic "cheatertype" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = field "cheatertype"
 
@@ -289,7 +292,7 @@ instance (k ~ A_Lens, a ~ Maybe Showtickprefix, b ~ Maybe Showtickprefix) => Lab
 instance (k ~ A_Lens, a ~ Maybe Showtickprefix, b ~ Maybe Showtickprefix) => LabelOptic "showticksuffix" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = field "showticksuffix"
 
--- | (Default: @1@; Range: @0@ to @1.3@.)
+-- | The @carpet.aaxis.smoothing@ attribute. (Default: @1@; Range: @0@ to @1.3@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "smoothing" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = field "smoothing"
 
@@ -313,7 +316,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tick0" 
 instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = field "tickangle"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "carpet.aaxis.tickfont", b ~ Obj "carpet.aaxis.tickfont") => LabelOptic "tickfont" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -321,10 +324,11 @@ instance (k ~ A_Lens, a ~ Obj "carpet.aaxis.tickfont", b ~ Obj "carpet.aaxis.tic
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @carpet.aaxis.tickformatstops@ array, of @carpet.aaxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "carpet.aaxis.tickformatstop"), b ~ Seq (Obj "carpet.aaxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = objects "tickformatstops"
 
--- | (Default: @\"array\"@.)
+-- | The @carpet.aaxis.tickmode@ attribute. (Default: @\"array\"@.)
 instance (k ~ A_Lens, a ~ Maybe AaxisTickmode, b ~ Maybe AaxisTickmode) => LabelOptic "tickmode" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = field "tickmode"
 
@@ -344,6 +348,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "tickvals" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = field "tickvals"
 
+-- | The @carpet.aaxis.title@ object. Attributes: @font@, @offset@, @text@.
 instance (k ~ A_Lens, a ~ Obj "carpet.aaxis.title", b ~ Obj "carpet.aaxis.title") => LabelOptic "title" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = nested "title"
 
@@ -351,6 +356,7 @@ instance (k ~ A_Lens, a ~ Obj "carpet.aaxis.title", b ~ Obj "carpet.aaxis.title"
 instance (k ~ A_Lens, a ~ Maybe AaxisType, b ~ Maybe AaxisType) => LabelOptic "type" k (Obj "carpet.aaxis") (Obj "carpet.aaxis") a b where
   labelOptic = field "type"
 
+-- | The @carpet.aaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "carpet.aaxis.tickfont") (Obj "carpet.aaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -366,7 +372,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "carpet.aaxis.tickfont") (Obj "carpet.aaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @carpet.aaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "carpet.aaxis.tickfont") (Obj "carpet.aaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -406,7 +412,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "carpet.aaxis.tickformatstop") (Obj "carpet.aaxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "carpet.aaxis.title.font", b ~ Obj "carpet.aaxis.title.font") => LabelOptic "font" k (Obj "carpet.aaxis.title") (Obj "carpet.aaxis.title") a b where
   labelOptic = nested "font"
 
@@ -418,6 +424,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "offset"
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "carpet.aaxis.title") (Obj "carpet.aaxis.title") a b where
   labelOptic = field "text"
 
+-- | The @carpet.aaxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "carpet.aaxis.title.font") (Obj "carpet.aaxis.title.font") a b where
   labelOptic = field "color"
 
@@ -433,7 +440,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "carpet.aaxis.title.font") (Obj "carpet.aaxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @carpet.aaxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "carpet.aaxis.title.font") (Obj "carpet.aaxis.title.font") a b where
   labelOptic = field "size"
 
@@ -477,7 +484,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe AaxisCategoryorder, b ~ Maybe AaxisCategoryorder) => LabelOptic "categoryorder" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = field "categoryorder"
 
--- | (Default: @\"value\"@.)
+-- | The @carpet.baxis.cheatertype@ attribute. (Default: @\"value\"@.)
 instance (k ~ A_Lens, a ~ Maybe Cheatertype, b ~ Maybe Cheatertype) => LabelOptic "cheatertype" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = field "cheatertype"
 
@@ -605,7 +612,7 @@ instance (k ~ A_Lens, a ~ Maybe Showtickprefix, b ~ Maybe Showtickprefix) => Lab
 instance (k ~ A_Lens, a ~ Maybe Showtickprefix, b ~ Maybe Showtickprefix) => LabelOptic "showticksuffix" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = field "showticksuffix"
 
--- | (Default: @1@; Range: @0@ to @1.3@.)
+-- | The @carpet.baxis.smoothing@ attribute. (Default: @1@; Range: @0@ to @1.3@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "smoothing" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = field "smoothing"
 
@@ -629,7 +636,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tick0" 
 instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = field "tickangle"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "carpet.baxis.tickfont", b ~ Obj "carpet.baxis.tickfont") => LabelOptic "tickfont" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = nested "tickfont"
 
@@ -637,10 +644,11 @@ instance (k ~ A_Lens, a ~ Obj "carpet.baxis.tickfont", b ~ Obj "carpet.baxis.tic
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @carpet.baxis.tickformatstops@ array, of @carpet.baxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "carpet.baxis.tickformatstop"), b ~ Seq (Obj "carpet.baxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = objects "tickformatstops"
 
--- | (Default: @\"array\"@.)
+-- | The @carpet.baxis.tickmode@ attribute. (Default: @\"array\"@.)
 instance (k ~ A_Lens, a ~ Maybe AaxisTickmode, b ~ Maybe AaxisTickmode) => LabelOptic "tickmode" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = field "tickmode"
 
@@ -660,6 +668,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "tickvals" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = field "tickvals"
 
+-- | The @carpet.baxis.title@ object. Attributes: @font@, @offset@, @text@.
 instance (k ~ A_Lens, a ~ Obj "carpet.baxis.title", b ~ Obj "carpet.baxis.title") => LabelOptic "title" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = nested "title"
 
@@ -667,6 +676,7 @@ instance (k ~ A_Lens, a ~ Obj "carpet.baxis.title", b ~ Obj "carpet.baxis.title"
 instance (k ~ A_Lens, a ~ Maybe AaxisType, b ~ Maybe AaxisType) => LabelOptic "type" k (Obj "carpet.baxis") (Obj "carpet.baxis") a b where
   labelOptic = field "type"
 
+-- | The @carpet.baxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "carpet.baxis.tickfont") (Obj "carpet.baxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -682,7 +692,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "carpet.baxis.tickfont") (Obj "carpet.baxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @carpet.baxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "carpet.baxis.tickfont") (Obj "carpet.baxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -722,7 +732,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "carpet.baxis.tickformatstop") (Obj "carpet.baxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "carpet.baxis.title.font", b ~ Obj "carpet.baxis.title.font") => LabelOptic "font" k (Obj "carpet.baxis.title") (Obj "carpet.baxis.title") a b where
   labelOptic = nested "font"
 
@@ -734,6 +744,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "offset"
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "carpet.baxis.title") (Obj "carpet.baxis.title") a b where
   labelOptic = field "text"
 
+-- | The @carpet.baxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "carpet.baxis.title.font") (Obj "carpet.baxis.title.font") a b where
   labelOptic = field "color"
 
@@ -749,7 +760,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "carpet.baxis.title.font") (Obj "carpet.baxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @carpet.baxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "carpet.baxis.title.font") (Obj "carpet.baxis.title.font") a b where
   labelOptic = field "size"
 
@@ -769,7 +780,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "carpet.baxis.title.font") (Obj "carpet.baxis.title.font") a b where
   labelOptic = field "weight"
 
--- | (Default: @\"\#444\"@.)
+-- | The @carpet.font.color@ attribute. (Default: @\"\#444\"@.)
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "carpet.font") (Obj "carpet.font") a b where
   labelOptic = field "color"
 
@@ -785,7 +796,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "carpet.font") (Obj "carpet.font") a b where
   labelOptic = field "shadow"
 
--- | (Default: @12@; Minimum: @1@.)
+-- | The @carpet.font.size@ attribute. (Default: @12@; Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "carpet.font") (Obj "carpet.font") a b where
   labelOptic = field "size"
 
@@ -805,7 +816,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "carpet.font") (Obj "carpet.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "carpet.legendgrouptitle.font", b ~ Obj "carpet.legendgrouptitle.font") => LabelOptic "font" k (Obj "carpet.legendgrouptitle") (Obj "carpet.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -813,6 +824,7 @@ instance (k ~ A_Lens, a ~ Obj "carpet.legendgrouptitle.font", b ~ Obj "carpet.le
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "carpet.legendgrouptitle") (Obj "carpet.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @carpet.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "carpet.legendgrouptitle.font") (Obj "carpet.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -828,7 +840,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "carpet.legendgrouptitle.font") (Obj "carpet.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @carpet.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "carpet.legendgrouptitle.font") (Obj "carpet.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

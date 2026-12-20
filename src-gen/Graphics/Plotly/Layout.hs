@@ -120,12 +120,15 @@ xaxisN n = nested (subplotKey "xaxis" n)
 yaxisN :: Int -> Lens' Layout (Obj "layout.yaxis")
 yaxisN n = nested (subplotKey "yaxis" n)
 
+-- | The @layout.activeselection@ object. Attributes: @fillcolor@, @opacity@.
 instance (k ~ A_Lens, a ~ Obj "layout.activeselection", b ~ Obj "layout.activeselection") => LabelOptic "activeselection" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "activeselection"
 
+-- | The @layout.activeshape@ object. Attributes: @fillcolor@, @opacity@.
 instance (k ~ A_Lens, a ~ Obj "layout.activeshape", b ~ Obj "layout.activeshape") => LabelOptic "activeshape" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "activeshape"
 
+-- | The @layout.annotations@ array, of @layout.annotation@ objects. Attributes: @align@, @arrowcolor@, @arrowhead@, @arrowside@, @arrowsize@, @arrowwidth@, @ax@, @axref@, @ay@, @ayref@, @bgcolor@, @bordercolor@, @borderpad@, @borderwidth@, @captureevents@, @clicktoshow@, @font@, @height@, @hoverlabel@, @hovertext@, @name@, @opacity@, @showarrow@, @standoff@, @startarrowhead@, @startarrowsize@, @startstandoff@, @templateitemname@, @text@, @textangle@, @valign@, @visible@, @width@, @x@, @xanchor@, @xclick@, @xref@, @xshift@, @y@, @yanchor@, @yclick@, @yref@, @yshift@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.annotation"), b ~ Seq (Obj "layout.annotation")) => LabelOptic "annotations" k (Obj "layout") (Obj "layout") a b where
   labelOptic = objects "annotations"
 
@@ -181,10 +184,11 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "clickanywhe
 instance (k ~ A_Lens, a ~ Maybe (Flags Clickmode ClickmodeExtra), b ~ Maybe (Flags Clickmode ClickmodeExtra)) => LabelOptic "clickmode" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "clickmode"
 
--- | 
+-- | . Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @colorbar@, @colorscale@, @reversescale@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "layout.coloraxis", b ~ Obj "layout.coloraxis") => LabelOptic "coloraxis" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "coloraxis"
 
+-- | The @layout.colorscale@ object. Attributes: @diverging@, @sequential@, @sequentialminus@.
 instance (k ~ A_Lens, a ~ Obj "layout.colorscale", b ~ Obj "layout.colorscale") => LabelOptic "colorscale" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "colorscale"
 
@@ -228,7 +232,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "extendsunbu
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "extendtreemapcolors" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "extendtreemapcolors"
 
--- | Sets the global font. Note that fonts used in traces and other layout components inherit from the global font.
+-- | Sets the global font. Note that fonts used in traces and other layout components inherit from the global font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.font", b ~ Obj "layout.font") => LabelOptic "font" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "font"
 
@@ -248,9 +252,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "funnelg
 instance (k ~ A_Lens, a ~ Maybe Funnelmode, b ~ Maybe Funnelmode) => LabelOptic "funnelmode" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "funnelmode"
 
+-- | The @layout.geo@ object. Attributes: @bgcolor@, @center@, @coastlinecolor@, @coastlinewidth@, @countrycolor@, @countrywidth@, @domain@, @fitbounds@, @framecolor@, @framewidth@, @lakecolor@, @landcolor@, @lataxis@, @lonaxis@, @oceancolor@, @projection@, @resolution@, @rivercolor@, @riverwidth@, @scope@, @showcoastlines@, @showcountries@, @showframe@, @showlakes@, @showland@, @showocean@, @showrivers@, @showsubunits@, @subunitcolor@, @subunitwidth@, @uirevision@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "layout.geo", b ~ Obj "layout.geo") => LabelOptic "geo" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "geo"
 
+-- | The @layout.grid@ object. Attributes: @columns@, @domain@, @pattern@, @roworder@, @rows@, @subplots@, @xaxes@, @xgap@, @xside@, @yaxes@, @ygap@, @yside@.
 instance (k ~ A_Lens, a ~ Obj "layout.grid", b ~ Obj "layout.grid") => LabelOptic "grid" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "grid"
 
@@ -270,6 +276,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "hoveranywhe
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "hoverdistance" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "hoverdistance"
 
+-- | The @layout.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @grouptitlefont@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "layout.hoverlabel", b ~ Obj "layout.hoverlabel") => LabelOptic "hoverlabel" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "hoverlabel"
 
@@ -289,15 +296,19 @@ instance (k ~ A_Lens, a ~ Maybe Hoversubplots, b ~ Maybe Hoversubplots) => Label
 instance (k ~ A_Lens, a ~ Maybe [Color], b ~ Maybe [Color]) => LabelOptic "iciclecolorway" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "iciclecolorway"
 
+-- | The @layout.images@ array, of @layout.image@ objects. Attributes: @layer@, @name@, @opacity@, @sizex@, @sizey@, @sizing@, @source@, @templateitemname@, @visible@, @x@, @xanchor@, @xref@, @y@, @yanchor@, @yref@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.image"), b ~ Seq (Obj "layout.image")) => LabelOptic "images" k (Obj "layout") (Obj "layout") a b where
   labelOptic = objects "images"
 
+-- | The @layout.legend@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @entrywidth@, @entrywidthmode@, @font@, @groupclick@, @groupdoubleclick@, @grouptitlefont@, @indentation@, @itemclick@, @itemdoubleclick@, @itemsizing@, @itemwidth@, @maxheight@, @orientation@, @title@, @titleclick@, @titledoubleclick@, @tracegroupgap@, @traceorder@, @uirevision@, @valign@, @visible@, @x@, @xanchor@, @xref@, @y@, @yanchor@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "layout.legend", b ~ Obj "layout.legend") => LabelOptic "legend" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "legend"
 
+-- | The @layout.map@ object. Attributes: @bearing@, @bounds@, @center@, @domain@, @fitbounds@, @layers@, @pitch@, @style@, @uirevision@, @zoom@.
 instance (k ~ A_Lens, a ~ Obj "layout.map", b ~ Obj "layout.map") => LabelOptic "map" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "map"
 
+-- | The @layout.margin@ object. Attributes: @autoexpand@, @b@, @l@, @pad@, @r@, @t@.
 instance (k ~ A_Lens, a ~ Obj "layout.margin", b ~ Obj "layout.margin") => LabelOptic "margin" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "margin"
 
@@ -313,12 +324,15 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "minredu
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "minreducedwidth" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "minreducedwidth"
 
+-- | The @layout.modebar@ object. Attributes: @activecolor@, @add@, @bgcolor@, @color@, @orientation@, @remove@, @uirevision@.
 instance (k ~ A_Lens, a ~ Obj "layout.modebar", b ~ Obj "layout.modebar") => LabelOptic "modebar" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "modebar"
 
+-- | The @layout.newselection@ object. Attributes: @line@, @mode@.
 instance (k ~ A_Lens, a ~ Obj "layout.newselection", b ~ Obj "layout.newselection") => LabelOptic "newselection" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "newselection"
 
+-- | The @layout.newshape@ object. Attributes: @drawdirection@, @fillcolor@, @fillrule@, @label@, @layer@, @legend@, @legendgroup@, @legendgrouptitle@, @legendrank@, @legendwidth@, @line@, @name@, @opacity@, @showlegend@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "layout.newshape", b ~ Obj "layout.newshape") => LabelOptic "newshape" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "newshape"
 
@@ -334,6 +348,7 @@ instance (k ~ A_Lens, a ~ Maybe [Color], b ~ Maybe [Color]) => LabelOptic "pieco
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "plot_bgcolor" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "plot_bgcolor"
 
+-- | The @layout.polar@ object. Attributes: @angularaxis@, @bargap@, @barmode@, @bgcolor@, @domain@, @gridshape@, @hole@, @radialaxis@, @sector@, @uirevision@.
 instance (k ~ A_Lens, a ~ Obj "layout.polar", b ~ Obj "layout.polar") => LabelOptic "polar" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "polar"
 
@@ -345,6 +360,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "scatter
 instance (k ~ A_Lens, a ~ Maybe Boxmode, b ~ Maybe Boxmode) => LabelOptic "scattermode" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "scattermode"
 
+-- | The @layout.scene@ object. Attributes: @annotations@, @aspectmode@, @aspectratio@, @bgcolor@, @camera@, @domain@, @dragmode@, @hovermode@, @uirevision@, @xaxis@, @yaxis@, @zaxis@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene", b ~ Obj "layout.scene") => LabelOptic "scene" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "scene"
 
@@ -356,6 +372,7 @@ instance (k ~ A_Lens, a ~ Maybe Selectdirection, b ~ Maybe Selectdirection) => L
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "selectionrevision" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "selectionrevision"
 
+-- | The @layout.selections@ array, of @layout.selection@ objects. Attributes: @line@, @name@, @opacity@, @path@, @templateitemname@, @type@, @x0@, @x1@, @xref@, @y0@, @y1@, @yref@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.selection"), b ~ Seq (Obj "layout.selection")) => LabelOptic "selections" k (Obj "layout") (Obj "layout") a b where
   labelOptic = objects "selections"
 
@@ -363,6 +380,7 @@ instance (k ~ A_Lens, a ~ Seq (Obj "layout.selection"), b ~ Seq (Obj "layout.sel
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "separators" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "separators"
 
+-- | The @layout.shapes@ array, of @layout.shape@ objects. Attributes: @editable@, @fillcolor@, @fillrule@, @label@, @layer@, @legend@, @legendgroup@, @legendgrouptitle@, @legendrank@, @legendwidth@, @line@, @name@, @opacity@, @path@, @showlegend@, @templateitemname@, @type@, @visible@, @x0@, @x0shift@, @x1@, @x1shift@, @xanchor@, @xref@, @xsizemode@, @y0@, @y0shift@, @y1@, @y1shift@, @yanchor@, @yref@, @ysizemode@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.shape"), b ~ Seq (Obj "layout.shape")) => LabelOptic "shapes" k (Obj "layout") (Obj "layout") a b where
   labelOptic = objects "shapes"
 
@@ -370,9 +388,11 @@ instance (k ~ A_Lens, a ~ Seq (Obj "layout.shape"), b ~ Seq (Obj "layout.shape")
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showlegend" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "showlegend"
 
+-- | The @layout.sliders@ array, of @layout.slider@ objects. Attributes: @active@, @activebgcolor@, @bgcolor@, @bordercolor@, @borderwidth@, @currentvalue@, @font@, @len@, @lenmode@, @minorticklen@, @name@, @pad@, @steps@, @templateitemname@, @tickcolor@, @ticklen@, @tickwidth@, @transition@, @visible@, @x@, @xanchor@, @y@, @yanchor@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.slider"), b ~ Seq (Obj "layout.slider")) => LabelOptic "sliders" k (Obj "layout") (Obj "layout") a b where
   labelOptic = objects "sliders"
 
+-- | The @layout.smith@ object. Attributes: @bgcolor@, @domain@, @imaginaryaxis@, @realaxis@.
 instance (k ~ A_Lens, a ~ Obj "layout.smith", b ~ Obj "layout.smith") => LabelOptic "smith" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "smith"
 
@@ -388,13 +408,15 @@ instance (k ~ A_Lens, a ~ Maybe [Color], b ~ Maybe [Color]) => LabelOptic "sunbu
 instance (k ~ A_Lens, a ~ Maybe Template, b ~ Maybe Template) => LabelOptic "template" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "template"
 
+-- | The @layout.ternary@ object. Attributes: @aaxis@, @baxis@, @bgcolor@, @caxis@, @domain@, @sum@, @uirevision@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary", b ~ Obj "layout.ternary") => LabelOptic "ternary" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "ternary"
 
+-- | The @layout.title@ object. Attributes: @automargin@, @font@, @pad@, @subtitle@, @text@, @x@, @xanchor@, @xref@, @y@, @yanchor@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "layout.title", b ~ Obj "layout.title") => LabelOptic "title" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "title"
 
--- | Sets transition options used during Plotly.react updates.
+-- | Sets transition options used during Plotly.react updates. Attributes: @duration@, @easing@, @ordering@.
 instance (k ~ A_Lens, a ~ Obj "layout.transition", b ~ Obj "layout.transition") => LabelOptic "transition" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "transition"
 
@@ -406,9 +428,11 @@ instance (k ~ A_Lens, a ~ Maybe [Color], b ~ Maybe [Color]) => LabelOptic "treem
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "uirevision"
 
+-- | The @layout.uniformtext@ object. Attributes: @minsize@, @mode@.
 instance (k ~ A_Lens, a ~ Obj "layout.uniformtext", b ~ Obj "layout.uniformtext") => LabelOptic "uniformtext" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "uniformtext"
 
+-- | The @layout.updatemenus@ array, of @layout.updatemenu@ objects. Attributes: @active@, @bgcolor@, @bordercolor@, @borderwidth@, @buttons@, @direction@, @font@, @name@, @pad@, @showactive@, @templateitemname@, @type@, @visible@, @x@, @xanchor@, @y@, @yanchor@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.updatemenu"), b ~ Seq (Obj "layout.updatemenu")) => LabelOptic "updatemenus" k (Obj "layout") (Obj "layout") a b where
   labelOptic = objects "updatemenus"
 
@@ -440,9 +464,11 @@ instance (k ~ A_Lens, a ~ Maybe Boxmode, b ~ Maybe Boxmode) => LabelOptic "water
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "width"
 
+-- | The @layout.xaxis@ object. Attributes: @anchor@, @automargin@, @autorange@, @autorangeoptions@, @autotickangles@, @autotypenumbers@, @calendar@, @categoryarray@, @categoryorder@, @color@, @constrain@, @constraintoward@, @dividercolor@, @dividerwidth@, @domain@, @dtick@, @exponentformat@, @fixedrange@, @gridcolor@, @griddash@, @gridwidth@, @hoverformat@, @insiderange@, @labelalias@, @layer@, @linecolor@, @linewidth@, @matches@, @maxallowed@, @minallowed@, @minexponent@, @minor@, @minorloglabels@, @mirror@, @modebardisable@, @nticks@, @overlaying@, @position@, @range@, @rangebreaks@, @rangemode@, @rangeselector@, @rangeslider@, @scaleanchor@, @scaleratio@, @separatethousands@, @showdividers@, @showexponent@, @showgrid@, @showline@, @showspikes@, @showticklabels@, @showtickprefix@, @showticksuffix@, @side@, @spikecolor@, @spikedash@, @spikemode@, @spikesnap@, @spikethickness@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabelindex@, @ticklabelmode@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelshift@, @ticklabelstandoff@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @tickson@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @type@, @uirevision@, @unifiedhovertitle@, @visible@, @zeroline@, @zerolinecolor@, @zerolinelayer@, @zerolinewidth@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis", b ~ Obj "layout.xaxis") => LabelOptic "xaxis" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "xaxis"
 
+-- | The @layout.yaxis@ object. Attributes: @anchor@, @automargin@, @autorange@, @autorangeoptions@, @autoshift@, @autotickangles@, @autotypenumbers@, @calendar@, @categoryarray@, @categoryorder@, @color@, @constrain@, @constraintoward@, @dividercolor@, @dividerwidth@, @domain@, @dtick@, @exponentformat@, @fixedrange@, @gridcolor@, @griddash@, @gridwidth@, @hoverformat@, @insiderange@, @labelalias@, @layer@, @linecolor@, @linewidth@, @matches@, @maxallowed@, @minallowed@, @minexponent@, @minor@, @minorloglabels@, @mirror@, @modebardisable@, @nticks@, @overlaying@, @position@, @range@, @rangebreaks@, @rangemode@, @scaleanchor@, @scaleratio@, @separatethousands@, @shift@, @showdividers@, @showexponent@, @showgrid@, @showline@, @showspikes@, @showticklabels@, @showtickprefix@, @showticksuffix@, @side@, @spikecolor@, @spikedash@, @spikemode@, @spikesnap@, @spikethickness@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabelindex@, @ticklabelmode@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelshift@, @ticklabelstandoff@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @tickson@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @type@, @uirevision@, @unifiedhovertitle@, @visible@, @zeroline@, @zerolinecolor@, @zerolinelayer@, @zerolinewidth@.
 instance (k ~ A_Lens, a ~ Obj "layout.yaxis", b ~ Obj "layout.yaxis") => LabelOptic "yaxis" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "yaxis"
 
@@ -474,7 +500,7 @@ instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic 
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "sequentialminus" k (Obj "layout.colorscale") (Obj "layout.colorscale") a b where
   labelOptic = field "sequentialminus"
 
--- | (Default: @\"\#444\"@.)
+-- | The @layout.font.color@ attribute. (Default: @\"\#444\"@.)
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.font") (Obj "layout.font") a b where
   labelOptic = field "color"
 
@@ -490,7 +516,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.font") (Obj "layout.font") a b where
   labelOptic = field "shadow"
 
--- | (Default: @12@; Minimum: @1@.)
+-- | The @layout.font.size@ attribute. (Default: @12@; Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.font") (Obj "layout.font") a b where
   labelOptic = field "size"
 
@@ -514,6 +540,7 @@ instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight"
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "columns" k (Obj "layout.grid") (Obj "layout.grid") a b where
   labelOptic = field "columns"
 
+-- | The @layout.grid.domain@ object. Attributes: @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "layout.grid.domain", b ~ Obj "layout.grid.domain") => LabelOptic "domain" k (Obj "layout.grid") (Obj "layout.grid") a b where
   labelOptic = nested "domain"
 
@@ -577,11 +604,11 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bgcolor" 
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bordercolor" k (Obj "layout.hoverlabel") (Obj "layout.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the default hover label font used by all traces on the graph.
+-- | Sets the default hover label font used by all traces on the graph. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.hoverlabel.font", b ~ Obj "layout.hoverlabel.font") => LabelOptic "font" k (Obj "layout.hoverlabel") (Obj "layout.hoverlabel") a b where
   labelOptic = nested "font"
 
--- | Sets the font for group titles in hover (unified modes). Defaults to @hoverlabel.font@.
+-- | Sets the font for group titles in hover (unified modes). Defaults to @hoverlabel.font@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.hoverlabel.grouptitlefont", b ~ Obj "layout.hoverlabel.grouptitlefont") => LabelOptic "grouptitlefont" k (Obj "layout.hoverlabel") (Obj "layout.hoverlabel") a b where
   labelOptic = nested "grouptitlefont"
 
@@ -593,6 +620,7 @@ instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "namelength" k
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "layout.hoverlabel") (Obj "layout.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @layout.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.hoverlabel.font") (Obj "layout.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -608,7 +636,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.hoverlabel.font") (Obj "layout.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Default: @13@; Minimum: @1@.)
+-- | The @layout.hoverlabel.font.size@ attribute. (Default: @13@; Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.hoverlabel.font") (Obj "layout.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -628,6 +656,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "layout.hoverlabel.font") (Obj "layout.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @layout.hoverlabel.grouptitlefont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.hoverlabel.grouptitlefont") (Obj "layout.hoverlabel.grouptitlefont") a b where
   labelOptic = field "color"
 
@@ -643,7 +672,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.hoverlabel.grouptitlefont") (Obj "layout.hoverlabel.grouptitlefont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.hoverlabel.grouptitlefont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.hoverlabel.grouptitlefont") (Obj "layout.hoverlabel.grouptitlefont") a b where
   labelOptic = field "size"
 
@@ -775,6 +804,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Obj "layout.modebar") (Obj "layout.modebar") a b where
   labelOptic = field "uirevision"
 
+-- | The @layout.newselection.line@ object. Attributes: @color@, @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "layout.newselection.line", b ~ Obj "layout.newselection.line") => LabelOptic "line" k (Obj "layout.newselection") (Obj "layout.newselection") a b where
   labelOptic = nested "line"
 
@@ -794,6 +824,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "dash" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "layout.newselection.line") (Obj "layout.newselection.line") a b where
   labelOptic = field "width"
 
+-- | The @layout.selection.line@ object. Attributes: @color@, @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "layout.selection.line", b ~ Obj "layout.selection.line") => LabelOptic "line" k (Obj "layout.selection") (Obj "layout.selection") a b where
   labelOptic = nested "line"
 

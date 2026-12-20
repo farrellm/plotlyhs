@@ -36,6 +36,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Count Void), b ~ Maybe (Flags Count Void)
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "customdata"
 
+-- | The @icicle.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "icicle.domain", b ~ Obj "icicle.domain") => LabelOptic "domain" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "domain"
 
@@ -43,6 +44,7 @@ instance (k ~ A_Lens, a ~ Obj "icicle.domain", b ~ Obj "icicle.domain") => Label
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags IcicleHoverinfo IcicleHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags IcicleHoverinfo IcicleHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @icicle.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "icicle.hoverlabel", b ~ Obj "icicle.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "hoverlabel"
 
@@ -62,7 +64,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "ids" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "ids"
 
--- | Sets the font used for @textinfo@ lying inside the sector.
+-- | Sets the font used for @textinfo@ lying inside the sector. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "icicle.insidetextfont", b ~ Obj "icicle.insidetextfont") => LabelOptic "insidetextfont" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "insidetextfont"
 
@@ -70,6 +72,7 @@ instance (k ~ A_Lens, a ~ Obj "icicle.insidetextfont", b ~ Obj "icicle.insidetex
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "labels" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "labels"
 
+-- | The @icicle.leaf@ object. Attributes: @opacity@.
 instance (k ~ A_Lens, a ~ Obj "icicle.leaf", b ~ Obj "icicle.leaf") => LabelOptic "leaf" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "leaf"
 
@@ -77,6 +80,7 @@ instance (k ~ A_Lens, a ~ Obj "icicle.leaf", b ~ Obj "icicle.leaf") => LabelOpti
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "legend" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "legend"
 
+-- | The @icicle.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "icicle.legendgrouptitle", b ~ Obj "icicle.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -92,6 +96,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendw
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "level" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "level"
 
+-- | The @icicle.marker@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @coloraxis@, @colorbar@, @colors@, @colorscale@, @line@, @pattern@, @reversescale@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "icicle.marker", b ~ Obj "icicle.marker") => LabelOptic "marker" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "marker"
 
@@ -111,7 +116,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "opacity"
 
--- | Sets the font used for @textinfo@ lying outside the sector. This option refers to the root of the hierarchy presented on top left corner of a treemap graph. Please note that if a hierarchy has multiple root nodes, this option won\'t have any effect and @insidetextfont@ would be used.
+-- | Sets the font used for @textinfo@ lying outside the sector. This option refers to the root of the hierarchy presented on top left corner of a treemap graph. Please note that if a hierarchy has multiple root nodes, this option won\'t have any effect and @insidetextfont@ would be used. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "icicle.outsidetextfont", b ~ Obj "icicle.outsidetextfont") => LabelOptic "outsidetextfont" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "outsidetextfont"
 
@@ -119,9 +124,11 @@ instance (k ~ A_Lens, a ~ Obj "icicle.outsidetextfont", b ~ Obj "icicle.outsidet
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "parents" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "parents"
 
+-- | The @icicle.pathbar@ object. Attributes: @edgeshape@, @side@, @textfont@, @thickness@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "icicle.pathbar", b ~ Obj "icicle.pathbar") => LabelOptic "pathbar" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "pathbar"
 
+-- | The @icicle.root@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "icicle.root", b ~ Obj "icicle.root") => LabelOptic "root" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "root"
 
@@ -133,7 +140,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "sort" k (Tr
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "text" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "text"
 
--- | Sets the font used for @textinfo@.
+-- | Sets the font used for @textinfo@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "icicle.textfont", b ~ Obj "icicle.textfont") => LabelOptic "textfont" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "textfont"
 
@@ -153,6 +160,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "texttemplatefallback" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = field "texttemplatefallback"
 
+-- | The @icicle.tiling@ object. Attributes: @flip@, @orientation@, @pad@.
 instance (k ~ A_Lens, a ~ Obj "icicle.tiling", b ~ Obj "icicle.tiling") => LabelOptic "tiling" k (Trace 'Icicle) (Trace 'Icicle) a b where
   labelOptic = nested "tiling"
 
@@ -200,7 +208,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "icicle.hoverlabel") (Obj "icicle.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "icicle.hoverlabel.font", b ~ Obj "icicle.hoverlabel.font") => LabelOptic "font" k (Obj "icicle.hoverlabel") (Obj "icicle.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -212,6 +220,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "icicle.hoverlabel") (Obj "icicle.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @icicle.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "icicle.hoverlabel.font") (Obj "icicle.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -227,7 +236,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "icicle.hoverlabel.font") (Obj "icicle.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @icicle.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "icicle.hoverlabel.font") (Obj "icicle.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -247,6 +256,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "icicle.hoverlabel.font") (Obj "icicle.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @icicle.insidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "icicle.insidetextfont") (Obj "icicle.insidetextfont") a b where
   labelOptic = field "color"
 
@@ -262,7 +272,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "icicle.insidetextfont") (Obj "icicle.insidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @icicle.insidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "icicle.insidetextfont") (Obj "icicle.insidetextfont") a b where
   labelOptic = field "size"
 
@@ -286,7 +296,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) =>
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Obj "icicle.leaf") (Obj "icicle.leaf") a b where
   labelOptic = field "opacity"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "icicle.legendgrouptitle.font", b ~ Obj "icicle.legendgrouptitle.font") => LabelOptic "font" k (Obj "icicle.legendgrouptitle") (Obj "icicle.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -294,6 +304,7 @@ instance (k ~ A_Lens, a ~ Obj "icicle.legendgrouptitle.font", b ~ Obj "icicle.le
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "icicle.legendgrouptitle") (Obj "icicle.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @icicle.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "icicle.legendgrouptitle.font") (Obj "icicle.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -309,7 +320,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "icicle.legendgrouptitle.font") (Obj "icicle.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @icicle.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "icicle.legendgrouptitle.font") (Obj "icicle.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -353,6 +364,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmin" k
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "icicle.marker") (Obj "icicle.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @icicle.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "icicle.marker.colorbar", b ~ Obj "icicle.marker.colorbar") => LabelOptic "colorbar" k (Obj "icicle.marker") (Obj "icicle.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -364,10 +376,11 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Obj "icicle.marker") (Obj "icicle.marker") a b where
   labelOptic = field "colorscale"
 
+-- | The @icicle.marker.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "icicle.marker.line", b ~ Obj "icicle.marker.line") => LabelOptic "line" k (Obj "icicle.marker") (Obj "icicle.marker") a b where
   labelOptic = nested "line"
 
--- | Sets the pattern within the marker.
+-- | Sets the pattern within the marker. Attributes: @bgcolor@, @fgcolor@, @fgopacity@, @fillmode@, @path@, @shape@, @size@, @solidity@.
 instance (k ~ A_Lens, a ~ Obj "icicle.marker.pattern", b ~ Obj "icicle.marker.pattern") => LabelOptic "pattern" k (Obj "icicle.marker") (Obj "icicle.marker") a b where
   labelOptic = nested "pattern"
 
@@ -471,7 +484,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "icicle.marker.colorbar") (Obj "icicle.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "icicle.marker.colorbar.tickfont", b ~ Obj "icicle.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "icicle.marker.colorbar") (Obj "icicle.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -479,6 +492,7 @@ instance (k ~ A_Lens, a ~ Obj "icicle.marker.colorbar.tickfont", b ~ Obj "icicle
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "icicle.marker.colorbar") (Obj "icicle.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @icicle.marker.colorbar.tickformatstops@ array, of @icicle.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "icicle.marker.colorbar.tickformatstop"), b ~ Seq (Obj "icicle.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "icicle.marker.colorbar") (Obj "icicle.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -526,6 +540,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "icicle.marker.colorbar") (Obj "icicle.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @icicle.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "icicle.marker.colorbar.title", b ~ Obj "icicle.marker.colorbar.title") => LabelOptic "title" k (Obj "icicle.marker.colorbar") (Obj "icicle.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -561,6 +576,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "icicle.marker.colorbar") (Obj "icicle.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @icicle.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "icicle.marker.colorbar.tickfont") (Obj "icicle.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -576,7 +592,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "icicle.marker.colorbar.tickfont") (Obj "icicle.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @icicle.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "icicle.marker.colorbar.tickfont") (Obj "icicle.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -616,7 +632,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "icicle.marker.colorbar.tickformatstop") (Obj "icicle.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "icicle.marker.colorbar.title.font", b ~ Obj "icicle.marker.colorbar.title.font") => LabelOptic "font" k (Obj "icicle.marker.colorbar.title") (Obj "icicle.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -628,6 +644,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "icicle.marker.colorbar.title") (Obj "icicle.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @icicle.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "icicle.marker.colorbar.title.font") (Obj "icicle.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -643,7 +660,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "icicle.marker.colorbar.title.font") (Obj "icicle.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @icicle.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "icicle.marker.colorbar.title.font") (Obj "icicle.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -703,6 +720,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) =>
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "solidity" k (Obj "icicle.marker.pattern") (Obj "icicle.marker.pattern") a b where
   labelOptic = field "solidity"
 
+-- | The @icicle.outsidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "icicle.outsidetextfont") (Obj "icicle.outsidetextfont") a b where
   labelOptic = field "color"
 
@@ -718,7 +736,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "icicle.outsidetextfont") (Obj "icicle.outsidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @icicle.outsidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "icicle.outsidetextfont") (Obj "icicle.outsidetextfont") a b where
   labelOptic = field "size"
 
@@ -746,7 +764,7 @@ instance (k ~ A_Lens, a ~ Maybe Edgeshape, b ~ Maybe Edgeshape) => LabelOptic "e
 instance (k ~ A_Lens, a ~ Maybe PathbarSide, b ~ Maybe PathbarSide) => LabelOptic "side" k (Obj "icicle.pathbar") (Obj "icicle.pathbar") a b where
   labelOptic = field "side"
 
--- | Sets the font used inside @pathbar@.
+-- | Sets the font used inside @pathbar@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "icicle.pathbar.textfont", b ~ Obj "icicle.pathbar.textfont") => LabelOptic "textfont" k (Obj "icicle.pathbar") (Obj "icicle.pathbar") a b where
   labelOptic = nested "textfont"
 
@@ -758,6 +776,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "thickne
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "icicle.pathbar") (Obj "icicle.pathbar") a b where
   labelOptic = field "visible"
 
+-- | The @icicle.pathbar.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "icicle.pathbar.textfont") (Obj "icicle.pathbar.textfont") a b where
   labelOptic = field "color"
 
@@ -773,7 +792,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "icicle.pathbar.textfont") (Obj "icicle.pathbar.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @icicle.pathbar.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "icicle.pathbar.textfont") (Obj "icicle.pathbar.textfont") a b where
   labelOptic = field "size"
 
@@ -797,6 +816,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) =>
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "icicle.root") (Obj "icicle.root") a b where
   labelOptic = field "color"
 
+-- | The @icicle.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "icicle.textfont") (Obj "icicle.textfont") a b where
   labelOptic = field "color"
 
@@ -812,7 +832,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "icicle.textfont") (Obj "icicle.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @icicle.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "icicle.textfont") (Obj "icicle.textfont") a b where
   labelOptic = field "size"
 

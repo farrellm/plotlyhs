@@ -378,6 +378,28 @@ Progress:
     maps do not draw in headless Chrome here, not even a minimal plotly.js
     one, so those 7 are checked by the validators only.
 - Haddock coverage target: 100%, since descriptions come from the schema.
+
+  Progress:
+
+  - Every library (`plotlyhs`, `plotlyhs:lucid`, `plotlyhs:blaze`,
+    `plotlyhs-gen`, `plotlyhs-jupyter`) is at 100%, and no reference in a
+    comment is ambiguous or out of scope (`t'Px'` and the like name the type
+    where a constructor shares its name).
+  - Every generated optic has documentation, though Haddock does not count
+    instances. The generator now documents the ones the schema leaves
+    undocumented: nested objects and arrays of objects, and the attributes
+    that have no description (mostly fonts' `color`). An object gets the
+    schema's description if it has one, otherwise its path, and then the
+    list of its attributes, which Haddock cannot otherwise show for an
+    `Obj` path.
+  - `scripts/check-haddock.sh`, run in CI in place of `cabal haddock`,
+    fails on anything below 100%, on ambiguous or out-of-scope references,
+    or if a library's report is missing. It does not check Haddock's
+    "could not find link destinations" warnings. Those name the unexported
+    helpers that appear in exported declarations: `Grid`'s type families
+    (`Length`, `Elem`, `++`, …), the Express classes behind `#x`, and
+    derived `Rep_` types. They stay unexported, since `Graphics.Plotly`
+    would re-export names like `Length` to everyone.
 - Test GHC 9.6, 9.8, 9.10 and 9.12 in a CI matrix, with base bounds widened to
   match.
 - Rewrite the README for the new API.

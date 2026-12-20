@@ -38,10 +38,11 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bordercol
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "borderwidth" k (Obj "layout.slider") (Obj "layout.slider") a b where
   labelOptic = field "borderwidth"
 
+-- | The @layout.slider.currentvalue@ object. Attributes: @font@, @offset@, @prefix@, @suffix@, @visible@, @xanchor@.
 instance (k ~ A_Lens, a ~ Obj "layout.slider.currentvalue", b ~ Obj "layout.slider.currentvalue") => LabelOptic "currentvalue" k (Obj "layout.slider") (Obj "layout.slider") a b where
   labelOptic = nested "currentvalue"
 
--- | Sets the font of the slider step labels.
+-- | Sets the font of the slider step labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.slider.font", b ~ Obj "layout.slider.font") => LabelOptic "font" k (Obj "layout.slider") (Obj "layout.slider") a b where
   labelOptic = nested "font"
 
@@ -61,10 +62,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "minorti
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Obj "layout.slider") (Obj "layout.slider") a b where
   labelOptic = field "name"
 
--- | Set the padding of the slider component along each side.
+-- | Set the padding of the slider component along each side. Attributes: @b@, @l@, @r@, @t@.
 instance (k ~ A_Lens, a ~ Obj "layout.slider.pad", b ~ Obj "layout.slider.pad") => LabelOptic "pad" k (Obj "layout.slider") (Obj "layout.slider") a b where
   labelOptic = nested "pad"
 
+-- | The @layout.slider.steps@ array, of @layout.slider.step@ objects. Attributes: @args@, @execute@, @label@, @method@, @name@, @templateitemname@, @value@, @visible@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.slider.step"), b ~ Seq (Obj "layout.slider.step")) => LabelOptic "steps" k (Obj "layout.slider") (Obj "layout.slider") a b where
   labelOptic = objects "steps"
 
@@ -84,6 +86,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ticklen
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.slider") (Obj "layout.slider") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.slider.transition@ object. Attributes: @duration@, @easing@.
 instance (k ~ A_Lens, a ~ Obj "layout.slider.transition", b ~ Obj "layout.slider.transition") => LabelOptic "transition" k (Obj "layout.slider") (Obj "layout.slider") a b where
   labelOptic = nested "transition"
 
@@ -107,7 +110,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "y" k (O
 instance (k ~ A_Lens, a ~ Maybe AnnotationYanchor, b ~ Maybe AnnotationYanchor) => LabelOptic "yanchor" k (Obj "layout.slider") (Obj "layout.slider") a b where
   labelOptic = field "yanchor"
 
--- | Sets the font of the current value label text.
+-- | Sets the font of the current value label text. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.slider.currentvalue.font", b ~ Obj "layout.slider.currentvalue.font") => LabelOptic "font" k (Obj "layout.slider.currentvalue") (Obj "layout.slider.currentvalue") a b where
   labelOptic = nested "font"
 
@@ -131,6 +134,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k 
 instance (k ~ A_Lens, a ~ Maybe Xanchor, b ~ Maybe Xanchor) => LabelOptic "xanchor" k (Obj "layout.slider.currentvalue") (Obj "layout.slider.currentvalue") a b where
   labelOptic = field "xanchor"
 
+-- | The @layout.slider.currentvalue.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.slider.currentvalue.font") (Obj "layout.slider.currentvalue.font") a b where
   labelOptic = field "color"
 
@@ -146,7 +150,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.slider.currentvalue.font") (Obj "layout.slider.currentvalue.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.slider.currentvalue.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.slider.currentvalue.font") (Obj "layout.slider.currentvalue.font") a b where
   labelOptic = field "size"
 
@@ -166,6 +170,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "layout.slider.currentvalue.font") (Obj "layout.slider.currentvalue.font") a b where
   labelOptic = field "weight"
 
+-- | The @layout.slider.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.slider.font") (Obj "layout.slider.font") a b where
   labelOptic = field "color"
 
@@ -181,7 +186,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.slider.font") (Obj "layout.slider.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.slider.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.slider.font") (Obj "layout.slider.font") a b where
   labelOptic = field "size"
 

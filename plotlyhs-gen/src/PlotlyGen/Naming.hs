@@ -45,7 +45,7 @@ data EnumDef = EnumDef
 data Extras
   = -- | Nothing: 'Data.Void.Void'.
     NoExtras
-  | -- | @true@ or @false@: 'Bool'.
+  | -- | @true@ or @false@: 'Prelude.Bool'.
     BoolExtras
   | -- | Strings: an enumeration of their own, named here.
     NamedExtras Text
@@ -84,6 +84,7 @@ enumType e = case enumExtras e of
       BoolExtras -> "Bool"
       NamedExtras n -> n
 
+-- | A constructor of a generated enumeration.
 data Ctor
   = -- | A constant constructor and the JSON value it stands for.
     CConst Text EnumVal
@@ -203,6 +204,7 @@ representative paths = case sortOn (\p -> (length p, p)) [p | p <- paths, lastOf
 candidate :: [Text] -> Int -> Text
 candidate path level = T.concat (map pascal (reverse (take level (reverse path))))
 
+-- | A constructor's name.
 ctorName :: Ctor -> Text
 ctorName (CConst n _) = n
 ctorName (CPayload n _) = n
@@ -262,5 +264,6 @@ symbolName c = fromMaybe (T.pack ("U" <> show (fromEnum c))) (lookup c table)
         (')', "Rp")
       ]
 
+-- | The values that occur more than once.
 duplicates :: [Text] -> [Text]
 duplicates xs = [x | (x, n) <- Map.toList (Map.fromListWith (+) [(x, 1 :: Int) | x <- xs]), n > 1]

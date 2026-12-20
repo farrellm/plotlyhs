@@ -134,7 +134,7 @@ instance FromJSON Colorscale where
 --
 -- A scatter trace's @mode@ is either @Flags (ModeLines :| [ModeMarkers])@
 -- (sent as @"lines+markers"@) or @Extra ModeNone@ (sent as @"none"@). @e@
--- is the attribute's own type of extras: 'Bool' where they are @true@ and
+-- is the attribute's own type of extras: 'Prelude.Bool' where they are @true@ and
 -- @false@, and 'Data.Void.Void' where it has none.
 data Flags f e
   = Flags (NonEmpty f)
@@ -228,7 +228,7 @@ subplotNumber base s = do
   i <$ guard (subplotIdText base i == s)
 
 -- | The two dimensions of cartesian axes. As a type, it says which an
--- 'AxisId', 'AxisRef', 'AxisAnchor', 'ArrowRef' or 'GridAxis' is of.
+-- t'AxisId', 'AxisRef', 'AxisAnchor', 'ArrowRef' or t'GridAxis' is of.
 data Dim = X | Y
   deriving stock (Eq, Ord, Show, Enum, Bounded)
 

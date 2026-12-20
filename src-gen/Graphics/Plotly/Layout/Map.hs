@@ -22,12 +22,15 @@ import Optics.Core (A_Lens, LabelOptic (..))
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "bearing" k (Obj "layout.map") (Obj "layout.map") a b where
   labelOptic = field "bearing"
 
+-- | The @layout.map.bounds@ object. Attributes: @east@, @north@, @south@, @west@.
 instance (k ~ A_Lens, a ~ Obj "layout.map.bounds", b ~ Obj "layout.map.bounds") => LabelOptic "bounds" k (Obj "layout.map") (Obj "layout.map") a b where
   labelOptic = nested "bounds"
 
+-- | The @layout.map.center@ object. Attributes: @lat@, @lon@.
 instance (k ~ A_Lens, a ~ Obj "layout.map.center", b ~ Obj "layout.map.center") => LabelOptic "center" k (Obj "layout.map") (Obj "layout.map") a b where
   labelOptic = nested "center"
 
+-- | The @layout.map.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "layout.map.domain", b ~ Obj "layout.map.domain") => LabelOptic "domain" k (Obj "layout.map") (Obj "layout.map") a b where
   labelOptic = nested "domain"
 
@@ -35,6 +38,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.map.domain", b ~ Obj "layout.map.domain") 
 instance (k ~ A_Lens, a ~ Maybe MapFitbounds, b ~ Maybe MapFitbounds) => LabelOptic "fitbounds" k (Obj "layout.map") (Obj "layout.map") a b where
   labelOptic = field "fitbounds"
 
+-- | The @layout.map.layers@ array, of @layout.map.layer@ objects. Attributes: @below@, @circle@, @color@, @coordinates@, @fill@, @line@, @maxzoom@, @minzoom@, @name@, @opacity@, @source@, @sourceattribution@, @sourcelayer@, @sourcetype@, @symbol@, @templateitemname@, @type@, @visible@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.map.layer"), b ~ Seq (Obj "layout.map.layer")) => LabelOptic "layers" k (Obj "layout.map") (Obj "layout.map") a b where
   labelOptic = objects "layers"
 
@@ -98,6 +102,7 @@ instance (k ~ A_Lens, a ~ Maybe (Double, Double), b ~ Maybe (Double, Double)) =>
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "below" k (Obj "layout.map.layer") (Obj "layout.map.layer") a b where
   labelOptic = field "below"
 
+-- | The @layout.map.layer.circle@ object. Attributes: @radius@.
 instance (k ~ A_Lens, a ~ Obj "layout.map.layer.circle", b ~ Obj "layout.map.layer.circle") => LabelOptic "circle" k (Obj "layout.map.layer") (Obj "layout.map.layer") a b where
   labelOptic = nested "circle"
 
@@ -109,9 +114,11 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k 
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "coordinates" k (Obj "layout.map.layer") (Obj "layout.map.layer") a b where
   labelOptic = field "coordinates"
 
+-- | The @layout.map.layer.fill@ object. Attributes: @outlinecolor@.
 instance (k ~ A_Lens, a ~ Obj "layout.map.layer.fill", b ~ Obj "layout.map.layer.fill") => LabelOptic "fill" k (Obj "layout.map.layer") (Obj "layout.map.layer") a b where
   labelOptic = nested "fill"
 
+-- | The @layout.map.layer.line@ object. Attributes: @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "layout.map.layer.line", b ~ Obj "layout.map.layer.line") => LabelOptic "line" k (Obj "layout.map.layer") (Obj "layout.map.layer") a b where
   labelOptic = nested "line"
 
@@ -147,6 +154,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "sourcelayer
 instance (k ~ A_Lens, a ~ Maybe Sourcetype, b ~ Maybe Sourcetype) => LabelOptic "sourcetype" k (Obj "layout.map.layer") (Obj "layout.map.layer") a b where
   labelOptic = field "sourcetype"
 
+-- | The @layout.map.layer.symbol@ object. Attributes: @icon@, @iconsize@, @placement@, @text@, @textfont@, @textposition@.
 instance (k ~ A_Lens, a ~ Obj "layout.map.layer.symbol", b ~ Obj "layout.map.layer.symbol") => LabelOptic "symbol" k (Obj "layout.map.layer") (Obj "layout.map.layer") a b where
   labelOptic = nested "symbol"
 
@@ -194,7 +202,7 @@ instance (k ~ A_Lens, a ~ Maybe Placement, b ~ Maybe Placement) => LabelOptic "p
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.map.layer.symbol") (Obj "layout.map.layer.symbol") a b where
   labelOptic = field "text"
 
--- | Sets the icon text font (color=map.layer.paint.text-color, size=map.layer.layout.text-size). Has an effect only when @type@ is set to @symbol@.
+-- | Sets the icon text font (color=map.layer.paint.text-color, size=map.layer.layout.text-size). Has an effect only when @type@ is set to @symbol@. Attributes: @color@, @family@, @size@, @style@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.map.layer.symbol.textfont", b ~ Obj "layout.map.layer.symbol.textfont") => LabelOptic "textfont" k (Obj "layout.map.layer.symbol") (Obj "layout.map.layer.symbol") a b where
   labelOptic = nested "textfont"
 
@@ -202,6 +210,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.map.layer.symbol.textfont", b ~ Obj "layou
 instance (k ~ A_Lens, a ~ Maybe Textposition, b ~ Maybe Textposition) => LabelOptic "textposition" k (Obj "layout.map.layer.symbol") (Obj "layout.map.layer.symbol") a b where
   labelOptic = field "textposition"
 
+-- | The @layout.map.layer.symbol.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.map.layer.symbol.textfont") (Obj "layout.map.layer.symbol.textfont") a b where
   labelOptic = field "color"
 
@@ -209,7 +218,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k 
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "family" k (Obj "layout.map.layer.symbol.textfont") (Obj "layout.map.layer.symbol.textfont") a b where
   labelOptic = field "family"
 
--- | (Minimum: @1@.)
+-- | The @layout.map.layer.symbol.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.map.layer.symbol.textfont") (Obj "layout.map.layer.symbol.textfont") a b where
   labelOptic = field "size"
 

@@ -36,6 +36,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Count Void), b ~ Maybe (Flags Count Void)
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = field "customdata"
 
+-- | The @treemap.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "treemap.domain", b ~ Obj "treemap.domain") => LabelOptic "domain" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "domain"
 
@@ -43,6 +44,7 @@ instance (k ~ A_Lens, a ~ Obj "treemap.domain", b ~ Obj "treemap.domain") => Lab
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags IcicleHoverinfo IcicleHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags IcicleHoverinfo IcicleHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @treemap.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "treemap.hoverlabel", b ~ Obj "treemap.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "hoverlabel"
 
@@ -62,7 +64,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "ids" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = field "ids"
 
--- | Sets the font used for @textinfo@ lying inside the sector.
+-- | Sets the font used for @textinfo@ lying inside the sector. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "treemap.insidetextfont", b ~ Obj "treemap.insidetextfont") => LabelOptic "insidetextfont" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "insidetextfont"
 
@@ -74,6 +76,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "legend" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = field "legend"
 
+-- | The @treemap.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "treemap.legendgrouptitle", b ~ Obj "treemap.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -89,6 +92,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendw
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "level" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = field "level"
 
+-- | The @treemap.marker@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @coloraxis@, @colorbar@, @colors@, @colorscale@, @cornerradius@, @depthfade@, @line@, @pad@, @pattern@, @reversescale@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "treemap.marker", b ~ Obj "treemap.marker") => LabelOptic "marker" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "marker"
 
@@ -108,7 +112,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = field "opacity"
 
--- | Sets the font used for @textinfo@ lying outside the sector. This option refers to the root of the hierarchy presented on top left corner of a treemap graph. Please note that if a hierarchy has multiple root nodes, this option won\'t have any effect and @insidetextfont@ would be used.
+-- | Sets the font used for @textinfo@ lying outside the sector. This option refers to the root of the hierarchy presented on top left corner of a treemap graph. Please note that if a hierarchy has multiple root nodes, this option won\'t have any effect and @insidetextfont@ would be used. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "treemap.outsidetextfont", b ~ Obj "treemap.outsidetextfont") => LabelOptic "outsidetextfont" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "outsidetextfont"
 
@@ -116,9 +120,11 @@ instance (k ~ A_Lens, a ~ Obj "treemap.outsidetextfont", b ~ Obj "treemap.outsid
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "parents" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = field "parents"
 
+-- | The @treemap.pathbar@ object. Attributes: @edgeshape@, @side@, @textfont@, @thickness@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "treemap.pathbar", b ~ Obj "treemap.pathbar") => LabelOptic "pathbar" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "pathbar"
 
+-- | The @treemap.root@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "treemap.root", b ~ Obj "treemap.root") => LabelOptic "root" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "root"
 
@@ -130,7 +136,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "sort" k (Tr
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "text" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = field "text"
 
--- | Sets the font used for @textinfo@.
+-- | Sets the font used for @textinfo@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "treemap.textfont", b ~ Obj "treemap.textfont") => LabelOptic "textfont" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "textfont"
 
@@ -150,6 +156,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "texttemplatefallback" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = field "texttemplatefallback"
 
+-- | The @treemap.tiling@ object. Attributes: @flip@, @packing@, @pad@, @squarifyratio@.
 instance (k ~ A_Lens, a ~ Obj "treemap.tiling", b ~ Obj "treemap.tiling") => LabelOptic "tiling" k (Trace 'Treemap) (Trace 'Treemap) a b where
   labelOptic = nested "tiling"
 
@@ -197,7 +204,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "treemap.hoverlabel") (Obj "treemap.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "treemap.hoverlabel.font", b ~ Obj "treemap.hoverlabel.font") => LabelOptic "font" k (Obj "treemap.hoverlabel") (Obj "treemap.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -209,6 +216,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "treemap.hoverlabel") (Obj "treemap.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @treemap.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "treemap.hoverlabel.font") (Obj "treemap.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -224,7 +232,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "treemap.hoverlabel.font") (Obj "treemap.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @treemap.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "treemap.hoverlabel.font") (Obj "treemap.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -244,6 +252,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "treemap.hoverlabel.font") (Obj "treemap.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @treemap.insidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "treemap.insidetextfont") (Obj "treemap.insidetextfont") a b where
   labelOptic = field "color"
 
@@ -259,7 +268,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "treemap.insidetextfont") (Obj "treemap.insidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @treemap.insidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "treemap.insidetextfont") (Obj "treemap.insidetextfont") a b where
   labelOptic = field "size"
 
@@ -279,7 +288,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "treemap.insidetextfont") (Obj "treemap.insidetextfont") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "treemap.legendgrouptitle.font", b ~ Obj "treemap.legendgrouptitle.font") => LabelOptic "font" k (Obj "treemap.legendgrouptitle") (Obj "treemap.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -287,6 +296,7 @@ instance (k ~ A_Lens, a ~ Obj "treemap.legendgrouptitle.font", b ~ Obj "treemap.
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "treemap.legendgrouptitle") (Obj "treemap.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @treemap.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "treemap.legendgrouptitle.font") (Obj "treemap.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -302,7 +312,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "treemap.legendgrouptitle.font") (Obj "treemap.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @treemap.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "treemap.legendgrouptitle.font") (Obj "treemap.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -346,6 +356,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmin" k
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "treemap.marker") (Obj "treemap.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @treemap.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "treemap.marker.colorbar", b ~ Obj "treemap.marker.colorbar") => LabelOptic "colorbar" k (Obj "treemap.marker") (Obj "treemap.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -365,13 +376,15 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cornerr
 instance (k ~ A_Lens, a ~ Maybe AaxisAutorange, b ~ Maybe AaxisAutorange) => LabelOptic "depthfade" k (Obj "treemap.marker") (Obj "treemap.marker") a b where
   labelOptic = field "depthfade"
 
+-- | The @treemap.marker.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "treemap.marker.line", b ~ Obj "treemap.marker.line") => LabelOptic "line" k (Obj "treemap.marker") (Obj "treemap.marker") a b where
   labelOptic = nested "line"
 
+-- | The @treemap.marker.pad@ object. Attributes: @b@, @l@, @r@, @t@.
 instance (k ~ A_Lens, a ~ Obj "treemap.marker.pad", b ~ Obj "treemap.marker.pad") => LabelOptic "pad" k (Obj "treemap.marker") (Obj "treemap.marker") a b where
   labelOptic = nested "pad"
 
--- | Sets the pattern within the marker.
+-- | Sets the pattern within the marker. Attributes: @bgcolor@, @fgcolor@, @fgopacity@, @fillmode@, @path@, @shape@, @size@, @solidity@.
 instance (k ~ A_Lens, a ~ Obj "treemap.marker.pattern", b ~ Obj "treemap.marker.pattern") => LabelOptic "pattern" k (Obj "treemap.marker") (Obj "treemap.marker") a b where
   labelOptic = nested "pattern"
 
@@ -475,7 +488,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "treemap.marker.colorbar") (Obj "treemap.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "treemap.marker.colorbar.tickfont", b ~ Obj "treemap.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "treemap.marker.colorbar") (Obj "treemap.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -483,6 +496,7 @@ instance (k ~ A_Lens, a ~ Obj "treemap.marker.colorbar.tickfont", b ~ Obj "treem
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "treemap.marker.colorbar") (Obj "treemap.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @treemap.marker.colorbar.tickformatstops@ array, of @treemap.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "treemap.marker.colorbar.tickformatstop"), b ~ Seq (Obj "treemap.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "treemap.marker.colorbar") (Obj "treemap.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -530,6 +544,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "treemap.marker.colorbar") (Obj "treemap.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @treemap.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "treemap.marker.colorbar.title", b ~ Obj "treemap.marker.colorbar.title") => LabelOptic "title" k (Obj "treemap.marker.colorbar") (Obj "treemap.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -565,6 +580,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "treemap.marker.colorbar") (Obj "treemap.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @treemap.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "treemap.marker.colorbar.tickfont") (Obj "treemap.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -580,7 +596,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "treemap.marker.colorbar.tickfont") (Obj "treemap.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @treemap.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "treemap.marker.colorbar.tickfont") (Obj "treemap.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -620,7 +636,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "treemap.marker.colorbar.tickformatstop") (Obj "treemap.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "treemap.marker.colorbar.title.font", b ~ Obj "treemap.marker.colorbar.title.font") => LabelOptic "font" k (Obj "treemap.marker.colorbar.title") (Obj "treemap.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -632,6 +648,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "treemap.marker.colorbar.title") (Obj "treemap.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @treemap.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "treemap.marker.colorbar.title.font") (Obj "treemap.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -647,7 +664,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "treemap.marker.colorbar.title.font") (Obj "treemap.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @treemap.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "treemap.marker.colorbar.title.font") (Obj "treemap.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -723,6 +740,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) =>
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "solidity" k (Obj "treemap.marker.pattern") (Obj "treemap.marker.pattern") a b where
   labelOptic = field "solidity"
 
+-- | The @treemap.outsidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "treemap.outsidetextfont") (Obj "treemap.outsidetextfont") a b where
   labelOptic = field "color"
 
@@ -738,7 +756,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "treemap.outsidetextfont") (Obj "treemap.outsidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @treemap.outsidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "treemap.outsidetextfont") (Obj "treemap.outsidetextfont") a b where
   labelOptic = field "size"
 
@@ -766,7 +784,7 @@ instance (k ~ A_Lens, a ~ Maybe Edgeshape, b ~ Maybe Edgeshape) => LabelOptic "e
 instance (k ~ A_Lens, a ~ Maybe PathbarSide, b ~ Maybe PathbarSide) => LabelOptic "side" k (Obj "treemap.pathbar") (Obj "treemap.pathbar") a b where
   labelOptic = field "side"
 
--- | Sets the font used inside @pathbar@.
+-- | Sets the font used inside @pathbar@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "treemap.pathbar.textfont", b ~ Obj "treemap.pathbar.textfont") => LabelOptic "textfont" k (Obj "treemap.pathbar") (Obj "treemap.pathbar") a b where
   labelOptic = nested "textfont"
 
@@ -778,6 +796,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "thickne
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "treemap.pathbar") (Obj "treemap.pathbar") a b where
   labelOptic = field "visible"
 
+-- | The @treemap.pathbar.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "treemap.pathbar.textfont") (Obj "treemap.pathbar.textfont") a b where
   labelOptic = field "color"
 
@@ -793,7 +812,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "treemap.pathbar.textfont") (Obj "treemap.pathbar.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @treemap.pathbar.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "treemap.pathbar.textfont") (Obj "treemap.pathbar.textfont") a b where
   labelOptic = field "size"
 
@@ -817,6 +836,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) =>
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "treemap.root") (Obj "treemap.root") a b where
   labelOptic = field "color"
 
+-- | The @treemap.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "treemap.textfont") (Obj "treemap.textfont") a b where
   labelOptic = field "color"
 
@@ -832,7 +852,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "treemap.textfont") (Obj "treemap.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @treemap.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "treemap.textfont") (Obj "treemap.textfont") a b where
   labelOptic = field "size"
 

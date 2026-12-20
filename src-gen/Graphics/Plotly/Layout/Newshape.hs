@@ -30,6 +30,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor
 instance (k ~ A_Lens, a ~ Maybe Fillrule, b ~ Maybe Fillrule) => LabelOptic "fillrule" k (Obj "layout.newshape") (Obj "layout.newshape") a b where
   labelOptic = field "fillrule"
 
+-- | The @layout.newshape.label@ object. Attributes: @font@, @padding@, @text@, @textangle@, @textposition@, @texttemplate@, @texttemplatefallback@, @xanchor@, @yanchor@.
 instance (k ~ A_Lens, a ~ Obj "layout.newshape.label", b ~ Obj "layout.newshape.label") => LabelOptic "label" k (Obj "layout.newshape") (Obj "layout.newshape") a b where
   labelOptic = nested "label"
 
@@ -45,6 +46,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Obj "layout.newshape") (Obj "layout.newshape") a b where
   labelOptic = field "legendgroup"
 
+-- | The @layout.newshape.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.newshape.legendgrouptitle", b ~ Obj "layout.newshape.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Obj "layout.newshape") (Obj "layout.newshape") a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -56,6 +58,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Obj "layout.newshape") (Obj "layout.newshape") a b where
   labelOptic = field "legendwidth"
 
+-- | The @layout.newshape.line@ object. Attributes: @color@, @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "layout.newshape.line", b ~ Obj "layout.newshape.line") => LabelOptic "line" k (Obj "layout.newshape") (Obj "layout.newshape") a b where
   labelOptic = nested "line"
 
@@ -75,7 +78,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showlegend"
 instance (k ~ A_Lens, a ~ Maybe Visible, b ~ Maybe Visible) => LabelOptic "visible" k (Obj "layout.newshape") (Obj "layout.newshape") a b where
   labelOptic = field "visible"
 
--- | Sets the new shape label text font.
+-- | Sets the new shape label text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.newshape.label.font", b ~ Obj "layout.newshape.label.font") => LabelOptic "font" k (Obj "layout.newshape.label") (Obj "layout.newshape.label") a b where
   labelOptic = nested "font"
 
@@ -111,6 +114,7 @@ instance (k ~ A_Lens, a ~ Maybe AnnotationXanchor, b ~ Maybe AnnotationXanchor) 
 instance (k ~ A_Lens, a ~ Maybe Yanchor, b ~ Maybe Yanchor) => LabelOptic "yanchor" k (Obj "layout.newshape.label") (Obj "layout.newshape.label") a b where
   labelOptic = field "yanchor"
 
+-- | The @layout.newshape.label.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.newshape.label.font") (Obj "layout.newshape.label.font") a b where
   labelOptic = field "color"
 
@@ -126,7 +130,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.newshape.label.font") (Obj "layout.newshape.label.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.newshape.label.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.newshape.label.font") (Obj "layout.newshape.label.font") a b where
   labelOptic = field "size"
 
@@ -146,7 +150,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "layout.newshape.label.font") (Obj "layout.newshape.label.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.newshape.legendgrouptitle.font", b ~ Obj "layout.newshape.legendgrouptitle.font") => LabelOptic "font" k (Obj "layout.newshape.legendgrouptitle") (Obj "layout.newshape.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -154,6 +158,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.newshape.legendgrouptitle.font", b ~ Obj "
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.newshape.legendgrouptitle") (Obj "layout.newshape.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @layout.newshape.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.newshape.legendgrouptitle.font") (Obj "layout.newshape.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -169,7 +174,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.newshape.legendgrouptitle.font") (Obj "layout.newshape.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.newshape.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.newshape.legendgrouptitle.font") (Obj "layout.newshape.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

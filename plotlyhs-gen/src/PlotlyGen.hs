@@ -32,6 +32,7 @@ import PlotlyGen.Templates
 import System.Directory (createDirectoryIfMissing, doesDirectoryExist, doesFileExist, listDirectory, removeFile)
 import System.FilePath (makeRelative, takeBaseName, takeDirectory, takeExtension, (</>))
 
+-- | Where the generator reads its inputs and writes its output.
 data Options = Options
   { -- | @plot-schema.json@; a @VERSION@ file beside it names the version.
     optSchema :: FilePath,

@@ -48,6 +48,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmin" k
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = field "coloraxis"
 
+-- | The @streamtube.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.colorbar", b ~ Obj "streamtube.colorbar") => LabelOptic "colorbar" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = nested "colorbar"
 
@@ -63,6 +64,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags StreamtubeHoverinfo StreamtubeHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags StreamtubeHoverinfo StreamtubeHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @streamtube.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.hoverlabel", b ~ Obj "streamtube.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = nested "hoverlabel"
 
@@ -90,6 +92,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = field "legendgroup"
 
+-- | The @streamtube.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.legendgrouptitle", b ~ Obj "streamtube.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -101,9 +104,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = field "legendwidth"
 
+-- | The @streamtube.lighting@ object. Attributes: @ambient@, @diffuse@, @facenormalsepsilon@, @fresnel@, @roughness@, @specular@, @vertexnormalsepsilon@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.lighting", b ~ Obj "streamtube.lighting") => LabelOptic "lighting" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = nested "lighting"
 
+-- | The @streamtube.lightposition@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.lightposition", b ~ Obj "streamtube.lightposition") => LabelOptic "lightposition" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = nested "lightposition"
 
@@ -143,6 +148,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showscale" 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "sizeref" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = field "sizeref"
 
+-- | The @streamtube.starts@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.starts", b ~ Obj "streamtube.starts") => LabelOptic "starts" k (Trace 'Streamtube) (Trace 'Streamtube) a b where
   labelOptic = nested "starts"
 
@@ -302,7 +308,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "streamtube.colorbar") (Obj "streamtube.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.colorbar.tickfont", b ~ Obj "streamtube.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "streamtube.colorbar") (Obj "streamtube.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -310,6 +316,7 @@ instance (k ~ A_Lens, a ~ Obj "streamtube.colorbar.tickfont", b ~ Obj "streamtub
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "streamtube.colorbar") (Obj "streamtube.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @streamtube.colorbar.tickformatstops@ array, of @streamtube.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "streamtube.colorbar.tickformatstop"), b ~ Seq (Obj "streamtube.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "streamtube.colorbar") (Obj "streamtube.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -357,6 +364,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "streamtube.colorbar") (Obj "streamtube.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @streamtube.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.colorbar.title", b ~ Obj "streamtube.colorbar.title") => LabelOptic "title" k (Obj "streamtube.colorbar") (Obj "streamtube.colorbar") a b where
   labelOptic = nested "title"
 
@@ -392,6 +400,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "streamtube.colorbar") (Obj "streamtube.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @streamtube.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "streamtube.colorbar.tickfont") (Obj "streamtube.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -407,7 +416,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "streamtube.colorbar.tickfont") (Obj "streamtube.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @streamtube.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "streamtube.colorbar.tickfont") (Obj "streamtube.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -447,7 +456,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "streamtube.colorbar.tickformatstop") (Obj "streamtube.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.colorbar.title.font", b ~ Obj "streamtube.colorbar.title.font") => LabelOptic "font" k (Obj "streamtube.colorbar.title") (Obj "streamtube.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -459,6 +468,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "streamtube.colorbar.title") (Obj "streamtube.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @streamtube.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "streamtube.colorbar.title.font") (Obj "streamtube.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -474,7 +484,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "streamtube.colorbar.title.font") (Obj "streamtube.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @streamtube.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "streamtube.colorbar.title.font") (Obj "streamtube.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -506,7 +516,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "streamtube.hoverlabel") (Obj "streamtube.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.hoverlabel.font", b ~ Obj "streamtube.hoverlabel.font") => LabelOptic "font" k (Obj "streamtube.hoverlabel") (Obj "streamtube.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -518,6 +528,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "streamtube.hoverlabel") (Obj "streamtube.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @streamtube.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "streamtube.hoverlabel.font") (Obj "streamtube.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -533,7 +544,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "streamtube.hoverlabel.font") (Obj "streamtube.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @streamtube.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "streamtube.hoverlabel.font") (Obj "streamtube.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -553,7 +564,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "streamtube.hoverlabel.font") (Obj "streamtube.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "streamtube.legendgrouptitle.font", b ~ Obj "streamtube.legendgrouptitle.font") => LabelOptic "font" k (Obj "streamtube.legendgrouptitle") (Obj "streamtube.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -561,6 +572,7 @@ instance (k ~ A_Lens, a ~ Obj "streamtube.legendgrouptitle.font", b ~ Obj "strea
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "streamtube.legendgrouptitle") (Obj "streamtube.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @streamtube.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "streamtube.legendgrouptitle.font") (Obj "streamtube.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -576,7 +588,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "streamtube.legendgrouptitle.font") (Obj "streamtube.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @streamtube.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "streamtube.legendgrouptitle.font") (Obj "streamtube.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

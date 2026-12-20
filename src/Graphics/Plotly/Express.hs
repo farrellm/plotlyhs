@@ -6,7 +6,7 @@
 -- @plotly.express@ makes them from a data frame. Each builder takes the
 -- rows and options naming the columns to draw; the figure is the same as
 -- plotly.py's for the same data and options, other than the template
--- (see 'Opts''s @template@).
+-- (see the @template@ field of the options, t'Opts').
 --
 -- @
 -- import Graphics.Plotly.Express
@@ -49,7 +49,7 @@
 --
 -- draws a line per column, coloured by 'wideVariable', the column of the
 -- columns' names; their values are 'wideValue'. A list changes the type of
--- the options, from @'Px' c a ''Long'@ to @'Px' c a ''WideY'@ (see 'Form'),
+-- the options, from @t'Px' c a ''Long'@ to @t'Px' c a ''WideY'@ (see 'Form'),
 -- so lists for both @#x@ and @#y@, or a list for a chart that does not
 -- take one, are type errors. Setting the option to a column, or to
 -- 'Nothing', goes back to @''Long'@.

@@ -52,9 +52,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "dx" k (
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "dy" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = field "dy"
 
+-- | The @bar.error\_x@ object. Attributes: @array@, @arrayminus@, @color@, @copy\_ystyle@, @symmetric@, @thickness@, @traceref@, @tracerefminus@, @type@, @value@, @valueminus@, @visible@, @width@.
 instance (k ~ A_Lens, a ~ Obj "bar.error_x", b ~ Obj "bar.error_x") => LabelOptic "error_x" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "error_x"
 
+-- | The @bar.error\_y@ object. Attributes: @array@, @arrayminus@, @color@, @symmetric@, @thickness@, @traceref@, @tracerefminus@, @type@, @value@, @valueminus@, @visible@, @width@.
 instance (k ~ A_Lens, a ~ Obj "bar.error_y", b ~ Obj "bar.error_y") => LabelOptic "error_y" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "error_y"
 
@@ -62,6 +64,7 @@ instance (k ~ A_Lens, a ~ Obj "bar.error_y", b ~ Obj "bar.error_y") => LabelOpti
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @bar.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "bar.hoverlabel", b ~ Obj "bar.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "hoverlabel"
 
@@ -85,7 +88,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "i
 instance (k ~ A_Lens, a ~ Maybe Xperiodalignment, b ~ Maybe Xperiodalignment) => LabelOptic "insidetextanchor" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = field "insidetextanchor"
 
--- | Sets the font used for @text@ lying inside the bar.
+-- | Sets the font used for @text@ lying inside the bar. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "bar.insidetextfont", b ~ Obj "bar.insidetextfont") => LabelOptic "insidetextfont" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "insidetextfont"
 
@@ -97,6 +100,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = field "legendgroup"
 
+-- | The @bar.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "bar.legendgrouptitle", b ~ Obj "bar.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -108,6 +112,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = field "legendwidth"
 
+-- | The @bar.marker@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorbar@, @colorscale@, @cornerradius@, @line@, @opacity@, @pattern@, @reversescale@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "bar.marker", b ~ Obj "bar.marker") => LabelOptic "marker" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "marker"
 
@@ -135,10 +140,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity
 instance (k ~ A_Lens, a ~ Maybe Orientation, b ~ Maybe Orientation) => LabelOptic "orientation" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = field "orientation"
 
--- | Sets the font used for @text@ lying outside the bar.
+-- | Sets the font used for @text@ lying outside the bar. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "bar.outsidetextfont", b ~ Obj "bar.outsidetextfont") => LabelOptic "outsidetextfont" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "outsidetextfont"
 
+-- | The @bar.selected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "bar.selected", b ~ Obj "bar.selected") => LabelOptic "selected" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "selected"
 
@@ -158,7 +164,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "textangle" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = field "textangle"
 
--- | Sets the font used for @text@.
+-- | Sets the font used for @text@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "bar.textfont", b ~ Obj "bar.textfont") => LabelOptic "textfont" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "textfont"
 
@@ -182,6 +188,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "uid" k (Tra
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = field "uirevision"
 
+-- | The @bar.unselected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "bar.unselected", b ~ Obj "bar.unselected") => LabelOptic "unselected" k (Trace 'Bar) (Trace 'Bar) a b where
   labelOptic = nested "unselected"
 
@@ -273,6 +280,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "a
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "bar.error_x") (Obj "bar.error_x") a b where
   labelOptic = field "color"
 
+-- | The @bar.error\_x.copy\_ystyle@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "copy_ystyle" k (Obj "bar.error_x") (Obj "bar.error_x") a b where
   labelOptic = field "copy_ystyle"
 
@@ -284,11 +292,11 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "symmetric" 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "thickness" k (Obj "bar.error_x") (Obj "bar.error_x") a b where
   labelOptic = field "thickness"
 
--- | (Default: @0@; Minimum: @0@.)
+-- | The @bar.error\_x.traceref@ attribute. (Default: @0@; Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "traceref" k (Obj "bar.error_x") (Obj "bar.error_x") a b where
   labelOptic = field "traceref"
 
--- | (Default: @0@; Minimum: @0@.)
+-- | The @bar.error\_x.tracerefminus@ attribute. (Default: @0@; Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "tracerefminus" k (Obj "bar.error_x") (Obj "bar.error_x") a b where
   labelOptic = field "tracerefminus"
 
@@ -332,11 +340,11 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "symmetric" 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "thickness" k (Obj "bar.error_y") (Obj "bar.error_y") a b where
   labelOptic = field "thickness"
 
--- | (Default: @0@; Minimum: @0@.)
+-- | The @bar.error\_y.traceref@ attribute. (Default: @0@; Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "traceref" k (Obj "bar.error_y") (Obj "bar.error_y") a b where
   labelOptic = field "traceref"
 
--- | (Default: @0@; Minimum: @0@.)
+-- | The @bar.error\_y.tracerefminus@ attribute. (Default: @0@; Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "tracerefminus" k (Obj "bar.error_y") (Obj "bar.error_y") a b where
   labelOptic = field "tracerefminus"
 
@@ -372,7 +380,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "bar.hoverlabel") (Obj "bar.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "bar.hoverlabel.font", b ~ Obj "bar.hoverlabel.font") => LabelOptic "font" k (Obj "bar.hoverlabel") (Obj "bar.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -384,6 +392,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "bar.hoverlabel") (Obj "bar.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @bar.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "bar.hoverlabel.font") (Obj "bar.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -399,7 +408,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "bar.hoverlabel.font") (Obj "bar.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @bar.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "bar.hoverlabel.font") (Obj "bar.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -419,6 +428,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "bar.hoverlabel.font") (Obj "bar.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @bar.insidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "bar.insidetextfont") (Obj "bar.insidetextfont") a b where
   labelOptic = field "color"
 
@@ -434,7 +444,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "bar.insidetextfont") (Obj "bar.insidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @bar.insidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "bar.insidetextfont") (Obj "bar.insidetextfont") a b where
   labelOptic = field "size"
 
@@ -454,7 +464,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "bar.insidetextfont") (Obj "bar.insidetextfont") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "bar.legendgrouptitle.font", b ~ Obj "bar.legendgrouptitle.font") => LabelOptic "font" k (Obj "bar.legendgrouptitle") (Obj "bar.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -462,6 +472,7 @@ instance (k ~ A_Lens, a ~ Obj "bar.legendgrouptitle.font", b ~ Obj "bar.legendgr
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "bar.legendgrouptitle") (Obj "bar.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @bar.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "bar.legendgrouptitle.font") (Obj "bar.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -477,7 +488,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "bar.legendgrouptitle.font") (Obj "bar.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @bar.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "bar.legendgrouptitle.font") (Obj "bar.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -525,6 +536,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "bar.marker") (Obj "bar.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @bar.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "bar.marker.colorbar", b ~ Obj "bar.marker.colorbar") => LabelOptic "colorbar" k (Obj "bar.marker") (Obj "bar.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -536,6 +548,7 @@ instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic 
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "cornerradius" k (Obj "bar.marker") (Obj "bar.marker") a b where
   labelOptic = field "cornerradius"
 
+-- | The @bar.marker.line@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorscale@, @reversescale@, @width@.
 instance (k ~ A_Lens, a ~ Obj "bar.marker.line", b ~ Obj "bar.marker.line") => LabelOptic "line" k (Obj "bar.marker") (Obj "bar.marker") a b where
   labelOptic = nested "line"
 
@@ -543,7 +556,7 @@ instance (k ~ A_Lens, a ~ Obj "bar.marker.line", b ~ Obj "bar.marker.line") => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "opacity" k (Obj "bar.marker") (Obj "bar.marker") a b where
   labelOptic = field "opacity"
 
--- | Sets the pattern within the marker.
+-- | Sets the pattern within the marker. Attributes: @bgcolor@, @fgcolor@, @fgopacity@, @fillmode@, @path@, @shape@, @size@, @solidity@.
 instance (k ~ A_Lens, a ~ Obj "bar.marker.pattern", b ~ Obj "bar.marker.pattern") => LabelOptic "pattern" k (Obj "bar.marker") (Obj "bar.marker") a b where
   labelOptic = nested "pattern"
 
@@ -647,7 +660,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "bar.marker.colorbar") (Obj "bar.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "bar.marker.colorbar.tickfont", b ~ Obj "bar.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "bar.marker.colorbar") (Obj "bar.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -655,6 +668,7 @@ instance (k ~ A_Lens, a ~ Obj "bar.marker.colorbar.tickfont", b ~ Obj "bar.marke
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "bar.marker.colorbar") (Obj "bar.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @bar.marker.colorbar.tickformatstops@ array, of @bar.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "bar.marker.colorbar.tickformatstop"), b ~ Seq (Obj "bar.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "bar.marker.colorbar") (Obj "bar.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -702,6 +716,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "bar.marker.colorbar") (Obj "bar.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @bar.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "bar.marker.colorbar.title", b ~ Obj "bar.marker.colorbar.title") => LabelOptic "title" k (Obj "bar.marker.colorbar") (Obj "bar.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -737,6 +752,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "bar.marker.colorbar") (Obj "bar.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @bar.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "bar.marker.colorbar.tickfont") (Obj "bar.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -752,7 +768,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "bar.marker.colorbar.tickfont") (Obj "bar.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @bar.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "bar.marker.colorbar.tickfont") (Obj "bar.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -792,7 +808,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "bar.marker.colorbar.tickformatstop") (Obj "bar.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "bar.marker.colorbar.title.font", b ~ Obj "bar.marker.colorbar.title.font") => LabelOptic "font" k (Obj "bar.marker.colorbar.title") (Obj "bar.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -804,6 +820,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "bar.marker.colorbar.title") (Obj "bar.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @bar.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "bar.marker.colorbar.title.font") (Obj "bar.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -819,7 +836,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "bar.marker.colorbar.title.font") (Obj "bar.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @bar.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "bar.marker.colorbar.title.font") (Obj "bar.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -911,6 +928,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) =>
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "solidity" k (Obj "bar.marker.pattern") (Obj "bar.marker.pattern") a b where
   labelOptic = field "solidity"
 
+-- | The @bar.outsidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "bar.outsidetextfont") (Obj "bar.outsidetextfont") a b where
   labelOptic = field "color"
 
@@ -926,7 +944,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "bar.outsidetextfont") (Obj "bar.outsidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @bar.outsidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "bar.outsidetextfont") (Obj "bar.outsidetextfont") a b where
   labelOptic = field "size"
 
@@ -946,9 +964,11 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "bar.outsidetextfont") (Obj "bar.outsidetextfont") a b where
   labelOptic = field "weight"
 
+-- | The @bar.selected.marker@ object. Attributes: @color@, @opacity@.
 instance (k ~ A_Lens, a ~ Obj "bar.selected.marker", b ~ Obj "bar.selected.marker") => LabelOptic "marker" k (Obj "bar.selected") (Obj "bar.selected") a b where
   labelOptic = nested "marker"
 
+-- | The @bar.selected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "bar.selected.textfont", b ~ Obj "bar.selected.textfont") => LabelOptic "textfont" k (Obj "bar.selected") (Obj "bar.selected") a b where
   labelOptic = nested "textfont"
 
@@ -964,6 +984,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "bar.selected.textfont") (Obj "bar.selected.textfont") a b where
   labelOptic = field "color"
 
+-- | The @bar.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "bar.textfont") (Obj "bar.textfont") a b where
   labelOptic = field "color"
 
@@ -979,7 +1000,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "bar.textfont") (Obj "bar.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @bar.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "bar.textfont") (Obj "bar.textfont") a b where
   labelOptic = field "size"
 
@@ -999,9 +1020,11 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "bar.textfont") (Obj "bar.textfont") a b where
   labelOptic = field "weight"
 
+-- | The @bar.unselected.marker@ object. Attributes: @color@, @opacity@.
 instance (k ~ A_Lens, a ~ Obj "bar.unselected.marker", b ~ Obj "bar.unselected.marker") => LabelOptic "marker" k (Obj "bar.unselected") (Obj "bar.unselected") a b where
   labelOptic = nested "marker"
 
+-- | The @bar.unselected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "bar.unselected.textfont", b ~ Obj "bar.unselected.textfont") => LabelOptic "textfont" k (Obj "bar.unselected") (Obj "bar.unselected") a b where
   labelOptic = nested "textfont"
 

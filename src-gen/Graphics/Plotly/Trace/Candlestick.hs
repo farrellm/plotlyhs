@@ -32,6 +32,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = field "customdata"
 
+-- | The @candlestick.decreasing@ object. Attributes: @fillcolor@, @line@.
 instance (k ~ A_Lens, a ~ Obj "candlestick.decreasing", b ~ Obj "candlestick.decreasing") => LabelOptic "decreasing" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = nested "decreasing"
 
@@ -43,6 +44,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "h
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @candlestick.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@, @split@.
 instance (k ~ A_Lens, a ~ Obj "candlestick.hoverlabel", b ~ Obj "candlestick.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = nested "hoverlabel"
 
@@ -62,6 +64,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "ids" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = field "ids"
 
+-- | The @candlestick.increasing@ object. Attributes: @fillcolor@, @line@.
 instance (k ~ A_Lens, a ~ Obj "candlestick.increasing", b ~ Obj "candlestick.increasing") => LabelOptic "increasing" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = nested "increasing"
 
@@ -73,6 +76,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = field "legendgroup"
 
+-- | The @candlestick.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "candlestick.legendgrouptitle", b ~ Obj "candlestick.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -84,6 +88,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = field "legendwidth"
 
+-- | The @candlestick.line@ object. Attributes: @width@.
 instance (k ~ A_Lens, a ~ Obj "candlestick.line", b ~ Obj "candlestick.line") => LabelOptic "line" k (Trace 'Candlestick) (Trace 'Candlestick) a b where
   labelOptic = nested "line"
 
@@ -179,6 +184,7 @@ instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "zorder" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor" k (Obj "candlestick.decreasing") (Obj "candlestick.decreasing") a b where
   labelOptic = field "fillcolor"
 
+-- | The @candlestick.decreasing.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "candlestick.decreasing.line", b ~ Obj "candlestick.decreasing.line") => LabelOptic "line" k (Obj "candlestick.decreasing") (Obj "candlestick.decreasing") a b where
   labelOptic = nested "line"
 
@@ -202,7 +208,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "candlestick.hoverlabel") (Obj "candlestick.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "candlestick.hoverlabel.font", b ~ Obj "candlestick.hoverlabel.font") => LabelOptic "font" k (Obj "candlestick.hoverlabel") (Obj "candlestick.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -218,6 +224,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" 
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "split" k (Obj "candlestick.hoverlabel") (Obj "candlestick.hoverlabel") a b where
   labelOptic = field "split"
 
+-- | The @candlestick.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "candlestick.hoverlabel.font") (Obj "candlestick.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -233,7 +240,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "candlestick.hoverlabel.font") (Obj "candlestick.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @candlestick.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "candlestick.hoverlabel.font") (Obj "candlestick.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -257,6 +264,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) =>
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor" k (Obj "candlestick.increasing") (Obj "candlestick.increasing") a b where
   labelOptic = field "fillcolor"
 
+-- | The @candlestick.increasing.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "candlestick.increasing.line", b ~ Obj "candlestick.increasing.line") => LabelOptic "line" k (Obj "candlestick.increasing") (Obj "candlestick.increasing") a b where
   labelOptic = nested "line"
 
@@ -268,7 +276,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "candlestick.increasing.line") (Obj "candlestick.increasing.line") a b where
   labelOptic = field "width"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "candlestick.legendgrouptitle.font", b ~ Obj "candlestick.legendgrouptitle.font") => LabelOptic "font" k (Obj "candlestick.legendgrouptitle") (Obj "candlestick.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -276,6 +284,7 @@ instance (k ~ A_Lens, a ~ Obj "candlestick.legendgrouptitle.font", b ~ Obj "cand
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "candlestick.legendgrouptitle") (Obj "candlestick.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @candlestick.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "candlestick.legendgrouptitle.font") (Obj "candlestick.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -291,7 +300,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "candlestick.legendgrouptitle.font") (Obj "candlestick.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @candlestick.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "candlestick.legendgrouptitle.font") (Obj "candlestick.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

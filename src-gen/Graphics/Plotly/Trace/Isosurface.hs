@@ -28,6 +28,7 @@ isosurface = newTrace
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "autocolorscale" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = field "autocolorscale"
 
+-- | The @isosurface.caps@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.caps", b ~ Obj "isosurface.caps") => LabelOptic "caps" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "caps"
 
@@ -51,6 +52,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmin" k
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = field "coloraxis"
 
+-- | The @isosurface.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.colorbar", b ~ Obj "isosurface.colorbar") => LabelOptic "colorbar" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "colorbar"
 
@@ -58,6 +60,7 @@ instance (k ~ A_Lens, a ~ Obj "isosurface.colorbar", b ~ Obj "isosurface.colorba
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = field "colorscale"
 
+-- | The @isosurface.contour@ object. Attributes: @color@, @show@, @width@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.contour", b ~ Obj "isosurface.contour") => LabelOptic "contour" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "contour"
 
@@ -73,6 +76,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "flatshading
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @isosurface.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.hoverlabel", b ~ Obj "isosurface.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "hoverlabel"
 
@@ -108,6 +112,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = field "legendgroup"
 
+-- | The @isosurface.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.legendgrouptitle", b ~ Obj "isosurface.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -119,9 +124,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = field "legendwidth"
 
+-- | The @isosurface.lighting@ object. Attributes: @ambient@, @diffuse@, @facenormalsepsilon@, @fresnel@, @roughness@, @specular@, @vertexnormalsepsilon@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.lighting", b ~ Obj "isosurface.lighting") => LabelOptic "lighting" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "lighting"
 
+-- | The @isosurface.lightposition@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.lightposition", b ~ Obj "isosurface.lightposition") => LabelOptic "lightposition" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "lightposition"
 
@@ -153,12 +160,15 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showlegend"
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showscale" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = field "showscale"
 
+-- | The @isosurface.slices@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.slices", b ~ Obj "isosurface.slices") => LabelOptic "slices" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "slices"
 
+-- | The @isosurface.spaceframe@ object. Attributes: @fill@, @show@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.spaceframe", b ~ Obj "isosurface.spaceframe") => LabelOptic "spaceframe" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "spaceframe"
 
+-- | The @isosurface.surface@ object. Attributes: @count@, @fill@, @pattern@, @show@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.surface", b ~ Obj "isosurface.surface") => LabelOptic "surface" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = nested "surface"
 
@@ -210,12 +220,15 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "z
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "zhoverformat" k (Trace 'Isosurface) (Trace 'Isosurface) a b where
   labelOptic = field "zhoverformat"
 
+-- | The @isosurface.caps.x@ object. Attributes: @fill@, @show@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.caps.x", b ~ Obj "isosurface.caps.x") => LabelOptic "x" k (Obj "isosurface.caps") (Obj "isosurface.caps") a b where
   labelOptic = nested "x"
 
+-- | The @isosurface.caps.y@ object. Attributes: @fill@, @show@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.caps.y", b ~ Obj "isosurface.caps.y") => LabelOptic "y" k (Obj "isosurface.caps") (Obj "isosurface.caps") a b where
   labelOptic = nested "y"
 
+-- | The @isosurface.caps.z@ object. Attributes: @fill@, @show@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.caps.z", b ~ Obj "isosurface.caps.z") => LabelOptic "z" k (Obj "isosurface.caps") (Obj "isosurface.caps") a b where
   labelOptic = nested "z"
 
@@ -335,7 +348,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "isosurface.colorbar") (Obj "isosurface.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.colorbar.tickfont", b ~ Obj "isosurface.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "isosurface.colorbar") (Obj "isosurface.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -343,6 +356,7 @@ instance (k ~ A_Lens, a ~ Obj "isosurface.colorbar.tickfont", b ~ Obj "isosurfac
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "isosurface.colorbar") (Obj "isosurface.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @isosurface.colorbar.tickformatstops@ array, of @isosurface.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "isosurface.colorbar.tickformatstop"), b ~ Seq (Obj "isosurface.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "isosurface.colorbar") (Obj "isosurface.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -390,6 +404,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "isosurface.colorbar") (Obj "isosurface.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @isosurface.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.colorbar.title", b ~ Obj "isosurface.colorbar.title") => LabelOptic "title" k (Obj "isosurface.colorbar") (Obj "isosurface.colorbar") a b where
   labelOptic = nested "title"
 
@@ -425,6 +440,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "isosurface.colorbar") (Obj "isosurface.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @isosurface.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "isosurface.colorbar.tickfont") (Obj "isosurface.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -440,7 +456,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "isosurface.colorbar.tickfont") (Obj "isosurface.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @isosurface.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "isosurface.colorbar.tickfont") (Obj "isosurface.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -480,7 +496,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "isosurface.colorbar.tickformatstop") (Obj "isosurface.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.colorbar.title.font", b ~ Obj "isosurface.colorbar.title.font") => LabelOptic "font" k (Obj "isosurface.colorbar.title") (Obj "isosurface.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -492,6 +508,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "isosurface.colorbar.title") (Obj "isosurface.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @isosurface.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "isosurface.colorbar.title.font") (Obj "isosurface.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -507,7 +524,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "isosurface.colorbar.title.font") (Obj "isosurface.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @isosurface.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "isosurface.colorbar.title.font") (Obj "isosurface.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -551,7 +568,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "isosurface.hoverlabel") (Obj "isosurface.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.hoverlabel.font", b ~ Obj "isosurface.hoverlabel.font") => LabelOptic "font" k (Obj "isosurface.hoverlabel") (Obj "isosurface.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -563,6 +580,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "isosurface.hoverlabel") (Obj "isosurface.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @isosurface.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "isosurface.hoverlabel.font") (Obj "isosurface.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -578,7 +596,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "isosurface.hoverlabel.font") (Obj "isosurface.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @isosurface.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "isosurface.hoverlabel.font") (Obj "isosurface.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -598,7 +616,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "isosurface.hoverlabel.font") (Obj "isosurface.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.legendgrouptitle.font", b ~ Obj "isosurface.legendgrouptitle.font") => LabelOptic "font" k (Obj "isosurface.legendgrouptitle") (Obj "isosurface.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -606,6 +624,7 @@ instance (k ~ A_Lens, a ~ Obj "isosurface.legendgrouptitle.font", b ~ Obj "isosu
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "isosurface.legendgrouptitle") (Obj "isosurface.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @isosurface.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "isosurface.legendgrouptitle.font") (Obj "isosurface.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -621,7 +640,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "isosurface.legendgrouptitle.font") (Obj "isosurface.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @isosurface.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "isosurface.legendgrouptitle.font") (Obj "isosurface.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -681,12 +700,15 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "y" k (O
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "z" k (Obj "isosurface.lightposition") (Obj "isosurface.lightposition") a b where
   labelOptic = field "z"
 
+-- | The @isosurface.slices.x@ object. Attributes: @fill@, @locations@, @show@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.slices.x", b ~ Obj "isosurface.slices.x") => LabelOptic "x" k (Obj "isosurface.slices") (Obj "isosurface.slices") a b where
   labelOptic = nested "x"
 
+-- | The @isosurface.slices.y@ object. Attributes: @fill@, @locations@, @show@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.slices.y", b ~ Obj "isosurface.slices.y") => LabelOptic "y" k (Obj "isosurface.slices") (Obj "isosurface.slices") a b where
   labelOptic = nested "y"
 
+-- | The @isosurface.slices.z@ object. Attributes: @fill@, @locations@, @show@.
 instance (k ~ A_Lens, a ~ Obj "isosurface.slices.z", b ~ Obj "isosurface.slices.z") => LabelOptic "z" k (Obj "isosurface.slices") (Obj "isosurface.slices") a b where
   labelOptic = nested "z"
 

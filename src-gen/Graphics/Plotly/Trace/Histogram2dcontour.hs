@@ -48,6 +48,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "bingroup" k
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = field "coloraxis"
 
+-- | The @histogram2dcontour.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.colorbar", b ~ Obj "histogram2dcontour.colorbar") => LabelOptic "colorbar" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = nested "colorbar"
 
@@ -55,6 +56,7 @@ instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.colorbar", b ~ Obj "histogram2
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = field "colorscale"
 
+-- | The @histogram2dcontour.contours@ object. Attributes: @coloring@, @end@, @labelfont@, @labelformat@, @operation@, @showlabels@, @showlines@, @size@, @start@, @type@, @value@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.contours", b ~ Obj "histogram2dcontour.contours") => LabelOptic "contours" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = nested "contours"
 
@@ -74,6 +76,7 @@ instance (k ~ A_Lens, a ~ Maybe Histnorm, b ~ Maybe Histnorm) => LabelOptic "his
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @histogram2dcontour.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.hoverlabel", b ~ Obj "histogram2dcontour.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = nested "hoverlabel"
 
@@ -97,6 +100,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = field "legendgroup"
 
+-- | The @histogram2dcontour.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.legendgrouptitle", b ~ Obj "histogram2dcontour.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -108,9 +112,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = field "legendwidth"
 
+-- | The @histogram2dcontour.line@ object. Attributes: @color@, @dash@, @smoothing@, @width@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.line", b ~ Obj "histogram2dcontour.line") => LabelOptic "line" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = nested "line"
 
+-- | The @histogram2dcontour.marker@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.marker", b ~ Obj "histogram2dcontour.marker") => LabelOptic "marker" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = nested "marker"
 
@@ -150,7 +156,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showlegend"
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showscale" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = field "showscale"
 
--- | For this trace it only has an effect if @coloring@ is set to @heatmap@. Sets the text font.
+-- | For this trace it only has an effect if @coloring@ is set to @heatmap@. Sets the text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.textfont", b ~ Obj "histogram2dcontour.textfont") => LabelOptic "textfont" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = nested "textfont"
 
@@ -186,6 +192,7 @@ instance (k ~ A_Lens, a ~ Maybe (AxisId 'X), b ~ Maybe (AxisId 'X)) => LabelOpti
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "xbingroup" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = field "xbingroup"
 
+-- | The @histogram2dcontour.xbins@ object. Attributes: @end@, @size@, @start@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.xbins", b ~ Obj "histogram2dcontour.xbins") => LabelOptic "xbins" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = nested "xbins"
 
@@ -209,6 +216,7 @@ instance (k ~ A_Lens, a ~ Maybe (AxisId 'Y), b ~ Maybe (AxisId 'Y)) => LabelOpti
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "ybingroup" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = field "ybingroup"
 
+-- | The @histogram2dcontour.ybins@ object. Attributes: @end@, @size@, @start@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.ybins", b ~ Obj "histogram2dcontour.ybins") => LabelOptic "ybins" k (Trace 'Histogram2dcontour) (Trace 'Histogram2dcontour) a b where
   labelOptic = nested "ybins"
 
@@ -336,7 +344,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "histogram2dcontour.colorbar") (Obj "histogram2dcontour.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.colorbar.tickfont", b ~ Obj "histogram2dcontour.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "histogram2dcontour.colorbar") (Obj "histogram2dcontour.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -344,6 +352,7 @@ instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.colorbar.tickfont", b ~ Obj "h
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "histogram2dcontour.colorbar") (Obj "histogram2dcontour.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @histogram2dcontour.colorbar.tickformatstops@ array, of @histogram2dcontour.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "histogram2dcontour.colorbar.tickformatstop"), b ~ Seq (Obj "histogram2dcontour.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "histogram2dcontour.colorbar") (Obj "histogram2dcontour.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -391,6 +400,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "histogram2dcontour.colorbar") (Obj "histogram2dcontour.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @histogram2dcontour.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.colorbar.title", b ~ Obj "histogram2dcontour.colorbar.title") => LabelOptic "title" k (Obj "histogram2dcontour.colorbar") (Obj "histogram2dcontour.colorbar") a b where
   labelOptic = nested "title"
 
@@ -426,6 +436,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "histogram2dcontour.colorbar") (Obj "histogram2dcontour.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @histogram2dcontour.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram2dcontour.colorbar.tickfont") (Obj "histogram2dcontour.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -441,7 +452,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram2dcontour.colorbar.tickfont") (Obj "histogram2dcontour.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram2dcontour.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram2dcontour.colorbar.tickfont") (Obj "histogram2dcontour.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -481,7 +492,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "histogram2dcontour.colorbar.tickformatstop") (Obj "histogram2dcontour.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.colorbar.title.font", b ~ Obj "histogram2dcontour.colorbar.title.font") => LabelOptic "font" k (Obj "histogram2dcontour.colorbar.title") (Obj "histogram2dcontour.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -493,6 +504,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "histogram2dcontour.colorbar.title") (Obj "histogram2dcontour.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @histogram2dcontour.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram2dcontour.colorbar.title.font") (Obj "histogram2dcontour.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -508,7 +520,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram2dcontour.colorbar.title.font") (Obj "histogram2dcontour.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram2dcontour.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram2dcontour.colorbar.title.font") (Obj "histogram2dcontour.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -536,7 +548,7 @@ instance (k ~ A_Lens, a ~ Maybe Coloring, b ~ Maybe Coloring) => LabelOptic "col
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "end" k (Obj "histogram2dcontour.contours") (Obj "histogram2dcontour.contours") a b where
   labelOptic = field "end"
 
--- | Sets the font used for labeling the contour levels. The default color comes from the lines, if shown. The default family and size come from @layout.font@.
+-- | Sets the font used for labeling the contour levels. The default color comes from the lines, if shown. The default family and size come from @layout.font@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.contours.labelfont", b ~ Obj "histogram2dcontour.contours.labelfont") => LabelOptic "labelfont" k (Obj "histogram2dcontour.contours") (Obj "histogram2dcontour.contours") a b where
   labelOptic = nested "labelfont"
 
@@ -572,6 +584,7 @@ instance (k ~ A_Lens, a ~ Maybe ContoursType, b ~ Maybe ContoursType) => LabelOp
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "value" k (Obj "histogram2dcontour.contours") (Obj "histogram2dcontour.contours") a b where
   labelOptic = field "value"
 
+-- | The @histogram2dcontour.contours.labelfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram2dcontour.contours.labelfont") (Obj "histogram2dcontour.contours.labelfont") a b where
   labelOptic = field "color"
 
@@ -587,7 +600,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram2dcontour.contours.labelfont") (Obj "histogram2dcontour.contours.labelfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram2dcontour.contours.labelfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram2dcontour.contours.labelfont") (Obj "histogram2dcontour.contours.labelfont") a b where
   labelOptic = field "size"
 
@@ -619,7 +632,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "histogram2dcontour.hoverlabel") (Obj "histogram2dcontour.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.hoverlabel.font", b ~ Obj "histogram2dcontour.hoverlabel.font") => LabelOptic "font" k (Obj "histogram2dcontour.hoverlabel") (Obj "histogram2dcontour.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -631,6 +644,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "histogram2dcontour.hoverlabel") (Obj "histogram2dcontour.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @histogram2dcontour.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "histogram2dcontour.hoverlabel.font") (Obj "histogram2dcontour.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -646,7 +660,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "histogram2dcontour.hoverlabel.font") (Obj "histogram2dcontour.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram2dcontour.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "histogram2dcontour.hoverlabel.font") (Obj "histogram2dcontour.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -666,7 +680,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "histogram2dcontour.hoverlabel.font") (Obj "histogram2dcontour.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.legendgrouptitle.font", b ~ Obj "histogram2dcontour.legendgrouptitle.font") => LabelOptic "font" k (Obj "histogram2dcontour.legendgrouptitle") (Obj "histogram2dcontour.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -674,6 +688,7 @@ instance (k ~ A_Lens, a ~ Obj "histogram2dcontour.legendgrouptitle.font", b ~ Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "histogram2dcontour.legendgrouptitle") (Obj "histogram2dcontour.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @histogram2dcontour.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram2dcontour.legendgrouptitle.font") (Obj "histogram2dcontour.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -689,7 +704,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram2dcontour.legendgrouptitle.font") (Obj "histogram2dcontour.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram2dcontour.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram2dcontour.legendgrouptitle.font") (Obj "histogram2dcontour.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -729,7 +744,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" 
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "color" k (Obj "histogram2dcontour.marker") (Obj "histogram2dcontour.marker") a b where
   labelOptic = field "color"
 
--- | (Default: @\"auto\"@.)
+-- | The @histogram2dcontour.textfont.color@ attribute. (Default: @\"auto\"@.)
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram2dcontour.textfont") (Obj "histogram2dcontour.textfont") a b where
   labelOptic = field "color"
 
@@ -745,7 +760,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram2dcontour.textfont") (Obj "histogram2dcontour.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Default: @\"auto\"@; Minimum: @1@.)
+-- | The @histogram2dcontour.textfont.size@ attribute. (Default: @\"auto\"@; Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram2dcontour.textfont") (Obj "histogram2dcontour.textfont") a b where
   labelOptic = field "size"
 

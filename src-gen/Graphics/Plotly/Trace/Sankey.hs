@@ -36,6 +36,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe SankeyDirection, b ~ Maybe SankeyDirection) => LabelOptic "direction" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = field "direction"
 
+-- | The @sankey.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "sankey.domain", b ~ Obj "sankey.domain") => LabelOptic "domain" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = nested "domain"
 
@@ -43,6 +44,7 @@ instance (k ~ A_Lens, a ~ Obj "sankey.domain", b ~ Obj "sankey.domain") => Label
 instance (k ~ A_Lens, a ~ Maybe SankeyHoverinfo, b ~ Maybe SankeyHoverinfo) => LabelOptic "hoverinfo" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @sankey.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "sankey.hoverlabel", b ~ Obj "sankey.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = nested "hoverlabel"
 
@@ -54,6 +56,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "i
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "legend" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = field "legend"
 
+-- | The @sankey.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "sankey.legendgrouptitle", b ~ Obj "sankey.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -65,7 +68,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = field "legendwidth"
 
--- | The links of the Sankey plot.
+-- | The links of the Sankey plot. Attributes: @arrowlen@, @color@, @colorscales@, @customdata@, @hovercolor@, @hoverinfo@, @hoverlabel@, @hovertemplate@, @hovertemplatefallback@, @label@, @line@, @sort@, @source@, @target@, @value@.
 instance (k ~ A_Lens, a ~ Obj "sankey.link", b ~ Obj "sankey.link") => LabelOptic "link" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = nested "link"
 
@@ -77,7 +80,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "meta" k (
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = field "name"
 
--- | The nodes of the Sankey plot.
+-- | The nodes of the Sankey plot. Attributes: @align@, @color@, @customdata@, @groups@, @hoverinfo@, @hoverlabel@, @hovertemplate@, @hovertemplatefallback@, @label@, @line@, @pad@, @sort@, @thickness@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "sankey.node", b ~ Obj "sankey.node") => LabelOptic "node" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = nested "node"
 
@@ -89,7 +92,7 @@ instance (k ~ A_Lens, a ~ Maybe Orientation, b ~ Maybe Orientation) => LabelOpti
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "selectedpoints" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = field "selectedpoints"
 
--- | Sets the font for node labels
+-- | Sets the font for node labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sankey.textfont", b ~ Obj "sankey.textfont") => LabelOptic "textfont" k (Trace 'Sankey) (Trace 'Sankey) a b where
   labelOptic = nested "textfont"
 
@@ -141,7 +144,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "sankey.hoverlabel") (Obj "sankey.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sankey.hoverlabel.font", b ~ Obj "sankey.hoverlabel.font") => LabelOptic "font" k (Obj "sankey.hoverlabel") (Obj "sankey.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -153,6 +156,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "sankey.hoverlabel") (Obj "sankey.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @sankey.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "sankey.hoverlabel.font") (Obj "sankey.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -168,7 +172,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "sankey.hoverlabel.font") (Obj "sankey.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sankey.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "sankey.hoverlabel.font") (Obj "sankey.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -188,7 +192,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "sankey.hoverlabel.font") (Obj "sankey.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sankey.legendgrouptitle.font", b ~ Obj "sankey.legendgrouptitle.font") => LabelOptic "font" k (Obj "sankey.legendgrouptitle") (Obj "sankey.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -196,6 +200,7 @@ instance (k ~ A_Lens, a ~ Obj "sankey.legendgrouptitle.font", b ~ Obj "sankey.le
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "sankey.legendgrouptitle") (Obj "sankey.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @sankey.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "sankey.legendgrouptitle.font") (Obj "sankey.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -211,7 +216,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "sankey.legendgrouptitle.font") (Obj "sankey.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sankey.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "sankey.legendgrouptitle.font") (Obj "sankey.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -239,6 +244,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "arrowle
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "sankey.link") (Obj "sankey.link") a b where
   labelOptic = field "color"
 
+-- | The @sankey.link.colorscales@ array, of @sankey.link.concentrationscales@ objects. Attributes: @cmax@, @cmin@, @colorscale@, @label@, @name@, @templateitemname@.
 instance (k ~ A_Lens, a ~ Seq (Obj "sankey.link.concentrationscales"), b ~ Seq (Obj "sankey.link.concentrationscales")) => LabelOptic "colorscales" k (Obj "sankey.link") (Obj "sankey.link") a b where
   labelOptic = objects "colorscales"
 
@@ -254,6 +260,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe SankeyHoverinfo, b ~ Maybe SankeyHoverinfo) => LabelOptic "hoverinfo" k (Obj "sankey.link") (Obj "sankey.link") a b where
   labelOptic = field "hoverinfo"
 
+-- | The @sankey.link.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "sankey.link.hoverlabel", b ~ Obj "sankey.link.hoverlabel") => LabelOptic "hoverlabel" k (Obj "sankey.link") (Obj "sankey.link") a b where
   labelOptic = nested "hoverlabel"
 
@@ -269,6 +276,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "hovertemp
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "label" k (Obj "sankey.link") (Obj "sankey.link") a b where
   labelOptic = field "label"
 
+-- | The @sankey.link.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "sankey.link.line", b ~ Obj "sankey.link.line") => LabelOptic "line" k (Obj "sankey.link") (Obj "sankey.link") a b where
   labelOptic = nested "line"
 
@@ -324,7 +332,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "sankey.link.hoverlabel") (Obj "sankey.link.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sankey.link.hoverlabel.font", b ~ Obj "sankey.link.hoverlabel.font") => LabelOptic "font" k (Obj "sankey.link.hoverlabel") (Obj "sankey.link.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -336,6 +344,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "sankey.link.hoverlabel") (Obj "sankey.link.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @sankey.link.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "sankey.link.hoverlabel.font") (Obj "sankey.link.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -351,7 +360,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "sankey.link.hoverlabel.font") (Obj "sankey.link.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sankey.link.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "sankey.link.hoverlabel.font") (Obj "sankey.link.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -399,6 +408,7 @@ instance (k ~ A_Lens, a ~ Maybe [[Double]], b ~ Maybe [[Double]]) => LabelOptic 
 instance (k ~ A_Lens, a ~ Maybe SankeyHoverinfo, b ~ Maybe SankeyHoverinfo) => LabelOptic "hoverinfo" k (Obj "sankey.node") (Obj "sankey.node") a b where
   labelOptic = field "hoverinfo"
 
+-- | The @sankey.node.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "sankey.node.hoverlabel", b ~ Obj "sankey.node.hoverlabel") => LabelOptic "hoverlabel" k (Obj "sankey.node") (Obj "sankey.node") a b where
   labelOptic = nested "hoverlabel"
 
@@ -414,6 +424,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "hovertemp
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "label" k (Obj "sankey.node") (Obj "sankey.node") a b where
   labelOptic = field "label"
 
+-- | The @sankey.node.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "sankey.node.line", b ~ Obj "sankey.node.line") => LabelOptic "line" k (Obj "sankey.node") (Obj "sankey.node") a b where
   labelOptic = nested "line"
 
@@ -449,7 +460,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "sankey.node.hoverlabel") (Obj "sankey.node.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sankey.node.hoverlabel.font", b ~ Obj "sankey.node.hoverlabel.font") => LabelOptic "font" k (Obj "sankey.node.hoverlabel") (Obj "sankey.node.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -461,6 +472,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "sankey.node.hoverlabel") (Obj "sankey.node.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @sankey.node.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "sankey.node.hoverlabel.font") (Obj "sankey.node.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -476,7 +488,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "sankey.node.hoverlabel.font") (Obj "sankey.node.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sankey.node.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "sankey.node.hoverlabel.font") (Obj "sankey.node.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -504,6 +516,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "width" k (Obj "sankey.node.line") (Obj "sankey.node.line") a b where
   labelOptic = field "width"
 
+-- | The @sankey.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "sankey.textfont") (Obj "sankey.textfont") a b where
   labelOptic = field "color"
 
@@ -519,7 +532,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "sankey.textfont") (Obj "sankey.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sankey.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "sankey.textfont") (Obj "sankey.textfont") a b where
   labelOptic = field "size"
 

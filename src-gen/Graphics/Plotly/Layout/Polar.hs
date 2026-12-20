@@ -18,6 +18,7 @@ import Graphics.Plotly.TraceType
 import Graphics.Plotly.Types
 import Optics.Core (A_Lens, LabelOptic (..))
 
+-- | The @layout.polar.angularaxis@ object. Attributes: @autotypenumbers@, @categoryarray@, @categoryorder@, @color@, @direction@, @dtick@, @exponentformat@, @gridcolor@, @griddash@, @gridwidth@, @hoverformat@, @labelalias@, @layer@, @linecolor@, @linewidth@, @minexponent@, @minorloglabels@, @nticks@, @period@, @rotation@, @separatethousands@, @showexponent@, @showgrid@, @showline@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thetaunit@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @type@, @uirevision@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "layout.polar.angularaxis", b ~ Obj "layout.polar.angularaxis") => LabelOptic "angularaxis" k (Obj "layout.polar") (Obj "layout.polar") a b where
   labelOptic = nested "angularaxis"
 
@@ -33,6 +34,7 @@ instance (k ~ A_Lens, a ~ Maybe PolarBarmode, b ~ Maybe PolarBarmode) => LabelOp
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bgcolor" k (Obj "layout.polar") (Obj "layout.polar") a b where
   labelOptic = field "bgcolor"
 
+-- | The @layout.polar.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "layout.polar.domain", b ~ Obj "layout.polar.domain") => LabelOptic "domain" k (Obj "layout.polar") (Obj "layout.polar") a b where
   labelOptic = nested "domain"
 
@@ -44,6 +46,7 @@ instance (k ~ A_Lens, a ~ Maybe Gridshape, b ~ Maybe Gridshape) => LabelOptic "g
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "hole" k (Obj "layout.polar") (Obj "layout.polar") a b where
   labelOptic = field "hole"
 
+-- | The @layout.polar.radialaxis@ object. Attributes: @angle@, @autorange@, @autorangeoptions@, @autotickangles@, @autotypenumbers@, @calendar@, @categoryarray@, @categoryorder@, @color@, @dtick@, @exponentformat@, @gridcolor@, @griddash@, @gridwidth@, @hoverformat@, @labelalias@, @layer@, @linecolor@, @linewidth@, @maxallowed@, @minallowed@, @minexponent@, @minorloglabels@, @nticks@, @range@, @rangemode@, @separatethousands@, @showexponent@, @showgrid@, @showline@, @showticklabels@, @showtickprefix@, @showticksuffix@, @side@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @type@, @uirevision@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "layout.polar.radialaxis", b ~ Obj "layout.polar.radialaxis") => LabelOptic "radialaxis" k (Obj "layout.polar") (Obj "layout.polar") a b where
   labelOptic = nested "radialaxis"
 
@@ -179,7 +182,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.polar.angularaxis") (Obj "layout.polar.angularaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.polar.angularaxis.tickfont", b ~ Obj "layout.polar.angularaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.polar.angularaxis") (Obj "layout.polar.angularaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -187,6 +190,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.polar.angularaxis.tickfont", b ~ Obj "layo
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.polar.angularaxis") (Obj "layout.polar.angularaxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.polar.angularaxis.tickformatstops@ array, of @layout.polar.angularaxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.polar.angularaxis.tickformatstop"), b ~ Seq (Obj "layout.polar.angularaxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.polar.angularaxis") (Obj "layout.polar.angularaxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -238,6 +242,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevisio
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "layout.polar.angularaxis") (Obj "layout.polar.angularaxis") a b where
   labelOptic = field "visible"
 
+-- | The @layout.polar.angularaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.polar.angularaxis.tickfont") (Obj "layout.polar.angularaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -253,7 +258,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.polar.angularaxis.tickfont") (Obj "layout.polar.angularaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.polar.angularaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.polar.angularaxis.tickfont") (Obj "layout.polar.angularaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -317,6 +322,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "angle" k 
 instance (k ~ A_Lens, a ~ Maybe Autorange, b ~ Maybe Autorange) => LabelOptic "autorange" k (Obj "layout.polar.radialaxis") (Obj "layout.polar.radialaxis") a b where
   labelOptic = field "autorange"
 
+-- | The @layout.polar.radialaxis.autorangeoptions@ object. Attributes: @clipmax@, @clipmin@, @include@, @maxallowed@, @minallowed@.
 instance (k ~ A_Lens, a ~ Obj "layout.polar.radialaxis.autorangeoptions", b ~ Obj "layout.polar.radialaxis.autorangeoptions") => LabelOptic "autorangeoptions" k (Obj "layout.polar.radialaxis") (Obj "layout.polar.radialaxis") a b where
   labelOptic = nested "autorangeoptions"
 
@@ -456,7 +462,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.polar.radialaxis") (Obj "layout.polar.radialaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.polar.radialaxis.tickfont", b ~ Obj "layout.polar.radialaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.polar.radialaxis") (Obj "layout.polar.radialaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -464,6 +470,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.polar.radialaxis.tickfont", b ~ Obj "layou
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.polar.radialaxis") (Obj "layout.polar.radialaxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.polar.radialaxis.tickformatstops@ array, of @layout.polar.radialaxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.polar.radialaxis.tickformatstop"), b ~ Seq (Obj "layout.polar.radialaxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.polar.radialaxis") (Obj "layout.polar.radialaxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -503,6 +510,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.polar.radialaxis") (Obj "layout.polar.radialaxis") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.polar.radialaxis.title@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.polar.radialaxis.title", b ~ Obj "layout.polar.radialaxis.title") => LabelOptic "title" k (Obj "layout.polar.radialaxis") (Obj "layout.polar.radialaxis") a b where
   labelOptic = nested "title"
 
@@ -538,6 +546,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "maxallowe
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "minallowed" k (Obj "layout.polar.radialaxis.autorangeoptions") (Obj "layout.polar.radialaxis.autorangeoptions") a b where
   labelOptic = field "minallowed"
 
+-- | The @layout.polar.radialaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.polar.radialaxis.tickfont") (Obj "layout.polar.radialaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -553,7 +562,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.polar.radialaxis.tickfont") (Obj "layout.polar.radialaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.polar.radialaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.polar.radialaxis.tickfont") (Obj "layout.polar.radialaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -593,7 +602,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.polar.radialaxis.tickformatstop") (Obj "layout.polar.radialaxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.polar.radialaxis.title.font", b ~ Obj "layout.polar.radialaxis.title.font") => LabelOptic "font" k (Obj "layout.polar.radialaxis.title") (Obj "layout.polar.radialaxis.title") a b where
   labelOptic = nested "font"
 
@@ -601,6 +610,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.polar.radialaxis.title.font", b ~ Obj "lay
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.polar.radialaxis.title") (Obj "layout.polar.radialaxis.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.polar.radialaxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.polar.radialaxis.title.font") (Obj "layout.polar.radialaxis.title.font") a b where
   labelOptic = field "color"
 
@@ -616,7 +626,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.polar.radialaxis.title.font") (Obj "layout.polar.radialaxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.polar.radialaxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.polar.radialaxis.title.font") (Obj "layout.polar.radialaxis.title.font") a b where
   labelOptic = field "size"
 

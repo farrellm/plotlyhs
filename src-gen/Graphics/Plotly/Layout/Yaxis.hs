@@ -30,6 +30,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Automargin Bool), b ~ Maybe (Flags Automa
 instance (k ~ A_Lens, a ~ Maybe Autorange, b ~ Maybe Autorange) => LabelOptic "autorange" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = field "autorange"
 
+-- | The @layout.yaxis.autorangeoptions@ object. Attributes: @clipmax@, @clipmin@, @include@, @maxallowed@, @minallowed@.
 instance (k ~ A_Lens, a ~ Obj "layout.yaxis.autorangeoptions", b ~ Obj "layout.yaxis.autorangeoptions") => LabelOptic "autorangeoptions" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = nested "autorangeoptions"
 
@@ -145,6 +146,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "minallowe
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "minexponent" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = field "minexponent"
 
+-- | The @layout.yaxis.minor@ object. Attributes: @dtick@, @gridcolor@, @griddash@, @gridwidth@, @nticks@, @showgrid@, @tick0@, @tickcolor@, @ticklen@, @tickmode@, @ticks@, @tickvals@, @tickwidth@.
 instance (k ~ A_Lens, a ~ Obj "layout.yaxis.minor", b ~ Obj "layout.yaxis.minor") => LabelOptic "minor" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = nested "minor"
 
@@ -176,6 +178,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "positio
 instance (k ~ A_Lens, a ~ Maybe (Value, Value), b ~ Maybe (Value, Value)) => LabelOptic "range" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = field "range"
 
+-- | The @layout.yaxis.rangebreaks@ array, of @layout.yaxis.rangebreak@ objects. Attributes: @bounds@, @dvalue@, @enabled@, @name@, @pattern@, @templateitemname@, @values@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.yaxis.rangebreak"), b ~ Seq (Obj "layout.yaxis.rangebreak")) => LabelOptic "rangebreaks" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = objects "rangebreaks"
 
@@ -267,7 +270,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.yaxis.tickfont", b ~ Obj "layout.yaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -275,6 +278,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.yaxis.tickfont", b ~ Obj "layout.yaxis.tic
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.yaxis.tickformatstops@ array, of @layout.yaxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.yaxis.tickformatstop"), b ~ Seq (Obj "layout.yaxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -342,6 +346,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.yaxis.title@ object. Attributes: @font@, @standoff@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.yaxis.title", b ~ Obj "layout.yaxis.title") => LabelOptic "title" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = nested "title"
 
@@ -353,6 +358,7 @@ instance (k ~ A_Lens, a ~ Maybe XaxisType, b ~ Maybe XaxisType) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = field "uirevision"
 
+-- | The @layout.yaxis.unifiedhovertitle@ object. Attributes: @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.yaxis.unifiedhovertitle", b ~ Obj "layout.yaxis.unifiedhovertitle") => LabelOptic "unifiedhovertitle" k (Obj "layout.yaxis") (Obj "layout.yaxis") a b where
   labelOptic = nested "unifiedhovertitle"
 
@@ -476,6 +482,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe [Value], b ~ Maybe [Value]) => LabelOptic "values" k (Obj "layout.yaxis.rangebreak") (Obj "layout.yaxis.rangebreak") a b where
   labelOptic = field "values"
 
+-- | The @layout.yaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.yaxis.tickfont") (Obj "layout.yaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -491,7 +498,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.yaxis.tickfont") (Obj "layout.yaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.yaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.yaxis.tickfont") (Obj "layout.yaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -531,7 +538,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.yaxis.tickformatstop") (Obj "layout.yaxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.yaxis.title.font", b ~ Obj "layout.yaxis.title.font") => LabelOptic "font" k (Obj "layout.yaxis.title") (Obj "layout.yaxis.title") a b where
   labelOptic = nested "font"
 
@@ -543,6 +550,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "standof
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.yaxis.title") (Obj "layout.yaxis.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.yaxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.yaxis.title.font") (Obj "layout.yaxis.title.font") a b where
   labelOptic = field "color"
 
@@ -558,7 +566,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.yaxis.title.font") (Obj "layout.yaxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.yaxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.yaxis.title.font") (Obj "layout.yaxis.title.font") a b where
   labelOptic = field "size"
 

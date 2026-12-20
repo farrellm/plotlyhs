@@ -12,7 +12,7 @@
 -- dark = Template.withTemplate (Template.plotlyDark <> Template.presentation)
 -- @
 --
--- Templates combine with '<>', the right one winning (see 'Template').
+-- Templates combine with '<>', the right one winning (see t'Template').
 -- A figure has no template unless one is set, so it looks like plain
 -- plotly.js; plotly.py's figures use 'plotly' by default.
 module Graphics.Plotly.Template

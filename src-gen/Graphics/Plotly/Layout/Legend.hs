@@ -38,7 +38,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "entrywi
 instance (k ~ A_Lens, a ~ Maybe Lenmode, b ~ Maybe Lenmode) => LabelOptic "entrywidthmode" k (Obj "layout.legend") (Obj "layout.legend") a b where
   labelOptic = field "entrywidthmode"
 
--- | Sets the font used to text the legend items.
+-- | Sets the font used to text the legend items. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.legend.font", b ~ Obj "layout.legend.font") => LabelOptic "font" k (Obj "layout.legend") (Obj "layout.legend") a b where
   labelOptic = nested "font"
 
@@ -50,7 +50,7 @@ instance (k ~ A_Lens, a ~ Maybe Groupclick, b ~ Maybe Groupclick) => LabelOptic 
 instance (k ~ A_Lens, a ~ Maybe Groupclick, b ~ Maybe Groupclick) => LabelOptic "groupdoubleclick" k (Obj "layout.legend") (Obj "layout.legend") a b where
   labelOptic = field "groupdoubleclick"
 
--- | Sets the font for group titles in legend. Defaults to @legend.font@ with its size increased about 10%.
+-- | Sets the font for group titles in legend. Defaults to @legend.font@ with its size increased about 10%. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.legend.grouptitlefont", b ~ Obj "layout.legend.grouptitlefont") => LabelOptic "grouptitlefont" k (Obj "layout.legend") (Obj "layout.legend") a b where
   labelOptic = nested "grouptitlefont"
 
@@ -82,6 +82,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "maxheig
 instance (k ~ A_Lens, a ~ Maybe Orientation, b ~ Maybe Orientation) => LabelOptic "orientation" k (Obj "layout.legend") (Obj "layout.legend") a b where
   labelOptic = field "orientation"
 
+-- | The @layout.legend.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.legend.title", b ~ Obj "layout.legend.title") => LabelOptic "title" k (Obj "layout.legend") (Obj "layout.legend") a b where
   labelOptic = nested "title"
 
@@ -137,6 +138,7 @@ instance (k ~ A_Lens, a ~ Maybe AnnotationYanchor, b ~ Maybe AnnotationYanchor) 
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "layout.legend") (Obj "layout.legend") a b where
   labelOptic = field "yref"
 
+-- | The @layout.legend.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.legend.font") (Obj "layout.legend.font") a b where
   labelOptic = field "color"
 
@@ -152,7 +154,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.legend.font") (Obj "layout.legend.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.legend.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.legend.font") (Obj "layout.legend.font") a b where
   labelOptic = field "size"
 
@@ -172,6 +174,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "layout.legend.font") (Obj "layout.legend.font") a b where
   labelOptic = field "weight"
 
+-- | The @layout.legend.grouptitlefont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.legend.grouptitlefont") (Obj "layout.legend.grouptitlefont") a b where
   labelOptic = field "color"
 
@@ -187,7 +190,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.legend.grouptitlefont") (Obj "layout.legend.grouptitlefont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.legend.grouptitlefont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.legend.grouptitlefont") (Obj "layout.legend.grouptitlefont") a b where
   labelOptic = field "size"
 
@@ -207,7 +210,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "layout.legend.grouptitlefont") (Obj "layout.legend.grouptitlefont") a b where
   labelOptic = field "weight"
 
--- | Sets this legend\'s title font. Defaults to @legend.font@ with its size increased about 20%.
+-- | Sets this legend\'s title font. Defaults to @legend.font@ with its size increased about 20%. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.legend.title.font", b ~ Obj "layout.legend.title.font") => LabelOptic "font" k (Obj "layout.legend.title") (Obj "layout.legend.title") a b where
   labelOptic = nested "font"
 
@@ -219,6 +222,7 @@ instance (k ~ A_Lens, a ~ Maybe TitleSide, b ~ Maybe TitleSide) => LabelOptic "s
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.legend.title") (Obj "layout.legend.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.legend.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.legend.title.font") (Obj "layout.legend.title.font") a b where
   labelOptic = field "color"
 
@@ -234,7 +238,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.legend.title.font") (Obj "layout.legend.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.legend.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.legend.title.font") (Obj "layout.legend.title.font") a b where
   labelOptic = field "size"
 

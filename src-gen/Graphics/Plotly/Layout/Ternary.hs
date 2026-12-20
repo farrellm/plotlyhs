@@ -18,9 +18,11 @@ import Graphics.Plotly.TraceType
 import Graphics.Plotly.Types
 import Optics.Core (A_Lens, LabelOptic (..))
 
+-- | The @layout.ternary.aaxis@ object. Attributes: @color@, @dtick@, @exponentformat@, @gridcolor@, @griddash@, @gridwidth@, @hoverformat@, @labelalias@, @layer@, @linecolor@, @linewidth@, @min@, @minexponent@, @nticks@, @separatethousands@, @showexponent@, @showgrid@, @showline@, @showticklabels@, @showtickprefix@, @showticksuffix@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @uirevision@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.aaxis", b ~ Obj "layout.ternary.aaxis") => LabelOptic "aaxis" k (Obj "layout.ternary") (Obj "layout.ternary") a b where
   labelOptic = nested "aaxis"
 
+-- | The @layout.ternary.baxis@ object. Attributes: @color@, @dtick@, @exponentformat@, @gridcolor@, @griddash@, @gridwidth@, @hoverformat@, @labelalias@, @layer@, @linecolor@, @linewidth@, @min@, @minexponent@, @nticks@, @separatethousands@, @showexponent@, @showgrid@, @showline@, @showticklabels@, @showtickprefix@, @showticksuffix@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @uirevision@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.baxis", b ~ Obj "layout.ternary.baxis") => LabelOptic "baxis" k (Obj "layout.ternary") (Obj "layout.ternary") a b where
   labelOptic = nested "baxis"
 
@@ -28,9 +30,11 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.baxis", b ~ Obj "layout.ternary.ba
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bgcolor" k (Obj "layout.ternary") (Obj "layout.ternary") a b where
   labelOptic = field "bgcolor"
 
+-- | The @layout.ternary.caxis@ object. Attributes: @color@, @dtick@, @exponentformat@, @gridcolor@, @griddash@, @gridwidth@, @hoverformat@, @labelalias@, @layer@, @linecolor@, @linewidth@, @min@, @minexponent@, @nticks@, @separatethousands@, @showexponent@, @showgrid@, @showline@, @showticklabels@, @showtickprefix@, @showticksuffix@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @uirevision@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.caxis", b ~ Obj "layout.ternary.caxis") => LabelOptic "caxis" k (Obj "layout.ternary") (Obj "layout.ternary") a b where
   labelOptic = nested "caxis"
 
+-- | The @layout.ternary.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.domain", b ~ Obj "layout.ternary.domain") => LabelOptic "domain" k (Obj "layout.ternary") (Obj "layout.ternary") a b where
   labelOptic = nested "domain"
 
@@ -138,7 +142,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.ternary.aaxis") (Obj "layout.ternary.aaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.aaxis.tickfont", b ~ Obj "layout.ternary.aaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.ternary.aaxis") (Obj "layout.ternary.aaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -146,6 +150,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.aaxis.tickfont", b ~ Obj "layout.t
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.ternary.aaxis") (Obj "layout.ternary.aaxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.ternary.aaxis.tickformatstops@ array, of @layout.ternary.aaxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.ternary.aaxis.tickformatstop"), b ~ Seq (Obj "layout.ternary.aaxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.ternary.aaxis") (Obj "layout.ternary.aaxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -185,6 +190,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.ternary.aaxis") (Obj "layout.ternary.aaxis") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.ternary.aaxis.title@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.aaxis.title", b ~ Obj "layout.ternary.aaxis.title") => LabelOptic "title" k (Obj "layout.ternary.aaxis") (Obj "layout.ternary.aaxis") a b where
   labelOptic = nested "title"
 
@@ -192,6 +198,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.aaxis.title", b ~ Obj "layout.tern
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Obj "layout.ternary.aaxis") (Obj "layout.ternary.aaxis") a b where
   labelOptic = field "uirevision"
 
+-- | The @layout.ternary.aaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.ternary.aaxis.tickfont") (Obj "layout.ternary.aaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -207,7 +214,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.ternary.aaxis.tickfont") (Obj "layout.ternary.aaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.ternary.aaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.ternary.aaxis.tickfont") (Obj "layout.ternary.aaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -247,7 +254,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.ternary.aaxis.tickformatstop") (Obj "layout.ternary.aaxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.aaxis.title.font", b ~ Obj "layout.ternary.aaxis.title.font") => LabelOptic "font" k (Obj "layout.ternary.aaxis.title") (Obj "layout.ternary.aaxis.title") a b where
   labelOptic = nested "font"
 
@@ -255,6 +262,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.aaxis.title.font", b ~ Obj "layout
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.ternary.aaxis.title") (Obj "layout.ternary.aaxis.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.ternary.aaxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.ternary.aaxis.title.font") (Obj "layout.ternary.aaxis.title.font") a b where
   labelOptic = field "color"
 
@@ -270,7 +278,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.ternary.aaxis.title.font") (Obj "layout.ternary.aaxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.ternary.aaxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.ternary.aaxis.title.font") (Obj "layout.ternary.aaxis.title.font") a b where
   labelOptic = field "size"
 
@@ -386,7 +394,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.ternary.baxis") (Obj "layout.ternary.baxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.baxis.tickfont", b ~ Obj "layout.ternary.baxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.ternary.baxis") (Obj "layout.ternary.baxis") a b where
   labelOptic = nested "tickfont"
 
@@ -394,6 +402,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.baxis.tickfont", b ~ Obj "layout.t
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.ternary.baxis") (Obj "layout.ternary.baxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.ternary.baxis.tickformatstops@ array, of @layout.ternary.baxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.ternary.baxis.tickformatstop"), b ~ Seq (Obj "layout.ternary.baxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.ternary.baxis") (Obj "layout.ternary.baxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -433,6 +442,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.ternary.baxis") (Obj "layout.ternary.baxis") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.ternary.baxis.title@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.baxis.title", b ~ Obj "layout.ternary.baxis.title") => LabelOptic "title" k (Obj "layout.ternary.baxis") (Obj "layout.ternary.baxis") a b where
   labelOptic = nested "title"
 
@@ -440,6 +450,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.baxis.title", b ~ Obj "layout.tern
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Obj "layout.ternary.baxis") (Obj "layout.ternary.baxis") a b where
   labelOptic = field "uirevision"
 
+-- | The @layout.ternary.baxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.ternary.baxis.tickfont") (Obj "layout.ternary.baxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -455,7 +466,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.ternary.baxis.tickfont") (Obj "layout.ternary.baxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.ternary.baxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.ternary.baxis.tickfont") (Obj "layout.ternary.baxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -495,7 +506,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.ternary.baxis.tickformatstop") (Obj "layout.ternary.baxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.baxis.title.font", b ~ Obj "layout.ternary.baxis.title.font") => LabelOptic "font" k (Obj "layout.ternary.baxis.title") (Obj "layout.ternary.baxis.title") a b where
   labelOptic = nested "font"
 
@@ -503,6 +514,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.baxis.title.font", b ~ Obj "layout
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.ternary.baxis.title") (Obj "layout.ternary.baxis.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.ternary.baxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.ternary.baxis.title.font") (Obj "layout.ternary.baxis.title.font") a b where
   labelOptic = field "color"
 
@@ -518,7 +530,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.ternary.baxis.title.font") (Obj "layout.ternary.baxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.ternary.baxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.ternary.baxis.title.font") (Obj "layout.ternary.baxis.title.font") a b where
   labelOptic = field "size"
 
@@ -634,7 +646,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.ternary.caxis") (Obj "layout.ternary.caxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.caxis.tickfont", b ~ Obj "layout.ternary.caxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.ternary.caxis") (Obj "layout.ternary.caxis") a b where
   labelOptic = nested "tickfont"
 
@@ -642,6 +654,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.caxis.tickfont", b ~ Obj "layout.t
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.ternary.caxis") (Obj "layout.ternary.caxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.ternary.caxis.tickformatstops@ array, of @layout.ternary.caxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.ternary.caxis.tickformatstop"), b ~ Seq (Obj "layout.ternary.caxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.ternary.caxis") (Obj "layout.ternary.caxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -681,6 +694,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.ternary.caxis") (Obj "layout.ternary.caxis") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.ternary.caxis.title@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.caxis.title", b ~ Obj "layout.ternary.caxis.title") => LabelOptic "title" k (Obj "layout.ternary.caxis") (Obj "layout.ternary.caxis") a b where
   labelOptic = nested "title"
 
@@ -688,6 +702,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.caxis.title", b ~ Obj "layout.tern
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Obj "layout.ternary.caxis") (Obj "layout.ternary.caxis") a b where
   labelOptic = field "uirevision"
 
+-- | The @layout.ternary.caxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.ternary.caxis.tickfont") (Obj "layout.ternary.caxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -703,7 +718,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.ternary.caxis.tickfont") (Obj "layout.ternary.caxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.ternary.caxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.ternary.caxis.tickfont") (Obj "layout.ternary.caxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -743,7 +758,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.ternary.caxis.tickformatstop") (Obj "layout.ternary.caxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.ternary.caxis.title.font", b ~ Obj "layout.ternary.caxis.title.font") => LabelOptic "font" k (Obj "layout.ternary.caxis.title") (Obj "layout.ternary.caxis.title") a b where
   labelOptic = nested "font"
 
@@ -751,6 +766,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.ternary.caxis.title.font", b ~ Obj "layout
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.ternary.caxis.title") (Obj "layout.ternary.caxis.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.ternary.caxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.ternary.caxis.title.font") (Obj "layout.ternary.caxis.title.font") a b where
   labelOptic = field "color"
 
@@ -766,7 +782,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.ternary.caxis.title.font") (Obj "layout.ternary.caxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.ternary.caxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.ternary.caxis.title.font") (Obj "layout.ternary.caxis.title.font") a b where
   labelOptic = field "size"
 

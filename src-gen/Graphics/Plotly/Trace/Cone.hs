@@ -52,6 +52,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmin" k
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Cone) (Trace 'Cone) a b where
   labelOptic = field "coloraxis"
 
+-- | The @cone.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "cone.colorbar", b ~ Obj "cone.colorbar") => LabelOptic "colorbar" k (Trace 'Cone) (Trace 'Cone) a b where
   labelOptic = nested "colorbar"
 
@@ -67,6 +68,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags ConeHoverinfo ConeHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags ConeHoverinfo ConeHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Cone) (Trace 'Cone) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @cone.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "cone.hoverlabel", b ~ Obj "cone.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Cone) (Trace 'Cone) a b where
   labelOptic = nested "hoverlabel"
 
@@ -94,6 +96,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Cone) (Trace 'Cone) a b where
   labelOptic = field "legendgroup"
 
+-- | The @cone.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "cone.legendgrouptitle", b ~ Obj "cone.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Cone) (Trace 'Cone) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -105,9 +108,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Cone) (Trace 'Cone) a b where
   labelOptic = field "legendwidth"
 
+-- | The @cone.lighting@ object. Attributes: @ambient@, @diffuse@, @facenormalsepsilon@, @fresnel@, @roughness@, @specular@, @vertexnormalsepsilon@.
 instance (k ~ A_Lens, a ~ Obj "cone.lighting", b ~ Obj "cone.lighting") => LabelOptic "lighting" k (Trace 'Cone) (Trace 'Cone) a b where
   labelOptic = nested "lighting"
 
+-- | The @cone.lightposition@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "cone.lightposition", b ~ Obj "cone.lightposition") => LabelOptic "lightposition" k (Trace 'Cone) (Trace 'Cone) a b where
   labelOptic = nested "lightposition"
 
@@ -303,7 +308,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "cone.colorbar") (Obj "cone.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "cone.colorbar.tickfont", b ~ Obj "cone.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "cone.colorbar") (Obj "cone.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -311,6 +316,7 @@ instance (k ~ A_Lens, a ~ Obj "cone.colorbar.tickfont", b ~ Obj "cone.colorbar.t
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "cone.colorbar") (Obj "cone.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @cone.colorbar.tickformatstops@ array, of @cone.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "cone.colorbar.tickformatstop"), b ~ Seq (Obj "cone.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "cone.colorbar") (Obj "cone.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -358,6 +364,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "cone.colorbar") (Obj "cone.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @cone.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "cone.colorbar.title", b ~ Obj "cone.colorbar.title") => LabelOptic "title" k (Obj "cone.colorbar") (Obj "cone.colorbar") a b where
   labelOptic = nested "title"
 
@@ -393,6 +400,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "cone.colorbar") (Obj "cone.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @cone.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "cone.colorbar.tickfont") (Obj "cone.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -408,7 +416,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "cone.colorbar.tickfont") (Obj "cone.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @cone.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "cone.colorbar.tickfont") (Obj "cone.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -448,7 +456,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "cone.colorbar.tickformatstop") (Obj "cone.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "cone.colorbar.title.font", b ~ Obj "cone.colorbar.title.font") => LabelOptic "font" k (Obj "cone.colorbar.title") (Obj "cone.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -460,6 +468,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "cone.colorbar.title") (Obj "cone.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @cone.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "cone.colorbar.title.font") (Obj "cone.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -475,7 +484,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "cone.colorbar.title.font") (Obj "cone.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @cone.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "cone.colorbar.title.font") (Obj "cone.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -507,7 +516,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "cone.hoverlabel") (Obj "cone.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "cone.hoverlabel.font", b ~ Obj "cone.hoverlabel.font") => LabelOptic "font" k (Obj "cone.hoverlabel") (Obj "cone.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -519,6 +528,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "cone.hoverlabel") (Obj "cone.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @cone.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "cone.hoverlabel.font") (Obj "cone.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -534,7 +544,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "cone.hoverlabel.font") (Obj "cone.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @cone.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "cone.hoverlabel.font") (Obj "cone.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -554,7 +564,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "cone.hoverlabel.font") (Obj "cone.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "cone.legendgrouptitle.font", b ~ Obj "cone.legendgrouptitle.font") => LabelOptic "font" k (Obj "cone.legendgrouptitle") (Obj "cone.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -562,6 +572,7 @@ instance (k ~ A_Lens, a ~ Obj "cone.legendgrouptitle.font", b ~ Obj "cone.legend
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "cone.legendgrouptitle") (Obj "cone.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @cone.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "cone.legendgrouptitle.font") (Obj "cone.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -577,7 +588,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "cone.legendgrouptitle.font") (Obj "cone.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @cone.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "cone.legendgrouptitle.font") (Obj "cone.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

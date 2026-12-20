@@ -80,8 +80,10 @@ jobs:
         working-directory: vendor/plotly.py
         run: sha256sum --check SHA256SUMS
 
+      # Fails unless every module is fully documented and no reference in
+      # a comment is ambiguous or out of scope.
       - name: Haddock
-        run: cabal haddock all $CABAL_FLAGS
+        run: scripts/check-haddock.sh $CABAL_FLAGS
 
       - name: cabal check
         run: |
