@@ -134,7 +134,7 @@ instance FromJSON Colorscale where
 --
 -- A scatter trace's @mode@ is either @Flags (ModeLines :| [ModeMarkers])@
 -- (sent as @"lines+markers"@) or @Extra ModeNone@ (sent as @"none"@). @e@
--- is the attribute's own type of extras: 'Prelude.Bool' where they are @true@ and
+-- is the attribute's own type of extras: t'Bool' where they are @true@ and
 -- @false@, and 'Data.Void.Void' where it has none.
 data Flags f e
   = Flags (NonEmpty f)

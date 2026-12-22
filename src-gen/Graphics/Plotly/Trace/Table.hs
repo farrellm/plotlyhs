@@ -104,7 +104,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Xanchor), b ~ Maybe (ArrayOk Xanchor)) 
 instance (k ~ A_Lens, a ~ Obj "table.cells.fill", b ~ Obj "table.cells.fill") => LabelOptic "fill" k (Obj "table.cells") (Obj "table.cells") a b where
   labelOptic = nested "fill"
 
--- | . Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
+-- | The @table.cells.font@ object. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "table.cells.font", b ~ Obj "table.cells.font") => LabelOptic "font" k (Obj "table.cells") (Obj "table.cells") a b where
   labelOptic = nested "font"
 
@@ -204,7 +204,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Xanchor), b ~ Maybe (ArrayOk Xanchor)) 
 instance (k ~ A_Lens, a ~ Obj "table.header.fill", b ~ Obj "table.header.fill") => LabelOptic "fill" k (Obj "table.header") (Obj "table.header") a b where
   labelOptic = nested "fill"
 
--- | . Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
+-- | The @table.header.font@ object. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "table.header.font", b ~ Obj "table.header.font") => LabelOptic "font" k (Obj "table.header") (Obj "table.header") a b where
   labelOptic = nested "font"
 

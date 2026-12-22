@@ -242,7 +242,7 @@ readSchema schema = do
     pure
       TraceDef
         { traceName = name,
-          traceDoc = either (const Nothing) Just (objectAt ["meta"] v) >>= textAt "description",
+          traceDoc = either (const Nothing) Just (objectAt ["meta"] v) >>= descriptionOf,
           traceSubplot = subplot,
           traceAttrs = obj
         }
@@ -372,6 +372,13 @@ textAt k o = case KM.lookup (Key.fromText k) o of
   Just (String t) -> Just t
   _ -> Nothing
 
+-- | An entry's @description@, unless it is blank, as the schema has it for
+-- a few objects.
+descriptionOf :: KeyMap Value -> Maybe Text
+descriptionOf o = do
+  doc <- textAt "description" o
+  doc <$ guard (not (T.null (T.strip doc)))
+
 -- | Parse an attribute object. Non-object entries (@role@, @editType@,
 -- @description@), @impliedEdits@ and keys starting with @_@ are metadata.
 parseObj :: [Text] -> KeyMap Value -> Either String ObjDef
@@ -381,17 +388,17 @@ parseObj path o = do
       | "_" `T.isPrefixOf` k || k == "impliedEdits" -> pure Nothing
       | KM.member "valType" v -> Just . CLeaf k <$> parseLeaf (path <> [k]) v
       | Just (Object items) <- KM.lookup "items" v -> case [(Key.toText ik, iv) | (ik, Object iv) <- KM.toList items] of
-          [(ik, iv)] -> Just . CArray k (textAt "description" v) <$> parseObj (path <> [ik]) iv
+          [(ik, iv)] -> Just . CArray k (descriptionOf v) <$> parseObj (path <> [ik]) iv
           _ -> Left ("expected one item type in " <> T.unpack (T.intercalate "." (path <> [k])))
       | otherwise ->
-          Just . CObject k (textAt "description" v) (KM.lookup "_isSubplotObj" v == Just (Bool True))
+          Just . CObject k (descriptionOf v) (KM.lookup "_isSubplotObj" v == Just (Bool True))
             <$> parseObj (path <> [k]) v
   pure (ObjDef path (catMaybes children))
 
 parseLeaf :: [Text] -> KeyMap Value -> Either String Leaf
 parseLeaf path o = do
   t <- valueType path o
-  doc <- traverse (leafDocFor path t) (textAt "description" o)
+  doc <- traverse (leafDocFor path t) (descriptionOf o)
   pure
     Leaf
       { leafType = t,
@@ -569,7 +576,7 @@ toEnumVal (Number n) = VNum n
 toEnumVal (String s) = VStr s
 toEnumVal v = VStr (T.pack (show v))
 
--- | Extras of @true@ and @false@, which become a 'Prelude.Bool'.
+-- | Extras of @true@ and @false@, which become a t'Bool'.
 boolExtras :: Set EnumVal
 boolExtras = Set.fromList [VBool True, VBool False]
 

@@ -45,7 +45,7 @@ data EnumDef = EnumDef
 data Extras
   = -- | Nothing: 'Data.Void.Void'.
     NoExtras
-  | -- | @true@ or @false@: 'Prelude.Bool'.
+  | -- | @true@ or @false@: t'Bool'.
     BoolExtras
   | -- | Strings: an enumeration of their own, named here.
     NamedExtras Text

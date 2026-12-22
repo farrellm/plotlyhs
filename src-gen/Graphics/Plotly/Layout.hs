@@ -184,7 +184,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "clickanywhe
 instance (k ~ A_Lens, a ~ Maybe (Flags Clickmode ClickmodeExtra), b ~ Maybe (Flags Clickmode ClickmodeExtra)) => LabelOptic "clickmode" k (Obj "layout") (Obj "layout") a b where
   labelOptic = field "clickmode"
 
--- | . Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @colorbar@, @colorscale@, @reversescale@, @showscale@.
+-- | The @layout.coloraxis@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @colorbar@, @colorscale@, @reversescale@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "layout.coloraxis", b ~ Obj "layout.coloraxis") => LabelOptic "coloraxis" k (Obj "layout") (Obj "layout") a b where
   labelOptic = nested "coloraxis"
 
