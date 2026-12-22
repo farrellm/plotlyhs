@@ -50,7 +50,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "editSelecti
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "editable" k (Obj "config") (Obj "config") a b where
   labelOptic = field "editable"
 
--- | Determines which parts of the graph a user can edit directly. @editable@ sets every key here at once, and a key set here overrides it. @staticPlot@ disables all of them.
+-- | Determines which parts of the graph a user can edit directly. @editable@ sets every key here at once, and a key set here overrides it. @staticPlot@ disables all of them. Attributes: @annotationPosition@, @annotationTail@, @annotationText@, @axisTitleText@, @colorbarPosition@, @colorbarTitleText@, @legendPosition@, @legendText@, @shapePosition@, @titleText@.
 instance (k ~ A_Lens, a ~ Obj "config.edits", b ~ Obj "config.edits") => LabelOptic "edits" k (Obj "config") (Obj "config") a b where
   labelOptic = nested "edits"
 
@@ -134,7 +134,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showTips" k
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "staticPlot" k (Obj "config") (Obj "config") a b where
   labelOptic = field "staticPlot"
 
--- | Statically overrides options for the toImage modebar button. The button reads only @format@, @filename@, @width@, @height@ and @scale@, and drops every other key.
+-- | Statically overrides options for the toImage modebar button. The button reads only @format@, @filename@, @width@, @height@ and @scale@, and drops every other key. Attributes: @filename@, @format@, @height@, @scale@, @width@.
 instance (k ~ A_Lens, a ~ Obj "config.toImageButtonOptions", b ~ Obj "config.toImageButtonOptions") => LabelOptic "toImageButtonOptions" k (Obj "config") (Obj "config") a b where
   labelOptic = nested "toImageButtonOptions"
 

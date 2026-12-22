@@ -38,6 +38,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmid" k
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmin" k (Obj "layout.coloraxis") (Obj "layout.coloraxis") a b where
   labelOptic = field "cmin"
 
+-- | The @layout.coloraxis.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "layout.coloraxis.colorbar", b ~ Obj "layout.coloraxis.colorbar") => LabelOptic "colorbar" k (Obj "layout.coloraxis") (Obj "layout.coloraxis") a b where
   labelOptic = nested "colorbar"
 
@@ -145,7 +146,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.coloraxis.colorbar") (Obj "layout.coloraxis.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.coloraxis.colorbar.tickfont", b ~ Obj "layout.coloraxis.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "layout.coloraxis.colorbar") (Obj "layout.coloraxis.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -153,6 +154,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.coloraxis.colorbar.tickfont", b ~ Obj "lay
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.coloraxis.colorbar") (Obj "layout.coloraxis.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.coloraxis.colorbar.tickformatstops@ array, of @layout.coloraxis.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.coloraxis.colorbar.tickformatstop"), b ~ Seq (Obj "layout.coloraxis.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.coloraxis.colorbar") (Obj "layout.coloraxis.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -200,6 +202,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.coloraxis.colorbar") (Obj "layout.coloraxis.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.coloraxis.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.coloraxis.colorbar.title", b ~ Obj "layout.coloraxis.colorbar.title") => LabelOptic "title" k (Obj "layout.coloraxis.colorbar") (Obj "layout.coloraxis.colorbar") a b where
   labelOptic = nested "title"
 
@@ -235,6 +238,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "layout.coloraxis.colorbar") (Obj "layout.coloraxis.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @layout.coloraxis.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.coloraxis.colorbar.tickfont") (Obj "layout.coloraxis.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -250,7 +254,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.coloraxis.colorbar.tickfont") (Obj "layout.coloraxis.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.coloraxis.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.coloraxis.colorbar.tickfont") (Obj "layout.coloraxis.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -290,7 +294,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.coloraxis.colorbar.tickformatstop") (Obj "layout.coloraxis.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.coloraxis.colorbar.title.font", b ~ Obj "layout.coloraxis.colorbar.title.font") => LabelOptic "font" k (Obj "layout.coloraxis.colorbar.title") (Obj "layout.coloraxis.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -302,6 +306,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.coloraxis.colorbar.title") (Obj "layout.coloraxis.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.coloraxis.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.coloraxis.colorbar.title.font") (Obj "layout.coloraxis.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -317,7 +322,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.coloraxis.colorbar.title.font") (Obj "layout.coloraxis.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.coloraxis.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.coloraxis.colorbar.title.font") (Obj "layout.coloraxis.colorbar.title.font") a b where
   labelOptic = field "size"
 

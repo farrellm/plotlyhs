@@ -22,6 +22,7 @@ import Optics.Core (A_Lens, LabelOptic (..))
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bgcolor" k (Obj "layout.geo") (Obj "layout.geo") a b where
   labelOptic = field "bgcolor"
 
+-- | The @layout.geo.center@ object. Attributes: @lat@, @lon@.
 instance (k ~ A_Lens, a ~ Obj "layout.geo.center", b ~ Obj "layout.geo.center") => LabelOptic "center" k (Obj "layout.geo") (Obj "layout.geo") a b where
   labelOptic = nested "center"
 
@@ -41,6 +42,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "countryco
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "countrywidth" k (Obj "layout.geo") (Obj "layout.geo") a b where
   labelOptic = field "countrywidth"
 
+-- | The @layout.geo.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "layout.geo.domain", b ~ Obj "layout.geo.domain") => LabelOptic "domain" k (Obj "layout.geo") (Obj "layout.geo") a b where
   labelOptic = nested "domain"
 
@@ -64,9 +66,11 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "lakecolor
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "landcolor" k (Obj "layout.geo") (Obj "layout.geo") a b where
   labelOptic = field "landcolor"
 
+-- | The @layout.geo.lataxis@ object. Attributes: @dtick@, @gridcolor@, @griddash@, @gridwidth@, @range@, @showgrid@, @tick0@.
 instance (k ~ A_Lens, a ~ Obj "layout.geo.lataxis", b ~ Obj "layout.geo.lataxis") => LabelOptic "lataxis" k (Obj "layout.geo") (Obj "layout.geo") a b where
   labelOptic = nested "lataxis"
 
+-- | The @layout.geo.lonaxis@ object. Attributes: @dtick@, @gridcolor@, @griddash@, @gridwidth@, @range@, @showgrid@, @tick0@.
 instance (k ~ A_Lens, a ~ Obj "layout.geo.lonaxis", b ~ Obj "layout.geo.lonaxis") => LabelOptic "lonaxis" k (Obj "layout.geo") (Obj "layout.geo") a b where
   labelOptic = nested "lonaxis"
 
@@ -74,6 +78,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.geo.lonaxis", b ~ Obj "layout.geo.lonaxis"
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "oceancolor" k (Obj "layout.geo") (Obj "layout.geo") a b where
   labelOptic = field "oceancolor"
 
+-- | The @layout.geo.projection@ object. Attributes: @distance@, @maxscale@, @minscale@, @parallels@, @rotation@, @scale@, @tilt@, @type@.
 instance (k ~ A_Lens, a ~ Obj "layout.geo.projection", b ~ Obj "layout.geo.projection") => LabelOptic "projection" k (Obj "layout.geo") (Obj "layout.geo") a b where
   labelOptic = nested "projection"
 
@@ -237,6 +242,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "minscal
 instance (k ~ A_Lens, a ~ Maybe (Double, Double), b ~ Maybe (Double, Double)) => LabelOptic "parallels" k (Obj "layout.geo.projection") (Obj "layout.geo.projection") a b where
   labelOptic = field "parallels"
 
+-- | The @layout.geo.projection.rotation@ object. Attributes: @lat@, @lon@, @roll@.
 instance (k ~ A_Lens, a ~ Obj "layout.geo.projection.rotation", b ~ Obj "layout.geo.projection.rotation") => LabelOptic "rotation" k (Obj "layout.geo.projection") (Obj "layout.geo.projection") a b where
   labelOptic = nested "rotation"
 

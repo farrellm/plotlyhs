@@ -30,6 +30,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor
 instance (k ~ A_Lens, a ~ Maybe Fillrule, b ~ Maybe Fillrule) => LabelOptic "fillrule" k (Obj "layout.shape") (Obj "layout.shape") a b where
   labelOptic = field "fillrule"
 
+-- | The @layout.shape.label@ object. Attributes: @font@, @padding@, @text@, @textangle@, @textposition@, @texttemplate@, @texttemplatefallback@, @xanchor@, @yanchor@.
 instance (k ~ A_Lens, a ~ Obj "layout.shape.label", b ~ Obj "layout.shape.label") => LabelOptic "label" k (Obj "layout.shape") (Obj "layout.shape") a b where
   labelOptic = nested "label"
 
@@ -45,6 +46,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Obj "layout.shape") (Obj "layout.shape") a b where
   labelOptic = field "legendgroup"
 
+-- | The @layout.shape.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.shape.legendgrouptitle", b ~ Obj "layout.shape.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Obj "layout.shape") (Obj "layout.shape") a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -56,6 +58,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Obj "layout.shape") (Obj "layout.shape") a b where
   labelOptic = field "legendwidth"
 
+-- | The @layout.shape.line@ object. Attributes: @color@, @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "layout.shape.line", b ~ Obj "layout.shape.line") => LabelOptic "line" k (Obj "layout.shape") (Obj "layout.shape") a b where
   labelOptic = nested "line"
 
@@ -143,7 +146,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (AxisRef 'Y)), b ~ Maybe (ArrayOk (Axis
 instance (k ~ A_Lens, a ~ Maybe Xsizemode, b ~ Maybe Xsizemode) => LabelOptic "ysizemode" k (Obj "layout.shape") (Obj "layout.shape") a b where
   labelOptic = field "ysizemode"
 
--- | Sets the shape label text font.
+-- | Sets the shape label text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.shape.label.font", b ~ Obj "layout.shape.label.font") => LabelOptic "font" k (Obj "layout.shape.label") (Obj "layout.shape.label") a b where
   labelOptic = nested "font"
 
@@ -179,6 +182,7 @@ instance (k ~ A_Lens, a ~ Maybe AnnotationXanchor, b ~ Maybe AnnotationXanchor) 
 instance (k ~ A_Lens, a ~ Maybe Yanchor, b ~ Maybe Yanchor) => LabelOptic "yanchor" k (Obj "layout.shape.label") (Obj "layout.shape.label") a b where
   labelOptic = field "yanchor"
 
+-- | The @layout.shape.label.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.shape.label.font") (Obj "layout.shape.label.font") a b where
   labelOptic = field "color"
 
@@ -194,7 +198,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.shape.label.font") (Obj "layout.shape.label.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.shape.label.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.shape.label.font") (Obj "layout.shape.label.font") a b where
   labelOptic = field "size"
 
@@ -214,7 +218,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "layout.shape.label.font") (Obj "layout.shape.label.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.shape.legendgrouptitle.font", b ~ Obj "layout.shape.legendgrouptitle.font") => LabelOptic "font" k (Obj "layout.shape.legendgrouptitle") (Obj "layout.shape.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -222,6 +226,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.shape.legendgrouptitle.font", b ~ Obj "lay
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.shape.legendgrouptitle") (Obj "layout.shape.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @layout.shape.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.shape.legendgrouptitle.font") (Obj "layout.shape.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -237,7 +242,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.shape.legendgrouptitle.font") (Obj "layout.shape.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.shape.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.shape.legendgrouptitle.font") (Obj "layout.shape.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

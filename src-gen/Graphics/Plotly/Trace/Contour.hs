@@ -36,6 +36,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "autocontour
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = field "coloraxis"
 
+-- | The @contour.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "contour.colorbar", b ~ Obj "contour.colorbar") => LabelOptic "colorbar" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = nested "colorbar"
 
@@ -47,6 +48,7 @@ instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic 
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "connectgaps" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = field "connectgaps"
 
+-- | The @contour.contours@ object. Attributes: @coloring@, @end@, @labelfont@, @labelformat@, @operation@, @showlabels@, @showlines@, @size@, @start@, @type@, @value@.
 instance (k ~ A_Lens, a ~ Obj "contour.contours", b ~ Obj "contour.contours") => LabelOptic "contours" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = nested "contours"
 
@@ -70,6 +72,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @contour.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "contour.hoverlabel", b ~ Obj "contour.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = nested "hoverlabel"
 
@@ -101,6 +104,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = field "legendgroup"
 
+-- | The @contour.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "contour.legendgrouptitle", b ~ Obj "contour.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -112,6 +116,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = field "legendwidth"
 
+-- | The @contour.line@ object. Attributes: @color@, @dash@, @smoothing@, @width@.
 instance (k ~ A_Lens, a ~ Obj "contour.line", b ~ Obj "contour.line") => LabelOptic "line" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = nested "line"
 
@@ -147,7 +152,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showscale" 
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "text" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = field "text"
 
--- | For this trace it only has an effect if @coloring@ is set to @heatmap@. Sets the text font.
+-- | For this trace it only has an effect if @coloring@ is set to @heatmap@. Sets the text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contour.textfont", b ~ Obj "contour.textfont") => LabelOptic "textfont" k (Trace 'Contour) (Trace 'Contour) a b where
   labelOptic = nested "textfont"
 
@@ -367,7 +372,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "contour.colorbar") (Obj "contour.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contour.colorbar.tickfont", b ~ Obj "contour.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "contour.colorbar") (Obj "contour.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -375,6 +380,7 @@ instance (k ~ A_Lens, a ~ Obj "contour.colorbar.tickfont", b ~ Obj "contour.colo
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "contour.colorbar") (Obj "contour.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @contour.colorbar.tickformatstops@ array, of @contour.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "contour.colorbar.tickformatstop"), b ~ Seq (Obj "contour.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "contour.colorbar") (Obj "contour.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -422,6 +428,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "contour.colorbar") (Obj "contour.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @contour.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "contour.colorbar.title", b ~ Obj "contour.colorbar.title") => LabelOptic "title" k (Obj "contour.colorbar") (Obj "contour.colorbar") a b where
   labelOptic = nested "title"
 
@@ -457,6 +464,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "contour.colorbar") (Obj "contour.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @contour.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "contour.colorbar.tickfont") (Obj "contour.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -472,7 +480,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "contour.colorbar.tickfont") (Obj "contour.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @contour.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "contour.colorbar.tickfont") (Obj "contour.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -512,7 +520,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "contour.colorbar.tickformatstop") (Obj "contour.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contour.colorbar.title.font", b ~ Obj "contour.colorbar.title.font") => LabelOptic "font" k (Obj "contour.colorbar.title") (Obj "contour.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -524,6 +532,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "contour.colorbar.title") (Obj "contour.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @contour.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "contour.colorbar.title.font") (Obj "contour.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -539,7 +548,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "contour.colorbar.title.font") (Obj "contour.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @contour.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "contour.colorbar.title.font") (Obj "contour.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -567,7 +576,7 @@ instance (k ~ A_Lens, a ~ Maybe Coloring, b ~ Maybe Coloring) => LabelOptic "col
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "end" k (Obj "contour.contours") (Obj "contour.contours") a b where
   labelOptic = field "end"
 
--- | Sets the font used for labeling the contour levels. The default color comes from the lines, if shown. The default family and size come from @layout.font@.
+-- | Sets the font used for labeling the contour levels. The default color comes from the lines, if shown. The default family and size come from @layout.font@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contour.contours.labelfont", b ~ Obj "contour.contours.labelfont") => LabelOptic "labelfont" k (Obj "contour.contours") (Obj "contour.contours") a b where
   labelOptic = nested "labelfont"
 
@@ -603,6 +612,7 @@ instance (k ~ A_Lens, a ~ Maybe ContoursType, b ~ Maybe ContoursType) => LabelOp
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "value" k (Obj "contour.contours") (Obj "contour.contours") a b where
   labelOptic = field "value"
 
+-- | The @contour.contours.labelfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "contour.contours.labelfont") (Obj "contour.contours.labelfont") a b where
   labelOptic = field "color"
 
@@ -618,7 +628,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "contour.contours.labelfont") (Obj "contour.contours.labelfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @contour.contours.labelfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "contour.contours.labelfont") (Obj "contour.contours.labelfont") a b where
   labelOptic = field "size"
 
@@ -650,7 +660,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "contour.hoverlabel") (Obj "contour.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contour.hoverlabel.font", b ~ Obj "contour.hoverlabel.font") => LabelOptic "font" k (Obj "contour.hoverlabel") (Obj "contour.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -662,6 +672,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "contour.hoverlabel") (Obj "contour.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @contour.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "contour.hoverlabel.font") (Obj "contour.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -677,7 +688,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "contour.hoverlabel.font") (Obj "contour.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @contour.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "contour.hoverlabel.font") (Obj "contour.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -697,7 +708,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "contour.hoverlabel.font") (Obj "contour.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contour.legendgrouptitle.font", b ~ Obj "contour.legendgrouptitle.font") => LabelOptic "font" k (Obj "contour.legendgrouptitle") (Obj "contour.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -705,6 +716,7 @@ instance (k ~ A_Lens, a ~ Obj "contour.legendgrouptitle.font", b ~ Obj "contour.
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "contour.legendgrouptitle") (Obj "contour.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @contour.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "contour.legendgrouptitle.font") (Obj "contour.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -720,7 +732,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "contour.legendgrouptitle.font") (Obj "contour.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @contour.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "contour.legendgrouptitle.font") (Obj "contour.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -756,7 +768,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "smoothi
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "contour.line") (Obj "contour.line") a b where
   labelOptic = field "width"
 
--- | (Default: @\"auto\"@.)
+-- | The @contour.textfont.color@ attribute. (Default: @\"auto\"@.)
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "contour.textfont") (Obj "contour.textfont") a b where
   labelOptic = field "color"
 
@@ -772,7 +784,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "contour.textfont") (Obj "contour.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Default: @\"auto\"@; Minimum: @1@.)
+-- | The @contour.textfont.size@ attribute. (Default: @\"auto\"@; Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "contour.textfont") (Obj "contour.textfont") a b where
   labelOptic = field "size"
 

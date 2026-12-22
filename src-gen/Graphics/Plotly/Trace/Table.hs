@@ -24,6 +24,7 @@ import Optics.Core (A_Lens, LabelOptic (..))
 table :: Trace 'Table
 table = newTrace
 
+-- | The @table.cells@ object. Attributes: @align@, @fill@, @font@, @format@, @height@, @line@, @prefix@, @suffix@, @values@.
 instance (k ~ A_Lens, a ~ Obj "table.cells", b ~ Obj "table.cells") => LabelOptic "cells" k (Trace 'Table) (Trace 'Table) a b where
   labelOptic = nested "cells"
 
@@ -39,9 +40,11 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) =>
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Table) (Trace 'Table) a b where
   labelOptic = field "customdata"
 
+-- | The @table.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "table.domain", b ~ Obj "table.domain") => LabelOptic "domain" k (Trace 'Table) (Trace 'Table) a b where
   labelOptic = nested "domain"
 
+-- | The @table.header@ object. Attributes: @align@, @fill@, @font@, @format@, @height@, @line@, @prefix@, @suffix@, @values@.
 instance (k ~ A_Lens, a ~ Obj "table.header", b ~ Obj "table.header") => LabelOptic "header" k (Trace 'Table) (Trace 'Table) a b where
   labelOptic = nested "header"
 
@@ -49,6 +52,7 @@ instance (k ~ A_Lens, a ~ Obj "table.header", b ~ Obj "table.header") => LabelOp
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Table) (Trace 'Table) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @table.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "table.hoverlabel", b ~ Obj "table.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Table) (Trace 'Table) a b where
   labelOptic = nested "hoverlabel"
 
@@ -60,6 +64,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "i
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "legend" k (Trace 'Table) (Trace 'Table) a b where
   labelOptic = field "legend"
 
+-- | The @table.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "table.legendgrouptitle", b ~ Obj "table.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Table) (Trace 'Table) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -95,10 +100,11 @@ instance (k ~ A_Lens, a ~ Maybe Visible, b ~ Maybe Visible) => LabelOptic "visib
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Xanchor), b ~ Maybe (ArrayOk Xanchor)) => LabelOptic "align" k (Obj "table.cells") (Obj "table.cells") a b where
   labelOptic = field "align"
 
+-- | The @table.cells.fill@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "table.cells.fill", b ~ Obj "table.cells.fill") => LabelOptic "fill" k (Obj "table.cells") (Obj "table.cells") a b where
   labelOptic = nested "fill"
 
--- | 
+-- | The @table.cells.font@ object. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "table.cells.font", b ~ Obj "table.cells.font") => LabelOptic "font" k (Obj "table.cells") (Obj "table.cells") a b where
   labelOptic = nested "font"
 
@@ -110,6 +116,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "f
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "height" k (Obj "table.cells") (Obj "table.cells") a b where
   labelOptic = field "height"
 
+-- | The @table.cells.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "table.cells.line", b ~ Obj "table.cells.line") => LabelOptic "line" k (Obj "table.cells") (Obj "table.cells") a b where
   labelOptic = nested "line"
 
@@ -129,6 +136,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "v
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "table.cells.fill") (Obj "table.cells.fill") a b where
   labelOptic = field "color"
 
+-- | The @table.cells.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "table.cells.font") (Obj "table.cells.font") a b where
   labelOptic = field "color"
 
@@ -144,7 +152,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "table.cells.font") (Obj "table.cells.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @table.cells.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "table.cells.font") (Obj "table.cells.font") a b where
   labelOptic = field "size"
 
@@ -164,11 +172,11 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "table.cells.font") (Obj "table.cells.font") a b where
   labelOptic = field "weight"
 
--- | (Default: @\"grey\"@.)
+-- | The @table.cells.line.color@ attribute. (Default: @\"grey\"@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "table.cells.line") (Obj "table.cells.line") a b where
   labelOptic = field "color"
 
--- | (Default: @1@.)
+-- | The @table.cells.line.width@ attribute. (Default: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "width" k (Obj "table.cells.line") (Obj "table.cells.line") a b where
   labelOptic = field "width"
 
@@ -192,10 +200,11 @@ instance (k ~ A_Lens, a ~ Maybe (Double, Double), b ~ Maybe (Double, Double)) =>
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Xanchor), b ~ Maybe (ArrayOk Xanchor)) => LabelOptic "align" k (Obj "table.header") (Obj "table.header") a b where
   labelOptic = field "align"
 
+-- | The @table.header.fill@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "table.header.fill", b ~ Obj "table.header.fill") => LabelOptic "fill" k (Obj "table.header") (Obj "table.header") a b where
   labelOptic = nested "fill"
 
--- | 
+-- | The @table.header.font@ object. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "table.header.font", b ~ Obj "table.header.font") => LabelOptic "font" k (Obj "table.header") (Obj "table.header") a b where
   labelOptic = nested "font"
 
@@ -207,6 +216,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "f
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "height" k (Obj "table.header") (Obj "table.header") a b where
   labelOptic = field "height"
 
+-- | The @table.header.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "table.header.line", b ~ Obj "table.header.line") => LabelOptic "line" k (Obj "table.header") (Obj "table.header") a b where
   labelOptic = nested "line"
 
@@ -226,6 +236,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "v
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "table.header.fill") (Obj "table.header.fill") a b where
   labelOptic = field "color"
 
+-- | The @table.header.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "table.header.font") (Obj "table.header.font") a b where
   labelOptic = field "color"
 
@@ -241,7 +252,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "table.header.font") (Obj "table.header.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @table.header.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "table.header.font") (Obj "table.header.font") a b where
   labelOptic = field "size"
 
@@ -261,11 +272,11 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "table.header.font") (Obj "table.header.font") a b where
   labelOptic = field "weight"
 
--- | (Default: @\"grey\"@.)
+-- | The @table.header.line.color@ attribute. (Default: @\"grey\"@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "table.header.line") (Obj "table.header.line") a b where
   labelOptic = field "color"
 
--- | (Default: @1@.)
+-- | The @table.header.line.width@ attribute. (Default: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "width" k (Obj "table.header.line") (Obj "table.header.line") a b where
   labelOptic = field "width"
 
@@ -281,7 +292,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "table.hoverlabel") (Obj "table.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "table.hoverlabel.font", b ~ Obj "table.hoverlabel.font") => LabelOptic "font" k (Obj "table.hoverlabel") (Obj "table.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -293,6 +304,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "table.hoverlabel") (Obj "table.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @table.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "table.hoverlabel.font") (Obj "table.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -308,7 +320,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "table.hoverlabel.font") (Obj "table.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @table.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "table.hoverlabel.font") (Obj "table.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -328,7 +340,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "table.hoverlabel.font") (Obj "table.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "table.legendgrouptitle.font", b ~ Obj "table.legendgrouptitle.font") => LabelOptic "font" k (Obj "table.legendgrouptitle") (Obj "table.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -336,6 +348,7 @@ instance (k ~ A_Lens, a ~ Obj "table.legendgrouptitle.font", b ~ Obj "table.lege
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "table.legendgrouptitle") (Obj "table.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @table.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "table.legendgrouptitle.font") (Obj "table.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -351,7 +364,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "table.legendgrouptitle.font") (Obj "table.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @table.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "table.legendgrouptitle.font") (Obj "table.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

@@ -34,6 +34,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bordercol
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "borderwidth" k (Obj "layout.updatemenu") (Obj "layout.updatemenu") a b where
   labelOptic = field "borderwidth"
 
+-- | The @layout.updatemenu.buttons@ array, of @layout.updatemenu.button@ objects. Attributes: @args@, @args2@, @execute@, @label@, @method@, @name@, @templateitemname@, @visible@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.updatemenu.button"), b ~ Seq (Obj "layout.updatemenu.button")) => LabelOptic "buttons" k (Obj "layout.updatemenu") (Obj "layout.updatemenu") a b where
   labelOptic = objects "buttons"
 
@@ -41,7 +42,7 @@ instance (k ~ A_Lens, a ~ Seq (Obj "layout.updatemenu.button"), b ~ Seq (Obj "la
 instance (k ~ A_Lens, a ~ Maybe UpdatemenuDirection, b ~ Maybe UpdatemenuDirection) => LabelOptic "direction" k (Obj "layout.updatemenu") (Obj "layout.updatemenu") a b where
   labelOptic = field "direction"
 
--- | Sets the font of the update menu button text.
+-- | Sets the font of the update menu button text. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.updatemenu.font", b ~ Obj "layout.updatemenu.font") => LabelOptic "font" k (Obj "layout.updatemenu") (Obj "layout.updatemenu") a b where
   labelOptic = nested "font"
 
@@ -49,7 +50,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.updatemenu.font", b ~ Obj "layout.updateme
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Obj "layout.updatemenu") (Obj "layout.updatemenu") a b where
   labelOptic = field "name"
 
--- | Sets the padding around the buttons or dropdown menu.
+-- | Sets the padding around the buttons or dropdown menu. Attributes: @b@, @l@, @r@, @t@.
 instance (k ~ A_Lens, a ~ Obj "layout.updatemenu.pad", b ~ Obj "layout.updatemenu.pad") => LabelOptic "pad" k (Obj "layout.updatemenu") (Obj "layout.updatemenu") a b where
   labelOptic = nested "pad"
 
@@ -117,6 +118,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "layout.updatemenu.button") (Obj "layout.updatemenu.button") a b where
   labelOptic = field "visible"
 
+-- | The @layout.updatemenu.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.updatemenu.font") (Obj "layout.updatemenu.font") a b where
   labelOptic = field "color"
 
@@ -132,7 +134,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.updatemenu.font") (Obj "layout.updatemenu.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.updatemenu.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.updatemenu.font") (Obj "layout.updatemenu.font") a b where
   labelOptic = field "size"
 

@@ -36,6 +36,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "below" k (T
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Densitymap) (Trace 'Densitymap) a b where
   labelOptic = field "coloraxis"
 
+-- | The @densitymap.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "densitymap.colorbar", b ~ Obj "densitymap.colorbar") => LabelOptic "colorbar" k (Trace 'Densitymap) (Trace 'Densitymap) a b where
   labelOptic = nested "colorbar"
 
@@ -51,6 +52,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags DensitymapHoverinfo DensitymapHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags DensitymapHoverinfo DensitymapHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Densitymap) (Trace 'Densitymap) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @densitymap.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "densitymap.hoverlabel", b ~ Obj "densitymap.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Densitymap) (Trace 'Densitymap) a b where
   labelOptic = nested "hoverlabel"
 
@@ -82,6 +84,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Densitymap) (Trace 'Densitymap) a b where
   labelOptic = field "legendgroup"
 
+-- | The @densitymap.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "densitymap.legendgrouptitle", b ~ Obj "densitymap.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Densitymap) (Trace 'Densitymap) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -257,7 +260,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "densitymap.colorbar") (Obj "densitymap.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "densitymap.colorbar.tickfont", b ~ Obj "densitymap.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "densitymap.colorbar") (Obj "densitymap.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -265,6 +268,7 @@ instance (k ~ A_Lens, a ~ Obj "densitymap.colorbar.tickfont", b ~ Obj "densityma
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "densitymap.colorbar") (Obj "densitymap.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @densitymap.colorbar.tickformatstops@ array, of @densitymap.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "densitymap.colorbar.tickformatstop"), b ~ Seq (Obj "densitymap.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "densitymap.colorbar") (Obj "densitymap.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -312,6 +316,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "densitymap.colorbar") (Obj "densitymap.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @densitymap.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "densitymap.colorbar.title", b ~ Obj "densitymap.colorbar.title") => LabelOptic "title" k (Obj "densitymap.colorbar") (Obj "densitymap.colorbar") a b where
   labelOptic = nested "title"
 
@@ -347,6 +352,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "densitymap.colorbar") (Obj "densitymap.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @densitymap.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "densitymap.colorbar.tickfont") (Obj "densitymap.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -362,7 +368,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "densitymap.colorbar.tickfont") (Obj "densitymap.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @densitymap.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "densitymap.colorbar.tickfont") (Obj "densitymap.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -402,7 +408,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "densitymap.colorbar.tickformatstop") (Obj "densitymap.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "densitymap.colorbar.title.font", b ~ Obj "densitymap.colorbar.title.font") => LabelOptic "font" k (Obj "densitymap.colorbar.title") (Obj "densitymap.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -414,6 +420,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "densitymap.colorbar.title") (Obj "densitymap.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @densitymap.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "densitymap.colorbar.title.font") (Obj "densitymap.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -429,7 +436,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "densitymap.colorbar.title.font") (Obj "densitymap.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @densitymap.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "densitymap.colorbar.title.font") (Obj "densitymap.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -461,7 +468,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "densitymap.hoverlabel") (Obj "densitymap.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "densitymap.hoverlabel.font", b ~ Obj "densitymap.hoverlabel.font") => LabelOptic "font" k (Obj "densitymap.hoverlabel") (Obj "densitymap.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -473,6 +480,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "densitymap.hoverlabel") (Obj "densitymap.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @densitymap.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "densitymap.hoverlabel.font") (Obj "densitymap.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -488,7 +496,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "densitymap.hoverlabel.font") (Obj "densitymap.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @densitymap.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "densitymap.hoverlabel.font") (Obj "densitymap.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -508,7 +516,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "densitymap.hoverlabel.font") (Obj "densitymap.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "densitymap.legendgrouptitle.font", b ~ Obj "densitymap.legendgrouptitle.font") => LabelOptic "font" k (Obj "densitymap.legendgrouptitle") (Obj "densitymap.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -516,6 +524,7 @@ instance (k ~ A_Lens, a ~ Obj "densitymap.legendgrouptitle.font", b ~ Obj "densi
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "densitymap.legendgrouptitle") (Obj "densitymap.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @densitymap.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "densitymap.legendgrouptitle.font") (Obj "densitymap.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -531,7 +540,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "densitymap.legendgrouptitle.font") (Obj "densitymap.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @densitymap.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "densitymap.legendgrouptitle.font") (Obj "densitymap.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

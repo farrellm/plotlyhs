@@ -56,6 +56,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k 
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = field "coloraxis"
 
+-- | The @mesh3d.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.colorbar", b ~ Obj "mesh3d.colorbar") => LabelOptic "colorbar" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = nested "colorbar"
 
@@ -63,6 +64,7 @@ instance (k ~ A_Lens, a ~ Obj "mesh3d.colorbar", b ~ Obj "mesh3d.colorbar") => L
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = field "colorscale"
 
+-- | The @mesh3d.contour@ object. Attributes: @color@, @show@, @width@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.contour", b ~ Obj "mesh3d.contour") => LabelOptic "contour" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = nested "contour"
 
@@ -86,6 +88,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "flatshading
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @mesh3d.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.hoverlabel", b ~ Obj "mesh3d.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = nested "hoverlabel"
 
@@ -133,6 +136,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = field "legendgroup"
 
+-- | The @mesh3d.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.legendgrouptitle", b ~ Obj "mesh3d.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -144,9 +148,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = field "legendwidth"
 
+-- | The @mesh3d.lighting@ object. Attributes: @ambient@, @diffuse@, @facenormalsepsilon@, @fresnel@, @roughness@, @specular@, @vertexnormalsepsilon@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.lighting", b ~ Obj "mesh3d.lighting") => LabelOptic "lighting" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = nested "lighting"
 
+-- | The @mesh3d.lightposition@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.lightposition", b ~ Obj "mesh3d.lightposition") => LabelOptic "lightposition" k (Trace 'Mesh3d) (Trace 'Mesh3d) a b where
   labelOptic = nested "lightposition"
 
@@ -326,7 +332,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "mesh3d.colorbar") (Obj "mesh3d.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.colorbar.tickfont", b ~ Obj "mesh3d.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "mesh3d.colorbar") (Obj "mesh3d.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -334,6 +340,7 @@ instance (k ~ A_Lens, a ~ Obj "mesh3d.colorbar.tickfont", b ~ Obj "mesh3d.colorb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "mesh3d.colorbar") (Obj "mesh3d.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @mesh3d.colorbar.tickformatstops@ array, of @mesh3d.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "mesh3d.colorbar.tickformatstop"), b ~ Seq (Obj "mesh3d.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "mesh3d.colorbar") (Obj "mesh3d.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -381,6 +388,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "mesh3d.colorbar") (Obj "mesh3d.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @mesh3d.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.colorbar.title", b ~ Obj "mesh3d.colorbar.title") => LabelOptic "title" k (Obj "mesh3d.colorbar") (Obj "mesh3d.colorbar") a b where
   labelOptic = nested "title"
 
@@ -416,6 +424,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "mesh3d.colorbar") (Obj "mesh3d.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @mesh3d.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "mesh3d.colorbar.tickfont") (Obj "mesh3d.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -431,7 +440,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "mesh3d.colorbar.tickfont") (Obj "mesh3d.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @mesh3d.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "mesh3d.colorbar.tickfont") (Obj "mesh3d.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -471,7 +480,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "mesh3d.colorbar.tickformatstop") (Obj "mesh3d.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.colorbar.title.font", b ~ Obj "mesh3d.colorbar.title.font") => LabelOptic "font" k (Obj "mesh3d.colorbar.title") (Obj "mesh3d.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -483,6 +492,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "mesh3d.colorbar.title") (Obj "mesh3d.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @mesh3d.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "mesh3d.colorbar.title.font") (Obj "mesh3d.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -498,7 +508,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "mesh3d.colorbar.title.font") (Obj "mesh3d.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @mesh3d.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "mesh3d.colorbar.title.font") (Obj "mesh3d.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -542,7 +552,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "mesh3d.hoverlabel") (Obj "mesh3d.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.hoverlabel.font", b ~ Obj "mesh3d.hoverlabel.font") => LabelOptic "font" k (Obj "mesh3d.hoverlabel") (Obj "mesh3d.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -554,6 +564,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "mesh3d.hoverlabel") (Obj "mesh3d.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @mesh3d.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "mesh3d.hoverlabel.font") (Obj "mesh3d.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -569,7 +580,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "mesh3d.hoverlabel.font") (Obj "mesh3d.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @mesh3d.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "mesh3d.hoverlabel.font") (Obj "mesh3d.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -589,7 +600,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "mesh3d.hoverlabel.font") (Obj "mesh3d.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "mesh3d.legendgrouptitle.font", b ~ Obj "mesh3d.legendgrouptitle.font") => LabelOptic "font" k (Obj "mesh3d.legendgrouptitle") (Obj "mesh3d.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -597,6 +608,7 @@ instance (k ~ A_Lens, a ~ Obj "mesh3d.legendgrouptitle.font", b ~ Obj "mesh3d.le
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "mesh3d.legendgrouptitle") (Obj "mesh3d.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @mesh3d.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "mesh3d.legendgrouptitle.font") (Obj "mesh3d.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -612,7 +624,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "mesh3d.legendgrouptitle.font") (Obj "mesh3d.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @mesh3d.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "mesh3d.legendgrouptitle.font") (Obj "mesh3d.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

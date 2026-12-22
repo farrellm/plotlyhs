@@ -56,6 +56,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @box.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "box.hoverlabel", b ~ Obj "box.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = nested "hoverlabel"
 
@@ -91,6 +92,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = field "legendgroup"
 
+-- | The @box.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "box.legendgrouptitle", b ~ Obj "box.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -102,6 +104,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = field "legendwidth"
 
+-- | The @box.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "box.line", b ~ Obj "box.line") => LabelOptic "line" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = nested "line"
 
@@ -109,6 +112,7 @@ instance (k ~ A_Lens, a ~ Obj "box.line", b ~ Obj "box.line") => LabelOptic "lin
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "lowerfence" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = field "lowerfence"
 
+-- | The @box.marker@ object. Attributes: @angle@, @color@, @line@, @opacity@, @outliercolor@, @size@, @symbol@.
 instance (k ~ A_Lens, a ~ Obj "box.marker", b ~ Obj "box.marker") => LabelOptic "marker" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = nested "marker"
 
@@ -176,6 +180,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "s
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "sdmultiple" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = field "sdmultiple"
 
+-- | The @box.selected@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "box.selected", b ~ Obj "box.selected") => LabelOptic "selected" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = nested "selected"
 
@@ -207,6 +212,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "uid" k (Tra
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = field "uirevision"
 
+-- | The @box.unselected@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "box.unselected", b ~ Obj "box.unselected") => LabelOptic "unselected" k (Trace 'Box) (Trace 'Box) a b where
   labelOptic = nested "unselected"
 
@@ -306,7 +312,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "box.hoverlabel") (Obj "box.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "box.hoverlabel.font", b ~ Obj "box.hoverlabel.font") => LabelOptic "font" k (Obj "box.hoverlabel") (Obj "box.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -318,6 +324,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "box.hoverlabel") (Obj "box.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @box.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "box.hoverlabel.font") (Obj "box.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -333,7 +340,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "box.hoverlabel.font") (Obj "box.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @box.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "box.hoverlabel.font") (Obj "box.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -353,7 +360,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "box.hoverlabel.font") (Obj "box.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "box.legendgrouptitle.font", b ~ Obj "box.legendgrouptitle.font") => LabelOptic "font" k (Obj "box.legendgrouptitle") (Obj "box.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -361,6 +368,7 @@ instance (k ~ A_Lens, a ~ Obj "box.legendgrouptitle.font", b ~ Obj "box.legendgr
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "box.legendgrouptitle") (Obj "box.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @box.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "box.legendgrouptitle.font") (Obj "box.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -376,7 +384,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "box.legendgrouptitle.font") (Obj "box.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @box.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "box.legendgrouptitle.font") (Obj "box.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -412,6 +420,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "angle" k 
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "box.marker") (Obj "box.marker") a b where
   labelOptic = field "color"
 
+-- | The @box.marker.line@ object. Attributes: @color@, @outliercolor@, @outlierwidth@, @width@.
 instance (k ~ A_Lens, a ~ Obj "box.marker.line", b ~ Obj "box.marker.line") => LabelOptic "line" k (Obj "box.marker") (Obj "box.marker") a b where
   labelOptic = nested "line"
 
@@ -447,6 +456,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "outlier
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "box.marker.line") (Obj "box.marker.line") a b where
   labelOptic = field "width"
 
+-- | The @box.selected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "box.selected.marker", b ~ Obj "box.selected.marker") => LabelOptic "marker" k (Obj "box.selected") (Obj "box.selected") a b where
   labelOptic = nested "marker"
 
@@ -462,6 +472,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "box.selected.marker") (Obj "box.selected.marker") a b where
   labelOptic = field "size"
 
+-- | The @box.unselected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "box.unselected.marker", b ~ Obj "box.unselected.marker") => LabelOptic "marker" k (Obj "box.unselected") (Obj "box.unselected") a b where
   labelOptic = nested "marker"
 

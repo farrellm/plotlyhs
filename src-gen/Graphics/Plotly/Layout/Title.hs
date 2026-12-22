@@ -22,14 +22,15 @@ import Optics.Core (A_Lens, LabelOptic (..))
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "automargin" k (Obj "layout.title") (Obj "layout.title") a b where
   labelOptic = field "automargin"
 
--- | Sets the title font.
+-- | Sets the title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.title.font", b ~ Obj "layout.title.font") => LabelOptic "font" k (Obj "layout.title") (Obj "layout.title") a b where
   labelOptic = nested "font"
 
--- | Sets the padding of the title. Each padding value only applies when the corresponding @xanchor@\/@yanchor@ value is set accordingly. E.g. for left padding to take effect, @xanchor@ must be set to @left@. The same rule applies if @xanchor@\/@yanchor@ is determined automatically. Padding is muted if the respective anchor value is @middle@\/@center@.
+-- | Sets the padding of the title. Each padding value only applies when the corresponding @xanchor@\/@yanchor@ value is set accordingly. E.g. for left padding to take effect, @xanchor@ must be set to @left@. The same rule applies if @xanchor@\/@yanchor@ is determined automatically. Padding is muted if the respective anchor value is @middle@\/@center@. Attributes: @b@, @l@, @r@, @t@.
 instance (k ~ A_Lens, a ~ Obj "layout.title.pad", b ~ Obj "layout.title.pad") => LabelOptic "pad" k (Obj "layout.title") (Obj "layout.title") a b where
   labelOptic = nested "pad"
 
+-- | The @layout.title.subtitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.title.subtitle", b ~ Obj "layout.title.subtitle") => LabelOptic "subtitle" k (Obj "layout.title") (Obj "layout.title") a b where
   labelOptic = nested "subtitle"
 
@@ -61,6 +62,7 @@ instance (k ~ A_Lens, a ~ Maybe AnnotationYanchor, b ~ Maybe AnnotationYanchor) 
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "layout.title") (Obj "layout.title") a b where
   labelOptic = field "yref"
 
+-- | The @layout.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.title.font") (Obj "layout.title.font") a b where
   labelOptic = field "color"
 
@@ -76,7 +78,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.title.font") (Obj "layout.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.title.font") (Obj "layout.title.font") a b where
   labelOptic = field "size"
 
@@ -112,7 +114,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "r" k (O
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "t" k (Obj "layout.title.pad") (Obj "layout.title.pad") a b where
   labelOptic = field "t"
 
--- | Sets the subtitle font.
+-- | Sets the subtitle font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.title.subtitle.font", b ~ Obj "layout.title.subtitle.font") => LabelOptic "font" k (Obj "layout.title.subtitle") (Obj "layout.title.subtitle") a b where
   labelOptic = nested "font"
 
@@ -120,6 +122,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.title.subtitle.font", b ~ Obj "layout.titl
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.title.subtitle") (Obj "layout.title.subtitle") a b where
   labelOptic = field "text"
 
+-- | The @layout.title.subtitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.title.subtitle.font") (Obj "layout.title.subtitle.font") a b where
   labelOptic = field "color"
 
@@ -135,7 +138,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.title.subtitle.font") (Obj "layout.title.subtitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.title.subtitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.title.subtitle.font") (Obj "layout.title.subtitle.font") a b where
   labelOptic = field "size"
 

@@ -56,6 +56,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "geojson" 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags ScattergeoHoverinfo ScattergeoHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags ScattergeoHoverinfo ScattergeoHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @scattergeo.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.hoverlabel", b ~ Obj "scattergeo.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = nested "hoverlabel"
 
@@ -87,6 +88,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = field "legendgroup"
 
+-- | The @scattergeo.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.legendgrouptitle", b ~ Obj "scattergeo.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -98,6 +100,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = field "legendwidth"
 
+-- | The @scattergeo.line@ object. Attributes: @color@, @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.line", b ~ Obj "scattergeo.line") => LabelOptic "line" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = nested "line"
 
@@ -113,6 +116,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "lon" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = field "lon"
 
+-- | The @scattergeo.marker@ object. Attributes: @angle@, @angleref@, @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorbar@, @colorscale@, @gradient@, @line@, @opacity@, @reversescale@, @showscale@, @size@, @sizemin@, @sizemode@, @sizeref@, @standoff@, @symbol@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.marker", b ~ Obj "scattergeo.marker") => LabelOptic "marker" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = nested "marker"
 
@@ -132,6 +136,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = field "opacity"
 
+-- | The @scattergeo.selected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.selected", b ~ Obj "scattergeo.selected") => LabelOptic "selected" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = nested "selected"
 
@@ -147,7 +152,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showlegend"
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "text" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = field "text"
 
--- | Sets the text font.
+-- | Sets the text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.textfont", b ~ Obj "scattergeo.textfont") => LabelOptic "textfont" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = nested "textfont"
 
@@ -171,6 +176,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "uid" k (Tra
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = field "uirevision"
 
+-- | The @scattergeo.unselected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.unselected", b ~ Obj "scattergeo.unselected") => LabelOptic "unselected" k (Trace 'Scattergeo) (Trace 'Scattergeo) a b where
   labelOptic = nested "unselected"
 
@@ -190,7 +196,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "scattergeo.hoverlabel") (Obj "scattergeo.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.hoverlabel.font", b ~ Obj "scattergeo.hoverlabel.font") => LabelOptic "font" k (Obj "scattergeo.hoverlabel") (Obj "scattergeo.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -202,6 +208,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "scattergeo.hoverlabel") (Obj "scattergeo.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @scattergeo.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "scattergeo.hoverlabel.font") (Obj "scattergeo.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -217,7 +224,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "scattergeo.hoverlabel.font") (Obj "scattergeo.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scattergeo.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "scattergeo.hoverlabel.font") (Obj "scattergeo.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -237,7 +244,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "scattergeo.hoverlabel.font") (Obj "scattergeo.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.legendgrouptitle.font", b ~ Obj "scattergeo.legendgrouptitle.font") => LabelOptic "font" k (Obj "scattergeo.legendgrouptitle") (Obj "scattergeo.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -245,6 +252,7 @@ instance (k ~ A_Lens, a ~ Obj "scattergeo.legendgrouptitle.font", b ~ Obj "scatt
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "scattergeo.legendgrouptitle") (Obj "scattergeo.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @scattergeo.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "scattergeo.legendgrouptitle.font") (Obj "scattergeo.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -260,7 +268,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "scattergeo.legendgrouptitle.font") (Obj "scattergeo.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scattergeo.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "scattergeo.legendgrouptitle.font") (Obj "scattergeo.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -328,6 +336,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "scattergeo.marker") (Obj "scattergeo.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @scattergeo.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.marker.colorbar", b ~ Obj "scattergeo.marker.colorbar") => LabelOptic "colorbar" k (Obj "scattergeo.marker") (Obj "scattergeo.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -335,9 +344,11 @@ instance (k ~ A_Lens, a ~ Obj "scattergeo.marker.colorbar", b ~ Obj "scattergeo.
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Obj "scattergeo.marker") (Obj "scattergeo.marker") a b where
   labelOptic = field "colorscale"
 
+-- | The @scattergeo.marker.gradient@ object. Attributes: @color@, @type@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.marker.gradient", b ~ Obj "scattergeo.marker.gradient") => LabelOptic "gradient" k (Obj "scattergeo.marker") (Obj "scattergeo.marker") a b where
   labelOptic = nested "gradient"
 
+-- | The @scattergeo.marker.line@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorscale@, @dash@, @reversescale@, @width@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.marker.line", b ~ Obj "scattergeo.marker.line") => LabelOptic "line" k (Obj "scattergeo.marker") (Obj "scattergeo.marker") a b where
   labelOptic = nested "line"
 
@@ -469,7 +480,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "scattergeo.marker.colorbar") (Obj "scattergeo.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.marker.colorbar.tickfont", b ~ Obj "scattergeo.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "scattergeo.marker.colorbar") (Obj "scattergeo.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -477,6 +488,7 @@ instance (k ~ A_Lens, a ~ Obj "scattergeo.marker.colorbar.tickfont", b ~ Obj "sc
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "scattergeo.marker.colorbar") (Obj "scattergeo.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @scattergeo.marker.colorbar.tickformatstops@ array, of @scattergeo.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "scattergeo.marker.colorbar.tickformatstop"), b ~ Seq (Obj "scattergeo.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "scattergeo.marker.colorbar") (Obj "scattergeo.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -524,6 +536,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "scattergeo.marker.colorbar") (Obj "scattergeo.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @scattergeo.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.marker.colorbar.title", b ~ Obj "scattergeo.marker.colorbar.title") => LabelOptic "title" k (Obj "scattergeo.marker.colorbar") (Obj "scattergeo.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -559,6 +572,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "scattergeo.marker.colorbar") (Obj "scattergeo.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @scattergeo.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "scattergeo.marker.colorbar.tickfont") (Obj "scattergeo.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -574,7 +588,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "scattergeo.marker.colorbar.tickfont") (Obj "scattergeo.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scattergeo.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "scattergeo.marker.colorbar.tickfont") (Obj "scattergeo.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -614,7 +628,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "scattergeo.marker.colorbar.tickformatstop") (Obj "scattergeo.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.marker.colorbar.title.font", b ~ Obj "scattergeo.marker.colorbar.title.font") => LabelOptic "font" k (Obj "scattergeo.marker.colorbar.title") (Obj "scattergeo.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -626,6 +640,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "scattergeo.marker.colorbar.title") (Obj "scattergeo.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @scattergeo.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "scattergeo.marker.colorbar.title.font") (Obj "scattergeo.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -641,7 +656,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "scattergeo.marker.colorbar.title.font") (Obj "scattergeo.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scattergeo.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "scattergeo.marker.colorbar.title.font") (Obj "scattergeo.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -713,9 +728,11 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "reversescal
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "width" k (Obj "scattergeo.marker.line") (Obj "scattergeo.marker.line") a b where
   labelOptic = field "width"
 
+-- | The @scattergeo.selected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.selected.marker", b ~ Obj "scattergeo.selected.marker") => LabelOptic "marker" k (Obj "scattergeo.selected") (Obj "scattergeo.selected") a b where
   labelOptic = nested "marker"
 
+-- | The @scattergeo.selected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.selected.textfont", b ~ Obj "scattergeo.selected.textfont") => LabelOptic "textfont" k (Obj "scattergeo.selected") (Obj "scattergeo.selected") a b where
   labelOptic = nested "textfont"
 
@@ -735,6 +752,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "scattergeo.selected.textfont") (Obj "scattergeo.selected.textfont") a b where
   labelOptic = field "color"
 
+-- | The @scattergeo.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "scattergeo.textfont") (Obj "scattergeo.textfont") a b where
   labelOptic = field "color"
 
@@ -750,7 +768,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "scattergeo.textfont") (Obj "scattergeo.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @scattergeo.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "scattergeo.textfont") (Obj "scattergeo.textfont") a b where
   labelOptic = field "size"
 
@@ -770,9 +788,11 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "scattergeo.textfont") (Obj "scattergeo.textfont") a b where
   labelOptic = field "weight"
 
+-- | The @scattergeo.unselected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.unselected.marker", b ~ Obj "scattergeo.unselected.marker") => LabelOptic "marker" k (Obj "scattergeo.unselected") (Obj "scattergeo.unselected") a b where
   labelOptic = nested "marker"
 
+-- | The @scattergeo.unselected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "scattergeo.unselected.textfont", b ~ Obj "scattergeo.unselected.textfont") => LabelOptic "textfont" k (Obj "scattergeo.unselected") (Obj "scattergeo.unselected") a b where
   labelOptic = nested "textfont"
 

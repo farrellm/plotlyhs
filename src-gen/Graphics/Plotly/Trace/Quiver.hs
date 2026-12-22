@@ -48,6 +48,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "dy" k (
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags QuiverHoverinfo QuiverHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags QuiverHoverinfo QuiverHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @quiver.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "quiver.hoverlabel", b ~ Obj "quiver.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = nested "hoverlabel"
 
@@ -67,6 +68,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = field "legendgroup"
 
+-- | The @quiver.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "quiver.legendgrouptitle", b ~ Obj "quiver.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -86,6 +88,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "lengthf
 instance (k ~ A_Lens, a ~ Maybe Lengthmode, b ~ Maybe Lengthmode) => LabelOptic "lengthmode" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = field "lengthmode"
 
+-- | The @quiver.marker@ object. Attributes: @arrowsize@, @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorbar@, @colorscale@, @line@, @reversescale@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "quiver.marker", b ~ Obj "quiver.marker") => LabelOptic "marker" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = nested "marker"
 
@@ -101,6 +104,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = field "opacity"
 
+-- | The @quiver.selected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "quiver.selected", b ~ Obj "quiver.selected") => LabelOptic "selected" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = nested "selected"
 
@@ -116,7 +120,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showlegend"
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "text" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = field "text"
 
--- | Sets the text font.
+-- | Sets the text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "quiver.textfont", b ~ Obj "quiver.textfont") => LabelOptic "textfont" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = nested "textfont"
 
@@ -140,6 +144,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "uid" k (Tra
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = field "uirevision"
 
+-- | The @quiver.unselected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "quiver.unselected", b ~ Obj "quiver.unselected") => LabelOptic "unselected" k (Trace 'Quiver) (Trace 'Quiver) a b where
   labelOptic = nested "unselected"
 
@@ -199,7 +204,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "quiver.hoverlabel") (Obj "quiver.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "quiver.hoverlabel.font", b ~ Obj "quiver.hoverlabel.font") => LabelOptic "font" k (Obj "quiver.hoverlabel") (Obj "quiver.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -211,6 +216,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "quiver.hoverlabel") (Obj "quiver.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @quiver.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "quiver.hoverlabel.font") (Obj "quiver.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -226,7 +232,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "quiver.hoverlabel.font") (Obj "quiver.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @quiver.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "quiver.hoverlabel.font") (Obj "quiver.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -246,7 +252,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "quiver.hoverlabel.font") (Obj "quiver.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "quiver.legendgrouptitle.font", b ~ Obj "quiver.legendgrouptitle.font") => LabelOptic "font" k (Obj "quiver.legendgrouptitle") (Obj "quiver.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -254,6 +260,7 @@ instance (k ~ A_Lens, a ~ Obj "quiver.legendgrouptitle.font", b ~ Obj "quiver.le
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "quiver.legendgrouptitle") (Obj "quiver.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @quiver.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "quiver.legendgrouptitle.font") (Obj "quiver.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -269,7 +276,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "quiver.legendgrouptitle.font") (Obj "quiver.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @quiver.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "quiver.legendgrouptitle.font") (Obj "quiver.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -321,6 +328,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "quiver.marker") (Obj "quiver.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @quiver.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "quiver.marker.colorbar", b ~ Obj "quiver.marker.colorbar") => LabelOptic "colorbar" k (Obj "quiver.marker") (Obj "quiver.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -328,6 +336,7 @@ instance (k ~ A_Lens, a ~ Obj "quiver.marker.colorbar", b ~ Obj "quiver.marker.c
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Obj "quiver.marker") (Obj "quiver.marker") a b where
   labelOptic = field "colorscale"
 
+-- | The @quiver.marker.line@ object. Attributes: @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "quiver.marker.line", b ~ Obj "quiver.marker.line") => LabelOptic "line" k (Obj "quiver.marker") (Obj "quiver.marker") a b where
   labelOptic = nested "line"
 
@@ -431,7 +440,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "quiver.marker.colorbar") (Obj "quiver.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "quiver.marker.colorbar.tickfont", b ~ Obj "quiver.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "quiver.marker.colorbar") (Obj "quiver.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -439,6 +448,7 @@ instance (k ~ A_Lens, a ~ Obj "quiver.marker.colorbar.tickfont", b ~ Obj "quiver
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "quiver.marker.colorbar") (Obj "quiver.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @quiver.marker.colorbar.tickformatstops@ array, of @quiver.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "quiver.marker.colorbar.tickformatstop"), b ~ Seq (Obj "quiver.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "quiver.marker.colorbar") (Obj "quiver.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -486,6 +496,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "quiver.marker.colorbar") (Obj "quiver.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @quiver.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "quiver.marker.colorbar.title", b ~ Obj "quiver.marker.colorbar.title") => LabelOptic "title" k (Obj "quiver.marker.colorbar") (Obj "quiver.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -521,6 +532,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "quiver.marker.colorbar") (Obj "quiver.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @quiver.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "quiver.marker.colorbar.tickfont") (Obj "quiver.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -536,7 +548,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "quiver.marker.colorbar.tickfont") (Obj "quiver.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @quiver.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "quiver.marker.colorbar.tickfont") (Obj "quiver.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -576,7 +588,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "quiver.marker.colorbar.tickformatstop") (Obj "quiver.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "quiver.marker.colorbar.title.font", b ~ Obj "quiver.marker.colorbar.title.font") => LabelOptic "font" k (Obj "quiver.marker.colorbar.title") (Obj "quiver.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -588,6 +600,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "quiver.marker.colorbar.title") (Obj "quiver.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @quiver.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "quiver.marker.colorbar.title.font") (Obj "quiver.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -603,7 +616,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "quiver.marker.colorbar.title.font") (Obj "quiver.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @quiver.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "quiver.marker.colorbar.title.font") (Obj "quiver.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -631,9 +644,11 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "dash" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "quiver.marker.line") (Obj "quiver.marker.line") a b where
   labelOptic = field "width"
 
+-- | The @quiver.selected.marker@ object. Attributes: @color@, @line@.
 instance (k ~ A_Lens, a ~ Obj "quiver.selected.marker", b ~ Obj "quiver.selected.marker") => LabelOptic "marker" k (Obj "quiver.selected") (Obj "quiver.selected") a b where
   labelOptic = nested "marker"
 
+-- | The @quiver.selected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "quiver.selected.textfont", b ~ Obj "quiver.selected.textfont") => LabelOptic "textfont" k (Obj "quiver.selected") (Obj "quiver.selected") a b where
   labelOptic = nested "textfont"
 
@@ -641,6 +656,7 @@ instance (k ~ A_Lens, a ~ Obj "quiver.selected.textfont", b ~ Obj "quiver.select
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "quiver.selected.marker") (Obj "quiver.selected.marker") a b where
   labelOptic = field "color"
 
+-- | The @quiver.selected.marker.line@ object. Attributes: @width@.
 instance (k ~ A_Lens, a ~ Obj "quiver.selected.marker.line", b ~ Obj "quiver.selected.marker.line") => LabelOptic "line" k (Obj "quiver.selected.marker") (Obj "quiver.selected.marker") a b where
   labelOptic = nested "line"
 
@@ -652,6 +668,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" 
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "quiver.selected.textfont") (Obj "quiver.selected.textfont") a b where
   labelOptic = field "color"
 
+-- | The @quiver.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "quiver.textfont") (Obj "quiver.textfont") a b where
   labelOptic = field "color"
 
@@ -667,7 +684,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "quiver.textfont") (Obj "quiver.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @quiver.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "quiver.textfont") (Obj "quiver.textfont") a b where
   labelOptic = field "size"
 
@@ -687,9 +704,11 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "quiver.textfont") (Obj "quiver.textfont") a b where
   labelOptic = field "weight"
 
+-- | The @quiver.unselected.marker@ object. Attributes: @color@, @line@.
 instance (k ~ A_Lens, a ~ Obj "quiver.unselected.marker", b ~ Obj "quiver.unselected.marker") => LabelOptic "marker" k (Obj "quiver.unselected") (Obj "quiver.unselected") a b where
   labelOptic = nested "marker"
 
+-- | The @quiver.unselected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "quiver.unselected.textfont", b ~ Obj "quiver.unselected.textfont") => LabelOptic "textfont" k (Obj "quiver.unselected") (Obj "quiver.unselected") a b where
   labelOptic = nested "textfont"
 
@@ -697,6 +716,7 @@ instance (k ~ A_Lens, a ~ Obj "quiver.unselected.textfont", b ~ Obj "quiver.unse
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "quiver.unselected.marker") (Obj "quiver.unselected.marker") a b where
   labelOptic = field "color"
 
+-- | The @quiver.unselected.marker.line@ object. Attributes: @width@.
 instance (k ~ A_Lens, a ~ Obj "quiver.unselected.marker.line", b ~ Obj "quiver.unselected.marker.line") => LabelOptic "line" k (Obj "quiver.unselected.marker") (Obj "quiver.unselected.marker") a b where
   labelOptic = nested "line"
 

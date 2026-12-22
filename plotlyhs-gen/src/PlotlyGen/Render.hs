@@ -13,10 +13,10 @@ where
 
 import Data.Aeson (Value (..), encode)
 import Data.ByteString.Lazy qualified as BL
-import Data.List (isPrefixOf, sortOn)
+import Data.List (isPrefixOf, sort, sortOn)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
-import Data.Maybe (catMaybes)
+import Data.Maybe (catMaybes, fromMaybe)
 import Data.Scientific (floatingOrInteger)
 import Data.Text (Text)
 import Data.Text qualified as T
@@ -538,13 +538,21 @@ objInstances names o = concatMap inst (sortOn childKey (objChildren o))
     childKey (CArray k _ _) = k
     inst = \case
       CLeaf k l
-        | TSeq _ <- leafType l -> instanceFor k (leafDocs l) (typeText names True (leafType l)) "objects"
-        | otherwise -> instanceFor k (leafDocs l) ("Maybe " <> typeText names True (leafType l)) "field"
-      CObject k doc _ c -> instanceFor k doc (objType c) "nested"
-      CArray k doc c -> instanceFor k doc ("(Seq (Obj " <> str (objPathText c) <> "))") "objects"
+        | TSeq _ <- leafType l -> instanceFor k (leafDocs (path k) l) (typeText names True (leafType l)) "objects"
+        | otherwise -> instanceFor k (leafDocs (path k) l) ("Maybe " <> typeText names True (leafType l)) "field"
+      CObject k doc _ c ->
+        instanceFor k (objectDoc doc ("The `" <> path k <> "` object") c) (objType c) "nested"
+      CArray k doc c ->
+        instanceFor
+          k
+          (objectDoc doc ("The `" <> path k <> "` array, of `" <> objPathText c <> "` objects") c)
+          ("(Seq (Obj " <> str (objPathText c) <> "))")
+          "objects"
+    path k = objPathText o <> "." <> k
     instanceFor k doc a optic =
-      [""]
-        <> maybe [] (\d -> ["-- | " <> haddock d]) doc
+      [ "",
+        "-- | " <> haddock doc
+      ]
         <> [ "instance (k ~ A_Lens, a ~ " <> unparen a <> ", b ~ " <> unparen a <> ") => LabelOptic " <> str k <> " k " <> s <> " " <> s <> " a b where",
              "  labelOptic = " <> optic <> " " <> str k
            ]
@@ -559,10 +567,29 @@ objInstances names o = concatMap inst (sortOn childKey (objChildren o))
           | c == ')' = n > 0 && go (n - 1) cs
           | otherwise = go n cs
 
-leafDocs :: Leaf -> Maybe Text
-leafDocs l = case catMaybes [leafDoc l, extra] of
-  [] -> Nothing
-  ds -> Just (T.intercalate " " ds)
+-- | The documentation of a nested object or array of objects: the schema's,
+-- if it has some, otherwise what it is, then the attributes it has, since
+-- they are instances that Haddock cannot list by object.
+objectDoc :: Maybe Text -> Text -> ObjDef -> Text
+objectDoc doc what c =
+  maybe (what <> ".") endSentence doc <> attrs
+  where
+    attrs = case sort (map childName (objChildren c)) of
+      [] -> ""
+      ks -> " Attributes: " <> T.intercalate ", " ["`" <> k <> "`" | k <- ks] <> "."
+    endSentence d =
+      let d' = T.strip d
+       in if any (`T.isSuffixOf` d') [".", ".)"] then d' else d' <> "."
+    childName = \case
+      CLeaf k _ -> k
+      CObject k _ _ _ -> k
+      CArray k _ _ -> k
+
+-- | The documentation of an attribute, at the given path: the schema's, or
+-- for the few it leaves undocumented, the path, followed by its default and
+-- range.
+leafDocs :: Text -> Leaf -> Text
+leafDocs path l = T.intercalate " " (fromMaybe ("The `" <> path <> "` attribute.") (leafDoc l) : catMaybes [extra])
   where
     extra = case catMaybes [("Default: " <>) <$> (leafDefault l >>= json), range] of
       [] -> Nothing

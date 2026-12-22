@@ -6,7 +6,7 @@
 -- |
 -- Working with a whole figure, as plotly.py's @Figure@ methods do: adding
 -- and updating traces, updating axes, adding shapes and annotations, and
--- animating. Where plotly.py takes @row@ and @col@, these take 'Cells' of
+-- animating. Where plotly.py takes @row@ and @col@, these take t'Cells' of
 -- the figure's subplot grid (see "Graphics.Plotly.Subplots").
 --
 -- @
@@ -191,7 +191,7 @@ forEachTrace sel = traverseOf (traces sel)
 
 -- * Cells
 
--- | Cells of the subplot grid of a @'Figure' g@, by row and column,
+-- | Cells of the subplot grid of a @t'Figure' g@, by row and column,
 -- counted from 1. Rows and columns are checked against the grid at compile
 -- time. They select either y axis of a cell with a secondary one, unless
 -- narrowed with 'primaryY' or 'secondaryY'.
@@ -220,8 +220,8 @@ inCol = check @(CheckCol' g c) (Cells Nothing (Just (natInt @c)) EitherY)
 atCell :: forall r c g. (KnownNat r, KnownNat c, CheckCell g r c) => Cells ('Grid g)
 atCell = check @(CheckCell' g r c) (Cells (Just (natInt @r)) (Just (natInt @c)) EitherY)
 
--- | The subplot a cell index names: its secondary y axis for a 'cellY2'
--- index, and its primary one otherwise, as 'addTraceIn' places a trace.
+-- | The subplot a cell index names: its secondary y axis for a 'Graphics.Plotly.Subplots.cellY2'
+-- index, and its primary one otherwise, as 'Graphics.Plotly.Subplots.addTraceIn' places a trace.
 cellsOf :: forall g k y2. (KnownY2 y2) => CellIx g k y2 -> Cells ('Grid g)
 cellsOf i =
   let (r, c) = cellPosition i

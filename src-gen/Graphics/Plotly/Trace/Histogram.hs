@@ -48,6 +48,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "cliponaxis"
 instance (k ~ A_Lens, a ~ Maybe Constraintext, b ~ Maybe Constraintext) => LabelOptic "constraintext" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "constraintext"
 
+-- | The @histogram.cumulative@ object. Attributes: @currentbin@, @direction@, @enabled@.
 instance (k ~ A_Lens, a ~ Obj "histogram.cumulative", b ~ Obj "histogram.cumulative") => LabelOptic "cumulative" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "cumulative"
 
@@ -55,9 +56,11 @@ instance (k ~ A_Lens, a ~ Obj "histogram.cumulative", b ~ Obj "histogram.cumulat
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "customdata"
 
+-- | The @histogram.error\_x@ object. Attributes: @array@, @arrayminus@, @color@, @copy\_ystyle@, @symmetric@, @thickness@, @traceref@, @tracerefminus@, @type@, @value@, @valueminus@, @visible@, @width@.
 instance (k ~ A_Lens, a ~ Obj "histogram.error_x", b ~ Obj "histogram.error_x") => LabelOptic "error_x" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "error_x"
 
+-- | The @histogram.error\_y@ object. Attributes: @array@, @arrayminus@, @color@, @symmetric@, @thickness@, @traceref@, @tracerefminus@, @type@, @value@, @valueminus@, @visible@, @width@.
 instance (k ~ A_Lens, a ~ Obj "histogram.error_y", b ~ Obj "histogram.error_y") => LabelOptic "error_y" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "error_y"
 
@@ -73,6 +76,7 @@ instance (k ~ A_Lens, a ~ Maybe Histnorm, b ~ Maybe Histnorm) => LabelOptic "his
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @histogram.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "histogram.hoverlabel", b ~ Obj "histogram.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "hoverlabel"
 
@@ -96,7 +100,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "i
 instance (k ~ A_Lens, a ~ Maybe Xperiodalignment, b ~ Maybe Xperiodalignment) => LabelOptic "insidetextanchor" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "insidetextanchor"
 
--- | Sets the font used for @text@ lying inside the bar.
+-- | Sets the font used for @text@ lying inside the bar. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram.insidetextfont", b ~ Obj "histogram.insidetextfont") => LabelOptic "insidetextfont" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "insidetextfont"
 
@@ -108,6 +112,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "legendgroup"
 
+-- | The @histogram.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "histogram.legendgrouptitle", b ~ Obj "histogram.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -119,6 +124,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "legendwidth"
 
+-- | The @histogram.marker@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorbar@, @colorscale@, @cornerradius@, @line@, @opacity@, @pattern@, @reversescale@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "histogram.marker", b ~ Obj "histogram.marker") => LabelOptic "marker" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "marker"
 
@@ -150,10 +156,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity
 instance (k ~ A_Lens, a ~ Maybe Orientation, b ~ Maybe Orientation) => LabelOptic "orientation" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "orientation"
 
--- | Sets the font used for @text@ lying outside the bar.
+-- | Sets the font used for @text@ lying outside the bar. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram.outsidetextfont", b ~ Obj "histogram.outsidetextfont") => LabelOptic "outsidetextfont" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "outsidetextfont"
 
+-- | The @histogram.selected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "histogram.selected", b ~ Obj "histogram.selected") => LabelOptic "selected" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "selected"
 
@@ -173,7 +180,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "textangle" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "textangle"
 
--- | Sets the text font.
+-- | Sets the text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram.textfont", b ~ Obj "histogram.textfont") => LabelOptic "textfont" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "textfont"
 
@@ -197,6 +204,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "uid" k (Tra
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "uirevision"
 
+-- | The @histogram.unselected@ object. Attributes: @marker@, @textfont@.
 instance (k ~ A_Lens, a ~ Obj "histogram.unselected", b ~ Obj "histogram.unselected") => LabelOptic "unselected" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "unselected"
 
@@ -212,6 +220,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "x
 instance (k ~ A_Lens, a ~ Maybe (AxisId 'X), b ~ Maybe (AxisId 'X)) => LabelOptic "xaxis" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "xaxis"
 
+-- | The @histogram.xbins@ object. Attributes: @end@, @size@, @start@.
 instance (k ~ A_Lens, a ~ Obj "histogram.xbins", b ~ Obj "histogram.xbins") => LabelOptic "xbins" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "xbins"
 
@@ -231,6 +240,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "y
 instance (k ~ A_Lens, a ~ Maybe (AxisId 'Y), b ~ Maybe (AxisId 'Y)) => LabelOptic "yaxis" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = field "yaxis"
 
+-- | The @histogram.ybins@ object. Attributes: @end@, @size@, @start@.
 instance (k ~ A_Lens, a ~ Obj "histogram.ybins", b ~ Obj "histogram.ybins") => LabelOptic "ybins" k (Trace 'Histogram) (Trace 'Histogram) a b where
   labelOptic = nested "ybins"
 
@@ -270,6 +280,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "a
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram.error_x") (Obj "histogram.error_x") a b where
   labelOptic = field "color"
 
+-- | The @histogram.error\_x.copy\_ystyle@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "copy_ystyle" k (Obj "histogram.error_x") (Obj "histogram.error_x") a b where
   labelOptic = field "copy_ystyle"
 
@@ -281,11 +292,11 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "symmetric" 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "thickness" k (Obj "histogram.error_x") (Obj "histogram.error_x") a b where
   labelOptic = field "thickness"
 
--- | (Default: @0@; Minimum: @0@.)
+-- | The @histogram.error\_x.traceref@ attribute. (Default: @0@; Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "traceref" k (Obj "histogram.error_x") (Obj "histogram.error_x") a b where
   labelOptic = field "traceref"
 
--- | (Default: @0@; Minimum: @0@.)
+-- | The @histogram.error\_x.tracerefminus@ attribute. (Default: @0@; Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "tracerefminus" k (Obj "histogram.error_x") (Obj "histogram.error_x") a b where
   labelOptic = field "tracerefminus"
 
@@ -329,11 +340,11 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "symmetric" 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "thickness" k (Obj "histogram.error_y") (Obj "histogram.error_y") a b where
   labelOptic = field "thickness"
 
--- | (Default: @0@; Minimum: @0@.)
+-- | The @histogram.error\_y.traceref@ attribute. (Default: @0@; Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "traceref" k (Obj "histogram.error_y") (Obj "histogram.error_y") a b where
   labelOptic = field "traceref"
 
--- | (Default: @0@; Minimum: @0@.)
+-- | The @histogram.error\_y.tracerefminus@ attribute. (Default: @0@; Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "tracerefminus" k (Obj "histogram.error_y") (Obj "histogram.error_y") a b where
   labelOptic = field "tracerefminus"
 
@@ -369,7 +380,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "histogram.hoverlabel") (Obj "histogram.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram.hoverlabel.font", b ~ Obj "histogram.hoverlabel.font") => LabelOptic "font" k (Obj "histogram.hoverlabel") (Obj "histogram.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -381,6 +392,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "histogram.hoverlabel") (Obj "histogram.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @histogram.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "histogram.hoverlabel.font") (Obj "histogram.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -396,7 +408,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "histogram.hoverlabel.font") (Obj "histogram.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "histogram.hoverlabel.font") (Obj "histogram.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -416,6 +428,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "histogram.hoverlabel.font") (Obj "histogram.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @histogram.insidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram.insidetextfont") (Obj "histogram.insidetextfont") a b where
   labelOptic = field "color"
 
@@ -431,7 +444,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram.insidetextfont") (Obj "histogram.insidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram.insidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram.insidetextfont") (Obj "histogram.insidetextfont") a b where
   labelOptic = field "size"
 
@@ -451,7 +464,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "histogram.insidetextfont") (Obj "histogram.insidetextfont") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram.legendgrouptitle.font", b ~ Obj "histogram.legendgrouptitle.font") => LabelOptic "font" k (Obj "histogram.legendgrouptitle") (Obj "histogram.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -459,6 +472,7 @@ instance (k ~ A_Lens, a ~ Obj "histogram.legendgrouptitle.font", b ~ Obj "histog
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "histogram.legendgrouptitle") (Obj "histogram.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @histogram.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram.legendgrouptitle.font") (Obj "histogram.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -474,7 +488,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram.legendgrouptitle.font") (Obj "histogram.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram.legendgrouptitle.font") (Obj "histogram.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -522,6 +536,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "histogram.marker") (Obj "histogram.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @histogram.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "histogram.marker.colorbar", b ~ Obj "histogram.marker.colorbar") => LabelOptic "colorbar" k (Obj "histogram.marker") (Obj "histogram.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -533,6 +548,7 @@ instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic 
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "cornerradius" k (Obj "histogram.marker") (Obj "histogram.marker") a b where
   labelOptic = field "cornerradius"
 
+-- | The @histogram.marker.line@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorscale@, @reversescale@, @width@.
 instance (k ~ A_Lens, a ~ Obj "histogram.marker.line", b ~ Obj "histogram.marker.line") => LabelOptic "line" k (Obj "histogram.marker") (Obj "histogram.marker") a b where
   labelOptic = nested "line"
 
@@ -540,7 +556,7 @@ instance (k ~ A_Lens, a ~ Obj "histogram.marker.line", b ~ Obj "histogram.marker
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "opacity" k (Obj "histogram.marker") (Obj "histogram.marker") a b where
   labelOptic = field "opacity"
 
--- | Sets the pattern within the marker.
+-- | Sets the pattern within the marker. Attributes: @bgcolor@, @fgcolor@, @fgopacity@, @fillmode@, @path@, @shape@, @size@, @solidity@.
 instance (k ~ A_Lens, a ~ Obj "histogram.marker.pattern", b ~ Obj "histogram.marker.pattern") => LabelOptic "pattern" k (Obj "histogram.marker") (Obj "histogram.marker") a b where
   labelOptic = nested "pattern"
 
@@ -644,7 +660,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "histogram.marker.colorbar") (Obj "histogram.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram.marker.colorbar.tickfont", b ~ Obj "histogram.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "histogram.marker.colorbar") (Obj "histogram.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -652,6 +668,7 @@ instance (k ~ A_Lens, a ~ Obj "histogram.marker.colorbar.tickfont", b ~ Obj "his
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "histogram.marker.colorbar") (Obj "histogram.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @histogram.marker.colorbar.tickformatstops@ array, of @histogram.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "histogram.marker.colorbar.tickformatstop"), b ~ Seq (Obj "histogram.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "histogram.marker.colorbar") (Obj "histogram.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -699,6 +716,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "histogram.marker.colorbar") (Obj "histogram.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @histogram.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "histogram.marker.colorbar.title", b ~ Obj "histogram.marker.colorbar.title") => LabelOptic "title" k (Obj "histogram.marker.colorbar") (Obj "histogram.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -734,6 +752,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "histogram.marker.colorbar") (Obj "histogram.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @histogram.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram.marker.colorbar.tickfont") (Obj "histogram.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -749,7 +768,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram.marker.colorbar.tickfont") (Obj "histogram.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram.marker.colorbar.tickfont") (Obj "histogram.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -789,7 +808,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "histogram.marker.colorbar.tickformatstop") (Obj "histogram.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "histogram.marker.colorbar.title.font", b ~ Obj "histogram.marker.colorbar.title.font") => LabelOptic "font" k (Obj "histogram.marker.colorbar.title") (Obj "histogram.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -801,6 +820,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "histogram.marker.colorbar.title") (Obj "histogram.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @histogram.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram.marker.colorbar.title.font") (Obj "histogram.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -816,7 +836,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram.marker.colorbar.title.font") (Obj "histogram.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram.marker.colorbar.title.font") (Obj "histogram.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -908,6 +928,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) =>
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "solidity" k (Obj "histogram.marker.pattern") (Obj "histogram.marker.pattern") a b where
   labelOptic = field "solidity"
 
+-- | The @histogram.outsidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram.outsidetextfont") (Obj "histogram.outsidetextfont") a b where
   labelOptic = field "color"
 
@@ -923,7 +944,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram.outsidetextfont") (Obj "histogram.outsidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram.outsidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram.outsidetextfont") (Obj "histogram.outsidetextfont") a b where
   labelOptic = field "size"
 
@@ -943,9 +964,11 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "histogram.outsidetextfont") (Obj "histogram.outsidetextfont") a b where
   labelOptic = field "weight"
 
+-- | The @histogram.selected.marker@ object. Attributes: @color@, @opacity@.
 instance (k ~ A_Lens, a ~ Obj "histogram.selected.marker", b ~ Obj "histogram.selected.marker") => LabelOptic "marker" k (Obj "histogram.selected") (Obj "histogram.selected") a b where
   labelOptic = nested "marker"
 
+-- | The @histogram.selected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "histogram.selected.textfont", b ~ Obj "histogram.selected.textfont") => LabelOptic "textfont" k (Obj "histogram.selected") (Obj "histogram.selected") a b where
   labelOptic = nested "textfont"
 
@@ -961,6 +984,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram.selected.textfont") (Obj "histogram.selected.textfont") a b where
   labelOptic = field "color"
 
+-- | The @histogram.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "histogram.textfont") (Obj "histogram.textfont") a b where
   labelOptic = field "color"
 
@@ -976,7 +1000,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "histogram.textfont") (Obj "histogram.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @histogram.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "histogram.textfont") (Obj "histogram.textfont") a b where
   labelOptic = field "size"
 
@@ -996,9 +1020,11 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "histogram.textfont") (Obj "histogram.textfont") a b where
   labelOptic = field "weight"
 
+-- | The @histogram.unselected.marker@ object. Attributes: @color@, @opacity@.
 instance (k ~ A_Lens, a ~ Obj "histogram.unselected.marker", b ~ Obj "histogram.unselected.marker") => LabelOptic "marker" k (Obj "histogram.unselected") (Obj "histogram.unselected") a b where
   labelOptic = nested "marker"
 
+-- | The @histogram.unselected.textfont@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "histogram.unselected.textfont", b ~ Obj "histogram.unselected.textfont") => LabelOptic "textfont" k (Obj "histogram.unselected") (Obj "histogram.unselected") a b where
   labelOptic = nested "textfont"
 

@@ -41,9 +41,10 @@ import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as T
 
+-- | What the generator reads from the schema.
 data Schema = Schema
   { schemaTraces :: [TraceDef],
-    -- | The kinds of subplot with ids, in 'namedKindNames' order.
+    -- | The kinds of subplot with ids, in the order of @namedKindNames@.
     schemaNamedKinds :: [NamedKindDef],
     schemaLayout :: ObjDef,
     schemaConfig :: ObjDef,
@@ -51,6 +52,7 @@ data Schema = Schema
     schemaAnimation :: ObjDef
   }
 
+-- | A trace type and its attributes.
 data TraceDef = TraceDef
   { -- | The trace's @type@, e.g. @scatter@.
     traceName :: Text,
@@ -117,6 +119,7 @@ data ObjDef = ObjDef
     objChildren :: [Child]
   }
 
+-- | An entry of an object: an attribute, an object, or an array of objects.
 data Child
   = -- | An attribute holding a value.
     CLeaf Text Leaf
@@ -126,6 +129,7 @@ data Child
   | -- | An array of objects, such as @layout.annotations@.
     CArray Text (Maybe Text) ObjDef
 
+-- | An attribute holding a value.
 data Leaf = Leaf
   { leafType :: HsType,
     leafDoc :: Maybe Text,
@@ -150,7 +154,7 @@ data HsType
   | -- | An @xref@ or @yref@: the paper, an axis, or an axis's domain.
     TAxisRef AxisDim
   | -- | Another value linking to cartesian axes, typed by hand in
-    -- @Graphics.Plotly.Types@ (see 'axisLink').
+    -- @Graphics.Plotly.Types@ (see @axisLink@).
     TAxisLink AxisLink
   | TAngle
   | TEnum EnumKey [EnumVal]
@@ -192,6 +196,7 @@ data AxisLink
     LinkScaleAnchor
   deriving stock (Eq, Show)
 
+-- | A value of an enumeration or flag list, as JSON gives it.
 data EnumVal = VBool Bool | VNum Scientific | VStr Text
   deriving stock (Eq, Ord, Show)
 
@@ -214,9 +219,11 @@ data EnumKey = EnumKey
   }
   deriving stock (Eq, Ord, Show)
 
+-- | An object's path, dotted: @scatter.marker@.
 objPathText :: ObjDef -> Text
 objPathText = T.intercalate "." . objPath
 
+-- | Read the schema, or say what in it the generator does not understand.
 readSchema :: Value -> Either String Schema
 readSchema schema = do
   traces <- objectAt ["traces"] schema
@@ -235,7 +242,7 @@ readSchema schema = do
     pure
       TraceDef
         { traceName = name,
-          traceDoc = either (const Nothing) Just (objectAt ["meta"] v) >>= textAt "description",
+          traceDoc = either (const Nothing) Just (objectAt ["meta"] v) >>= descriptionOf,
           traceSubplot = subplot,
           traceAttrs = obj
         }
@@ -314,7 +321,7 @@ tracePlacement name obj = do
     axes = [d | CLeaf _ Leaf {leafType = TAxisId d} <- objChildren obj]
     onXY = AxisX `elem` axes && AxisY `elem` axes
 
--- | The kinds of subplot with ids in 'namedKindNames', from where traces
+-- | The kinds of subplot with ids in @namedKindNames@, from where traces
 -- are drawn: each needs one attribute naming it. 'namedKind' finds a
 -- trace's kind among them.
 namedKinds :: [Subplot (Text, Text)] -> Either String [NamedKindDef]
@@ -365,6 +372,13 @@ textAt k o = case KM.lookup (Key.fromText k) o of
   Just (String t) -> Just t
   _ -> Nothing
 
+-- | An entry's @description@, unless it is blank, as the schema has it for
+-- a few objects.
+descriptionOf :: KeyMap Value -> Maybe Text
+descriptionOf o = do
+  doc <- textAt "description" o
+  doc <$ guard (not (T.null (T.strip doc)))
+
 -- | Parse an attribute object. Non-object entries (@role@, @editType@,
 -- @description@), @impliedEdits@ and keys starting with @_@ are metadata.
 parseObj :: [Text] -> KeyMap Value -> Either String ObjDef
@@ -374,17 +388,17 @@ parseObj path o = do
       | "_" `T.isPrefixOf` k || k == "impliedEdits" -> pure Nothing
       | KM.member "valType" v -> Just . CLeaf k <$> parseLeaf (path <> [k]) v
       | Just (Object items) <- KM.lookup "items" v -> case [(Key.toText ik, iv) | (ik, Object iv) <- KM.toList items] of
-          [(ik, iv)] -> Just . CArray k (textAt "description" v) <$> parseObj (path <> [ik]) iv
+          [(ik, iv)] -> Just . CArray k (descriptionOf v) <$> parseObj (path <> [ik]) iv
           _ -> Left ("expected one item type in " <> T.unpack (T.intercalate "." (path <> [k])))
       | otherwise ->
-          Just . CObject k (textAt "description" v) (KM.lookup "_isSubplotObj" v == Just (Bool True))
+          Just . CObject k (descriptionOf v) (KM.lookup "_isSubplotObj" v == Just (Bool True))
             <$> parseObj (path <> [k]) v
   pure (ObjDef path (catMaybes children))
 
 parseLeaf :: [Text] -> KeyMap Value -> Either String Leaf
 parseLeaf path o = do
   t <- valueType path o
-  doc <- traverse (leafDocFor path t) (textAt "description" o)
+  doc <- traverse (leafDocFor path t) (descriptionOf o)
   pure
     Leaf
       { leafType = t,
@@ -461,7 +475,7 @@ valueType path o = do
       _ -> Left ("info_array without items at " <> T.unpack (T.intercalate "." path))
 
 -- | An enumeration's type. Regular expressions (@/^x([2-9]|…)$/@) stand for
--- cartesian axes or subplots: see 'axisLink'. Numbers that alias names
+-- cartesian axes or subplots: see @axisLink@. Numbers that alias names
 -- (@marker.symbol@'s @0@ and @"0"@ for @"circle"@) are dropped.
 enumerated :: [Text] -> [Value] -> Either String HsType
 enumerated path vs
@@ -562,7 +576,7 @@ toEnumVal (Number n) = VNum n
 toEnumVal (String s) = VStr s
 toEnumVal v = VStr (T.pack (show v))
 
--- | Extras of @true@ and @false@, which become a 'Bool'.
+-- | Extras of @true@ and @false@, which become a t'Bool'.
 boolExtras :: Set EnumVal
 boolExtras = Set.fromList [VBool True, VBool False]
 

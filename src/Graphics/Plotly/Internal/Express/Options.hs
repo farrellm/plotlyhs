@@ -609,16 +609,16 @@ data EwmAggregate = EwmMean | EwmStd | EwmVar
   deriving stock (Eq, Ord, Show, Enum, Bounded)
 
 -- | The options of an Express chart, named as plotly.py's are, in camel
--- case. Set them on a 'Px' with their labels (@#color@, @#facetCol@, …);
+-- case. Set them on a t'Px' with their labels (@#color@, @#facetCol@, …);
 -- each chart takes only some of them (see each chart's documentation),
 -- and setting another is a type error.
 --
--- @col@ is the type of a column ('Column' of the row type), @time@ of a
--- column of times ('TimeColumn') and @marginal@ of a marginal plot
--- ('Marginal' of the chart).
+-- @col@ is the type of a column, a t'Column' of the row type; @time@ of a
+-- column of times, a t'TimeColumn'; and @marginal@ of a marginal plot, a
+-- 'Marginal' of the chart.
 data Opts col time marginal = Opts
   { -- | The x coordinates. @#x@ also takes a list of columns, for
-    -- wide-form data, which 'Px' keeps apart (see 'WideCols').
+    -- wide-form data, which t'Px' keeps apart (see 'WideCols').
     x :: Maybe col,
     -- | The y coordinates, or with @#y@, a list of columns.
     y :: Maybe col,
@@ -1148,7 +1148,7 @@ type family AxisOf (name :: Symbol) :: AxisName where
   AxisOf "y" = 'AxisY
   AxisOf _ = 'NotAxis
 
--- | The options of 'Px', by whether they are @#x@ or @#y@.
+-- | The options of t'Px', by whether they are @#x@ or @#y@.
 class LabelPx (ax :: AxisName) (name :: Symbol) k s t a b | ax name s -> k a, ax name t -> k b, ax name s b -> t, ax name t a -> s where
   labelPx :: Optic k NoIx s t a b
 

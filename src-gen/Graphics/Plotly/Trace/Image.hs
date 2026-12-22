@@ -44,6 +44,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "dy" k (
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags ImageHoverinfo ImageHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags ImageHoverinfo ImageHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Image) (Trace 'Image) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @image.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "image.hoverlabel", b ~ Obj "image.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Image) (Trace 'Image) a b where
   labelOptic = nested "hoverlabel"
 
@@ -67,6 +68,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "i
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "legend" k (Trace 'Image) (Trace 'Image) a b where
   labelOptic = field "legend"
 
+-- | The @image.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "image.legendgrouptitle", b ~ Obj "image.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Image) (Trace 'Image) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -158,7 +160,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "image.hoverlabel") (Obj "image.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "image.hoverlabel.font", b ~ Obj "image.hoverlabel.font") => LabelOptic "font" k (Obj "image.hoverlabel") (Obj "image.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -170,6 +172,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "image.hoverlabel") (Obj "image.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @image.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "image.hoverlabel.font") (Obj "image.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -185,7 +188,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "image.hoverlabel.font") (Obj "image.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @image.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "image.hoverlabel.font") (Obj "image.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -205,7 +208,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "image.hoverlabel.font") (Obj "image.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "image.legendgrouptitle.font", b ~ Obj "image.legendgrouptitle.font") => LabelOptic "font" k (Obj "image.legendgrouptitle") (Obj "image.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -213,6 +216,7 @@ instance (k ~ A_Lens, a ~ Obj "image.legendgrouptitle.font", b ~ Obj "image.lege
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "image.legendgrouptitle") (Obj "image.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @image.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "image.legendgrouptitle.font") (Obj "image.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -228,7 +232,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "image.legendgrouptitle.font") (Obj "image.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @image.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "image.legendgrouptitle.font") (Obj "image.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

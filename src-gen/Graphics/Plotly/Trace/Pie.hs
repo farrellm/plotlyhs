@@ -40,6 +40,7 @@ instance (k ~ A_Lens, a ~ Maybe Direction, b ~ Maybe Direction) => LabelOptic "d
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "dlabel" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = field "dlabel"
 
+-- | The @pie.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "pie.domain", b ~ Obj "pie.domain") => LabelOptic "domain" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = nested "domain"
 
@@ -51,6 +52,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "hole" k
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags FunnelareaHoverinfo FunnelareaHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags FunnelareaHoverinfo FunnelareaHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @pie.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "pie.hoverlabel", b ~ Obj "pie.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = nested "hoverlabel"
 
@@ -70,7 +72,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "ids" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = field "ids"
 
--- | Sets the font used for @textinfo@ lying inside the sector.
+-- | Sets the font used for @textinfo@ lying inside the sector. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "pie.insidetextfont", b ~ Obj "pie.insidetextfont") => LabelOptic "insidetextfont" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = nested "insidetextfont"
 
@@ -94,6 +96,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk SubplotId), b ~ Maybe (ArrayOk SubplotI
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = field "legendgroup"
 
+-- | The @pie.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "pie.legendgrouptitle", b ~ Obj "pie.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -105,6 +108,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) =>
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = field "legendwidth"
 
+-- | The @pie.marker@ object. Attributes: @colors@, @line@, @pattern@.
 instance (k ~ A_Lens, a ~ Obj "pie.marker", b ~ Obj "pie.marker") => LabelOptic "marker" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = nested "marker"
 
@@ -120,7 +124,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = field "opacity"
 
--- | Sets the font used for @textinfo@ lying outside the sector.
+-- | Sets the font used for @textinfo@ lying outside the sector. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "pie.outsidetextfont", b ~ Obj "pie.outsidetextfont") => LabelOptic "outsidetextfont" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = nested "outsidetextfont"
 
@@ -148,7 +152,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "sort" k (Tr
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "text" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = field "text"
 
--- | Sets the font used for @textinfo@.
+-- | Sets the font used for @textinfo@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "pie.textfont", b ~ Obj "pie.textfont") => LabelOptic "textfont" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = nested "textfont"
 
@@ -168,6 +172,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "texttemplatefallback" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = field "texttemplatefallback"
 
+-- | The @pie.title@ object. Attributes: @font@, @position@, @text@.
 instance (k ~ A_Lens, a ~ Obj "pie.title", b ~ Obj "pie.title") => LabelOptic "title" k (Trace 'Pie) (Trace 'Pie) a b where
   labelOptic = nested "title"
 
@@ -215,7 +220,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "pie.hoverlabel") (Obj "pie.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "pie.hoverlabel.font", b ~ Obj "pie.hoverlabel.font") => LabelOptic "font" k (Obj "pie.hoverlabel") (Obj "pie.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -227,6 +232,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "pie.hoverlabel") (Obj "pie.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @pie.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "pie.hoverlabel.font") (Obj "pie.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -242,7 +248,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "pie.hoverlabel.font") (Obj "pie.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @pie.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "pie.hoverlabel.font") (Obj "pie.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -262,6 +268,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "pie.hoverlabel.font") (Obj "pie.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @pie.insidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "pie.insidetextfont") (Obj "pie.insidetextfont") a b where
   labelOptic = field "color"
 
@@ -277,7 +284,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "pie.insidetextfont") (Obj "pie.insidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @pie.insidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "pie.insidetextfont") (Obj "pie.insidetextfont") a b where
   labelOptic = field "size"
 
@@ -297,7 +304,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "pie.insidetextfont") (Obj "pie.insidetextfont") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "pie.legendgrouptitle.font", b ~ Obj "pie.legendgrouptitle.font") => LabelOptic "font" k (Obj "pie.legendgrouptitle") (Obj "pie.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -305,6 +312,7 @@ instance (k ~ A_Lens, a ~ Obj "pie.legendgrouptitle.font", b ~ Obj "pie.legendgr
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "pie.legendgrouptitle") (Obj "pie.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @pie.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "pie.legendgrouptitle.font") (Obj "pie.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -320,7 +328,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "pie.legendgrouptitle.font") (Obj "pie.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @pie.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "pie.legendgrouptitle.font") (Obj "pie.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -344,10 +352,11 @@ instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight"
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "colors" k (Obj "pie.marker") (Obj "pie.marker") a b where
   labelOptic = field "colors"
 
+-- | The @pie.marker.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "pie.marker.line", b ~ Obj "pie.marker.line") => LabelOptic "line" k (Obj "pie.marker") (Obj "pie.marker") a b where
   labelOptic = nested "line"
 
--- | Sets the pattern within the marker.
+-- | Sets the pattern within the marker. Attributes: @bgcolor@, @fgcolor@, @fgopacity@, @fillmode@, @path@, @shape@, @size@, @solidity@.
 instance (k ~ A_Lens, a ~ Obj "pie.marker.pattern", b ~ Obj "pie.marker.pattern") => LabelOptic "pattern" k (Obj "pie.marker") (Obj "pie.marker") a b where
   labelOptic = nested "pattern"
 
@@ -391,6 +400,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) =>
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "solidity" k (Obj "pie.marker.pattern") (Obj "pie.marker.pattern") a b where
   labelOptic = field "solidity"
 
+-- | The @pie.outsidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "pie.outsidetextfont") (Obj "pie.outsidetextfont") a b where
   labelOptic = field "color"
 
@@ -406,7 +416,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "pie.outsidetextfont") (Obj "pie.outsidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @pie.outsidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "pie.outsidetextfont") (Obj "pie.outsidetextfont") a b where
   labelOptic = field "size"
 
@@ -426,6 +436,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "pie.outsidetextfont") (Obj "pie.outsidetextfont") a b where
   labelOptic = field "weight"
 
+-- | The @pie.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "pie.textfont") (Obj "pie.textfont") a b where
   labelOptic = field "color"
 
@@ -441,7 +452,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "pie.textfont") (Obj "pie.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @pie.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "pie.textfont") (Obj "pie.textfont") a b where
   labelOptic = field "size"
 
@@ -461,7 +472,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "pie.textfont") (Obj "pie.textfont") a b where
   labelOptic = field "weight"
 
--- | Sets the font used for @title@.
+-- | Sets the font used for @title@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "pie.title.font", b ~ Obj "pie.title.font") => LabelOptic "font" k (Obj "pie.title") (Obj "pie.title") a b where
   labelOptic = nested "font"
 
@@ -473,6 +484,7 @@ instance (k ~ A_Lens, a ~ Maybe PieTitlePosition, b ~ Maybe PieTitlePosition) =>
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "pie.title") (Obj "pie.title") a b where
   labelOptic = field "text"
 
+-- | The @pie.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "pie.title.font") (Obj "pie.title.font") a b where
   labelOptic = field "color"
 
@@ -488,7 +500,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "pie.title.font") (Obj "pie.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @pie.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "pie.title.font") (Obj "pie.title.font") a b where
   labelOptic = field "size"
 

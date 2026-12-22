@@ -32,6 +32,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "alignmentgr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "bandwidth" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = field "bandwidth"
 
+-- | The @violin.box@ object. Attributes: @fillcolor@, @line@, @visible@, @width@.
 instance (k ~ A_Lens, a ~ Obj "violin.box", b ~ Obj "violin.box") => LabelOptic "box" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = nested "box"
 
@@ -47,6 +48,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @violin.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "violin.hoverlabel", b ~ Obj "violin.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = nested "hoverlabel"
 
@@ -82,6 +84,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = field "legendgroup"
 
+-- | The @violin.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "violin.legendgrouptitle", b ~ Obj "violin.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -93,12 +96,15 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = field "legendwidth"
 
+-- | The @violin.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "violin.line", b ~ Obj "violin.line") => LabelOptic "line" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = nested "line"
 
+-- | The @violin.marker@ object. Attributes: @angle@, @color@, @line@, @opacity@, @outliercolor@, @size@, @symbol@.
 instance (k ~ A_Lens, a ~ Obj "violin.marker", b ~ Obj "violin.marker") => LabelOptic "marker" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = nested "marker"
 
+-- | The @violin.meanline@ object. Attributes: @color@, @visible@, @width@.
 instance (k ~ A_Lens, a ~ Obj "violin.meanline", b ~ Obj "violin.meanline") => LabelOptic "meanline" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = nested "meanline"
 
@@ -142,6 +148,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "scalegroup"
 instance (k ~ A_Lens, a ~ Maybe Scalemode, b ~ Maybe Scalemode) => LabelOptic "scalemode" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = field "scalemode"
 
+-- | The @violin.selected@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "violin.selected", b ~ Obj "violin.selected") => LabelOptic "selected" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = nested "selected"
 
@@ -177,6 +184,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "uid" k (Tra
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = field "uirevision"
 
+-- | The @violin.unselected@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "violin.unselected", b ~ Obj "violin.unselected") => LabelOptic "unselected" k (Trace 'Violin) (Trace 'Violin) a b where
   labelOptic = nested "unselected"
 
@@ -228,6 +236,7 @@ instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "zorder" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "fillcolor" k (Obj "violin.box") (Obj "violin.box") a b where
   labelOptic = field "fillcolor"
 
+-- | The @violin.box.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "violin.box.line", b ~ Obj "violin.box.line") => LabelOptic "line" k (Obj "violin.box") (Obj "violin.box") a b where
   labelOptic = nested "line"
 
@@ -259,7 +268,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "violin.hoverlabel") (Obj "violin.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "violin.hoverlabel.font", b ~ Obj "violin.hoverlabel.font") => LabelOptic "font" k (Obj "violin.hoverlabel") (Obj "violin.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -271,6 +280,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "violin.hoverlabel") (Obj "violin.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @violin.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "violin.hoverlabel.font") (Obj "violin.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -286,7 +296,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "violin.hoverlabel.font") (Obj "violin.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @violin.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "violin.hoverlabel.font") (Obj "violin.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -306,7 +316,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "violin.hoverlabel.font") (Obj "violin.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "violin.legendgrouptitle.font", b ~ Obj "violin.legendgrouptitle.font") => LabelOptic "font" k (Obj "violin.legendgrouptitle") (Obj "violin.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -314,6 +324,7 @@ instance (k ~ A_Lens, a ~ Obj "violin.legendgrouptitle.font", b ~ Obj "violin.le
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "violin.legendgrouptitle") (Obj "violin.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @violin.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "violin.legendgrouptitle.font") (Obj "violin.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -329,7 +340,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "violin.legendgrouptitle.font") (Obj "violin.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @violin.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "violin.legendgrouptitle.font") (Obj "violin.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -365,6 +376,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "angle" k 
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "violin.marker") (Obj "violin.marker") a b where
   labelOptic = field "color"
 
+-- | The @violin.marker.line@ object. Attributes: @color@, @outliercolor@, @outlierwidth@, @width@.
 instance (k ~ A_Lens, a ~ Obj "violin.marker.line", b ~ Obj "violin.marker.line") => LabelOptic "line" k (Obj "violin.marker") (Obj "violin.marker") a b where
   labelOptic = nested "line"
 
@@ -412,6 +424,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "violin.meanline") (Obj "violin.meanline") a b where
   labelOptic = field "width"
 
+-- | The @violin.selected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "violin.selected.marker", b ~ Obj "violin.selected.marker") => LabelOptic "marker" k (Obj "violin.selected") (Obj "violin.selected") a b where
   labelOptic = nested "marker"
 
@@ -427,6 +440,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "violin.selected.marker") (Obj "violin.selected.marker") a b where
   labelOptic = field "size"
 
+-- | The @violin.unselected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "violin.unselected.marker", b ~ Obj "violin.unselected.marker") => LabelOptic "marker" k (Obj "violin.unselected") (Obj "violin.unselected") a b where
   labelOptic = nested "marker"
 

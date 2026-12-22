@@ -374,7 +374,7 @@ objectFields = Fields . fmap valueNode
 
 -- | Types that are JSON objects underneath.
 class IsObject s where
-  -- | That the type is a newtype of 'Fields'.
+  -- | That the type is a newtype of t'Fields'.
   isFields :: Coercion s Fields
 
 instance IsObject (Trace t) where

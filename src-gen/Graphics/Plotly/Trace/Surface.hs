@@ -48,6 +48,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmin" k
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = field "coloraxis"
 
+-- | The @surface.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "surface.colorbar", b ~ Obj "surface.colorbar") => LabelOptic "colorbar" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = nested "colorbar"
 
@@ -59,6 +60,7 @@ instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic 
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "connectgaps" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = field "connectgaps"
 
+-- | The @surface.contours@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "surface.contours", b ~ Obj "surface.contours") => LabelOptic "contours" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = nested "contours"
 
@@ -74,6 +76,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "hidesurface
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @surface.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "surface.hoverlabel", b ~ Obj "surface.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = nested "hoverlabel"
 
@@ -101,6 +104,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = field "legendgroup"
 
+-- | The @surface.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "surface.legendgrouptitle", b ~ Obj "surface.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -112,9 +116,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = field "legendwidth"
 
+-- | The @surface.lighting@ object. Attributes: @ambient@, @diffuse@, @fresnel@, @roughness@, @specular@.
 instance (k ~ A_Lens, a ~ Obj "surface.lighting", b ~ Obj "surface.lighting") => LabelOptic "lighting" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = nested "lighting"
 
+-- | The @surface.lightposition@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "surface.lightposition", b ~ Obj "surface.lightposition") => LabelOptic "lightposition" k (Trace 'Surface) (Trace 'Surface) a b where
   labelOptic = nested "lightposition"
 
@@ -298,7 +304,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "surface.colorbar") (Obj "surface.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "surface.colorbar.tickfont", b ~ Obj "surface.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "surface.colorbar") (Obj "surface.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -306,6 +312,7 @@ instance (k ~ A_Lens, a ~ Obj "surface.colorbar.tickfont", b ~ Obj "surface.colo
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "surface.colorbar") (Obj "surface.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @surface.colorbar.tickformatstops@ array, of @surface.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "surface.colorbar.tickformatstop"), b ~ Seq (Obj "surface.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "surface.colorbar") (Obj "surface.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -353,6 +360,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "surface.colorbar") (Obj "surface.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @surface.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "surface.colorbar.title", b ~ Obj "surface.colorbar.title") => LabelOptic "title" k (Obj "surface.colorbar") (Obj "surface.colorbar") a b where
   labelOptic = nested "title"
 
@@ -388,6 +396,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "surface.colorbar") (Obj "surface.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @surface.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "surface.colorbar.tickfont") (Obj "surface.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -403,7 +412,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "surface.colorbar.tickfont") (Obj "surface.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @surface.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "surface.colorbar.tickfont") (Obj "surface.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -443,7 +452,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "surface.colorbar.tickformatstop") (Obj "surface.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "surface.colorbar.title.font", b ~ Obj "surface.colorbar.title.font") => LabelOptic "font" k (Obj "surface.colorbar.title") (Obj "surface.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -455,6 +464,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "surface.colorbar.title") (Obj "surface.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @surface.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "surface.colorbar.title.font") (Obj "surface.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -470,7 +480,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "surface.colorbar.title.font") (Obj "surface.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @surface.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "surface.colorbar.title.font") (Obj "surface.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -490,12 +500,15 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "surface.colorbar.title.font") (Obj "surface.colorbar.title.font") a b where
   labelOptic = field "weight"
 
+-- | The @surface.contours.x@ object. Attributes: @color@, @end@, @highlight@, @highlightcolor@, @highlightwidth@, @project@, @show@, @size@, @start@, @usecolormap@, @width@.
 instance (k ~ A_Lens, a ~ Obj "surface.contours.x", b ~ Obj "surface.contours.x") => LabelOptic "x" k (Obj "surface.contours") (Obj "surface.contours") a b where
   labelOptic = nested "x"
 
+-- | The @surface.contours.y@ object. Attributes: @color@, @end@, @highlight@, @highlightcolor@, @highlightwidth@, @project@, @show@, @size@, @start@, @usecolormap@, @width@.
 instance (k ~ A_Lens, a ~ Obj "surface.contours.y", b ~ Obj "surface.contours.y") => LabelOptic "y" k (Obj "surface.contours") (Obj "surface.contours") a b where
   labelOptic = nested "y"
 
+-- | The @surface.contours.z@ object. Attributes: @color@, @end@, @highlight@, @highlightcolor@, @highlightwidth@, @project@, @show@, @size@, @start@, @usecolormap@, @width@.
 instance (k ~ A_Lens, a ~ Obj "surface.contours.z", b ~ Obj "surface.contours.z") => LabelOptic "z" k (Obj "surface.contours") (Obj "surface.contours") a b where
   labelOptic = nested "z"
 
@@ -519,6 +532,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "highlight
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "highlightwidth" k (Obj "surface.contours.x") (Obj "surface.contours.x") a b where
   labelOptic = field "highlightwidth"
 
+-- | The @surface.contours.x.project@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "surface.contours.x.project", b ~ Obj "surface.contours.x.project") => LabelOptic "project" k (Obj "surface.contours.x") (Obj "surface.contours.x") a b where
   labelOptic = nested "project"
 
@@ -574,6 +588,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "highlight
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "highlightwidth" k (Obj "surface.contours.y") (Obj "surface.contours.y") a b where
   labelOptic = field "highlightwidth"
 
+-- | The @surface.contours.y.project@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "surface.contours.y.project", b ~ Obj "surface.contours.y.project") => LabelOptic "project" k (Obj "surface.contours.y") (Obj "surface.contours.y") a b where
   labelOptic = nested "project"
 
@@ -629,6 +644,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "highlight
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "highlightwidth" k (Obj "surface.contours.z") (Obj "surface.contours.z") a b where
   labelOptic = field "highlightwidth"
 
+-- | The @surface.contours.z.project@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "surface.contours.z.project", b ~ Obj "surface.contours.z.project") => LabelOptic "project" k (Obj "surface.contours.z") (Obj "surface.contours.z") a b where
   labelOptic = nested "project"
 
@@ -676,7 +692,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "surface.hoverlabel") (Obj "surface.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "surface.hoverlabel.font", b ~ Obj "surface.hoverlabel.font") => LabelOptic "font" k (Obj "surface.hoverlabel") (Obj "surface.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -688,6 +704,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "surface.hoverlabel") (Obj "surface.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @surface.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "surface.hoverlabel.font") (Obj "surface.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -703,7 +720,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "surface.hoverlabel.font") (Obj "surface.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @surface.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "surface.hoverlabel.font") (Obj "surface.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -723,7 +740,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "surface.hoverlabel.font") (Obj "surface.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "surface.legendgrouptitle.font", b ~ Obj "surface.legendgrouptitle.font") => LabelOptic "font" k (Obj "surface.legendgrouptitle") (Obj "surface.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -731,6 +748,7 @@ instance (k ~ A_Lens, a ~ Obj "surface.legendgrouptitle.font", b ~ Obj "surface.
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "surface.legendgrouptitle") (Obj "surface.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @surface.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "surface.legendgrouptitle.font") (Obj "surface.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -746,7 +764,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "surface.legendgrouptitle.font") (Obj "surface.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @surface.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "surface.legendgrouptitle.font") (Obj "surface.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

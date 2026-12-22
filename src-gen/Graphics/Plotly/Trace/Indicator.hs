@@ -32,13 +32,15 @@ instance (k ~ A_Lens, a ~ Maybe Xanchor, b ~ Maybe Xanchor) => LabelOptic "align
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = field "customdata"
 
+-- | The @indicator.delta@ object. Attributes: @decreasing@, @font@, @increasing@, @position@, @prefix@, @reference@, @relative@, @suffix@, @valueformat@.
 instance (k ~ A_Lens, a ~ Obj "indicator.delta", b ~ Obj "indicator.delta") => LabelOptic "delta" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = nested "delta"
 
+-- | The @indicator.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "indicator.domain", b ~ Obj "indicator.domain") => LabelOptic "domain" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = nested "domain"
 
--- | The gauge of the Indicator plot.
+-- | The gauge of the Indicator plot. Attributes: @axis@, @bar@, @bgcolor@, @bordercolor@, @borderwidth@, @shape@, @steps@, @threshold@.
 instance (k ~ A_Lens, a ~ Obj "indicator.gauge", b ~ Obj "indicator.gauge") => LabelOptic "gauge" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = nested "gauge"
 
@@ -50,6 +52,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "i
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "legend" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = field "legend"
 
+-- | The @indicator.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "indicator.legendgrouptitle", b ~ Obj "indicator.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -73,9 +76,11 @@ instance (k ~ A_Lens, a ~ Maybe (Flags IndicatorMode Void), b ~ Maybe (Flags Ind
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = field "name"
 
+-- | The @indicator.number@ object. Attributes: @font@, @prefix@, @suffix@, @valueformat@.
 instance (k ~ A_Lens, a ~ Obj "indicator.number", b ~ Obj "indicator.number") => LabelOptic "number" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = nested "number"
 
+-- | The @indicator.title@ object. Attributes: @align@, @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "indicator.title", b ~ Obj "indicator.title") => LabelOptic "title" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = nested "title"
 
@@ -95,13 +100,15 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "value" 
 instance (k ~ A_Lens, a ~ Maybe Visible, b ~ Maybe Visible) => LabelOptic "visible" k (Trace 'Indicator) (Trace 'Indicator) a b where
   labelOptic = field "visible"
 
+-- | The @indicator.delta.decreasing@ object. Attributes: @color@, @symbol@.
 instance (k ~ A_Lens, a ~ Obj "indicator.delta.decreasing", b ~ Obj "indicator.delta.decreasing") => LabelOptic "decreasing" k (Obj "indicator.delta") (Obj "indicator.delta") a b where
   labelOptic = nested "decreasing"
 
--- | Set the font used to display the delta
+-- | Set the font used to display the delta. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "indicator.delta.font", b ~ Obj "indicator.delta.font") => LabelOptic "font" k (Obj "indicator.delta") (Obj "indicator.delta") a b where
   labelOptic = nested "font"
 
+-- | The @indicator.delta.increasing@ object. Attributes: @color@, @symbol@.
 instance (k ~ A_Lens, a ~ Obj "indicator.delta.increasing", b ~ Obj "indicator.delta.increasing") => LabelOptic "increasing" k (Obj "indicator.delta") (Obj "indicator.delta") a b where
   labelOptic = nested "increasing"
 
@@ -137,6 +144,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k 
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "symbol" k (Obj "indicator.delta.decreasing") (Obj "indicator.delta.decreasing") a b where
   labelOptic = field "symbol"
 
+-- | The @indicator.delta.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "indicator.delta.font") (Obj "indicator.delta.font") a b where
   labelOptic = field "color"
 
@@ -152,7 +160,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "indicator.delta.font") (Obj "indicator.delta.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @indicator.delta.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "indicator.delta.font") (Obj "indicator.delta.font") a b where
   labelOptic = field "size"
 
@@ -196,10 +204,11 @@ instance (k ~ A_Lens, a ~ Maybe (Double, Double), b ~ Maybe (Double, Double)) =>
 instance (k ~ A_Lens, a ~ Maybe (Double, Double), b ~ Maybe (Double, Double)) => LabelOptic "y" k (Obj "indicator.domain") (Obj "indicator.domain") a b where
   labelOptic = field "y"
 
+-- | The @indicator.gauge.axis@ object. Attributes: @dtick@, @exponentformat@, @labelalias@, @minexponent@, @nticks@, @range@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "indicator.gauge.axis", b ~ Obj "indicator.gauge.axis") => LabelOptic "axis" k (Obj "indicator.gauge") (Obj "indicator.gauge") a b where
   labelOptic = nested "axis"
 
--- | Set the appearance of the gauge\'s value
+-- | Set the appearance of the gauge\'s value. Attributes: @color@, @line@, @thickness@.
 instance (k ~ A_Lens, a ~ Obj "indicator.gauge.bar", b ~ Obj "indicator.gauge.bar") => LabelOptic "bar" k (Obj "indicator.gauge") (Obj "indicator.gauge") a b where
   labelOptic = nested "bar"
 
@@ -219,9 +228,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "borderw
 instance (k ~ A_Lens, a ~ Maybe GaugeShape, b ~ Maybe GaugeShape) => LabelOptic "shape" k (Obj "indicator.gauge") (Obj "indicator.gauge") a b where
   labelOptic = field "shape"
 
+-- | The @indicator.gauge.steps@ array, of @indicator.gauge.step@ objects. Attributes: @color@, @line@, @name@, @range@, @templateitemname@, @thickness@.
 instance (k ~ A_Lens, a ~ Seq (Obj "indicator.gauge.step"), b ~ Seq (Obj "indicator.gauge.step")) => LabelOptic "steps" k (Obj "indicator.gauge") (Obj "indicator.gauge") a b where
   labelOptic = objects "steps"
 
+-- | The @indicator.gauge.threshold@ object. Attributes: @line@, @thickness@, @value@.
 instance (k ~ A_Lens, a ~ Obj "indicator.gauge.threshold", b ~ Obj "indicator.gauge.threshold") => LabelOptic "threshold" k (Obj "indicator.gauge") (Obj "indicator.gauge") a b where
   labelOptic = nested "threshold"
 
@@ -281,7 +292,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "indicator.gauge.axis") (Obj "indicator.gauge.axis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "indicator.gauge.axis.tickfont", b ~ Obj "indicator.gauge.axis.tickfont") => LabelOptic "tickfont" k (Obj "indicator.gauge.axis") (Obj "indicator.gauge.axis") a b where
   labelOptic = nested "tickfont"
 
@@ -289,6 +300,7 @@ instance (k ~ A_Lens, a ~ Obj "indicator.gauge.axis.tickfont", b ~ Obj "indicato
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "indicator.gauge.axis") (Obj "indicator.gauge.axis") a b where
   labelOptic = field "tickformat"
 
+-- | The @indicator.gauge.axis.tickformatstops@ array, of @indicator.gauge.axis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "indicator.gauge.axis.tickformatstop"), b ~ Seq (Obj "indicator.gauge.axis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "indicator.gauge.axis") (Obj "indicator.gauge.axis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -332,6 +344,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwid
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "indicator.gauge.axis") (Obj "indicator.gauge.axis") a b where
   labelOptic = field "visible"
 
+-- | The @indicator.gauge.axis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "indicator.gauge.axis.tickfont") (Obj "indicator.gauge.axis.tickfont") a b where
   labelOptic = field "color"
 
@@ -347,7 +360,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "indicator.gauge.axis.tickfont") (Obj "indicator.gauge.axis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @indicator.gauge.axis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "indicator.gauge.axis.tickfont") (Obj "indicator.gauge.axis.tickfont") a b where
   labelOptic = field "size"
 
@@ -391,6 +404,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (O
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "indicator.gauge.bar") (Obj "indicator.gauge.bar") a b where
   labelOptic = field "color"
 
+-- | The @indicator.gauge.bar.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "indicator.gauge.bar.line", b ~ Obj "indicator.gauge.bar.line") => LabelOptic "line" k (Obj "indicator.gauge.bar") (Obj "indicator.gauge.bar") a b where
   labelOptic = nested "line"
 
@@ -410,6 +424,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" 
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "indicator.gauge.step") (Obj "indicator.gauge.step") a b where
   labelOptic = field "color"
 
+-- | The @indicator.gauge.step.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "indicator.gauge.step.line", b ~ Obj "indicator.gauge.step.line") => LabelOptic "line" k (Obj "indicator.gauge.step") (Obj "indicator.gauge.step") a b where
   labelOptic = nested "line"
 
@@ -437,6 +452,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "indicator.gauge.step.line") (Obj "indicator.gauge.step.line") a b where
   labelOptic = field "width"
 
+-- | The @indicator.gauge.threshold.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "indicator.gauge.threshold.line", b ~ Obj "indicator.gauge.threshold.line") => LabelOptic "line" k (Obj "indicator.gauge.threshold") (Obj "indicator.gauge.threshold") a b where
   labelOptic = nested "line"
 
@@ -456,7 +472,7 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k 
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "indicator.gauge.threshold.line") (Obj "indicator.gauge.threshold.line") a b where
   labelOptic = field "width"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "indicator.legendgrouptitle.font", b ~ Obj "indicator.legendgrouptitle.font") => LabelOptic "font" k (Obj "indicator.legendgrouptitle") (Obj "indicator.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -464,6 +480,7 @@ instance (k ~ A_Lens, a ~ Obj "indicator.legendgrouptitle.font", b ~ Obj "indica
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "indicator.legendgrouptitle") (Obj "indicator.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @indicator.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "indicator.legendgrouptitle.font") (Obj "indicator.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -479,7 +496,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "indicator.legendgrouptitle.font") (Obj "indicator.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @indicator.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "indicator.legendgrouptitle.font") (Obj "indicator.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -499,7 +516,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "indicator.legendgrouptitle.font") (Obj "indicator.legendgrouptitle.font") a b where
   labelOptic = field "weight"
 
--- | Set the font used to display main number
+-- | Set the font used to display main number. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "indicator.number.font", b ~ Obj "indicator.number.font") => LabelOptic "font" k (Obj "indicator.number") (Obj "indicator.number") a b where
   labelOptic = nested "font"
 
@@ -515,6 +532,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "suffix" k (
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "valueformat" k (Obj "indicator.number") (Obj "indicator.number") a b where
   labelOptic = field "valueformat"
 
+-- | The @indicator.number.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "indicator.number.font") (Obj "indicator.number.font") a b where
   labelOptic = field "color"
 
@@ -530,7 +548,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "indicator.number.font") (Obj "indicator.number.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @indicator.number.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "indicator.number.font") (Obj "indicator.number.font") a b where
   labelOptic = field "size"
 
@@ -554,7 +572,7 @@ instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight"
 instance (k ~ A_Lens, a ~ Maybe Xanchor, b ~ Maybe Xanchor) => LabelOptic "align" k (Obj "indicator.title") (Obj "indicator.title") a b where
   labelOptic = field "align"
 
--- | Set the font used to display the title
+-- | Set the font used to display the title. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "indicator.title.font", b ~ Obj "indicator.title.font") => LabelOptic "font" k (Obj "indicator.title") (Obj "indicator.title") a b where
   labelOptic = nested "font"
 
@@ -562,6 +580,7 @@ instance (k ~ A_Lens, a ~ Obj "indicator.title.font", b ~ Obj "indicator.title.f
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "indicator.title") (Obj "indicator.title") a b where
   labelOptic = field "text"
 
+-- | The @indicator.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "indicator.title.font") (Obj "indicator.title.font") a b where
   labelOptic = field "color"
 
@@ -577,7 +596,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "indicator.title.font") (Obj "indicator.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @indicator.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "indicator.title.font") (Obj "indicator.title.font") a b where
   labelOptic = field "size"
 

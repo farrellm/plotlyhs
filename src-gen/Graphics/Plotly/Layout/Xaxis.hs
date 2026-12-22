@@ -30,6 +30,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Automargin Bool), b ~ Maybe (Flags Automa
 instance (k ~ A_Lens, a ~ Maybe Autorange, b ~ Maybe Autorange) => LabelOptic "autorange" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = field "autorange"
 
+-- | The @layout.xaxis.autorangeoptions@ object. Attributes: @clipmax@, @clipmin@, @include@, @maxallowed@, @minallowed@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.autorangeoptions", b ~ Obj "layout.xaxis.autorangeoptions") => LabelOptic "autorangeoptions" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = nested "autorangeoptions"
 
@@ -141,6 +142,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "minallowe
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "minexponent" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = field "minexponent"
 
+-- | The @layout.xaxis.minor@ object. Attributes: @dtick@, @gridcolor@, @griddash@, @gridwidth@, @nticks@, @showgrid@, @tick0@, @tickcolor@, @ticklen@, @tickmode@, @ticks@, @tickvals@, @tickwidth@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.minor", b ~ Obj "layout.xaxis.minor") => LabelOptic "minor" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = nested "minor"
 
@@ -172,6 +174,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "positio
 instance (k ~ A_Lens, a ~ Maybe (Value, Value), b ~ Maybe (Value, Value)) => LabelOptic "range" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = field "range"
 
+-- | The @layout.xaxis.rangebreaks@ array, of @layout.xaxis.rangebreak@ objects. Attributes: @bounds@, @dvalue@, @enabled@, @name@, @pattern@, @templateitemname@, @values@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.xaxis.rangebreak"), b ~ Seq (Obj "layout.xaxis.rangebreak")) => LabelOptic "rangebreaks" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = objects "rangebreaks"
 
@@ -179,9 +182,11 @@ instance (k ~ A_Lens, a ~ Seq (Obj "layout.xaxis.rangebreak"), b ~ Seq (Obj "lay
 instance (k ~ A_Lens, a ~ Maybe Rangemode, b ~ Maybe Rangemode) => LabelOptic "rangemode" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = field "rangemode"
 
+-- | The @layout.xaxis.rangeselector@ object. Attributes: @activecolor@, @bgcolor@, @bordercolor@, @borderwidth@, @buttons@, @font@, @visible@, @x@, @xanchor@, @y@, @yanchor@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.rangeselector", b ~ Obj "layout.xaxis.rangeselector") => LabelOptic "rangeselector" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = nested "rangeselector"
 
+-- | The @layout.xaxis.rangeslider@ object. Attributes: @autorange@, @bgcolor@, @bordercolor@, @borderwidth@, @range@, @thickness@, @visible@, @yaxis@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.rangeslider", b ~ Obj "layout.xaxis.rangeslider") => LabelOptic "rangeslider" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = nested "rangeslider"
 
@@ -265,7 +270,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.tickfont", b ~ Obj "layout.xaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -273,6 +278,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.xaxis.tickfont", b ~ Obj "layout.xaxis.tic
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.xaxis.tickformatstops@ array, of @layout.xaxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.xaxis.tickformatstop"), b ~ Seq (Obj "layout.xaxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -340,6 +346,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.xaxis.title@ object. Attributes: @font@, @standoff@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.title", b ~ Obj "layout.xaxis.title") => LabelOptic "title" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = nested "title"
 
@@ -351,6 +358,7 @@ instance (k ~ A_Lens, a ~ Maybe XaxisType, b ~ Maybe XaxisType) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = field "uirevision"
 
+-- | The @layout.xaxis.unifiedhovertitle@ object. Attributes: @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.unifiedhovertitle", b ~ Obj "layout.xaxis.unifiedhovertitle") => LabelOptic "unifiedhovertitle" k (Obj "layout.xaxis") (Obj "layout.xaxis") a b where
   labelOptic = nested "unifiedhovertitle"
 
@@ -490,10 +498,11 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bordercol
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "borderwidth" k (Obj "layout.xaxis.rangeselector") (Obj "layout.xaxis.rangeselector") a b where
   labelOptic = field "borderwidth"
 
+-- | The @layout.xaxis.rangeselector.buttons@ array, of @layout.xaxis.rangeselector.button@ objects. Attributes: @count@, @label@, @name@, @step@, @stepmode@, @templateitemname@, @visible@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.xaxis.rangeselector.button"), b ~ Seq (Obj "layout.xaxis.rangeselector.button")) => LabelOptic "buttons" k (Obj "layout.xaxis.rangeselector") (Obj "layout.xaxis.rangeselector") a b where
   labelOptic = objects "buttons"
 
--- | Sets the font of the range selector button text.
+-- | Sets the font of the range selector button text. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.rangeselector.font", b ~ Obj "layout.xaxis.rangeselector.font") => LabelOptic "font" k (Obj "layout.xaxis.rangeselector") (Obj "layout.xaxis.rangeselector") a b where
   labelOptic = nested "font"
 
@@ -545,6 +554,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "layout.xaxis.rangeselector.button") (Obj "layout.xaxis.rangeselector.button") a b where
   labelOptic = field "visible"
 
+-- | The @layout.xaxis.rangeselector.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.xaxis.rangeselector.font") (Obj "layout.xaxis.rangeselector.font") a b where
   labelOptic = field "color"
 
@@ -560,7 +570,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.xaxis.rangeselector.font") (Obj "layout.xaxis.rangeselector.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.xaxis.rangeselector.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.xaxis.rangeselector.font") (Obj "layout.xaxis.rangeselector.font") a b where
   labelOptic = field "size"
 
@@ -608,6 +618,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "thickne
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "layout.xaxis.rangeslider") (Obj "layout.xaxis.rangeslider") a b where
   labelOptic = field "visible"
 
+-- | The @layout.xaxis.rangeslider.yaxis@ object. Attributes: @range@, @rangemode@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.rangeslider.yaxis", b ~ Obj "layout.xaxis.rangeslider.yaxis") => LabelOptic "yaxis" k (Obj "layout.xaxis.rangeslider") (Obj "layout.xaxis.rangeslider") a b where
   labelOptic = nested "yaxis"
 
@@ -619,6 +630,7 @@ instance (k ~ A_Lens, a ~ Maybe (Value, Value), b ~ Maybe (Value, Value)) => Lab
 instance (k ~ A_Lens, a ~ Maybe YaxisRangemode, b ~ Maybe YaxisRangemode) => LabelOptic "rangemode" k (Obj "layout.xaxis.rangeslider.yaxis") (Obj "layout.xaxis.rangeslider.yaxis") a b where
   labelOptic = field "rangemode"
 
+-- | The @layout.xaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.xaxis.tickfont") (Obj "layout.xaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -634,7 +646,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.xaxis.tickfont") (Obj "layout.xaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.xaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.xaxis.tickfont") (Obj "layout.xaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -674,7 +686,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.xaxis.tickformatstop") (Obj "layout.xaxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.xaxis.title.font", b ~ Obj "layout.xaxis.title.font") => LabelOptic "font" k (Obj "layout.xaxis.title") (Obj "layout.xaxis.title") a b where
   labelOptic = nested "font"
 
@@ -686,6 +698,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "standof
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.xaxis.title") (Obj "layout.xaxis.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.xaxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.xaxis.title.font") (Obj "layout.xaxis.title.font") a b where
   labelOptic = field "color"
 
@@ -701,7 +714,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.xaxis.title.font") (Obj "layout.xaxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.xaxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.xaxis.title.font") (Obj "layout.xaxis.title.font") a b where
   labelOptic = field "size"
 

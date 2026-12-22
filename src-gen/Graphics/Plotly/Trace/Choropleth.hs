@@ -32,6 +32,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "autocolorsc
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = field "coloraxis"
 
+-- | The @choropleth.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.colorbar", b ~ Obj "choropleth.colorbar") => LabelOptic "colorbar" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = nested "colorbar"
 
@@ -59,6 +60,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "geojson" 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags ChoroplethHoverinfo ChoroplethHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags ChoroplethHoverinfo ChoroplethHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @choropleth.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.hoverlabel", b ~ Obj "choropleth.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = nested "hoverlabel"
 
@@ -86,6 +88,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = field "legendgroup"
 
+-- | The @choropleth.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.legendgrouptitle", b ~ Obj "choropleth.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -105,6 +108,7 @@ instance (k ~ A_Lens, a ~ Maybe Locationmode, b ~ Maybe Locationmode) => LabelOp
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "locations" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = field "locations"
 
+-- | The @choropleth.marker@ object. Attributes: @line@, @opacity@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.marker", b ~ Obj "choropleth.marker") => LabelOptic "marker" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = nested "marker"
 
@@ -120,6 +124,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "reversescale" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = field "reversescale"
 
+-- | The @choropleth.selected@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.selected", b ~ Obj "choropleth.selected") => LabelOptic "selected" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = nested "selected"
 
@@ -147,6 +152,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "uid" k (Tra
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = field "uirevision"
 
+-- | The @choropleth.unselected@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.unselected", b ~ Obj "choropleth.unselected") => LabelOptic "unselected" k (Trace 'Choropleth) (Trace 'Choropleth) a b where
   labelOptic = nested "unselected"
 
@@ -266,7 +272,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "choropleth.colorbar") (Obj "choropleth.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.colorbar.tickfont", b ~ Obj "choropleth.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "choropleth.colorbar") (Obj "choropleth.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -274,6 +280,7 @@ instance (k ~ A_Lens, a ~ Obj "choropleth.colorbar.tickfont", b ~ Obj "choroplet
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "choropleth.colorbar") (Obj "choropleth.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @choropleth.colorbar.tickformatstops@ array, of @choropleth.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "choropleth.colorbar.tickformatstop"), b ~ Seq (Obj "choropleth.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "choropleth.colorbar") (Obj "choropleth.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -321,6 +328,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "choropleth.colorbar") (Obj "choropleth.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @choropleth.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.colorbar.title", b ~ Obj "choropleth.colorbar.title") => LabelOptic "title" k (Obj "choropleth.colorbar") (Obj "choropleth.colorbar") a b where
   labelOptic = nested "title"
 
@@ -356,6 +364,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "choropleth.colorbar") (Obj "choropleth.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @choropleth.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "choropleth.colorbar.tickfont") (Obj "choropleth.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -371,7 +380,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "choropleth.colorbar.tickfont") (Obj "choropleth.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @choropleth.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "choropleth.colorbar.tickfont") (Obj "choropleth.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -411,7 +420,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "choropleth.colorbar.tickformatstop") (Obj "choropleth.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.colorbar.title.font", b ~ Obj "choropleth.colorbar.title.font") => LabelOptic "font" k (Obj "choropleth.colorbar.title") (Obj "choropleth.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -423,6 +432,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "choropleth.colorbar.title") (Obj "choropleth.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @choropleth.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "choropleth.colorbar.title.font") (Obj "choropleth.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -438,7 +448,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "choropleth.colorbar.title.font") (Obj "choropleth.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @choropleth.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "choropleth.colorbar.title.font") (Obj "choropleth.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -470,7 +480,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "choropleth.hoverlabel") (Obj "choropleth.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.hoverlabel.font", b ~ Obj "choropleth.hoverlabel.font") => LabelOptic "font" k (Obj "choropleth.hoverlabel") (Obj "choropleth.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -482,6 +492,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "choropleth.hoverlabel") (Obj "choropleth.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @choropleth.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "choropleth.hoverlabel.font") (Obj "choropleth.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -497,7 +508,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "choropleth.hoverlabel.font") (Obj "choropleth.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @choropleth.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "choropleth.hoverlabel.font") (Obj "choropleth.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -517,7 +528,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "choropleth.hoverlabel.font") (Obj "choropleth.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.legendgrouptitle.font", b ~ Obj "choropleth.legendgrouptitle.font") => LabelOptic "font" k (Obj "choropleth.legendgrouptitle") (Obj "choropleth.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -525,6 +536,7 @@ instance (k ~ A_Lens, a ~ Obj "choropleth.legendgrouptitle.font", b ~ Obj "choro
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "choropleth.legendgrouptitle") (Obj "choropleth.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @choropleth.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "choropleth.legendgrouptitle.font") (Obj "choropleth.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -540,7 +552,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "choropleth.legendgrouptitle.font") (Obj "choropleth.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @choropleth.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "choropleth.legendgrouptitle.font") (Obj "choropleth.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -560,6 +572,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "choropleth.legendgrouptitle.font") (Obj "choropleth.legendgrouptitle.font") a b where
   labelOptic = field "weight"
 
+-- | The @choropleth.marker.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.marker.line", b ~ Obj "choropleth.marker.line") => LabelOptic "line" k (Obj "choropleth.marker") (Obj "choropleth.marker") a b where
   labelOptic = nested "line"
 
@@ -575,6 +588,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "width" k (Obj "choropleth.marker.line") (Obj "choropleth.marker.line") a b where
   labelOptic = field "width"
 
+-- | The @choropleth.selected.marker@ object. Attributes: @opacity@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.selected.marker", b ~ Obj "choropleth.selected.marker") => LabelOptic "marker" k (Obj "choropleth.selected") (Obj "choropleth.selected") a b where
   labelOptic = nested "marker"
 
@@ -582,6 +596,7 @@ instance (k ~ A_Lens, a ~ Obj "choropleth.selected.marker", b ~ Obj "choropleth.
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Obj "choropleth.selected.marker") (Obj "choropleth.selected.marker") a b where
   labelOptic = field "opacity"
 
+-- | The @choropleth.unselected.marker@ object. Attributes: @opacity@.
 instance (k ~ A_Lens, a ~ Obj "choropleth.unselected.marker", b ~ Obj "choropleth.unselected.marker") => LabelOptic "marker" k (Obj "choropleth.unselected") (Obj "choropleth.unselected") a b where
   labelOptic = nested "marker"
 

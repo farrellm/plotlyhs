@@ -32,6 +32,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = field "customdata"
 
+-- | The @ohlc.decreasing@ object. Attributes: @line@.
 instance (k ~ A_Lens, a ~ Obj "ohlc.decreasing", b ~ Obj "ohlc.decreasing") => LabelOptic "decreasing" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = nested "decreasing"
 
@@ -43,6 +44,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "h
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @ohlc.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@, @split@.
 instance (k ~ A_Lens, a ~ Obj "ohlc.hoverlabel", b ~ Obj "ohlc.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = nested "hoverlabel"
 
@@ -62,6 +64,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "ids" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = field "ids"
 
+-- | The @ohlc.increasing@ object. Attributes: @line@.
 instance (k ~ A_Lens, a ~ Obj "ohlc.increasing", b ~ Obj "ohlc.increasing") => LabelOptic "increasing" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = nested "increasing"
 
@@ -73,6 +76,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = field "legendgroup"
 
+-- | The @ohlc.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "ohlc.legendgrouptitle", b ~ Obj "ohlc.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -84,6 +88,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = field "legendwidth"
 
+-- | The @ohlc.line@ object. Attributes: @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "ohlc.line", b ~ Obj "ohlc.line") => LabelOptic "line" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = nested "line"
 
@@ -175,6 +180,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "yhoverforma
 instance (k ~ A_Lens, a ~ Maybe Int, b ~ Maybe Int) => LabelOptic "zorder" k (Trace 'Ohlc) (Trace 'Ohlc) a b where
   labelOptic = field "zorder"
 
+-- | The @ohlc.decreasing.line@ object. Attributes: @color@, @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "ohlc.decreasing.line", b ~ Obj "ohlc.decreasing.line") => LabelOptic "line" k (Obj "ohlc.decreasing") (Obj "ohlc.decreasing") a b where
   labelOptic = nested "line"
 
@@ -202,7 +208,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "ohlc.hoverlabel") (Obj "ohlc.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "ohlc.hoverlabel.font", b ~ Obj "ohlc.hoverlabel.font") => LabelOptic "font" k (Obj "ohlc.hoverlabel") (Obj "ohlc.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -218,6 +224,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" 
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "split" k (Obj "ohlc.hoverlabel") (Obj "ohlc.hoverlabel") a b where
   labelOptic = field "split"
 
+-- | The @ohlc.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "ohlc.hoverlabel.font") (Obj "ohlc.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -233,7 +240,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "ohlc.hoverlabel.font") (Obj "ohlc.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @ohlc.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "ohlc.hoverlabel.font") (Obj "ohlc.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -253,6 +260,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "ohlc.hoverlabel.font") (Obj "ohlc.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @ohlc.increasing.line@ object. Attributes: @color@, @dash@, @width@.
 instance (k ~ A_Lens, a ~ Obj "ohlc.increasing.line", b ~ Obj "ohlc.increasing.line") => LabelOptic "line" k (Obj "ohlc.increasing") (Obj "ohlc.increasing") a b where
   labelOptic = nested "line"
 
@@ -268,7 +276,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "dash" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "width" k (Obj "ohlc.increasing.line") (Obj "ohlc.increasing.line") a b where
   labelOptic = field "width"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "ohlc.legendgrouptitle.font", b ~ Obj "ohlc.legendgrouptitle.font") => LabelOptic "font" k (Obj "ohlc.legendgrouptitle") (Obj "ohlc.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -276,6 +284,7 @@ instance (k ~ A_Lens, a ~ Obj "ohlc.legendgrouptitle.font", b ~ Obj "ohlc.legend
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "ohlc.legendgrouptitle") (Obj "ohlc.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @ohlc.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "ohlc.legendgrouptitle.font") (Obj "ohlc.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -291,7 +300,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "ohlc.legendgrouptitle.font") (Obj "ohlc.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @ohlc.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "ohlc.legendgrouptitle.font") (Obj "ohlc.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

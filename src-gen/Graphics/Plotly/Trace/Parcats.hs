@@ -36,9 +36,11 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "bundlecolor
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "counts" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = field "counts"
 
+-- | The @parcats.dimensions@ array, of @parcats.dimension@ objects. Attributes: @categoryarray@, @categoryorder@, @displayindex@, @label@, @ticktext@, @values@, @visible@.
 instance (k ~ A_Lens, a ~ Seq (Obj "parcats.dimension"), b ~ Seq (Obj "parcats.dimension")) => LabelOptic "dimensions" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = objects "dimensions"
 
+-- | The @parcats.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "parcats.domain", b ~ Obj "parcats.domain") => LabelOptic "domain" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = nested "domain"
 
@@ -58,10 +60,11 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "hovertempla
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "hovertemplatefallback" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = field "hovertemplatefallback"
 
--- | Sets the font for the @dimension@ labels.
+-- | Sets the font for the @dimension@ labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "parcats.labelfont", b ~ Obj "parcats.labelfont") => LabelOptic "labelfont" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = nested "labelfont"
 
+-- | The @parcats.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "parcats.legendgrouptitle", b ~ Obj "parcats.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -69,6 +72,7 @@ instance (k ~ A_Lens, a ~ Obj "parcats.legendgrouptitle", b ~ Obj "parcats.legen
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = field "legendwidth"
 
+-- | The @parcats.line@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorbar@, @colorscale@, @hovertemplate@, @hovertemplatefallback@, @reversescale@, @shape@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "parcats.line", b ~ Obj "parcats.line") => LabelOptic "line" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = nested "line"
 
@@ -84,7 +88,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Sortpaths, b ~ Maybe Sortpaths) => LabelOptic "sortpaths" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = field "sortpaths"
 
--- | Sets the font for the @category@ labels.
+-- | Sets the font for the @category@ labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "parcats.tickfont", b ~ Obj "parcats.tickfont") => LabelOptic "tickfont" k (Trace 'Parcats) (Trace 'Parcats) a b where
   labelOptic = nested "tickfont"
 
@@ -144,6 +148,7 @@ instance (k ~ A_Lens, a ~ Maybe (Double, Double), b ~ Maybe (Double, Double)) =>
 instance (k ~ A_Lens, a ~ Maybe (Double, Double), b ~ Maybe (Double, Double)) => LabelOptic "y" k (Obj "parcats.domain") (Obj "parcats.domain") a b where
   labelOptic = field "y"
 
+-- | The @parcats.labelfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "parcats.labelfont") (Obj "parcats.labelfont") a b where
   labelOptic = field "color"
 
@@ -159,7 +164,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "parcats.labelfont") (Obj "parcats.labelfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @parcats.labelfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "parcats.labelfont") (Obj "parcats.labelfont") a b where
   labelOptic = field "size"
 
@@ -179,7 +184,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "parcats.labelfont") (Obj "parcats.labelfont") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "parcats.legendgrouptitle.font", b ~ Obj "parcats.legendgrouptitle.font") => LabelOptic "font" k (Obj "parcats.legendgrouptitle") (Obj "parcats.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -187,6 +192,7 @@ instance (k ~ A_Lens, a ~ Obj "parcats.legendgrouptitle.font", b ~ Obj "parcats.
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "parcats.legendgrouptitle") (Obj "parcats.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @parcats.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "parcats.legendgrouptitle.font") (Obj "parcats.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -202,7 +208,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "parcats.legendgrouptitle.font") (Obj "parcats.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @parcats.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "parcats.legendgrouptitle.font") (Obj "parcats.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -250,6 +256,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "parcats.line") (Obj "parcats.line") a b where
   labelOptic = field "coloraxis"
 
+-- | The @parcats.line.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "parcats.line.colorbar", b ~ Obj "parcats.line.colorbar") => LabelOptic "colorbar" k (Obj "parcats.line") (Obj "parcats.line") a b where
   labelOptic = nested "colorbar"
 
@@ -369,7 +376,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "parcats.line.colorbar") (Obj "parcats.line.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "parcats.line.colorbar.tickfont", b ~ Obj "parcats.line.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "parcats.line.colorbar") (Obj "parcats.line.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -377,6 +384,7 @@ instance (k ~ A_Lens, a ~ Obj "parcats.line.colorbar.tickfont", b ~ Obj "parcats
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "parcats.line.colorbar") (Obj "parcats.line.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @parcats.line.colorbar.tickformatstops@ array, of @parcats.line.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "parcats.line.colorbar.tickformatstop"), b ~ Seq (Obj "parcats.line.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "parcats.line.colorbar") (Obj "parcats.line.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -424,6 +432,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "parcats.line.colorbar") (Obj "parcats.line.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @parcats.line.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "parcats.line.colorbar.title", b ~ Obj "parcats.line.colorbar.title") => LabelOptic "title" k (Obj "parcats.line.colorbar") (Obj "parcats.line.colorbar") a b where
   labelOptic = nested "title"
 
@@ -459,6 +468,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "parcats.line.colorbar") (Obj "parcats.line.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @parcats.line.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "parcats.line.colorbar.tickfont") (Obj "parcats.line.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -474,7 +484,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "parcats.line.colorbar.tickfont") (Obj "parcats.line.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @parcats.line.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "parcats.line.colorbar.tickfont") (Obj "parcats.line.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -514,7 +524,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "parcats.line.colorbar.tickformatstop") (Obj "parcats.line.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "parcats.line.colorbar.title.font", b ~ Obj "parcats.line.colorbar.title.font") => LabelOptic "font" k (Obj "parcats.line.colorbar.title") (Obj "parcats.line.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -526,6 +536,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "parcats.line.colorbar.title") (Obj "parcats.line.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @parcats.line.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "parcats.line.colorbar.title.font") (Obj "parcats.line.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -541,7 +552,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "parcats.line.colorbar.title.font") (Obj "parcats.line.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @parcats.line.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "parcats.line.colorbar.title.font") (Obj "parcats.line.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -561,6 +572,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "parcats.line.colorbar.title.font") (Obj "parcats.line.colorbar.title.font") a b where
   labelOptic = field "weight"
 
+-- | The @parcats.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "parcats.tickfont") (Obj "parcats.tickfont") a b where
   labelOptic = field "color"
 
@@ -576,7 +588,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "parcats.tickfont") (Obj "parcats.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @parcats.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "parcats.tickfont") (Obj "parcats.tickfont") a b where
   labelOptic = field "size"
 

@@ -36,6 +36,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Count Void), b ~ Maybe (Flags Count Void)
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = field "customdata"
 
+-- | The @sunburst.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.domain", b ~ Obj "sunburst.domain") => LabelOptic "domain" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = nested "domain"
 
@@ -43,6 +44,7 @@ instance (k ~ A_Lens, a ~ Obj "sunburst.domain", b ~ Obj "sunburst.domain") => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags IcicleHoverinfo IcicleHoverinfoExtra)), b ~ Maybe (ArrayOk (Flags IcicleHoverinfo IcicleHoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @sunburst.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.hoverlabel", b ~ Obj "sunburst.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = nested "hoverlabel"
 
@@ -62,7 +64,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => Lab
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "ids" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = field "ids"
 
--- | Sets the font used for @textinfo@ lying inside the sector.
+-- | Sets the font used for @textinfo@ lying inside the sector. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.insidetextfont", b ~ Obj "sunburst.insidetextfont") => LabelOptic "insidetextfont" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = nested "insidetextfont"
 
@@ -74,6 +76,7 @@ instance (k ~ A_Lens, a ~ Maybe Insidetextorientation, b ~ Maybe Insidetextorien
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "labels" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = field "labels"
 
+-- | The @sunburst.leaf@ object. Attributes: @opacity@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.leaf", b ~ Obj "sunburst.leaf") => LabelOptic "leaf" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = nested "leaf"
 
@@ -81,6 +84,7 @@ instance (k ~ A_Lens, a ~ Obj "sunburst.leaf", b ~ Obj "sunburst.leaf") => Label
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "legend" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = field "legend"
 
+-- | The @sunburst.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.legendgrouptitle", b ~ Obj "sunburst.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -96,6 +100,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendw
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "level" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = field "level"
 
+-- | The @sunburst.marker@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @coloraxis@, @colorbar@, @colors@, @colorscale@, @line@, @pattern@, @reversescale@, @showscale@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.marker", b ~ Obj "sunburst.marker") => LabelOptic "marker" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = nested "marker"
 
@@ -115,7 +120,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = field "opacity"
 
--- | Sets the font used for @textinfo@ lying outside the sector. This option refers to the root of the hierarchy presented at the center of a sunburst graph. Please note that if a hierarchy has multiple root nodes, this option won\'t have any effect and @insidetextfont@ would be used.
+-- | Sets the font used for @textinfo@ lying outside the sector. This option refers to the root of the hierarchy presented at the center of a sunburst graph. Please note that if a hierarchy has multiple root nodes, this option won\'t have any effect and @insidetextfont@ would be used. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.outsidetextfont", b ~ Obj "sunburst.outsidetextfont") => LabelOptic "outsidetextfont" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = nested "outsidetextfont"
 
@@ -123,6 +128,7 @@ instance (k ~ A_Lens, a ~ Obj "sunburst.outsidetextfont", b ~ Obj "sunburst.outs
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "parents" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = field "parents"
 
+-- | The @sunburst.root@ object. Attributes: @color@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.root", b ~ Obj "sunburst.root") => LabelOptic "root" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = nested "root"
 
@@ -138,7 +144,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "sort" k (Tr
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "text" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = field "text"
 
--- | Sets the font used for @textinfo@.
+-- | Sets the font used for @textinfo@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.textfont", b ~ Obj "sunburst.textfont") => LabelOptic "textfont" k (Trace 'Sunburst) (Trace 'Sunburst) a b where
   labelOptic = nested "textfont"
 
@@ -198,7 +204,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "sunburst.hoverlabel") (Obj "sunburst.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.hoverlabel.font", b ~ Obj "sunburst.hoverlabel.font") => LabelOptic "font" k (Obj "sunburst.hoverlabel") (Obj "sunburst.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -210,6 +216,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "sunburst.hoverlabel") (Obj "sunburst.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @sunburst.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "sunburst.hoverlabel.font") (Obj "sunburst.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -225,7 +232,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "sunburst.hoverlabel.font") (Obj "sunburst.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sunburst.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "sunburst.hoverlabel.font") (Obj "sunburst.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -245,6 +252,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "sunburst.hoverlabel.font") (Obj "sunburst.hoverlabel.font") a b where
   labelOptic = field "weight"
 
+-- | The @sunburst.insidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "sunburst.insidetextfont") (Obj "sunburst.insidetextfont") a b where
   labelOptic = field "color"
 
@@ -260,7 +268,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "sunburst.insidetextfont") (Obj "sunburst.insidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sunburst.insidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "sunburst.insidetextfont") (Obj "sunburst.insidetextfont") a b where
   labelOptic = field "size"
 
@@ -284,7 +292,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) =>
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Obj "sunburst.leaf") (Obj "sunburst.leaf") a b where
   labelOptic = field "opacity"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.legendgrouptitle.font", b ~ Obj "sunburst.legendgrouptitle.font") => LabelOptic "font" k (Obj "sunburst.legendgrouptitle") (Obj "sunburst.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -292,6 +300,7 @@ instance (k ~ A_Lens, a ~ Obj "sunburst.legendgrouptitle.font", b ~ Obj "sunburs
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "sunburst.legendgrouptitle") (Obj "sunburst.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @sunburst.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "sunburst.legendgrouptitle.font") (Obj "sunburst.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -307,7 +316,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "sunburst.legendgrouptitle.font") (Obj "sunburst.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sunburst.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "sunburst.legendgrouptitle.font") (Obj "sunburst.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -351,6 +360,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmin" k
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "sunburst.marker") (Obj "sunburst.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @sunburst.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.marker.colorbar", b ~ Obj "sunburst.marker.colorbar") => LabelOptic "colorbar" k (Obj "sunburst.marker") (Obj "sunburst.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -362,10 +372,11 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "c
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Obj "sunburst.marker") (Obj "sunburst.marker") a b where
   labelOptic = field "colorscale"
 
+-- | The @sunburst.marker.line@ object. Attributes: @color@, @width@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.marker.line", b ~ Obj "sunburst.marker.line") => LabelOptic "line" k (Obj "sunburst.marker") (Obj "sunburst.marker") a b where
   labelOptic = nested "line"
 
--- | Sets the pattern within the marker.
+-- | Sets the pattern within the marker. Attributes: @bgcolor@, @fgcolor@, @fgopacity@, @fillmode@, @path@, @shape@, @size@, @solidity@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.marker.pattern", b ~ Obj "sunburst.marker.pattern") => LabelOptic "pattern" k (Obj "sunburst.marker") (Obj "sunburst.marker") a b where
   labelOptic = nested "pattern"
 
@@ -469,7 +480,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "sunburst.marker.colorbar") (Obj "sunburst.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.marker.colorbar.tickfont", b ~ Obj "sunburst.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "sunburst.marker.colorbar") (Obj "sunburst.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -477,6 +488,7 @@ instance (k ~ A_Lens, a ~ Obj "sunburst.marker.colorbar.tickfont", b ~ Obj "sunb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "sunburst.marker.colorbar") (Obj "sunburst.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @sunburst.marker.colorbar.tickformatstops@ array, of @sunburst.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "sunburst.marker.colorbar.tickformatstop"), b ~ Seq (Obj "sunburst.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "sunburst.marker.colorbar") (Obj "sunburst.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -524,6 +536,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "sunburst.marker.colorbar") (Obj "sunburst.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @sunburst.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.marker.colorbar.title", b ~ Obj "sunburst.marker.colorbar.title") => LabelOptic "title" k (Obj "sunburst.marker.colorbar") (Obj "sunburst.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -559,6 +572,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "sunburst.marker.colorbar") (Obj "sunburst.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @sunburst.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "sunburst.marker.colorbar.tickfont") (Obj "sunburst.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -574,7 +588,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "sunburst.marker.colorbar.tickfont") (Obj "sunburst.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sunburst.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "sunburst.marker.colorbar.tickfont") (Obj "sunburst.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -614,7 +628,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "sunburst.marker.colorbar.tickformatstop") (Obj "sunburst.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "sunburst.marker.colorbar.title.font", b ~ Obj "sunburst.marker.colorbar.title.font") => LabelOptic "font" k (Obj "sunburst.marker.colorbar.title") (Obj "sunburst.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -626,6 +640,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "sunburst.marker.colorbar.title") (Obj "sunburst.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @sunburst.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "sunburst.marker.colorbar.title.font") (Obj "sunburst.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -641,7 +656,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "sunburst.marker.colorbar.title.font") (Obj "sunburst.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sunburst.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "sunburst.marker.colorbar.title.font") (Obj "sunburst.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -701,6 +716,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) =>
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "solidity" k (Obj "sunburst.marker.pattern") (Obj "sunburst.marker.pattern") a b where
   labelOptic = field "solidity"
 
+-- | The @sunburst.outsidetextfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "sunburst.outsidetextfont") (Obj "sunburst.outsidetextfont") a b where
   labelOptic = field "color"
 
@@ -716,7 +732,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "sunburst.outsidetextfont") (Obj "sunburst.outsidetextfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sunburst.outsidetextfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "sunburst.outsidetextfont") (Obj "sunburst.outsidetextfont") a b where
   labelOptic = field "size"
 
@@ -740,6 +756,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) =>
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "sunburst.root") (Obj "sunburst.root") a b where
   labelOptic = field "color"
 
+-- | The @sunburst.textfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "sunburst.textfont") (Obj "sunburst.textfont") a b where
   labelOptic = field "color"
 
@@ -755,7 +772,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "sunburst.textfont") (Obj "sunburst.textfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @sunburst.textfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "sunburst.textfont") (Obj "sunburst.textfont") a b where
   labelOptic = field "size"
 

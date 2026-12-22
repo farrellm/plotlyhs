@@ -28,6 +28,7 @@ volume = newTrace
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "autocolorscale" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = field "autocolorscale"
 
+-- | The @volume.caps@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "volume.caps", b ~ Obj "volume.caps") => LabelOptic "caps" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "caps"
 
@@ -51,6 +52,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "cmin" k
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = field "coloraxis"
 
+-- | The @volume.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "volume.colorbar", b ~ Obj "volume.colorbar") => LabelOptic "colorbar" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "colorbar"
 
@@ -58,6 +60,7 @@ instance (k ~ A_Lens, a ~ Obj "volume.colorbar", b ~ Obj "volume.colorbar") => L
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = field "colorscale"
 
+-- | The @volume.contour@ object. Attributes: @color@, @show@, @width@.
 instance (k ~ A_Lens, a ~ Obj "volume.contour", b ~ Obj "volume.contour") => LabelOptic "contour" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "contour"
 
@@ -73,6 +76,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "flatshading
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @volume.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "volume.hoverlabel", b ~ Obj "volume.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "hoverlabel"
 
@@ -108,6 +112,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = field "legendgroup"
 
+-- | The @volume.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "volume.legendgrouptitle", b ~ Obj "volume.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -119,9 +124,11 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = field "legendwidth"
 
+-- | The @volume.lighting@ object. Attributes: @ambient@, @diffuse@, @facenormalsepsilon@, @fresnel@, @roughness@, @specular@, @vertexnormalsepsilon@.
 instance (k ~ A_Lens, a ~ Obj "volume.lighting", b ~ Obj "volume.lighting") => LabelOptic "lighting" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "lighting"
 
+-- | The @volume.lightposition@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "volume.lightposition", b ~ Obj "volume.lightposition") => LabelOptic "lightposition" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "lightposition"
 
@@ -157,12 +164,15 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showlegend"
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showscale" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = field "showscale"
 
+-- | The @volume.slices@ object. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "volume.slices", b ~ Obj "volume.slices") => LabelOptic "slices" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "slices"
 
+-- | The @volume.spaceframe@ object. Attributes: @fill@, @show@.
 instance (k ~ A_Lens, a ~ Obj "volume.spaceframe", b ~ Obj "volume.spaceframe") => LabelOptic "spaceframe" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "spaceframe"
 
+-- | The @volume.surface@ object. Attributes: @count@, @fill@, @pattern@, @show@.
 instance (k ~ A_Lens, a ~ Obj "volume.surface", b ~ Obj "volume.surface") => LabelOptic "surface" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = nested "surface"
 
@@ -214,12 +224,15 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "z
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "zhoverformat" k (Trace 'Volume) (Trace 'Volume) a b where
   labelOptic = field "zhoverformat"
 
+-- | The @volume.caps.x@ object. Attributes: @fill@, @show@.
 instance (k ~ A_Lens, a ~ Obj "volume.caps.x", b ~ Obj "volume.caps.x") => LabelOptic "x" k (Obj "volume.caps") (Obj "volume.caps") a b where
   labelOptic = nested "x"
 
+-- | The @volume.caps.y@ object. Attributes: @fill@, @show@.
 instance (k ~ A_Lens, a ~ Obj "volume.caps.y", b ~ Obj "volume.caps.y") => LabelOptic "y" k (Obj "volume.caps") (Obj "volume.caps") a b where
   labelOptic = nested "y"
 
+-- | The @volume.caps.z@ object. Attributes: @fill@, @show@.
 instance (k ~ A_Lens, a ~ Obj "volume.caps.z", b ~ Obj "volume.caps.z") => LabelOptic "z" k (Obj "volume.caps") (Obj "volume.caps") a b where
   labelOptic = nested "z"
 
@@ -339,7 +352,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "volume.colorbar") (Obj "volume.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "volume.colorbar.tickfont", b ~ Obj "volume.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "volume.colorbar") (Obj "volume.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -347,6 +360,7 @@ instance (k ~ A_Lens, a ~ Obj "volume.colorbar.tickfont", b ~ Obj "volume.colorb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "volume.colorbar") (Obj "volume.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @volume.colorbar.tickformatstops@ array, of @volume.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "volume.colorbar.tickformatstop"), b ~ Seq (Obj "volume.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "volume.colorbar") (Obj "volume.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -394,6 +408,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "volume.colorbar") (Obj "volume.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @volume.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "volume.colorbar.title", b ~ Obj "volume.colorbar.title") => LabelOptic "title" k (Obj "volume.colorbar") (Obj "volume.colorbar") a b where
   labelOptic = nested "title"
 
@@ -429,6 +444,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "volume.colorbar") (Obj "volume.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @volume.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "volume.colorbar.tickfont") (Obj "volume.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -444,7 +460,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "volume.colorbar.tickfont") (Obj "volume.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @volume.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "volume.colorbar.tickfont") (Obj "volume.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -484,7 +500,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "volume.colorbar.tickformatstop") (Obj "volume.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "volume.colorbar.title.font", b ~ Obj "volume.colorbar.title.font") => LabelOptic "font" k (Obj "volume.colorbar.title") (Obj "volume.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -496,6 +512,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "volume.colorbar.title") (Obj "volume.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @volume.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "volume.colorbar.title.font") (Obj "volume.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -511,7 +528,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "volume.colorbar.title.font") (Obj "volume.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @volume.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "volume.colorbar.title.font") (Obj "volume.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -555,7 +572,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "volume.hoverlabel") (Obj "volume.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "volume.hoverlabel.font", b ~ Obj "volume.hoverlabel.font") => LabelOptic "font" k (Obj "volume.hoverlabel") (Obj "volume.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -567,6 +584,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "volume.hoverlabel") (Obj "volume.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @volume.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "volume.hoverlabel.font") (Obj "volume.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -582,7 +600,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "volume.hoverlabel.font") (Obj "volume.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @volume.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "volume.hoverlabel.font") (Obj "volume.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -602,7 +620,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "volume.hoverlabel.font") (Obj "volume.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "volume.legendgrouptitle.font", b ~ Obj "volume.legendgrouptitle.font") => LabelOptic "font" k (Obj "volume.legendgrouptitle") (Obj "volume.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -610,6 +628,7 @@ instance (k ~ A_Lens, a ~ Obj "volume.legendgrouptitle.font", b ~ Obj "volume.le
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "volume.legendgrouptitle") (Obj "volume.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @volume.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "volume.legendgrouptitle.font") (Obj "volume.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -625,7 +644,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "volume.legendgrouptitle.font") (Obj "volume.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @volume.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "volume.legendgrouptitle.font") (Obj "volume.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -685,12 +704,15 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "y" k (O
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "z" k (Obj "volume.lightposition") (Obj "volume.lightposition") a b where
   labelOptic = field "z"
 
+-- | The @volume.slices.x@ object. Attributes: @fill@, @locations@, @show@.
 instance (k ~ A_Lens, a ~ Obj "volume.slices.x", b ~ Obj "volume.slices.x") => LabelOptic "x" k (Obj "volume.slices") (Obj "volume.slices") a b where
   labelOptic = nested "x"
 
+-- | The @volume.slices.y@ object. Attributes: @fill@, @locations@, @show@.
 instance (k ~ A_Lens, a ~ Obj "volume.slices.y", b ~ Obj "volume.slices.y") => LabelOptic "y" k (Obj "volume.slices") (Obj "volume.slices") a b where
   labelOptic = nested "y"
 
+-- | The @volume.slices.z@ object. Attributes: @fill@, @locations@, @show@.
 instance (k ~ A_Lens, a ~ Obj "volume.slices.z", b ~ Obj "volume.slices.z") => LabelOptic "z" k (Obj "volume.slices") (Obj "volume.slices") a b where
   labelOptic = nested "z"
 

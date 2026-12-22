@@ -22,12 +22,15 @@ import Optics.Core (A_Lens, LabelOptic (..))
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bgcolor" k (Obj "layout.smith") (Obj "layout.smith") a b where
   labelOptic = field "bgcolor"
 
+-- | The @layout.smith.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "layout.smith.domain", b ~ Obj "layout.smith.domain") => LabelOptic "domain" k (Obj "layout.smith") (Obj "layout.smith") a b where
   labelOptic = nested "domain"
 
+-- | The @layout.smith.imaginaryaxis@ object. Attributes: @color@, @gridcolor@, @griddash@, @gridwidth@, @hoverformat@, @labelalias@, @layer@, @linecolor@, @linewidth@, @showgrid@, @showline@, @showticklabels@, @showtickprefix@, @showticksuffix@, @tickcolor@, @tickfont@, @tickformat@, @ticklen@, @tickprefix@, @ticks@, @ticksuffix@, @tickvals@, @tickwidth@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "layout.smith.imaginaryaxis", b ~ Obj "layout.smith.imaginaryaxis") => LabelOptic "imaginaryaxis" k (Obj "layout.smith") (Obj "layout.smith") a b where
   labelOptic = nested "imaginaryaxis"
 
+-- | The @layout.smith.realaxis@ object. Attributes: @color@, @gridcolor@, @griddash@, @gridwidth@, @hoverformat@, @labelalias@, @layer@, @linecolor@, @linewidth@, @showgrid@, @showline@, @showticklabels@, @showtickprefix@, @showticksuffix@, @side@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @ticklen@, @tickprefix@, @ticks@, @ticksuffix@, @tickvals@, @tickwidth@, @visible@.
 instance (k ~ A_Lens, a ~ Obj "layout.smith.realaxis", b ~ Obj "layout.smith.realaxis") => LabelOptic "realaxis" k (Obj "layout.smith") (Obj "layout.smith") a b where
   labelOptic = nested "realaxis"
 
@@ -107,7 +110,7 @@ instance (k ~ A_Lens, a ~ Maybe Showtickprefix, b ~ Maybe Showtickprefix) => Lab
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.smith.imaginaryaxis") (Obj "layout.smith.imaginaryaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.smith.imaginaryaxis.tickfont", b ~ Obj "layout.smith.imaginaryaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.smith.imaginaryaxis") (Obj "layout.smith.imaginaryaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -143,6 +146,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwid
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "layout.smith.imaginaryaxis") (Obj "layout.smith.imaginaryaxis") a b where
   labelOptic = field "visible"
 
+-- | The @layout.smith.imaginaryaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.smith.imaginaryaxis.tickfont") (Obj "layout.smith.imaginaryaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -158,7 +162,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.smith.imaginaryaxis.tickfont") (Obj "layout.smith.imaginaryaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.smith.imaginaryaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.smith.imaginaryaxis.tickfont") (Obj "layout.smith.imaginaryaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -246,7 +250,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.smith.realaxis") (Obj "layout.smith.realaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.smith.realaxis.tickfont", b ~ Obj "layout.smith.realaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.smith.realaxis") (Obj "layout.smith.realaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -282,6 +286,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwid
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "layout.smith.realaxis") (Obj "layout.smith.realaxis") a b where
   labelOptic = field "visible"
 
+-- | The @layout.smith.realaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.smith.realaxis.tickfont") (Obj "layout.smith.realaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -297,7 +302,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.smith.realaxis.tickfont") (Obj "layout.smith.realaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.smith.realaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.smith.realaxis.tickfont") (Obj "layout.smith.realaxis.tickfont") a b where
   labelOptic = field "size"
 

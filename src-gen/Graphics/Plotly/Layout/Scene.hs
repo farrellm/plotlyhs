@@ -18,6 +18,7 @@ import Graphics.Plotly.TraceType
 import Graphics.Plotly.Types
 import Optics.Core (A_Lens, LabelOptic (..))
 
+-- | The @layout.scene.annotations@ array, of @layout.scene.annotation@ objects. Attributes: @align@, @arrowcolor@, @arrowhead@, @arrowside@, @arrowsize@, @arrowwidth@, @ax@, @ay@, @bgcolor@, @bordercolor@, @borderpad@, @borderwidth@, @captureevents@, @font@, @height@, @hoverlabel@, @hovertext@, @name@, @opacity@, @showarrow@, @standoff@, @startarrowhead@, @startarrowsize@, @startstandoff@, @templateitemname@, @text@, @textangle@, @valign@, @visible@, @width@, @x@, @xanchor@, @xshift@, @y@, @yanchor@, @yshift@, @z@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.scene.annotation"), b ~ Seq (Obj "layout.scene.annotation")) => LabelOptic "annotations" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = objects "annotations"
 
@@ -25,17 +26,19 @@ instance (k ~ A_Lens, a ~ Seq (Obj "layout.scene.annotation"), b ~ Seq (Obj "lay
 instance (k ~ A_Lens, a ~ Maybe Aspectmode, b ~ Maybe Aspectmode) => LabelOptic "aspectmode" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = field "aspectmode"
 
--- | Sets this scene\'s axis aspectratio.
+-- | Sets this scene\'s axis aspectratio. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.aspectratio", b ~ Obj "layout.scene.aspectratio") => LabelOptic "aspectratio" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = nested "aspectratio"
 
--- | (Default: @\"rgba(0,0,0,0)\"@.)
+-- | The @layout.scene.bgcolor@ attribute. (Default: @\"rgba(0,0,0,0)\"@.)
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bgcolor" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = field "bgcolor"
 
+-- | The @layout.scene.camera@ object. Attributes: @center@, @eye@, @projection@, @up@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.camera", b ~ Obj "layout.scene.camera") => LabelOptic "camera" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = nested "camera"
 
+-- | The @layout.scene.domain@ object. Attributes: @column@, @row@, @x@, @y@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.domain", b ~ Obj "layout.scene.domain") => LabelOptic "domain" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = nested "domain"
 
@@ -51,12 +54,15 @@ instance (k ~ A_Lens, a ~ Maybe SceneHovermode, b ~ Maybe SceneHovermode) => Lab
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = field "uirevision"
 
+-- | The @layout.scene.xaxis@ object. Attributes: @autorange@, @autorangeoptions@, @autotypenumbers@, @backgroundcolor@, @calendar@, @categoryarray@, @categoryorder@, @color@, @dtick@, @exponentformat@, @gridcolor@, @gridwidth@, @hoverformat@, @labelalias@, @linecolor@, @linewidth@, @maxallowed@, @minallowed@, @minexponent@, @mirror@, @nticks@, @range@, @rangemode@, @separatethousands@, @showaxeslabels@, @showbackground@, @showexponent@, @showgrid@, @showline@, @showspikes@, @showticklabels@, @showtickprefix@, @showticksuffix@, @spikecolor@, @spikesides@, @spikethickness@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @type@, @visible@, @zeroline@, @zerolinecolor@, @zerolinewidth@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.xaxis", b ~ Obj "layout.scene.xaxis") => LabelOptic "xaxis" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = nested "xaxis"
 
+-- | The @layout.scene.yaxis@ object. Attributes: @autorange@, @autorangeoptions@, @autotypenumbers@, @backgroundcolor@, @calendar@, @categoryarray@, @categoryorder@, @color@, @dtick@, @exponentformat@, @gridcolor@, @gridwidth@, @hoverformat@, @labelalias@, @linecolor@, @linewidth@, @maxallowed@, @minallowed@, @minexponent@, @mirror@, @nticks@, @range@, @rangemode@, @separatethousands@, @showaxeslabels@, @showbackground@, @showexponent@, @showgrid@, @showline@, @showspikes@, @showticklabels@, @showtickprefix@, @showticksuffix@, @spikecolor@, @spikesides@, @spikethickness@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @type@, @visible@, @zeroline@, @zerolinecolor@, @zerolinewidth@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.yaxis", b ~ Obj "layout.scene.yaxis") => LabelOptic "yaxis" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = nested "yaxis"
 
+-- | The @layout.scene.zaxis@ object. Attributes: @autorange@, @autorangeoptions@, @autotypenumbers@, @backgroundcolor@, @calendar@, @categoryarray@, @categoryorder@, @color@, @dtick@, @exponentformat@, @gridcolor@, @gridwidth@, @hoverformat@, @labelalias@, @linecolor@, @linewidth@, @maxallowed@, @minallowed@, @minexponent@, @mirror@, @nticks@, @range@, @rangemode@, @separatethousands@, @showaxeslabels@, @showbackground@, @showexponent@, @showgrid@, @showline@, @showspikes@, @showticklabels@, @showtickprefix@, @showticksuffix@, @spikecolor@, @spikesides@, @spikethickness@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @type@, @visible@, @zeroline@, @zerolinecolor@, @zerolinewidth@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.zaxis", b ~ Obj "layout.scene.zaxis") => LabelOptic "zaxis" k (Obj "layout.scene") (Obj "layout.scene") a b where
   labelOptic = nested "zaxis"
 
@@ -112,7 +118,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "borderw
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "captureevents" k (Obj "layout.scene.annotation") (Obj "layout.scene.annotation") a b where
   labelOptic = field "captureevents"
 
--- | Sets the annotation text font.
+-- | Sets the annotation text font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.annotation.font", b ~ Obj "layout.scene.annotation.font") => LabelOptic "font" k (Obj "layout.scene.annotation") (Obj "layout.scene.annotation") a b where
   labelOptic = nested "font"
 
@@ -120,6 +126,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.scene.annotation.font", b ~ Obj "layout.sc
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "height" k (Obj "layout.scene.annotation") (Obj "layout.scene.annotation") a b where
   labelOptic = field "height"
 
+-- | The @layout.scene.annotation.hoverlabel@ object. Attributes: @bgcolor@, @bordercolor@, @font@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.annotation.hoverlabel", b ~ Obj "layout.scene.annotation.hoverlabel") => LabelOptic "hoverlabel" k (Obj "layout.scene.annotation") (Obj "layout.scene.annotation") a b where
   labelOptic = nested "hoverlabel"
 
@@ -207,6 +214,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "yshift"
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "z" k (Obj "layout.scene.annotation") (Obj "layout.scene.annotation") a b where
   labelOptic = field "z"
 
+-- | The @layout.scene.annotation.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.scene.annotation.font") (Obj "layout.scene.annotation.font") a b where
   labelOptic = field "color"
 
@@ -222,7 +230,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.scene.annotation.font") (Obj "layout.scene.annotation.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.scene.annotation.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.scene.annotation.font") (Obj "layout.scene.annotation.font") a b where
   labelOptic = field "size"
 
@@ -250,10 +258,11 @@ instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bgcolor" 
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "bordercolor" k (Obj "layout.scene.annotation.hoverlabel") (Obj "layout.scene.annotation.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the hover label text font. By default uses the global hover font and size, with color from @hoverlabel.bordercolor@.
+-- | Sets the hover label text font. By default uses the global hover font and size, with color from @hoverlabel.bordercolor@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.annotation.hoverlabel.font", b ~ Obj "layout.scene.annotation.hoverlabel.font") => LabelOptic "font" k (Obj "layout.scene.annotation.hoverlabel") (Obj "layout.scene.annotation.hoverlabel") a b where
   labelOptic = nested "font"
 
+-- | The @layout.scene.annotation.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.scene.annotation.hoverlabel.font") (Obj "layout.scene.annotation.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -269,7 +278,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.scene.annotation.hoverlabel.font") (Obj "layout.scene.annotation.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.scene.annotation.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.scene.annotation.hoverlabel.font") (Obj "layout.scene.annotation.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -289,54 +298,55 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "layout.scene.annotation.hoverlabel.font") (Obj "layout.scene.annotation.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | (Minimum: @0@.)
+-- | The @layout.scene.aspectratio.x@ attribute. (Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "x" k (Obj "layout.scene.aspectratio") (Obj "layout.scene.aspectratio") a b where
   labelOptic = field "x"
 
--- | (Minimum: @0@.)
+-- | The @layout.scene.aspectratio.y@ attribute. (Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "y" k (Obj "layout.scene.aspectratio") (Obj "layout.scene.aspectratio") a b where
   labelOptic = field "y"
 
--- | (Minimum: @0@.)
+-- | The @layout.scene.aspectratio.z@ attribute. (Minimum: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "z" k (Obj "layout.scene.aspectratio") (Obj "layout.scene.aspectratio") a b where
   labelOptic = field "z"
 
--- | Sets the (x,y,z) components of the \'center\' camera vector This vector determines the translation (x,y,z) space about the center of this scene. By default, there is no such translation.
+-- | Sets the (x,y,z) components of the \'center\' camera vector This vector determines the translation (x,y,z) space about the center of this scene. By default, there is no such translation. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.camera.center", b ~ Obj "layout.scene.camera.center") => LabelOptic "center" k (Obj "layout.scene.camera") (Obj "layout.scene.camera") a b where
   labelOptic = nested "center"
 
--- | Sets the (x,y,z) components of the \'eye\' camera vector. This vector determines the view point about the origin of this scene.
+-- | Sets the (x,y,z) components of the \'eye\' camera vector. This vector determines the view point about the origin of this scene. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.camera.eye", b ~ Obj "layout.scene.camera.eye") => LabelOptic "eye" k (Obj "layout.scene.camera") (Obj "layout.scene.camera") a b where
   labelOptic = nested "eye"
 
+-- | The @layout.scene.camera.projection@ object. Attributes: @type@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.camera.projection", b ~ Obj "layout.scene.camera.projection") => LabelOptic "projection" k (Obj "layout.scene.camera") (Obj "layout.scene.camera") a b where
   labelOptic = nested "projection"
 
--- | Sets the (x,y,z) components of the \'up\' camera vector. This vector determines the up direction of this scene with respect to the page. The default is @{x: 0, y: 0, z: 1}@ which means that the z axis points up.
+-- | Sets the (x,y,z) components of the \'up\' camera vector. This vector determines the up direction of this scene with respect to the page. The default is @{x: 0, y: 0, z: 1}@ which means that the z axis points up. Attributes: @x@, @y@, @z@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.camera.up", b ~ Obj "layout.scene.camera.up") => LabelOptic "up" k (Obj "layout.scene.camera") (Obj "layout.scene.camera") a b where
   labelOptic = nested "up"
 
--- | (Default: @0@.)
+-- | The @layout.scene.camera.center.x@ attribute. (Default: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "x" k (Obj "layout.scene.camera.center") (Obj "layout.scene.camera.center") a b where
   labelOptic = field "x"
 
--- | (Default: @0@.)
+-- | The @layout.scene.camera.center.y@ attribute. (Default: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "y" k (Obj "layout.scene.camera.center") (Obj "layout.scene.camera.center") a b where
   labelOptic = field "y"
 
--- | (Default: @0@.)
+-- | The @layout.scene.camera.center.z@ attribute. (Default: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "z" k (Obj "layout.scene.camera.center") (Obj "layout.scene.camera.center") a b where
   labelOptic = field "z"
 
--- | (Default: @1.25@.)
+-- | The @layout.scene.camera.eye.x@ attribute. (Default: @1.25@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "x" k (Obj "layout.scene.camera.eye") (Obj "layout.scene.camera.eye") a b where
   labelOptic = field "x"
 
--- | (Default: @1.25@.)
+-- | The @layout.scene.camera.eye.y@ attribute. (Default: @1.25@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "y" k (Obj "layout.scene.camera.eye") (Obj "layout.scene.camera.eye") a b where
   labelOptic = field "y"
 
--- | (Default: @1.25@.)
+-- | The @layout.scene.camera.eye.z@ attribute. (Default: @1.25@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "z" k (Obj "layout.scene.camera.eye") (Obj "layout.scene.camera.eye") a b where
   labelOptic = field "z"
 
@@ -344,15 +354,15 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "z" k (O
 instance (k ~ A_Lens, a ~ Maybe CameraProjectionType, b ~ Maybe CameraProjectionType) => LabelOptic "type" k (Obj "layout.scene.camera.projection") (Obj "layout.scene.camera.projection") a b where
   labelOptic = field "type"
 
--- | (Default: @0@.)
+-- | The @layout.scene.camera.up.x@ attribute. (Default: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "x" k (Obj "layout.scene.camera.up") (Obj "layout.scene.camera.up") a b where
   labelOptic = field "x"
 
--- | (Default: @0@.)
+-- | The @layout.scene.camera.up.y@ attribute. (Default: @0@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "y" k (Obj "layout.scene.camera.up") (Obj "layout.scene.camera.up") a b where
   labelOptic = field "y"
 
--- | (Default: @1@.)
+-- | The @layout.scene.camera.up.z@ attribute. (Default: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "z" k (Obj "layout.scene.camera.up") (Obj "layout.scene.camera.up") a b where
   labelOptic = field "z"
 
@@ -376,6 +386,7 @@ instance (k ~ A_Lens, a ~ Maybe (Double, Double), b ~ Maybe (Double, Double)) =>
 instance (k ~ A_Lens, a ~ Maybe Autorange, b ~ Maybe Autorange) => LabelOptic "autorange" k (Obj "layout.scene.xaxis") (Obj "layout.scene.xaxis") a b where
   labelOptic = field "autorange"
 
+-- | The @layout.scene.xaxis.autorangeoptions@ object. Attributes: @clipmax@, @clipmin@, @include@, @maxallowed@, @minallowed@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.xaxis.autorangeoptions", b ~ Obj "layout.scene.xaxis.autorangeoptions") => LabelOptic "autorangeoptions" k (Obj "layout.scene.xaxis") (Obj "layout.scene.xaxis") a b where
   labelOptic = nested "autorangeoptions"
 
@@ -527,7 +538,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.scene.xaxis") (Obj "layout.scene.xaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.xaxis.tickfont", b ~ Obj "layout.scene.xaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.scene.xaxis") (Obj "layout.scene.xaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -535,6 +546,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.scene.xaxis.tickfont", b ~ Obj "layout.sce
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.scene.xaxis") (Obj "layout.scene.xaxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.scene.xaxis.tickformatstops@ array, of @layout.scene.xaxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.scene.xaxis.tickformatstop"), b ~ Seq (Obj "layout.scene.xaxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.scene.xaxis") (Obj "layout.scene.xaxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -570,6 +582,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.scene.xaxis") (Obj "layout.scene.xaxis") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.scene.xaxis.title@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.xaxis.title", b ~ Obj "layout.scene.xaxis.title") => LabelOptic "title" k (Obj "layout.scene.xaxis") (Obj "layout.scene.xaxis") a b where
   labelOptic = nested "title"
 
@@ -613,6 +626,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "maxallowe
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "minallowed" k (Obj "layout.scene.xaxis.autorangeoptions") (Obj "layout.scene.xaxis.autorangeoptions") a b where
   labelOptic = field "minallowed"
 
+-- | The @layout.scene.xaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.scene.xaxis.tickfont") (Obj "layout.scene.xaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -628,7 +642,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.scene.xaxis.tickfont") (Obj "layout.scene.xaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.scene.xaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.scene.xaxis.tickfont") (Obj "layout.scene.xaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -668,7 +682,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.scene.xaxis.tickformatstop") (Obj "layout.scene.xaxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.xaxis.title.font", b ~ Obj "layout.scene.xaxis.title.font") => LabelOptic "font" k (Obj "layout.scene.xaxis.title") (Obj "layout.scene.xaxis.title") a b where
   labelOptic = nested "font"
 
@@ -676,6 +690,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.scene.xaxis.title.font", b ~ Obj "layout.s
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.scene.xaxis.title") (Obj "layout.scene.xaxis.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.scene.xaxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.scene.xaxis.title.font") (Obj "layout.scene.xaxis.title.font") a b where
   labelOptic = field "color"
 
@@ -691,7 +706,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.scene.xaxis.title.font") (Obj "layout.scene.xaxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.scene.xaxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.scene.xaxis.title.font") (Obj "layout.scene.xaxis.title.font") a b where
   labelOptic = field "size"
 
@@ -715,6 +730,7 @@ instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight"
 instance (k ~ A_Lens, a ~ Maybe Autorange, b ~ Maybe Autorange) => LabelOptic "autorange" k (Obj "layout.scene.yaxis") (Obj "layout.scene.yaxis") a b where
   labelOptic = field "autorange"
 
+-- | The @layout.scene.yaxis.autorangeoptions@ object. Attributes: @clipmax@, @clipmin@, @include@, @maxallowed@, @minallowed@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.yaxis.autorangeoptions", b ~ Obj "layout.scene.yaxis.autorangeoptions") => LabelOptic "autorangeoptions" k (Obj "layout.scene.yaxis") (Obj "layout.scene.yaxis") a b where
   labelOptic = nested "autorangeoptions"
 
@@ -866,7 +882,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.scene.yaxis") (Obj "layout.scene.yaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.yaxis.tickfont", b ~ Obj "layout.scene.yaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.scene.yaxis") (Obj "layout.scene.yaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -874,6 +890,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.scene.yaxis.tickfont", b ~ Obj "layout.sce
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.scene.yaxis") (Obj "layout.scene.yaxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.scene.yaxis.tickformatstops@ array, of @layout.scene.yaxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.scene.yaxis.tickformatstop"), b ~ Seq (Obj "layout.scene.yaxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.scene.yaxis") (Obj "layout.scene.yaxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -909,6 +926,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.scene.yaxis") (Obj "layout.scene.yaxis") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.scene.yaxis.title@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.yaxis.title", b ~ Obj "layout.scene.yaxis.title") => LabelOptic "title" k (Obj "layout.scene.yaxis") (Obj "layout.scene.yaxis") a b where
   labelOptic = nested "title"
 
@@ -952,6 +970,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "maxallowe
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "minallowed" k (Obj "layout.scene.yaxis.autorangeoptions") (Obj "layout.scene.yaxis.autorangeoptions") a b where
   labelOptic = field "minallowed"
 
+-- | The @layout.scene.yaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.scene.yaxis.tickfont") (Obj "layout.scene.yaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -967,7 +986,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.scene.yaxis.tickfont") (Obj "layout.scene.yaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.scene.yaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.scene.yaxis.tickfont") (Obj "layout.scene.yaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -1007,7 +1026,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.scene.yaxis.tickformatstop") (Obj "layout.scene.yaxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.yaxis.title.font", b ~ Obj "layout.scene.yaxis.title.font") => LabelOptic "font" k (Obj "layout.scene.yaxis.title") (Obj "layout.scene.yaxis.title") a b where
   labelOptic = nested "font"
 
@@ -1015,6 +1034,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.scene.yaxis.title.font", b ~ Obj "layout.s
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.scene.yaxis.title") (Obj "layout.scene.yaxis.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.scene.yaxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.scene.yaxis.title.font") (Obj "layout.scene.yaxis.title.font") a b where
   labelOptic = field "color"
 
@@ -1030,7 +1050,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.scene.yaxis.title.font") (Obj "layout.scene.yaxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.scene.yaxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.scene.yaxis.title.font") (Obj "layout.scene.yaxis.title.font") a b where
   labelOptic = field "size"
 
@@ -1054,6 +1074,7 @@ instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight"
 instance (k ~ A_Lens, a ~ Maybe Autorange, b ~ Maybe Autorange) => LabelOptic "autorange" k (Obj "layout.scene.zaxis") (Obj "layout.scene.zaxis") a b where
   labelOptic = field "autorange"
 
+-- | The @layout.scene.zaxis.autorangeoptions@ object. Attributes: @clipmax@, @clipmin@, @include@, @maxallowed@, @minallowed@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.zaxis.autorangeoptions", b ~ Obj "layout.scene.zaxis.autorangeoptions") => LabelOptic "autorangeoptions" k (Obj "layout.scene.zaxis") (Obj "layout.scene.zaxis") a b where
   labelOptic = nested "autorangeoptions"
 
@@ -1205,7 +1226,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "layout.scene.zaxis") (Obj "layout.scene.zaxis") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the tick font.
+-- | Sets the tick font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.zaxis.tickfont", b ~ Obj "layout.scene.zaxis.tickfont") => LabelOptic "tickfont" k (Obj "layout.scene.zaxis") (Obj "layout.scene.zaxis") a b where
   labelOptic = nested "tickfont"
 
@@ -1213,6 +1234,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.scene.zaxis.tickfont", b ~ Obj "layout.sce
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "layout.scene.zaxis") (Obj "layout.scene.zaxis") a b where
   labelOptic = field "tickformat"
 
+-- | The @layout.scene.zaxis.tickformatstops@ array, of @layout.scene.zaxis.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "layout.scene.zaxis.tickformatstop"), b ~ Seq (Obj "layout.scene.zaxis.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "layout.scene.zaxis") (Obj "layout.scene.zaxis") a b where
   labelOptic = objects "tickformatstops"
 
@@ -1248,6 +1270,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "layout.scene.zaxis") (Obj "layout.scene.zaxis") a b where
   labelOptic = field "tickwidth"
 
+-- | The @layout.scene.zaxis.title@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.zaxis.title", b ~ Obj "layout.scene.zaxis.title") => LabelOptic "title" k (Obj "layout.scene.zaxis") (Obj "layout.scene.zaxis") a b where
   labelOptic = nested "title"
 
@@ -1291,6 +1314,7 @@ instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "maxallowe
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "minallowed" k (Obj "layout.scene.zaxis.autorangeoptions") (Obj "layout.scene.zaxis.autorangeoptions") a b where
   labelOptic = field "minallowed"
 
+-- | The @layout.scene.zaxis.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.scene.zaxis.tickfont") (Obj "layout.scene.zaxis.tickfont") a b where
   labelOptic = field "color"
 
@@ -1306,7 +1330,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.scene.zaxis.tickfont") (Obj "layout.scene.zaxis.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.scene.zaxis.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.scene.zaxis.tickfont") (Obj "layout.scene.zaxis.tickfont") a b where
   labelOptic = field "size"
 
@@ -1346,7 +1370,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "layout.scene.zaxis.tickformatstop") (Obj "layout.scene.zaxis.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this axis\' title font.
+-- | Sets this axis\' title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "layout.scene.zaxis.title.font", b ~ Obj "layout.scene.zaxis.title.font") => LabelOptic "font" k (Obj "layout.scene.zaxis.title") (Obj "layout.scene.zaxis.title") a b where
   labelOptic = nested "font"
 
@@ -1354,6 +1378,7 @@ instance (k ~ A_Lens, a ~ Obj "layout.scene.zaxis.title.font", b ~ Obj "layout.s
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "layout.scene.zaxis.title") (Obj "layout.scene.zaxis.title") a b where
   labelOptic = field "text"
 
+-- | The @layout.scene.zaxis.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "layout.scene.zaxis.title.font") (Obj "layout.scene.zaxis.title.font") a b where
   labelOptic = field "color"
 
@@ -1369,7 +1394,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "layout.scene.zaxis.title.font") (Obj "layout.scene.zaxis.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @layout.scene.zaxis.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "layout.scene.zaxis.title.font") (Obj "layout.scene.zaxis.title.font") a b where
   labelOptic = field "size"
 

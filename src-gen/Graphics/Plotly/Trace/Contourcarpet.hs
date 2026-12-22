@@ -64,6 +64,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "carpet" k (
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Trace 'Contourcarpet) (Trace 'Contourcarpet) a b where
   labelOptic = field "coloraxis"
 
+-- | The @contourcarpet.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "contourcarpet.colorbar", b ~ Obj "contourcarpet.colorbar") => LabelOptic "colorbar" k (Trace 'Contourcarpet) (Trace 'Contourcarpet) a b where
   labelOptic = nested "colorbar"
 
@@ -71,6 +72,7 @@ instance (k ~ A_Lens, a ~ Obj "contourcarpet.colorbar", b ~ Obj "contourcarpet.c
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Trace 'Contourcarpet) (Trace 'Contourcarpet) a b where
   labelOptic = field "colorscale"
 
+-- | The @contourcarpet.contours@ object. Attributes: @coloring@, @end@, @labelfont@, @labelformat@, @operation@, @showlabels@, @showlines@, @size@, @start@, @type@, @value@.
 instance (k ~ A_Lens, a ~ Obj "contourcarpet.contours", b ~ Obj "contourcarpet.contours") => LabelOptic "contours" k (Trace 'Contourcarpet) (Trace 'Contourcarpet) a b where
   labelOptic = nested "contours"
 
@@ -106,6 +108,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Contourcarpet) (Trace 'Contourcarpet) a b where
   labelOptic = field "legendgroup"
 
+-- | The @contourcarpet.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "contourcarpet.legendgrouptitle", b ~ Obj "contourcarpet.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Contourcarpet) (Trace 'Contourcarpet) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -117,6 +120,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Contourcarpet) (Trace 'Contourcarpet) a b where
   labelOptic = field "legendwidth"
 
+-- | The @contourcarpet.line@ object. Attributes: @color@, @dash@, @smoothing@, @width@.
 instance (k ~ A_Lens, a ~ Obj "contourcarpet.line", b ~ Obj "contourcarpet.line") => LabelOptic "line" k (Trace 'Contourcarpet) (Trace 'Contourcarpet) a b where
   labelOptic = nested "line"
 
@@ -292,7 +296,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "contourcarpet.colorbar") (Obj "contourcarpet.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contourcarpet.colorbar.tickfont", b ~ Obj "contourcarpet.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "contourcarpet.colorbar") (Obj "contourcarpet.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -300,6 +304,7 @@ instance (k ~ A_Lens, a ~ Obj "contourcarpet.colorbar.tickfont", b ~ Obj "contou
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "contourcarpet.colorbar") (Obj "contourcarpet.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @contourcarpet.colorbar.tickformatstops@ array, of @contourcarpet.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "contourcarpet.colorbar.tickformatstop"), b ~ Seq (Obj "contourcarpet.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "contourcarpet.colorbar") (Obj "contourcarpet.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -347,6 +352,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "contourcarpet.colorbar") (Obj "contourcarpet.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @contourcarpet.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "contourcarpet.colorbar.title", b ~ Obj "contourcarpet.colorbar.title") => LabelOptic "title" k (Obj "contourcarpet.colorbar") (Obj "contourcarpet.colorbar") a b where
   labelOptic = nested "title"
 
@@ -382,6 +388,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "contourcarpet.colorbar") (Obj "contourcarpet.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @contourcarpet.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "contourcarpet.colorbar.tickfont") (Obj "contourcarpet.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -397,7 +404,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "contourcarpet.colorbar.tickfont") (Obj "contourcarpet.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @contourcarpet.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "contourcarpet.colorbar.tickfont") (Obj "contourcarpet.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -437,7 +444,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "contourcarpet.colorbar.tickformatstop") (Obj "contourcarpet.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contourcarpet.colorbar.title.font", b ~ Obj "contourcarpet.colorbar.title.font") => LabelOptic "font" k (Obj "contourcarpet.colorbar.title") (Obj "contourcarpet.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -449,6 +456,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "contourcarpet.colorbar.title") (Obj "contourcarpet.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @contourcarpet.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "contourcarpet.colorbar.title.font") (Obj "contourcarpet.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -464,7 +472,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "contourcarpet.colorbar.title.font") (Obj "contourcarpet.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @contourcarpet.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "contourcarpet.colorbar.title.font") (Obj "contourcarpet.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -492,7 +500,7 @@ instance (k ~ A_Lens, a ~ Maybe ContoursColoring, b ~ Maybe ContoursColoring) =>
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "end" k (Obj "contourcarpet.contours") (Obj "contourcarpet.contours") a b where
   labelOptic = field "end"
 
--- | Sets the font used for labeling the contour levels. The default color comes from the lines, if shown. The default family and size come from @layout.font@.
+-- | Sets the font used for labeling the contour levels. The default color comes from the lines, if shown. The default family and size come from @layout.font@. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contourcarpet.contours.labelfont", b ~ Obj "contourcarpet.contours.labelfont") => LabelOptic "labelfont" k (Obj "contourcarpet.contours") (Obj "contourcarpet.contours") a b where
   labelOptic = nested "labelfont"
 
@@ -528,6 +536,7 @@ instance (k ~ A_Lens, a ~ Maybe ContoursType, b ~ Maybe ContoursType) => LabelOp
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "value" k (Obj "contourcarpet.contours") (Obj "contourcarpet.contours") a b where
   labelOptic = field "value"
 
+-- | The @contourcarpet.contours.labelfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "contourcarpet.contours.labelfont") (Obj "contourcarpet.contours.labelfont") a b where
   labelOptic = field "color"
 
@@ -543,7 +552,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "contourcarpet.contours.labelfont") (Obj "contourcarpet.contours.labelfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @contourcarpet.contours.labelfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "contourcarpet.contours.labelfont") (Obj "contourcarpet.contours.labelfont") a b where
   labelOptic = field "size"
 
@@ -563,7 +572,7 @@ instance (k ~ A_Lens, a ~ Maybe Variant, b ~ Maybe Variant) => LabelOptic "varia
 instance (k ~ A_Lens, a ~ Maybe Weight, b ~ Maybe Weight) => LabelOptic "weight" k (Obj "contourcarpet.contours.labelfont") (Obj "contourcarpet.contours.labelfont") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "contourcarpet.legendgrouptitle.font", b ~ Obj "contourcarpet.legendgrouptitle.font") => LabelOptic "font" k (Obj "contourcarpet.legendgrouptitle") (Obj "contourcarpet.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -571,6 +580,7 @@ instance (k ~ A_Lens, a ~ Obj "contourcarpet.legendgrouptitle.font", b ~ Obj "co
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "contourcarpet.legendgrouptitle") (Obj "contourcarpet.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @contourcarpet.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "contourcarpet.legendgrouptitle.font") (Obj "contourcarpet.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -586,7 +596,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "contourcarpet.legendgrouptitle.font") (Obj "contourcarpet.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @contourcarpet.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "contourcarpet.legendgrouptitle.font") (Obj "contourcarpet.legendgrouptitle.font") a b where
   labelOptic = field "size"
 

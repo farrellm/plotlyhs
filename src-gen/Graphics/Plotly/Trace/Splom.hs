@@ -28,9 +28,11 @@ splom = newTrace
 instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "customdata" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = field "customdata"
 
+-- | The @splom.diagonal@ object. Attributes: @visible@.
 instance (k ~ A_Lens, a ~ Obj "splom.diagonal", b ~ Obj "splom.diagonal") => LabelOptic "diagonal" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = nested "diagonal"
 
+-- | The @splom.dimensions@ array, of @splom.dimension@ objects. Attributes: @axis@, @label@, @name@, @templateitemname@, @values@, @visible@.
 instance (k ~ A_Lens, a ~ Seq (Obj "splom.dimension"), b ~ Seq (Obj "splom.dimension")) => LabelOptic "dimensions" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = objects "dimensions"
 
@@ -38,6 +40,7 @@ instance (k ~ A_Lens, a ~ Seq (Obj "splom.dimension"), b ~ Seq (Obj "splom.dimen
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra)), b ~ Maybe (ArrayOk (Flags Hoverinfo HoverinfoExtra))) => LabelOptic "hoverinfo" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = field "hoverinfo"
 
+-- | The @splom.hoverlabel@ object. Attributes: @align@, @bgcolor@, @bordercolor@, @font@, @namelength@, @showarrow@.
 instance (k ~ A_Lens, a ~ Obj "splom.hoverlabel", b ~ Obj "splom.hoverlabel") => LabelOptic "hoverlabel" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = nested "hoverlabel"
 
@@ -65,6 +68,7 @@ instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "l
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "legendgroup" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = field "legendgroup"
 
+-- | The @splom.legendgrouptitle@ object. Attributes: @font@, @text@.
 instance (k ~ A_Lens, a ~ Obj "splom.legendgrouptitle", b ~ Obj "splom.legendgrouptitle") => LabelOptic "legendgrouptitle" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = nested "legendgrouptitle"
 
@@ -76,6 +80,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "legendwidth" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = field "legendwidth"
 
+-- | The @splom.marker@ object. Attributes: @angle@, @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorbar@, @colorscale@, @line@, @opacity@, @reversescale@, @showscale@, @size@, @sizemin@, @sizemode@, @sizeref@, @symbol@.
 instance (k ~ A_Lens, a ~ Obj "splom.marker", b ~ Obj "splom.marker") => LabelOptic "marker" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = nested "marker"
 
@@ -91,6 +96,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "name" k (Tr
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = field "opacity"
 
+-- | The @splom.selected@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "splom.selected", b ~ Obj "splom.selected") => LabelOptic "selected" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = nested "selected"
 
@@ -122,6 +128,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "uid" k (Tra
 instance (k ~ A_Lens, a ~ Maybe Value, b ~ Maybe Value) => LabelOptic "uirevision" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = field "uirevision"
 
+-- | The @splom.unselected@ object. Attributes: @marker@.
 instance (k ~ A_Lens, a ~ Obj "splom.unselected", b ~ Obj "splom.unselected") => LabelOptic "unselected" k (Trace 'Splom) (Trace 'Splom) a b where
   labelOptic = nested "unselected"
 
@@ -149,6 +156,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "yhoverforma
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "visible" k (Obj "splom.diagonal") (Obj "splom.diagonal") a b where
   labelOptic = field "visible"
 
+-- | The @splom.dimension.axis@ object. Attributes: @matches@, @type@.
 instance (k ~ A_Lens, a ~ Obj "splom.dimension.axis", b ~ Obj "splom.dimension.axis") => LabelOptic "axis" k (Obj "splom.dimension") (Obj "splom.dimension") a b where
   labelOptic = nested "axis"
 
@@ -192,7 +200,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "bordercolor" k (Obj "splom.hoverlabel") (Obj "splom.hoverlabel") a b where
   labelOptic = field "bordercolor"
 
--- | Sets the font used in hover labels.
+-- | Sets the font used in hover labels. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "splom.hoverlabel.font", b ~ Obj "splom.hoverlabel.font") => LabelOptic "font" k (Obj "splom.hoverlabel") (Obj "splom.hoverlabel") a b where
   labelOptic = nested "font"
 
@@ -204,6 +212,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Int), b ~ Maybe (ArrayOk Int)) => Label
 instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "showarrow" k (Obj "splom.hoverlabel") (Obj "splom.hoverlabel") a b where
   labelOptic = field "showarrow"
 
+-- | The @splom.hoverlabel.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => LabelOptic "color" k (Obj "splom.hoverlabel.font") (Obj "splom.hoverlabel.font") a b where
   labelOptic = field "color"
 
@@ -219,7 +228,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk (Flags Lineposition LinepositionExtra))
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Text), b ~ Maybe (ArrayOk Text)) => LabelOptic "shadow" k (Obj "splom.hoverlabel.font") (Obj "splom.hoverlabel.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @splom.hoverlabel.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "size" k (Obj "splom.hoverlabel.font") (Obj "splom.hoverlabel.font") a b where
   labelOptic = field "size"
 
@@ -239,7 +248,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Variant), b ~ Maybe (ArrayOk Variant)) 
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Weight), b ~ Maybe (ArrayOk Weight)) => LabelOptic "weight" k (Obj "splom.hoverlabel.font") (Obj "splom.hoverlabel.font") a b where
   labelOptic = field "weight"
 
--- | Sets this legend group\'s title font.
+-- | Sets this legend group\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "splom.legendgrouptitle.font", b ~ Obj "splom.legendgrouptitle.font") => LabelOptic "font" k (Obj "splom.legendgrouptitle") (Obj "splom.legendgrouptitle") a b where
   labelOptic = nested "font"
 
@@ -247,6 +256,7 @@ instance (k ~ A_Lens, a ~ Obj "splom.legendgrouptitle.font", b ~ Obj "splom.lege
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "splom.legendgrouptitle") (Obj "splom.legendgrouptitle") a b where
   labelOptic = field "text"
 
+-- | The @splom.legendgrouptitle.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "splom.legendgrouptitle.font") (Obj "splom.legendgrouptitle.font") a b where
   labelOptic = field "color"
 
@@ -262,7 +272,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "splom.legendgrouptitle.font") (Obj "splom.legendgrouptitle.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @splom.legendgrouptitle.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "splom.legendgrouptitle.font") (Obj "splom.legendgrouptitle.font") a b where
   labelOptic = field "size"
 
@@ -314,6 +324,7 @@ instance (k ~ A_Lens, a ~ Maybe (ArrayOk Color), b ~ Maybe (ArrayOk Color)) => L
 instance (k ~ A_Lens, a ~ Maybe SubplotId, b ~ Maybe SubplotId) => LabelOptic "coloraxis" k (Obj "splom.marker") (Obj "splom.marker") a b where
   labelOptic = field "coloraxis"
 
+-- | The @splom.marker.colorbar@ object. Attributes: @bgcolor@, @bordercolor@, @borderwidth@, @dtick@, @exponentformat@, @labelalias@, @len@, @lenmode@, @minexponent@, @nticks@, @orientation@, @outlinecolor@, @outlinewidth@, @separatethousands@, @showexponent@, @showticklabels@, @showtickprefix@, @showticksuffix@, @thickness@, @thicknessmode@, @tick0@, @tickangle@, @tickcolor@, @tickfont@, @tickformat@, @tickformatstops@, @ticklabeloverflow@, @ticklabelposition@, @ticklabelstep@, @ticklen@, @tickmode@, @tickprefix@, @ticks@, @ticksuffix@, @ticktext@, @tickvals@, @tickwidth@, @title@, @x@, @xanchor@, @xpad@, @xref@, @y@, @yanchor@, @ypad@, @yref@.
 instance (k ~ A_Lens, a ~ Obj "splom.marker.colorbar", b ~ Obj "splom.marker.colorbar") => LabelOptic "colorbar" k (Obj "splom.marker") (Obj "splom.marker") a b where
   labelOptic = nested "colorbar"
 
@@ -321,6 +332,7 @@ instance (k ~ A_Lens, a ~ Obj "splom.marker.colorbar", b ~ Obj "splom.marker.col
 instance (k ~ A_Lens, a ~ Maybe Colorscale, b ~ Maybe Colorscale) => LabelOptic "colorscale" k (Obj "splom.marker") (Obj "splom.marker") a b where
   labelOptic = field "colorscale"
 
+-- | The @splom.marker.line@ object. Attributes: @autocolorscale@, @cauto@, @cmax@, @cmid@, @cmin@, @color@, @coloraxis@, @colorscale@, @reversescale@, @width@.
 instance (k ~ A_Lens, a ~ Obj "splom.marker.line", b ~ Obj "splom.marker.line") => LabelOptic "line" k (Obj "splom.marker") (Obj "splom.marker") a b where
   labelOptic = nested "line"
 
@@ -448,7 +460,7 @@ instance (k ~ A_Lens, a ~ Maybe Angle, b ~ Maybe Angle) => LabelOptic "tickangle
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "tickcolor" k (Obj "splom.marker.colorbar") (Obj "splom.marker.colorbar") a b where
   labelOptic = field "tickcolor"
 
--- | Sets the color bar\'s tick label font
+-- | Sets the color bar\'s tick label font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "splom.marker.colorbar.tickfont", b ~ Obj "splom.marker.colorbar.tickfont") => LabelOptic "tickfont" k (Obj "splom.marker.colorbar") (Obj "splom.marker.colorbar") a b where
   labelOptic = nested "tickfont"
 
@@ -456,6 +468,7 @@ instance (k ~ A_Lens, a ~ Obj "splom.marker.colorbar.tickfont", b ~ Obj "splom.m
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "tickformat" k (Obj "splom.marker.colorbar") (Obj "splom.marker.colorbar") a b where
   labelOptic = field "tickformat"
 
+-- | The @splom.marker.colorbar.tickformatstops@ array, of @splom.marker.colorbar.tickformatstop@ objects. Attributes: @dtickrange@, @enabled@, @name@, @templateitemname@, @value@.
 instance (k ~ A_Lens, a ~ Seq (Obj "splom.marker.colorbar.tickformatstop"), b ~ Seq (Obj "splom.marker.colorbar.tickformatstop")) => LabelOptic "tickformatstops" k (Obj "splom.marker.colorbar") (Obj "splom.marker.colorbar") a b where
   labelOptic = objects "tickformatstops"
 
@@ -503,6 +516,7 @@ instance (k ~ A_Lens, a ~ Maybe DataArray, b ~ Maybe DataArray) => LabelOptic "t
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "tickwidth" k (Obj "splom.marker.colorbar") (Obj "splom.marker.colorbar") a b where
   labelOptic = field "tickwidth"
 
+-- | The @splom.marker.colorbar.title@ object. Attributes: @font@, @side@, @text@.
 instance (k ~ A_Lens, a ~ Obj "splom.marker.colorbar.title", b ~ Obj "splom.marker.colorbar.title") => LabelOptic "title" k (Obj "splom.marker.colorbar") (Obj "splom.marker.colorbar") a b where
   labelOptic = nested "title"
 
@@ -538,6 +552,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "ypad" k
 instance (k ~ A_Lens, a ~ Maybe Xref, b ~ Maybe Xref) => LabelOptic "yref" k (Obj "splom.marker.colorbar") (Obj "splom.marker.colorbar") a b where
   labelOptic = field "yref"
 
+-- | The @splom.marker.colorbar.tickfont.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "splom.marker.colorbar.tickfont") (Obj "splom.marker.colorbar.tickfont") a b where
   labelOptic = field "color"
 
@@ -553,7 +568,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "splom.marker.colorbar.tickfont") (Obj "splom.marker.colorbar.tickfont") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @splom.marker.colorbar.tickfont.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "splom.marker.colorbar.tickfont") (Obj "splom.marker.colorbar.tickfont") a b where
   labelOptic = field "size"
 
@@ -593,7 +608,7 @@ instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "templateite
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "value" k (Obj "splom.marker.colorbar.tickformatstop") (Obj "splom.marker.colorbar.tickformatstop") a b where
   labelOptic = field "value"
 
--- | Sets this color bar\'s title font.
+-- | Sets this color bar\'s title font. Attributes: @color@, @family@, @lineposition@, @shadow@, @size@, @style@, @textcase@, @variant@, @weight@.
 instance (k ~ A_Lens, a ~ Obj "splom.marker.colorbar.title.font", b ~ Obj "splom.marker.colorbar.title.font") => LabelOptic "font" k (Obj "splom.marker.colorbar.title") (Obj "splom.marker.colorbar.title") a b where
   labelOptic = nested "font"
 
@@ -605,6 +620,7 @@ instance (k ~ A_Lens, a ~ Maybe Side, b ~ Maybe Side) => LabelOptic "side" k (Ob
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "text" k (Obj "splom.marker.colorbar.title") (Obj "splom.marker.colorbar.title") a b where
   labelOptic = field "text"
 
+-- | The @splom.marker.colorbar.title.font.color@ attribute.
 instance (k ~ A_Lens, a ~ Maybe Color, b ~ Maybe Color) => LabelOptic "color" k (Obj "splom.marker.colorbar.title.font") (Obj "splom.marker.colorbar.title.font") a b where
   labelOptic = field "color"
 
@@ -620,7 +636,7 @@ instance (k ~ A_Lens, a ~ Maybe (Flags Lineposition LinepositionExtra), b ~ Mayb
 instance (k ~ A_Lens, a ~ Maybe Text, b ~ Maybe Text) => LabelOptic "shadow" k (Obj "splom.marker.colorbar.title.font") (Obj "splom.marker.colorbar.title.font") a b where
   labelOptic = field "shadow"
 
--- | (Minimum: @1@.)
+-- | The @splom.marker.colorbar.title.font.size@ attribute. (Minimum: @1@.)
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "splom.marker.colorbar.title.font") (Obj "splom.marker.colorbar.title.font") a b where
   labelOptic = field "size"
 
@@ -680,6 +696,7 @@ instance (k ~ A_Lens, a ~ Maybe Bool, b ~ Maybe Bool) => LabelOptic "reversescal
 instance (k ~ A_Lens, a ~ Maybe (ArrayOk Double), b ~ Maybe (ArrayOk Double)) => LabelOptic "width" k (Obj "splom.marker.line") (Obj "splom.marker.line") a b where
   labelOptic = field "width"
 
+-- | The @splom.selected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "splom.selected.marker", b ~ Obj "splom.selected.marker") => LabelOptic "marker" k (Obj "splom.selected") (Obj "splom.selected") a b where
   labelOptic = nested "marker"
 
@@ -695,6 +712,7 @@ instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "opacity
 instance (k ~ A_Lens, a ~ Maybe Double, b ~ Maybe Double) => LabelOptic "size" k (Obj "splom.selected.marker") (Obj "splom.selected.marker") a b where
   labelOptic = field "size"
 
+-- | The @splom.unselected.marker@ object. Attributes: @color@, @opacity@, @size@.
 instance (k ~ A_Lens, a ~ Obj "splom.unselected.marker", b ~ Obj "splom.unselected.marker") => LabelOptic "marker" k (Obj "splom.unselected") (Obj "splom.unselected") a b where
   labelOptic = nested "marker"
 
