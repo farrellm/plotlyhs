@@ -49,14 +49,14 @@ module Graphics.Plotly.Internal.Express.State
 
     -- * Templates
     templateAt,
-    templateTraces,
     applyDefaults,
     continuousScaleFor,
   )
 where
 
 import Control.Applicative ((<|>))
-import Data.Aeson (ToJSON, Value (..), toJSON)
+import Control.Monad ((<=<))
+import Data.Aeson (FromJSON, Result (..), ToJSON, Value (..), fromJSON, toJSON)
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
 import Data.Containers.ListUtils (nubOrd)
@@ -209,7 +209,7 @@ data St = St
     table :: DataFrame,
     descriptor :: Descriptor,
     -- | Whether the chart takes an option, as plotly.py's @"x" in args@.
-    has :: Text -> Bool,
+    has :: Option -> Bool,
     -- | Whether a histogram function is among the options, and which.
     histfuncArg :: Maybe (Maybe Histfunc),
     histnormArg :: Maybe Text,
@@ -219,11 +219,11 @@ data St = St
     colorIsContinuous :: Bool,
     -- | The template plotly.py would use, for defaults.
     tmpl :: Template,
-    discreteSeq :: [Value],
+    discreteSeq :: [Color],
     continuousScale :: [Color],
-    symbolSeq :: [Value],
-    dashSeq :: [Value],
-    patternSeq :: [Value],
+    symbolSeq :: [Symbol],
+    dashSeq :: [Text],
+    patternSeq :: [FillpatternShape],
     wide :: Wide
   }
 
@@ -233,7 +233,7 @@ data Descriptor = Descriptor
     trace :: TraceType,
     -- | Options the chart always has, which are not in its 'ChartOptions'
     -- because its builder sets them.
-    builtinOptions :: [Text],
+    builtinOptions :: [Option],
     -- | What to do to the data before drawing it: plotly.py's
     -- @build_dataframe@ and @process_dataframe_*@.
     prepare :: St -> St,
@@ -286,14 +286,14 @@ label st = optLabel st.o
 optLabel :: Opts c t m -> Text -> Text
 optLabel o c = fromMaybe c (lookup c o.labels)
 
--- | A label, with what a histogram does to it, as plotly.py's
--- @get_decorated_label@: @"sum of y"@, @"count"@, ….
-decoratedLabel :: St -> Maybe Text -> Text -> Maybe Text
-decoratedLabel st c role = case st.histfuncArg of
+-- | The label of the column of an option, with what a histogram does to it,
+-- as plotly.py's @get_decorated_label@: @"sum of y"@, @"count"@, ….
+decoratedLabel :: St -> Direct -> Maybe Text
+decoratedLabel st d = case st.histfuncArg of
   Just hf
-    | role == "z"
-        || (role == "x" && st.orient == Just OrientationH)
-        || (role == "y" && st.orient == Just OrientationV) ->
+    | d == ColZ
+        || (d == ColX && st.orient == Just OrientationH)
+        || (d == ColY && st.orient == Just OrientationV) ->
         let f = maybe "count" jsonStr hf
             l1 = if f /= "count" then f <> " of " <> orig else "count"
             l2 = case st.histnormArg of
@@ -314,6 +314,7 @@ decoratedLabel st c role = case st.histfuncArg of
   _ -> label st <$> c
   where
     orig = maybe "None" (label st) c
+    c = snd (direct d) st.o
 
 -- | An enumeration's value, as text.
 jsonStr :: (ToJSON a) => a -> Text
@@ -325,20 +326,19 @@ jsonStr a = case toJSON a of
 
 -- | A value in a template, by its path.
 templateAt :: Template -> [Text] -> Maybe Value
-templateAt (Template t) = go (Object t)
-  where
-    go v [] = if v == Null then Nothing else Just v
-    go (Object m) (k : ks) = KM.lookup (Key.fromText k) m >>= (`go` ks)
-    go _ _ = Nothing
+templateAt (Template t) path = valueAt path (Object t)
 
--- | The template's traces of a type.
-templateTraces :: Template -> Text -> [Value]
-templateTraces t ty = case templateAt t ["data", ty] of
-  Just (Array vs) -> toList vs
-  _ -> []
+-- | An array in a template, by its path.
+templateArray :: Template -> [Text] -> Maybe [Value]
+templateArray t path = case templateAt t path of
+  Just (Array vs) -> Just (toList vs)
+  _ -> Nothing
 
-valueAt :: Value -> [Text] -> Maybe Value
-valueAt v ks = templateAt (Template (KM.singleton "v" v)) ("v" : ks)
+-- | A value in another, by its path; 'Nothing' for a null.
+valueAt :: [Text] -> Value -> Maybe Value
+valueAt [] v = if v == Null then Nothing else Just v
+valueAt (k : ks) (Object m) = KM.lookup (Key.fromText k) m >>= valueAt ks
+valueAt _ _ = Nothing
 
 -- | Colours, symbols and dashes from the options, or else the template, or
 -- else plotly.py's fallbacks, as its @apply_default_cascade@ chooses them.
@@ -348,21 +348,28 @@ applyDefaults st =
   st
     { continuousScale = continuousScaleFor st.tmpl st.o,
       discreteSeq =
-        fromMaybe (map toJSON Qualitative.d3) $
-          (nonEmpty . map toJSON =<< st.o.colorDiscreteSequence)
-            <|> nonEmpty (mapMaybe (`valueAt` ["marker", "color"]) (templateTraces st.tmpl (traceTypeName st.descriptor.trace)))
-            <|> (case templateAt st.tmpl ["layout", "colorway"] of Just (Array cs) -> nonEmpty (toList cs); _ -> Nothing),
+        fromMaybe Qualitative.d3 $
+          (nonEmpty =<< st.o.colorDiscreteSequence)
+            <|> fromTraces (traceTypeName st.descriptor.trace) ["marker", "color"]
+            <|> (nonEmpty . mapMaybe decode =<< templateArray st.tmpl ["layout", "colorway"]),
       symbolSeq =
-        fromMaybe ["circle", "diamond", "square", "x", "cross"] $
-          (nonEmpty . map toJSON =<< st.o.symbolSequence) <|> nonEmpty (mapMaybe (`valueAt` ["marker", "symbol"]) (templateTraces st.tmpl "scatter")),
+        fromMaybe [SymbolCircle, SymbolDiamond, SymbolSquare, SymbolX, SymbolCross] $
+          (nonEmpty =<< st.o.symbolSequence) <|> fromTraces "scatter" ["marker", "symbol"],
       dashSeq =
         fromMaybe ["solid", "dot", "dash", "longdash", "dashdot", "longdashdot"] $
-          (nonEmpty . map toJSON =<< st.o.lineDashSequence) <|> nonEmpty (mapMaybe (`valueAt` ["line", "dash"]) (templateTraces st.tmpl "scatter")),
+          (nonEmpty =<< st.o.lineDashSequence) <|> fromTraces "scatter" ["line", "dash"],
       patternSeq =
-        fromMaybe ["", "/", "\\", "x", "+", "."] $
-          (nonEmpty . map toJSON =<< st.o.patternShapeSequence) <|> nonEmpty (mapMaybe (`valueAt` ["marker", "pattern", "shape"]) (templateTraces st.tmpl "bar"))
+        fromMaybe [FillpatternShapeNone, FillpatternShapeSlash, FillpatternShapeBackslash, FillpatternShapeX, FillpatternShapePlus, FillpatternShapeDot] $
+          (nonEmpty =<< st.o.patternShapeSequence) <|> fromTraces "bar" ["marker", "pattern", "shape"]
     }
   where
+    -- An attribute of the template's traces of a type.
+    fromTraces :: (FromJSON a) => Text -> [Text] -> Maybe [a]
+    fromTraces ty path = nonEmpty (mapMaybe (decode <=< valueAt path) (fromMaybe [] (templateArray st.tmpl ["data", ty])))
+    decode :: (FromJSON a) => Value -> Maybe a
+    decode v = case fromJSON v of
+      Success a -> Just a
+      Error _ -> Nothing
     nonEmpty xs = if null xs then Nothing else Just xs
 
 -- | The continuous colour scale: the option's, or the template's, or
@@ -375,6 +382,4 @@ continuousScaleFor tmpl o = case (o.colorContinuousScale, sequentialStops tmpl) 
 
 -- | The colours of the template's sequential colour scale.
 sequentialStops :: Template -> [Color]
-sequentialStops t = case templateAt t ["layout", "colorscale", "sequential"] of
-  Just (Array stops) -> [ColorString c | Array s <- toList stops, String c <- drop 1 (toList s)]
-  _ -> []
+sequentialStops t = [ColorString c | Array s <- fromMaybe [] (templateArray t ["layout", "colorscale", "sequential"]), String c <- drop 1 (toList s)]

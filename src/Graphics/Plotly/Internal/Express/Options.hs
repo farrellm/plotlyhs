@@ -71,7 +71,12 @@ module Graphics.Plotly.Internal.Express.Options
     -- * Charts
     Chart (..),
     ChartOptions,
+    Option,
+    option,
     KnownOptions (..),
+    Direct (..),
+    direct,
+    directs,
     ChartFunction,
     HasOption,
     OptionCheck',
@@ -91,6 +96,7 @@ import Data.Time (Day, LocalTime, NominalDiffTime, UTCTime, ZonedTime)
 import Data.Type.Bool (If)
 import Data.Word (Word16, Word32, Word64, Word8)
 import GHC.Generics (C1, D1, Generic (..), K1 (..), M1 (..), Meta (..), Rec0, S1, U1, (:*:) (..), (:+:))
+import GHC.Records (HasField (..))
 import GHC.TypeError (ErrorMessage (..), TypeError, Unsatisfiable, unsatisfiable)
 import GHC.TypeLits (KnownSymbol, Symbol, symbolVal)
 import Graphics.Plotly.Enums (Barnorm, Boxmode, Boxpoints, Branchvalues, Direction (..), FillpatternShape, GeoFitbounds, GeoProjectionType, Histfunc, Histnorm, LayoutBarmode (..), Locationmode, Orientation, ScatterLineShape, Scope)
@@ -1412,12 +1418,94 @@ type family ChartOptions (c :: Chart) :: [Symbol] where
   ChartOptions 'ImshowStackChart =
     '["zmin", "zmax", "origin", "labels", "x", "y", "animationFrame", "facetCol", "facetRow", "facetColWrap", "facetColSpacing", "facetRowSpacing", "colorContinuousScale", "colorContinuousMidpoint", "rangeColor", "title", "template", "width", "height", "aspect", "contrastRescaling", "binaryString", "binaryCompressionLevel", "textAuto"]
 
--- | Lists of option names known at compile time.
+-- | The name of an option: a field of t'Opts'. There is no other way to make
+-- one than 'option', so a name that is not an option is a type error.
+newtype Option = Option Text
+  deriving stock (Eq, Ord, Show)
+
+-- | An option by its name: @option \@"color"@.
+option :: forall name v. (KnownSymbol name, HasField name (Opts () () ()) v) => Option
+option = fieldOf (getField @name) (Option (T.pack (symbolVal (Proxy @name))))
+  where
+    -- Uses the evidence that the field exists.
+    fieldOf :: (Opts () () () -> v) -> Option -> Option
+    fieldOf _ = id
+
+-- | Lists of options known at compile time.
 class KnownOptions (names :: [Symbol]) where
-  optionNames :: [Text]
+  optionVals :: [Option]
 
 instance KnownOptions '[] where
-  optionNames = []
+  optionVals = []
 
-instance (KnownSymbol s, KnownOptions ss) => KnownOptions (s ': ss) where
-  optionNames = T.pack (symbolVal (Proxy @s)) : optionNames @ss
+instance (KnownSymbol s, HasField s (Opts () () ()) v, KnownOptions ss) => KnownOptions (s ': ss) where
+  optionVals = option @s : optionVals @ss
+
+-- | The options that name one column that each trace takes data from, in
+-- plotly.py's order.
+data Direct
+  = ColBase
+  | ColX
+  | ColY
+  | ColZ
+  | ColA
+  | ColB
+  | ColC
+  | ColR
+  | ColTheta
+  | ColSize
+  | ColHoverName
+  | ColText
+  | ColNames
+  | ColValues
+  | ColParents
+  | ColIds
+  | ColErrorX
+  | ColErrorXMinus
+  | ColErrorY
+  | ColErrorYMinus
+  | ColErrorZ
+  | ColErrorZMinus
+  | ColLat
+  | ColLon
+  | ColLocations
+  | ColAnimationGroup
+  | -- | Taken from the column only if it is not one the traces are grouped
+    -- by.
+    ColColor
+  deriving stock (Eq, Show, Enum, Bounded)
+
+-- | Each such option, and its column.
+direct :: Direct -> (Option, Opts col time marginal -> Maybe col)
+direct = \case
+  ColBase -> (option @"base", (.base))
+  ColX -> (option @"x", (.x))
+  ColY -> (option @"y", (.y))
+  ColZ -> (option @"z", (.z))
+  ColA -> (option @"a", (.a))
+  ColB -> (option @"b", (.b))
+  ColC -> (option @"c", (.c))
+  ColR -> (option @"r", (.r))
+  ColTheta -> (option @"theta", (.theta))
+  ColSize -> (option @"size", (.size))
+  ColHoverName -> (option @"hoverName", (.hoverName))
+  ColText -> (option @"text", (.text))
+  ColNames -> (option @"names", (.names))
+  ColValues -> (option @"values", (.values))
+  ColParents -> (option @"parents", (.parents))
+  ColIds -> (option @"ids", (.ids))
+  ColErrorX -> (option @"errorX", (.errorX))
+  ColErrorXMinus -> (option @"errorXMinus", (.errorXMinus))
+  ColErrorY -> (option @"errorY", (.errorY))
+  ColErrorYMinus -> (option @"errorYMinus", (.errorYMinus))
+  ColErrorZ -> (option @"errorZ", (.errorZ))
+  ColErrorZMinus -> (option @"errorZMinus", (.errorZMinus))
+  ColLat -> (option @"lat", (.lat))
+  ColLon -> (option @"lon", (.lon))
+  ColLocations -> (option @"locations", (.locations))
+  ColAnimationGroup -> (option @"animationGroup", (.animationGroup))
+  ColColor -> (option @"color", (.color))
+
+-- | The options every trace takes data from: all but the colour.
+directs :: [Direct]
+directs = filter (/= ColColor) [minBound .. maxBound]
