@@ -135,7 +135,11 @@ library
     Graphics.Plotly.Internal.Core
     Graphics.Plotly.Internal.Embed
     Graphics.Plotly.Internal.Express
+    Graphics.Plotly.Internal.Express.Axes
+    Graphics.Plotly.Internal.Express.Chart
+    Graphics.Plotly.Internal.Express.Frame
     Graphics.Plotly.Internal.Express.Options
+    Graphics.Plotly.Internal.Express.State
     Graphics.Plotly.Internal.Express.Trendline
     Graphics.Plotly.Internal.Png
     Graphics.Plotly.Internal.Subplots
