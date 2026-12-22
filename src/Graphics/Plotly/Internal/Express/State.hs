@@ -26,22 +26,12 @@ module Graphics.Plotly.Internal.Express.State
     compareValue,
     toDouble,
     num,
-    object',
-
-    -- * Patches
-    Patch,
-    setP,
-    getP,
-    applyPatch,
-    opt,
+    setKey,
 
     -- * The state of a chart
     St (..),
-    Descriptor (..),
-    ColorUse (..),
-    ColorTarget (..),
-    LoneAxis (..),
     Orders,
+    orderOf,
     label,
     optLabel,
     decoratedLabel,
@@ -73,7 +63,6 @@ import Graphics.Plotly.Enums
 import Graphics.Plotly.Internal.Core
 import Graphics.Plotly.Internal.Express.Options
 import Graphics.Plotly.Types (Color (..), Template (..))
-import Optics.Core
 
 -- * Tables
 
@@ -172,34 +161,14 @@ groupInOrder kvs = [(k, Map.findWithDefault [] k grouped) | k <- nubOrd (map fst
 groupRows :: (Ord k) => [(k, v)] -> Map k [v]
 groupRows kvs = Map.map reverse (Map.fromListWith (<>) [(k, [v]) | (k, v) <- kvs])
 
-object' :: [(Text, Value)] -> Value
-object' kvs = Object (KM.fromList [(Key.fromText k, v) | (k, v) <- kvs])
-
 tshow :: (Show a) => a -> Text
 tshow = T.pack . show
 
--- * Patches
-
--- | Attributes by dotted path, applied in order; a null unsets one.
-type Patch = [(Text, Value)]
-
 -- | Set a key in an association list, in place if it is there already.
-setP :: (Eq k) => k -> v -> [(k, v)] -> [(k, v)]
-setP k v p
+setKey :: (Eq k) => k -> v -> [(k, v)] -> [(k, v)]
+setKey k v p
   | any ((== k) . fst) p = [(k', if k' == k then v else v') | (k', v') <- p]
   | otherwise = p <> [(k, v)]
-
-getP :: Text -> Patch -> Maybe Value
-getP k p = case lookup k p of
-  Just Null -> Nothing
-  v -> v
-
-applyPatch :: (IsObject s) => Patch -> s -> s
-applyPatch p s = foldl' (\acc (k, v) -> acc & attr k .~ (if v == Null then Nothing else Just v)) s p
-
--- | An option's value, or null to leave its attribute unset.
-opt :: (ToJSON a) => Maybe a -> Value
-opt = maybe Null toJSON
 
 -- * The state of a chart
 
@@ -207,7 +176,6 @@ opt = maybe Null toJSON
 data St = St
   { o :: Opts Text Text MarginalKind,
     table :: DataFrame,
-    descriptor :: Descriptor,
     -- | Whether the chart takes an option, as plotly.py's @"x" in args@.
     has :: Option -> Bool,
     -- | Whether a histogram function is among the options, and which.
@@ -227,57 +195,12 @@ data St = St
     wide :: Wide
   }
 
--- | What sets a chart apart from the others.
-data Descriptor = Descriptor
-  { -- | The main trace's type.
-    trace :: TraceType,
-    -- | Options the chart always has, which are not in its 'ChartOptions'
-    -- because its builder sets them.
-    builtinOptions :: [Option],
-    -- | What to do to the data before drawing it: plotly.py's
-    -- @build_dataframe@ and @process_dataframe_*@.
-    prepare :: St -> St,
-    -- | What to do to each group's rows before drawing them.
-    groupData :: St -> [Row] -> [Row],
-    colorUse :: ColorUse,
-    -- | Which axis, set alone, makes the chart horizontal; 'Nothing' if it
-    -- has no orientation.
-    horizontalWith :: Maybe LoneAxis,
-    -- | The main trace's attributes that don't come from columns.
-    tracePatch :: St -> Patch,
-    layoutPatch :: St -> Patch,
-    -- | Whether traces are in legend groups, by category.
-    legendGroups :: Bool,
-    -- | Set the axes, scenes, polar plots or maps, as plotly.py's
-    -- @configure_axes@ does.
-    axes :: St -> Orders -> GridInfo -> Figure 'NoGrid -> Figure 'NoGrid
-  }
-
--- | How a chart uses its colour column.
-data ColorUse
-  = -- | A trace per category.
-    ByCategory ColorTarget
-  | -- | By a colour scale for a column of numbers, or else a trace per
-    -- category, by markers.
-    ByKind
-  | -- | Always by a colour scale.
-    ByScale
-  | -- | A colour per sector: by category, or by a colour scale for a column
-    -- of numbers if 'True'.
-    BySector Bool
-  | -- | No colour column: a colour scale of the z values.
-    ByZ
-
--- | What the colour of a category colours.
-data ColorTarget = ColorMarkers | ColorLines
-  deriving stock (Eq, Show)
-
--- | Which axis has a column when the other has none.
-data LoneAxis = OnlyX | OnlyY
-  deriving stock (Eq, Show)
-
 -- | The order of each column's categories.
 type Orders = [(Text, [Value])]
+
+-- | The order of a column's categories, if it has one.
+orderOf :: Orders -> Maybe Text -> Maybe [Value]
+orderOf orders c = c >>= (`lookup` orders)
 
 label :: St -> Text -> Text
 label st = optLabel st.o
@@ -343,14 +266,14 @@ valueAt _ _ = Nothing
 -- | Colours, symbols and dashes from the options, or else the template, or
 -- else plotly.py's fallbacks, as its @apply_default_cascade@ chooses them.
 -- An empty sequence counts as none.
-applyDefaults :: St -> St
-applyDefaults st =
+applyDefaults :: TraceType -> St -> St
+applyDefaults main st =
   st
     { continuousScale = continuousScaleFor st.tmpl st.o,
       discreteSeq =
         fromMaybe Qualitative.d3 $
           (nonEmpty =<< st.o.colorDiscreteSequence)
-            <|> fromTraces (traceTypeName st.descriptor.trace) ["marker", "color"]
+            <|> fromTraces (traceTypeName main) ["marker", "color"]
             <|> (nonEmpty . mapMaybe decode =<< templateArray st.tmpl ["layout", "colorway"]),
       symbolSeq =
         fromMaybe [SymbolCircle, SymbolDiamond, SymbolSquare, SymbolX, SymbolCross] $

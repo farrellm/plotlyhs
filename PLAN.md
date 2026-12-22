@@ -251,9 +251,17 @@ Progress:
   colour axes), `init_figure` (facets, wrapping, marginals) and the axis
   configuration of each kind of subplot. `imshow` covers 2D numeric
   matrices.
-  - Faceting places traces with `placeTrace` on `uniformGrid`, the untyped
-    core of `withUniformSubplots`, now in `Graphics.Plotly.Internal.Subplots`.
-    `withUniformSubplots` takes the kind of its cells (`@XY`, `@Domain`).
+  - Each chart is an instance of `KnownChart`, whose `Descriptor` says how
+    it prepares its data, uses its colour column, and sets its trace, layout
+    and axes (issue #35). It is indexed by the kind of subplot its traces
+    are drawn on, so faceting places them with `withUniformSubplots` and
+    `placeIn`, checked by type; only charts on x and y axes can have
+    marginal plots and trendlines.
+  - Traces stay `Trace t` until they are placed. What the data sets on each
+    type of trace is its instance of `ExpressTrace`, through the generated
+    optics, so an attribute a trace does not have is a type error.
+  - Options are named by `option @"color"`, checked against the fields of
+    `Opts`, and `Direct` is the one table of options that name a column.
   - Colour sequences, symbol sequences and the continuous scale come from
     the template if one is set, otherwise from plotly.py's default
     (`plotly`) template, but no template is set unless asked for.

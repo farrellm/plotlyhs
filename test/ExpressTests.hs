@@ -384,6 +384,12 @@ unitTests =
     testCase "an unfitted trendline leaves no trace" $
       let f = scatterOf tips (px & #x ?~ billC & #y ?~ partyC & #color ?~ sexC & #trendline ?~ Rolling (rolling (Within 86400)) Sum)
        in length (f ^. #data) @?= 2,
+    testCase "a density heatmap's opacity is its trace's" $
+      let f = densityHeatmapOf tips (px & #x ?~ billC & #y ?~ tipC & #opacity ?~ 0.5)
+       in f ^.. #data % traversed % afolding fromSomeTrace % to (\(t :: Trace 'Histogram2d) -> t ^. #opacity) @?= [Just 0.5],
+    testCase "a symbol that 3D points don't have is left out" $
+      let f = scatter3dOf tips (px & #x ?~ billC & #y ?~ tipC & #z ?~ partyC & #symbol ?~ sexC & #symbolSequence ?~ [SymbolStar, SymbolX])
+       in f ^.. #data % traversed % afolding fromSomeTrace % to (\(t :: Trace 'Scatter3d) -> t ^. #marker % #symbol) @?= [Nothing, Just (One MarkerSymbolX)],
     testCase "an unfitted overall trendline leaves no trace" $
       let f = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetCol ?~ sexC & #trendline ?~ Rolling (rolling (Within 86400)) Sum & #trendlineScope .~ TrendlineOverall)
           g = scatterOf ([(-1, 1), (2, 3)] :: [(Double, Double)]) (px & #x ?~ column "x" fst & #y ?~ column "y" snd & #trendline ?~ Ols (olsOptions & #logX .~ True) & #trendlineScope .~ TrendlineOverall)
