@@ -68,6 +68,9 @@ Unreleased
   of categories: mark it `numeric`. ISO 8601 text is no longer fitted as dates by trendlines unless
   marked `temporal`, and a trendline on a column of categories draws nothing, where plotly.py raises.
   A function polymorphic in a column's value type needs a `ColumnValue b` constraint to call `column`
+* Express: figures no longer set attributes that their traces do not have. `densityHeatmapOf`'s
+  `#opacity` now sets the trace's `opacity`, where it had no effect; `choroplethOf` ignores `#lat` and
+  `#lon`; and a line shape, dash or symbol that a trace cannot draw (such as a star in 3D) is left out
 * `Graphics.Plotly.Figure`: trace selectors and traversals (`traces`, `tracesOf`, `updateTraces`,
   `updateTracesOf`, `forEachTrace`), `updateLayout`, `updateXAxes` and `updateYAxes` by cell
   (`inRow @2`, `atCell @1 @2`, checked against the grid at compile time; `primaryY` and

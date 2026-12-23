@@ -27,11 +27,10 @@ module Graphics.Plotly.Internal.Subplots
     cellPosition,
     KnownY2 (..),
     addTraceIn,
+    placeIn,
 
     -- * Grids sized at runtime
     withUniformSubplots,
-    uniformGrid,
-    placeTrace,
 
     -- * The grid
     printGrid,
@@ -368,9 +367,14 @@ addTraceSecondaryY = check @(CanPlace' g r c t 'True) (addTo True (natInt @r, na
 addTraceIn :: forall t g k y2. (KnownY2 y2, KindMatches t k) => CellIx g k y2 -> Trace t -> Figure ('Grid g) -> Figure ('Grid g)
 addTraceIn = check @(KindFits' t k ('Text "the cell")) (addTo (y2Val @y2) . cellPosition)
 
+-- | A trace placed in a cell of a figure's grid as 'addTraceIn' places it,
+-- but not added: for the traces of a frame.
+placeIn :: forall t g k y2. (KnownY2 y2, KindMatches t k) => CellIx g k y2 -> Figure ('Grid g) -> Trace t -> Trace t
+placeIn = check @(KindFits' t k ('Text "the cell")) (placeTrace (y2Val @y2) . cellPosition)
+
 -- | Add a trace to a checked cell, on its secondary y axis for 'True'.
 addTo :: Bool -> (Int, Int) -> Trace t -> Figure ('Grid g) -> Figure ('Grid g)
-addTo secondary (r, c) tr f = f & #data %~ (|> placeTrace secondary r c f (someTrace tr))
+addTo secondary rc tr f = f & #data %~ (|> someTrace (placeTrace secondary rc f tr))
 
 -- | Whether a cell index is for the secondary y axis.
 class KnownY2 (y2 :: Bool) where
@@ -383,8 +387,8 @@ instance KnownY2 'False where y2Val = False
 -- | Place a trace in the cell at a row and column, on its secondary y axis
 -- for 'True', setting the attributes that refer to the cell's subplot. A
 -- cell the grid does not have leaves the trace where it is.
-placeTrace :: Bool -> Int -> Int -> Figure ('Grid g) -> SomeTrace -> SomeTrace
-placeTrace secondary r c f tr = case gridCellInfo r c (gridInfo f) >>= cellRefFor secondary of
+placeTrace :: Bool -> (Int, Int) -> Figure ('Grid g) -> Trace t -> Trace t
+placeTrace secondary (r, c) f tr = case gridCellInfo r c (gridInfo f) >>= cellRefFor secondary of
   Nothing -> tr
   Just (AxesRef x y) -> tr & attr "xaxis" ?~ toJSON x & attr "yaxis" ?~ toJSON y
   Just (NamedRef k n) -> tr & attr (subplotAttr k) ?~ String (namedId k n)
@@ -417,9 +421,8 @@ withUniformSubplots r c opts k =
     r' = max 1 r
     c' = max 1 c
 
--- | A grid of @r@ rows and @c@ columns of subplots of a kind known only at
--- runtime, at least 1 by 1. Its type does not say what the cells hold:
--- place traces in it with 'placeTrace', which does not check.
+-- | A grid of @r@ rows and @c@ columns of subplots of a kind, at least 1 by
+-- 1.
 uniformGrid :: SubplotKind -> Int -> Int -> SubplotOptions -> Figure ('Grid RuntimeGrid)
 uniformGrid kind r c = layoutGrid (replicate (max 1 r) (replicate (max 1 c) (Just (SpecInfo kind False 1 1))))
 
