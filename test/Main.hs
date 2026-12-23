@@ -222,6 +222,8 @@ opticTests =
       (decode "\"lines+none\"" :: Maybe (Flags Mode ModeExtra)) @?= Nothing,
     testCase "an empty string is not a flag list" $
       (decode "\"\"" :: Maybe (Flags Mode ModeExtra)) @?= Nothing,
+    testCase "a symbol's numbers decode as its name" $
+      decode "[100, \"100\", \"circle-open\", 0, 301]" @?= Just [SymbolCircleOpen, SymbolCircleOpen, SymbolCircleOpen, SymbolCircle, SymbolSquareOpenDot],
     testCase "a boolean in an enumeration" $
       encode [VisibleFalse, VisibleLegendonly] @?= "[false,\"legendonly\"]",
     testCase "linking axes" $

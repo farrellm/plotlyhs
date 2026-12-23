@@ -90,7 +90,7 @@ tableOf o wideCols rs =
       _ -> []
     cols = nonWide <> wides
     nonWide =
-      catMaybes [o.base, o.x, o.y, o.z, o.a, o.b, o.c, o.r, o.theta, o.size, o.hoverName, o.text, o.names, o.values, o.parents, o.ids, o.errorX, o.errorXMinus, o.errorY, o.errorYMinus, o.errorZ, o.errorZMinus, o.lat, o.lon, o.locations, o.animationGroup]
+      mapMaybe (\d -> snd (direct d) o) directs
         <> o.dimensions
         <> o.customData
         <> o.hoverData
@@ -105,7 +105,7 @@ lineFrame :: St -> St
 lineFrame = withLineGroup . withColor . acrossWide . indexed
   where
     withLineGroup st
-      | st.wide.form /= Long && st.has "lineGroup" = st {o = st.o {lineGroup = st.o.lineGroup <|> Just st.wide.variable}}
+      | st.wide.form /= Long && st.has (option @"lineGroup") = st {o = st.o {lineGroup = st.o.lineGroup <|> Just st.wide.variable}}
       | otherwise = st
 
 -- | Contours, as 'lineFrame', or with 'False' heatmaps, which have no

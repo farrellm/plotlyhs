@@ -144,7 +144,7 @@ undot = map (\(k, v) -> (fromMaybe k (T.stripPrefix "." k), v))
 cartesianAxes :: St -> Orders -> GridInfo -> Figure 'NoGrid -> Figure 'NoGrid
 cartesianAxes st orders g
   | isJust st.o.marginalX || isJust st.o.marginalY = marginalAxes st orders g
-  | otherwise = updateAxes 'x' g (\r _ -> r == 1) [("title.text", opt (decoratedLabel st st.o.x "x"))] . mainAxes st orders g
+  | otherwise = updateAxes 'x' g (\r _ -> r == 1) [("title.text", opt (decoratedLabel st ColX))] . mainAxes st orders g
 
 -- | A timeline's x axis has dates, and no title.
 timelineAxes :: St -> Orders -> GridInfo -> Figure 'NoGrid -> Figure 'NoGrid
@@ -160,7 +160,7 @@ ecdfAxes st orders g
 mainAxes :: St -> Orders -> GridInfo -> Figure 'NoGrid -> Figure 'NoGrid
 mainAxes st orders g fig =
   fig
-    & updateAxes 'y' g (\_ c -> c == 1) (("title.text", opt (decoratedLabel st st.o.y "y")) : undot (axisOpts st orders 'y'))
+    & updateAxes 'y' g (\_ c -> c == 1) (("title.text", opt (decoratedLabel st ColY)) : undot (axisOpts st orders 'y'))
     & updateAxes 'x' g (\r _ -> r == 1) (undot (axisOpts st orders 'x'))
     & (if st.o.logX then updateAllAxes 'x' g [("type", "log")] else id)
     & (if st.o.logY then updateAllAxes 'y' g [("type", "log")] else id)
@@ -206,5 +206,5 @@ marginalAxes st orders g fig =
   where
     nRows = length (gridCells g)
     nCols = maybe 0 length (listToMaybe (gridCells g))
-    yTitle = decoratedLabel st st.o.y "y"
-    xTitle = decoratedLabel st st.o.x "x"
+    yTitle = decoratedLabel st ColY
+    xTitle = decoratedLabel st ColX

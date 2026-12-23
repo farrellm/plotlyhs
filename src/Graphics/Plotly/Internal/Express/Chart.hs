@@ -101,7 +101,7 @@ instance KnownChart 'BarChart where
 instance KnownChart 'TimelineChart where
   chartDescriptor =
     (plain Bar)
-      { builtinOptions = ["x", "base"],
+      { builtinOptions = [option @"x", option @"base"],
         prepare = timelineFrame,
         colorUse = ByKind,
         tracePatch = \st -> [("textposition", "auto"), ("orientation", "h")] <> markerOpacity st,
@@ -260,7 +260,7 @@ instance KnownChart 'LineTernaryChart where
 instance KnownChart 'ScatterMatrixChart where
   chartDescriptor =
     (plain Splom)
-      { builtinOptions = ["dimensions"],
+      { builtinOptions = [option @"dimensions"],
         colorUse = ByKind,
         tracePatch = markerOpacity,
         layoutPatch = const [("dragmode", "select")]
@@ -273,7 +273,7 @@ instance KnownChart 'ParallelCategoriesChart where
   chartDescriptor = parallel Parcats
 
 parallel :: TraceType -> Descriptor
-parallel t = (plain t) {builtinOptions = ["dimensions"], colorUse = ByScale, legendGroups = False}
+parallel t = (plain t) {builtinOptions = [option @"dimensions"], colorUse = ByScale, legendGroups = False}
 
 -- * Parts of a whole
 
