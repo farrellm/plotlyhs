@@ -1,4 +1,3 @@
-# One GHC, because base ^>=4.21.2.0 admits only 9.12.
 name: CI
 
 on:
@@ -18,17 +17,29 @@ defaults:
     shell: bash
 
 env:
-  GHC_VERSION: "9.12.4"
   CABAL_VERSION: "3.16.1.0"
-  # The same flags on every cabal command, so no step reconfigures the build.
-  # cabal haddock documents dependencies too, which changes their unit ids;
-  # building every step with documentation lets the cached store serve it.
-  CABAL_FLAGS: --ghc-options=-Werror --enable-documentation --haddock-quickjump
 
 jobs:
   build:
-    name: Build, haddock, check
+    name: GHC ${{ matrix.ghc }}
     runs-on: ubuntu-latest
+    strategy:
+      # A failure with one GHC says nothing about the others.
+      fail-fast: false
+      matrix:
+        # Keep in step with tested-with in the cabal files.
+        ghc: ["9.6.7", "9.8.4", "9.10.3", "9.12.4"]
+        # The checks that do not depend on the compiler, and Haddock, whose
+        # warnings do, run with the newest GHC only.
+        include:
+          - ghc: "9.12.4"
+            newest: true
+    env:
+      # The same flags on every cabal command, so no step reconfigures the
+      # build. cabal haddock documents dependencies too, which changes their
+      # unit ids; building every step with documentation, where Haddock runs,
+      # lets the cached store serve it.
+      CABAL_FLAGS: --ghc-options=-Werror ${{ matrix.newest && '--enable-documentation --haddock-quickjump' || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -41,7 +52,7 @@ jobs:
       - uses: haskell-actions/setup@v2
         id: setup
         with:
-          ghc-version: ${{ env.GHC_VERSION }}
+          ghc-version: ${{ matrix.ghc }}
           cabal-version: ${{ env.CABAL_VERSION }}
           cabal-update: true
 
@@ -53,8 +64,8 @@ jobs:
         id: cache
         with:
           path: ${{ steps.setup.outputs.cabal-store }}
-          key: ${{ runner.os }}-ghc-${{ env.GHC_VERSION }}-${{ hashFiles('dist-newstyle/cache/plan.json') }}
-          restore-keys: ${{ runner.os }}-ghc-${{ env.GHC_VERSION }}-
+          key: ${{ runner.os }}-ghc-${{ matrix.ghc }}-${{ hashFiles('dist-newstyle/cache/plan.json') }}
+          restore-keys: ${{ runner.os }}-ghc-${{ matrix.ghc }}-
 
       - name: Build dependencies
         run: cabal build all $CABAL_FLAGS --only-dependencies
@@ -73,19 +84,23 @@ jobs:
         run: cabal test all $CABAL_FLAGS --test-show-details=direct
 
       - name: Check the vendored plotly.js against its checksums
+        if: matrix.newest
         working-directory: vendor/plotly.js
         run: sha256sum --check SHA256SUMS
 
       - name: Check the vendored plotly.py against its checksums
+        if: matrix.newest
         working-directory: vendor/plotly.py
         run: sha256sum --check SHA256SUMS
 
       # Fails unless every module is fully documented and no reference in
       # a comment is ambiguous or out of scope.
       - name: Haddock
+        if: matrix.newest
         run: scripts/check-haddock.sh $CABAL_FLAGS
 
       - name: cabal check
+        if: matrix.newest
         run: |
           for dir in . plotlyhs-gen plotlyhs-jupyter; do
             (cd "$dir" && cabal check)

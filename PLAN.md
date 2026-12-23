@@ -410,6 +410,17 @@ Progress:
     would re-export names like `Length` to everyone.
 - Test GHC 9.6, 9.8, 9.10 and 9.12 in a CI matrix, with base bounds widened to
   match.
+
+  Progress:
+
+  - Every package builds and passes its tests with 9.6.7, 9.8.4, 9.10.3 and
+    9.12.4, with `-Werror`. Haddock, `cabal check` and the vendored files'
+    checksums run with the newest only.
+  - 9.6 and 9.8 do not have `GHC2024`, so the cabal files give `GHC2021` and
+    the extensions that make up the difference. The gallery's code still says
+    `GHC2024`, which needs 9.10.
+  - No CPP was needed. `foldl'` is imported qualified, since the Prelude
+    exports it from 9.10 on, where importing it by name is a warning.
 - Rewrite the README for the new API.
 
 ## Phase 6 — Release (optional)

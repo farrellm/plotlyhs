@@ -23,6 +23,7 @@ module Graphics.Plotly.Internal.Express.Axes
 where
 
 import Data.Aeson (Value (..), toJSON)
+import Data.List qualified as List
 import Data.Maybe (isJust, isNothing, listToMaybe)
 import Data.Text (Text)
 import Graphics.Plotly.Enums
@@ -104,7 +105,7 @@ mapAxes st _ _ =
 
 -- | Every geographic map of the grid.
 geoAxes :: St -> Orders -> Int -> Layout -> Layout
-geoAxes st _ n layout = foldl' (\l i -> l & geoN i %~ geo) layout [1 .. n]
+geoAxes st _ n layout = List.foldl' (\l i -> l & geoN i %~ geo) layout [1 .. n]
   where
     geo =
       (#center %~ centred st.o.center)
@@ -124,11 +125,11 @@ type Update g = Figure ('Grid g) -> Figure ('Grid g)
 -- | Update the x axes of the cells selected by row (from the bottom) and
 -- column.
 updateXOf :: GridCells g k -> (Int -> Int -> Bool) -> (XAxis -> XAxis) -> Update g
-updateXOf cells sel f fig = foldl' (\acc c -> updateXAxes (cellsOf c) f acc) fig (concatMap (filter (uncurry sel . cellPosition)) cells)
+updateXOf cells sel f fig = List.foldl' (\acc c -> updateXAxes (cellsOf c) f acc) fig (concatMap (filter (uncurry sel . cellPosition)) cells)
 
 -- | Update the y axes of the cells selected.
 updateYOf :: GridCells g k -> (Int -> Int -> Bool) -> (YAxis -> YAxis) -> Update g
-updateYOf cells sel f fig = foldl' (\acc c -> updateYAxes (cellsOf c) f acc) fig (concatMap (filter (uncurry sel . cellPosition)) cells)
+updateYOf cells sel f fig = List.foldl' (\acc c -> updateYAxes (cellsOf c) f acc) fig (concatMap (filter (uncurry sel . cellPosition)) cells)
 
 -- | The cells of the bottom row, of the leftmost column, and all of them.
 bottom, leftmost, everywhere :: Int -> Int -> Bool

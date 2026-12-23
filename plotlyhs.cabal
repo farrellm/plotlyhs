@@ -14,7 +14,7 @@ homepage:           https://github.com/farrellm/plotlyhs
 bug-reports:        https://github.com/farrellm/plotlyhs/issues
 category:           Graphics, Charts
 build-type:         Simple
-tested-with:        GHC ==9.12.4
+tested-with:        GHC ==9.6.7 || ==9.8.4 || ==9.10.3 || ==9.12.4
 extra-doc-files:
   changelog.md
   README.md
@@ -27,6 +27,19 @@ source-repository head
   type:     git
   location: https://github.com/farrellm/plotlyhs.git
 
+common language
+  default-language: GHC2021
+  -- With GHC2021, these make GHC2024, which GHC 9.6 and 9.8 do not have.
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DisambiguateRecordFields
+    ExplicitNamespaces
+    GADTs
+    LambdaCase
+    MonoLocalBinds
+    RoleAnnotations
+
 -- CI adds -Werror from the command line.
 common warnings
   ghc-options:
@@ -34,8 +47,7 @@ common warnings
     -Wincomplete-uni-patterns -Wpartial-fields -Wredundant-constraints
 
 library
-  import:           warnings
-  default-language: GHC2024
+  import:           language, warnings
   hs-source-dirs:   src src-gen
   exposed-modules:
     Graphics.Plotly
@@ -148,20 +160,20 @@ library
 
   build-depends:
     , aeson              ^>=2.3
-    , base               ^>=4.21.2.0
+    , base               >=4.18 && <4.22
     , base64-bytestring  ^>=1.2.1
-    , bytestring         ^>=0.12.2
-    , containers         ^>=0.7
+    , bytestring         >=0.11.5 && <0.13
+    , containers         >=0.6.7 && <0.8
     , directory          ^>=1.3.8
     , file-embed         ^>=0.0.16
-    , filepath           ^>=1.5.2
+    , filepath           >=1.4.300 && <1.6
     , optics-core        ^>=0.4.1
     , process            ^>=1.6.19
     , scientific         ^>=0.3.8
-    , template-haskell   ^>=2.23
+    , template-haskell   >=2.20 && <2.24
     , temporary          ^>=1.3
-    , text               ^>=2.1
-    , time               ^>=1.14
+    , text               >=2.0.2 && <2.2
+    , time               >=1.12.2 && <1.15
     , vector             ^>=0.13.2
     , zlib               ^>=0.7.1
 
@@ -170,9 +182,8 @@ library
 
 -- Render figures with lucid: depend on plotlyhs:lucid.
 library lucid
-  import:           warnings
+  import:           language, warnings
   visibility:       public
-  default-language: GHC2024
   hs-source-dirs:   src-lucid
   exposed-modules:  Graphics.Plotly.Lucid
   build-depends:
@@ -183,9 +194,8 @@ library lucid
 
 -- Render figures with blaze-html: depend on plotlyhs:blaze.
 library blaze
-  import:           warnings
+  import:           language, warnings
   visibility:       public
-  default-language: GHC2024
   hs-source-dirs:   src-blaze
   exposed-modules:  Graphics.Plotly.Blaze
   build-depends:
@@ -197,8 +207,7 @@ library blaze
 -- Writes the gallery of examples, docs/index.html. The golden test suite
 -- checks that the committed page is current.
 executable plotlyhs-examples
-  import:           warnings
-  default-language: GHC2024
+  import:           language, warnings
   hs-source-dirs:   examples/app examples
   main-is:          Main.hs
   other-modules:
@@ -222,8 +231,7 @@ executable plotlyhs-examples
     , time
 
 test-suite golden
-  import:           warnings
-  default-language: GHC2024
+  import:           language, warnings
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test examples
   main-is:          Main.hs

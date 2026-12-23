@@ -22,6 +22,7 @@ module Graphics.Plotly.Internal.Express.Trace
 where
 
 import Data.Aeson (FromJSON, Result (..), ToJSON, fromJSON, toJSON)
+import Data.List qualified as List
 import Data.Proxy (Proxy (..))
 import Data.Sequence qualified as Seq
 import Data.String (fromString)
@@ -40,7 +41,7 @@ type Attr name s a = LabelOptic' name A_Lens s (Maybe a)
 -- | Make each of these changes, in order. In a list they all have the same
 -- type, which labels need to be told on a type that is not known.
 changes :: [a -> a] -> a -> a
-changes fs a = foldl' (&) a fs
+changes fs a = List.foldl' (&) a fs
 
 -- | An attribute that holds a column's values.
 newtype DataLens t = DataLens (Lens' (Trace t) (Maybe DataArray))

@@ -458,6 +458,7 @@ spanning kind opts (x0, x1, y0, y1) fig =
       NoGridInfo -> [withDefaultRefs s]
       HasGridInfo _ -> [withRefs x y s | (x, y) <- kept]
     -- The target cells' axes, with the axes the shape is drawn on there.
+    targets :: [((AxisId 'X, AxisId 'Y), (AxisRef 'X, AxisRef 'Y))]
     targets = case figGrid fig of
       NoGridInfo -> []
       HasGridInfo g -> [(xy, drawnAxes xy) | xy <- cellAxes g (cells opts)]

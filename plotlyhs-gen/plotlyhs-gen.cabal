@@ -15,12 +15,25 @@ homepage:           https://github.com/farrellm/plotlyhs
 bug-reports:        https://github.com/farrellm/plotlyhs/issues
 category:           Graphics, Charts
 build-type:         Simple
-tested-with:        GHC ==9.12.4
+tested-with:        GHC ==9.6.7 || ==9.8.4 || ==9.10.3 || ==9.12.4
 
 source-repository head
   type:     git
   location: https://github.com/farrellm/plotlyhs.git
   subdir:   plotlyhs-gen
+
+common language
+  default-language: GHC2021
+  -- With GHC2021, these make GHC2024, which GHC 9.6 and 9.8 do not have.
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DisambiguateRecordFields
+    ExplicitNamespaces
+    GADTs
+    LambdaCase
+    MonoLocalBinds
+    RoleAnnotations
 
 common warnings
   ghc-options:
@@ -28,8 +41,7 @@ common warnings
     -Wincomplete-uni-patterns -Wpartial-fields -Wredundant-constraints
 
 library
-  import:           warnings
-  default-language: GHC2024
+  import:           language, warnings
   hs-source-dirs:   src
   exposed-modules:
     PlotlyGen
@@ -42,17 +54,16 @@ library
 
   build-depends:
     , aeson         ^>=2.3
-    , base          ^>=4.21.2.0
-    , bytestring    ^>=0.12.2
-    , containers    ^>=0.7
-    , directory     ^>=1.3.9
-    , filepath      ^>=1.5.4
+    , base          >=4.18 && <4.22
+    , bytestring    >=0.11.5 && <0.13
+    , containers    >=0.6.7 && <0.8
+    , directory     ^>=1.3.8
+    , filepath      >=1.4.300 && <1.6
     , scientific    ^>=0.3.8
-    , text          ^>=2.1
+    , text          >=2.0.2 && <2.2
 
 executable plotlyhs-gen
-  import:           warnings
-  default-language: GHC2024
+  import:           language, warnings
   hs-source-dirs:   app
   main-is:          Main.hs
   build-depends:
@@ -60,8 +71,7 @@ executable plotlyhs-gen
     , plotlyhs-gen
 
 test-suite generated
-  import:           warnings
-  default-language: GHC2024
+  import:           language, warnings
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          Main.hs

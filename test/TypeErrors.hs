@@ -11,6 +11,7 @@ import Data.Aeson (Value, encode, toJSON)
 import Data.ByteString.Lazy qualified as BL
 import Data.List (isInfixOf)
 import Data.Text qualified as T
+import GHC.Generics (Generic)
 import Graphics.Plotly
 import Graphics.Plotly.Express qualified as Px
 import Optics.Core
@@ -45,7 +46,10 @@ typeErrorTests =
     rejects "a marginal heatmap on a scatter plot" "MarginalHeatmap is only for densityHeatmapOf, not scatterOf" misuse24,
     rejects "a trendline on a line chart" "lineOf has no option #trendline" misuse25,
     rejects "facets of a single image" "imshow has no option #facetCol" misuse26,
-    rejects "dimensions as an option" "scatterMatrixOf has no option #dimensions" misuse27
+    rejects "dimensions as an option" "scatterMatrixOf has no option #dimensions" misuse27,
+    rejects "the columns of a type without field names" "columnsOf needs a record type, with named fields" misuse28,
+    rejects "the columns of a type with two constructors" "columnsOf needs a type with one constructor" misuse29,
+    rejects "the columns of a type with no fields" "columnsOf needs a record with at least one field" misuse30
   ]
 
 -- Each misuse is a binding of its own: a deferred type error is thrown
@@ -131,6 +135,24 @@ misuse26 = toJSON $ Px.imshow [[1 :: Int]] (Px.px & #facetCol ?~ Px.column (T.pa
 
 misuse27 :: Value
 misuse27 = toJSON $ Px.scatterMatrixOf [1 :: Int] (Px.column (T.pack "n") id :| []) (Px.px & #dimensions .~ [Px.column (T.pack "m") id])
+
+newtype Unnamed = Unnamed Double
+  deriving stock (Generic)
+
+misuse28 :: Value
+misuse28 = toJSON $ Px.lineOf [Unnamed 1] (Px.px & #y .~ Px.columnsOf @Unnamed)
+
+data Choice = This | That
+  deriving stock (Generic)
+
+misuse29 :: Value
+misuse29 = toJSON $ Px.lineOf [This, That] (Px.px & #y .~ Px.columnsOf @Choice)
+
+data NoFields = NoFields
+  deriving stock (Generic)
+
+misuse30 :: Value
+misuse30 = toJSON $ Px.lineOf [NoFields] (Px.px & #y .~ Px.columnsOf @NoFields)
 
 -- | The figure, whose JSON this is, does not compile: forcing it throws a
 -- type error that says this.
