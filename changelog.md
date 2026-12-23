@@ -9,6 +9,7 @@ Unreleased
 * Breaking: a new core generated from plotly.js's schema, covering every trace type and attribute.
   Figures, traces and nested objects are JSON objects with phantom types (`Figure`, `Trace t`, `Obj path`),
   and attributes are optics named by labels (`#marker % #color`)
+* `Symbol` also decodes plotly.js's numbers for symbols (`100` or `"100"` for `circle-open`)
 * Breaking: `Graphics.Plotly.Base`, `Simple`, `GoG`, `Histogram` and `Utils` are removed
 * Breaking: `Graphics.Plotly.Lucid` and `Blaze` render a `Figure`, with `plotly divId figure`;
   `plotlyCDN` loads the vendored plotly.js version instead of the frozen `plotly-latest`
