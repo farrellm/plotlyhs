@@ -421,9 +421,9 @@ Progress:
     `GHC2024`, which needs 9.10.
   - No CPP was needed. `foldl'` is imported qualified, since the Prelude
     exports it from 9.10 on, where importing it by name is a warning.
-- Rewrite the README for the new API.
+- Rewrite the README for the new API. (done)
 
 ## Phase 6 — Release (optional)
 
-- Write a changelog covering the break from 0.2.2.
+- Write a changelog covering the break from 0.2.2. (done)
 - Tag v1.0.0 on GitHub (no Hackage upload).

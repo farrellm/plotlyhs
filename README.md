@@ -4,9 +4,40 @@ A Haskell library for data visualization, using [Plotly.js](https://plotly.com/j
 
 This is a fork of plotlyhs, the library begun by @glutamate.
 
-It builds with GHC 9.6, 9.8, 9.10 and 9.12. The gallery's code uses the
-`GHC2024` language, which needs 9.10; with an older GHC, use `GHC2021` and turn
-on `DataKinds`, `GADTs` and `LambdaCase` where the code needs them.
+## Installation
+
+plotlyhs is on GitHub only, not Hackage. Add it to your `cabal.project`, with
+the commit you want as the `tag`:
+
+```cabal
+packages: .
+
+source-repository-package
+  type: git
+  location: https://github.com/farrellm/plotlyhs.git
+  tag: c607200b78dbcc71ea0cb4f2ca482c141c664ff8
+```
+
+and to your cabal file, with `optics-core` for the operators:
+
+```cabal
+default-language: GHC2024
+build-depends:    base, optics-core, plotlyhs, text
+```
+
+It builds with GHC 9.6, 9.8, 9.10 and 9.12. The code here and in the gallery
+uses `GHC2024`, which needs 9.10. With an older GHC, use `GHC2021` and turn on
+`DataKinds`, and also `GADTs` or `LambdaCase` where the code needs them.
+
+For IHaskell notebooks, take `plotlyhs-jupyter` from the same repository, by
+adding `subdir: . plotlyhs-jupyter` to the `source-repository-package`. It needs
+ZeroMQ's library and headers (`libzmq3-dev` on Debian and Ubuntu), and this in
+your `cabal.project`:
+
+```cabal
+package ihaskell
+  flags: -use-hlint
+```
 
 ## Example
 
@@ -88,10 +119,17 @@ panels =
 
 `Graphics.Plotly.Express` makes a whole figure from rows of data in one
 call, as plotly.py's `plotly.express` does from a data frame. Name the
-columns with accessor functions:
+columns with accessor functions (`(.bill)` needs `OverloadedRecordDot`):
 
 ```haskell
+{-# LANGUAGE OverloadedLabels #-}
+{-# LANGUAGE OverloadedRecordDot #-}
+{-# LANGUAGE OverloadedStrings #-}
+
+import Data.Text (Text)
+import Graphics.Plotly
 import Graphics.Plotly.Express
+import Optics.Core
 
 data Tip = Tip {bill :: Double, tip :: Double, sex :: Text, day :: Text}
 
