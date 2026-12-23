@@ -316,9 +316,9 @@ enumsModule version enums =
         "",
         "import Data.Aeson qualified as A",
         "import Graphics.Plotly.Types (enumMismatch, parseEnum)",
-        "import Prelude (Bool (..), Bounded (..), Double, Enum, Eq, Int, Ord, Show, ($), (<$>))"
+        "import Prelude (Bool (..), Bounded (..), Double, Enum, Eq, Int, Ord, Show, pure, ($), (<$>))"
       ]
-        <> [l | e <- enums, (n, doc, cs) <- enumTypes e, l <- renderData n doc cs]
+        <> [l | e <- enums, (n, doc, cs) <- enumTypes e, l <- renderData (ekAliases (enumKey e)) n doc cs]
 
 -- | The types an enumeration declares, with their documentation and
 -- constructors: its own, and for flags, the type of what stands alone.
@@ -345,8 +345,10 @@ enumTypes e = case enumExtras e of
       T.intercalate ", " (map (\p -> "@" <> escape p <> "@") (take 4 paths))
         <> (if length paths > 4 then " and " <> T.pack (show (length paths - 4)) <> " more" else "")
 
-renderData :: Text -> Text -> [Ctor] -> [Text]
-renderData name doc cs =
+-- | A type's declaration and instances. The aliases are decoded as the
+-- constructors of the values they stand for.
+renderData :: [(EnumVal, EnumVal)] -> Text -> Text -> [Ctor] -> [Text]
+renderData aliases name doc cs =
   [ "",
     "-- | " <> doc
   ]
@@ -361,15 +363,19 @@ renderData name doc cs =
     <> [ "",
          "instance A.FromJSON " <> name <> " where"
        ]
-    <> case [c | c@(CPayload _ _) <- cs] of
+    <> case [fromCase c | c@(CPayload _ _) <- cs] <> aliasCases of
       [] -> ["  parseJSON = parseEnum [minBound .. maxBound] (enumMismatch " <> str name <> ")"]
-      payloads ->
-        [ "  parseJSON = parseEnum [" <> T.intercalate ", " [n | CConst n _ <- cs] <> "] $ \\case"
+      cases ->
+        [ "  parseJSON = parseEnum " <> constants <> " $ \\case"
         ]
-          <> ["    " <> fromCase c | c <- payloads]
+          <> ["    " <> c | c <- cases]
           <> ["    v -> enumMismatch " <> str name <> " v"]
   where
     hasPayload = not (null [() | CPayload _ _ <- cs])
+    constants
+      | hasPayload = "[" <> T.intercalate ", " [n | CConst n _ <- cs] <> "]"
+      | otherwise = "[minBound .. maxBound]"
+    aliasCases = [jsonOf alias <> " -> pure " <> n | (alias, v) <- aliases, CConst n v' <- cs, v' == v]
     ctorDecl (CConst n _) = n
     ctorDecl (CPayload n t) = n <> " " <> t
     toCase (CConst n v) = n <> " -> " <> jsonOf v

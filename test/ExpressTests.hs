@@ -7,7 +7,9 @@
 -- plotly.py always sets (see @scripts/check-express.py@).
 module ExpressTests (expressTests) where
 
-import Data.Aeson (ToJSON, Value (..), object, toJSON, (.=))
+import Data.Aeson (Result (..), ToJSON, Value (..), fromJSON, object, toJSON, (.=))
+import Data.Aeson.KeyMap qualified as KM
+import Data.Foldable (toList)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Time (LocalTime (..), fromGregorian, midnight)
@@ -325,6 +327,12 @@ unitTests =
       let f = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC)
           g = scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #colorDiscreteSequence ?~ [] & #symbolSequence ?~ [])
        in toJSON g @?= toJSON f,
+    testCase "a template's symbols can be numbers" $
+      let scatters = [object ["marker" .= object ["symbol" .= s]] | s <- [Number 100, String "square"]]
+          symbolsOf t = [s | tr <- toList (scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #symbol ?~ sexC & #template ?~ t) ^. #data), Object o <- [toJSON tr], Just (Object m) <- [KM.lookup "marker" o], Just s <- [KM.lookup "symbol" m]]
+       in case fromJSON (object ["data" .= object ["scatter" .= scatters]]) of
+            Success t -> symbolsOf t @?= [String "circle-open", String "square"]
+            Error e -> assertFailure e,
     testCase "no rows still makes a figure" $
       -- plotly.py draws no trace for no rows of categories, and one
       -- for no rows of numbers.

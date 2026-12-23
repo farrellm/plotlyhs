@@ -33,7 +33,7 @@ import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap (KeyMap)
 import Data.Aeson.KeyMap qualified as KM
 import Data.Char (isLetter)
-import Data.List (find, nub)
+import Data.List (find, nub, tails)
 import Data.Maybe (catMaybes)
 import Data.Scientific (Scientific)
 import Data.Set (Set)
@@ -215,7 +215,10 @@ data EnumKey = EnumKey
     ekValues :: Set EnumVal,
     -- | For a flag list, the values that stand alone rather than combine.
     ekExtras :: Set EnumVal,
-    ekPayload :: Maybe Payload
+    ekPayload :: Maybe Payload,
+    -- | Other ways plotly.js spells the values, which are decoded but never
+    -- encoded, with the value each stands for.
+    ekAliases :: [(EnumVal, EnumVal)]
   }
   deriving stock (Eq, Ord, Show)
 
@@ -426,7 +429,7 @@ valueType path o = do
       pure $
         if null fs
           then enumWith Nothing es
-          else TFlags (EnumKey True (Set.fromList vals) (Set.fromList es) Nothing) vals
+          else TFlags (EnumKey True (Set.fromList vals) (Set.fromList es) Nothing []) vals
     Just "color" -> pure TColor
     Just "colorlist" -> pure (TList TColor)
     Just "colorscale" -> pure TColorscale
@@ -476,7 +479,8 @@ valueType path o = do
 
 -- | An enumeration's type. Regular expressions (@/^x([2-9]|…)$/@) stand for
 -- cartesian axes or subplots: see @axisLink@. Numbers that alias names
--- (@marker.symbol@'s @0@ and @"0"@ for @"circle"@) are dropped.
+-- (@marker.symbol@'s @0@ and @"0"@ for @"circle"@) are only decoded: each
+-- stands for the next name in the list.
 enumerated :: [Text] -> [Value] -> Either String HsType
 enumerated path vs
   | not (null regexes) = do
@@ -484,16 +488,25 @@ enumerated path vs
         maybe (Left ("an enumeration at " <> pathText <> " with an unknown regular expression: " <> T.unpack r)) Right (axisRegex r)
       maybe (Left ("an enumeration of axes at " <> pathText <> " that is not typed: " <> show (consts, patterns))) Right $
         axisLink path consts (Set.toList (Set.fromList patterns))
-  | otherwise = pure (enumWith Nothing consts')
+  | otherwise = pure $ case enumWith Nothing consts' of
+      TEnum k vals -> TEnum k {ekAliases = aliases} vals
+      t -> t
   where
     pathText = T.unpack (T.intercalate "." path)
     (regexes, consts) = foldr split ([], []) vs
     split (String s) (rs, cs) | "/^" `T.isPrefixOf` s = (s : rs, cs)
     split v (rs, cs) = (rs, toEnumVal v : cs)
-    named = [v | v@(VStr s) <- consts, not (isNumeric s)]
+    hasNames = or [not (isNumeric s) | VStr s <- consts]
     consts'
-      | null named = consts
-      | otherwise = filter (\case VNum _ -> False; VStr s -> not (isNumeric s); VBool _ -> True) consts
+      | hasNames = filter (not . isNumber) consts
+      | otherwise = consts
+    aliases
+      | hasNames = [(v, name) | v : rest <- tails consts, isNumber v, Just name <- [find (not . isNumber) rest]]
+      | otherwise = []
+    isNumber = \case
+      VNum _ -> True
+      VStr s -> isNumeric s
+      VBool _ -> False
     isNumeric s = not (T.null s) && T.all (`elem` ("0123456789" :: String)) s
 
 -- | What a regular expression in an enumeration matches.
@@ -568,7 +581,7 @@ leafDocFor path t doc = case (drop (length path - 1) path, t) of
       | otherwise = Left ("no " <> show old <> " to correct in the documentation at " <> T.unpack (T.intercalate "." path))
 
 enumWith :: Maybe Payload -> [EnumVal] -> HsType
-enumWith payload vals = TEnum (EnumKey False (Set.fromList vals) Set.empty payload) vals
+enumWith payload vals = TEnum (EnumKey False (Set.fromList vals) Set.empty payload []) vals
 
 toEnumVal :: Value -> EnumVal
 toEnumVal (Bool b) = VBool b
