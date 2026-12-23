@@ -70,8 +70,8 @@ module Graphics.Plotly.Internal.Express.Options
 
     -- * Charts
     Chart (..),
-    KnownChart (..),
     ChartOptions,
+    KnownOptions (..),
     ChartFunction,
     HasOption,
     OptionCheck',
@@ -1412,99 +1412,12 @@ type family ChartOptions (c :: Chart) :: [Symbol] where
   ChartOptions 'ImshowStackChart =
     '["zmin", "zmax", "origin", "labels", "x", "y", "animationFrame", "facetCol", "facetRow", "facetColWrap", "facetColSpacing", "facetRowSpacing", "colorContinuousScale", "colorContinuousMidpoint", "rangeColor", "title", "template", "width", "height", "aspect", "contrastRescaling", "binaryString", "binaryCompressionLevel", "textAuto"]
 
--- | A chart known at compile time.
-class KnownChart (c :: Chart) where
-  chartVal :: Chart
+-- | Lists of option names known at compile time.
+class KnownOptions (names :: [Symbol]) where
+  optionNames :: [Text]
 
-  -- | The names of the options the chart takes.
-  chartOptions :: [Text]
+instance KnownOptions '[] where
+  optionNames = []
 
-instance (KnownSymbols (ChartOptions c), KnownChartVal c) => KnownChart c where
-  chartVal = chartValOf @c
-  chartOptions = symbolsVal @(ChartOptions c)
-
-class KnownChartVal (c :: Chart) where
-  chartValOf :: Chart
-
-instance KnownChartVal 'ScatterChart where chartValOf = ScatterChart
-
-instance KnownChartVal 'LineChart where chartValOf = LineChart
-
-instance KnownChartVal 'AreaChart where chartValOf = AreaChart
-
-instance KnownChartVal 'BarChart where chartValOf = BarChart
-
-instance KnownChartVal 'PieChart where chartValOf = PieChart
-
-instance KnownChartVal 'FunnelChart where chartValOf = FunnelChart
-
-instance KnownChartVal 'FunnelAreaChart where chartValOf = FunnelAreaChart
-
-instance KnownChartVal 'TimelineChart where chartValOf = TimelineChart
-
-instance KnownChartVal 'HistogramChart where chartValOf = HistogramChart
-
-instance KnownChartVal 'BoxChart where chartValOf = BoxChart
-
-instance KnownChartVal 'ViolinChart where chartValOf = ViolinChart
-
-instance KnownChartVal 'StripChart where chartValOf = StripChart
-
-instance KnownChartVal 'EcdfChart where chartValOf = EcdfChart
-
-instance KnownChartVal 'DensityHeatmapChart where chartValOf = DensityHeatmapChart
-
-instance KnownChartVal 'DensityContourChart where chartValOf = DensityContourChart
-
-instance KnownChartVal 'Scatter3dChart where chartValOf = Scatter3dChart
-
-instance KnownChartVal 'Line3dChart where chartValOf = Line3dChart
-
-instance KnownChartVal 'ScatterPolarChart where chartValOf = ScatterPolarChart
-
-instance KnownChartVal 'LinePolarChart where chartValOf = LinePolarChart
-
-instance KnownChartVal 'BarPolarChart where chartValOf = BarPolarChart
-
-instance KnownChartVal 'ScatterTernaryChart where chartValOf = ScatterTernaryChart
-
-instance KnownChartVal 'LineTernaryChart where chartValOf = LineTernaryChart
-
-instance KnownChartVal 'ScatterMatrixChart where chartValOf = ScatterMatrixChart
-
-instance KnownChartVal 'ParallelCoordinatesChart where chartValOf = ParallelCoordinatesChart
-
-instance KnownChartVal 'ParallelCategoriesChart where chartValOf = ParallelCategoriesChart
-
-instance KnownChartVal 'SunburstChart where chartValOf = SunburstChart
-
-instance KnownChartVal 'TreemapChart where chartValOf = TreemapChart
-
-instance KnownChartVal 'IcicleChart where chartValOf = IcicleChart
-
-instance KnownChartVal 'ScatterGeoChart where chartValOf = ScatterGeoChart
-
-instance KnownChartVal 'LineGeoChart where chartValOf = LineGeoChart
-
-instance KnownChartVal 'ChoroplethChart where chartValOf = ChoroplethChart
-
-instance KnownChartVal 'ScatterMapChart where chartValOf = ScatterMapChart
-
-instance KnownChartVal 'LineMapChart where chartValOf = LineMapChart
-
-instance KnownChartVal 'ChoroplethMapChart where chartValOf = ChoroplethMapChart
-
-instance KnownChartVal 'DensityMapChart where chartValOf = DensityMapChart
-
-instance KnownChartVal 'ImshowChart where chartValOf = ImshowChart
-
-instance KnownChartVal 'ImshowStackChart where chartValOf = ImshowStackChart
-
-class KnownSymbols (ss :: [Symbol]) where
-  symbolsVal :: [Text]
-
-instance KnownSymbols '[] where
-  symbolsVal = []
-
-instance (KnownSymbol s, KnownSymbols ss) => KnownSymbols (s ': ss) where
-  symbolsVal = T.pack (symbolVal (Proxy @s)) : symbolsVal @ss
+instance (KnownSymbol s, KnownOptions ss) => KnownOptions (s ': ss) where
+  optionNames = T.pack (symbolVal (Proxy @s)) : optionNames @ss
