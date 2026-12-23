@@ -18,6 +18,7 @@ where
 import Control.Monad (forM_, guard, unless, when)
 import Control.Monad.ST (runST)
 import Data.List (sort)
+import Data.List qualified as List
 import Data.Maybe (fromMaybe, isJust)
 import Data.Set (Set)
 import Data.Set qualified as Set
@@ -214,14 +215,14 @@ slideWindows :: Acc s -> U.Vector Double -> [(Int, Int)] -> [s]
 slideWindows acc vals = go Nothing
   where
     at j = vals U.! j
-    from s e = acc.settle (foldl' (\st j -> acc.enter j (at j) st) (acc.fresh (if s < U.length vals then at s else nan)) [s .. e - 1])
+    from s e = acc.settle (List.foldl' (\st j -> acc.enter j (at j) st) (acc.fresh (if s < U.length vals then at s else nan)) [s .. e - 1])
     go _ [] = []
     go prev ((s, e) : more) =
       let st = case prev of
             Just (s0, e0, st0)
               | s < e0 ->
-                  let left = foldl' (\x j -> acc.leave j (at j) x) st0 [s0 .. s - 1]
-                      entered = foldl' (\x j -> acc.enter j (at j) x) left [e0 .. e - 1]
+                  let left = List.foldl' (\x j -> acc.leave j (at j) x) st0 [s0 .. s - 1]
+                      entered = List.foldl' (\x j -> acc.enter j (at j) x) left [e0 .. e - 1]
                    in if acc.unstable entered then from s e else entered
             _ -> from s e
        in st : go (Just (s, e, st)) more
@@ -488,9 +489,9 @@ lowess frac xl yl = U.toList (iterate (fit . rw) (fit (U.replicate n 1)) !! 3)
                   | length (filter (> 1e-12) ws) < 2 = yv U.! i
                   | otherwise =
                       let wn = map (/ total) ws
-                          sx = foldl' (+) 0 [w * xv U.! j | (w, j) <- zip wn js]
-                          sd = max 1e-12 (foldl' (+) 0 [w * (xv U.! j - sx) ^ (2 :: Int) | (w, j) <- zip wn js])
-                       in foldl' (+) 0 [w * (1 + (xval - sx) * (xv U.! j - sx) / sd) * yv U.! j | (w, j) <- zip wn js]
+                          sx = List.foldl' (+) 0 [w * xv U.! j | (w, j) <- zip wn js]
+                          sd = max 1e-12 (List.foldl' (+) 0 [w * (xv U.! j - sx) ^ (2 :: Int) | (w, j) <- zip wn js])
+                       in List.foldl' (+) 0 [w * (1 + (xval - sx) * (xv U.! j - sx) / sd) * yv U.! j | (w, j) <- zip wn js]
             UM.write yfit i value
             -- Points skipped since the last fit are interpolated.
             when (lastFit < i - 1) $ do

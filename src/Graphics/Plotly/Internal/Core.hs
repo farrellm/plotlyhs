@@ -72,14 +72,13 @@ module Graphics.Plotly.Internal.Core
   )
 where
 
-import Control.Monad (join)
+import Control.Monad (guard, join)
 import Data.Aeson
 import Data.Aeson.Key qualified as Key
 import Data.Aeson.KeyMap qualified as KM
 import Data.Coerce (coerce)
 import Data.Foldable (toList)
-import Data.List ((!?))
-import Data.Maybe (maybeToList)
+import Data.Maybe (listToMaybe, maybeToList)
 import Data.Proxy (Proxy (..))
 import Data.Sequence (Seq)
 import Data.Sequence qualified as Seq
@@ -288,8 +287,10 @@ type role CellIx nominal nominal nominal
 -- | The cell at a row and column, counted from 1, if there is one.
 gridCellInfo :: Int -> Int -> GridInfo -> Maybe CellInfo
 gridCellInfo r c g = do
-  row <- gridCells g !? (r - 1)
-  join (row !? (c - 1))
+  row <- gridCells g `nth` r
+  join (row `nth` c)
+  where
+    xs `nth` i = guard (i >= 1) *> listToMaybe (drop (i - 1) xs)
 
 -- | What traces in a cell refer to: its subplot, and its secondary y axis
 -- if it has one.

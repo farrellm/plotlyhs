@@ -97,7 +97,7 @@ import Data.Type.Bool (If)
 import Data.Word (Word16, Word32, Word64, Word8)
 import GHC.Generics (C1, D1, Generic (..), K1 (..), M1 (..), Meta (..), Rec0, S1, U1, (:*:) (..), (:+:))
 import GHC.Records (HasField (..))
-import GHC.TypeError (ErrorMessage (..), TypeError, Unsatisfiable, unsatisfiable)
+import GHC.TypeError (ErrorMessage (..), TypeError)
 import GHC.TypeLits (KnownSymbol, Symbol, symbolVal)
 import Graphics.Plotly.Enums (Barnorm, Boxmode, Boxpoints, Branchvalues, Direction (..), FillpatternShape, GeoFitbounds, GeoProjectionType, Histfunc, Histnorm, LayoutBarmode (..), Locationmode, Orientation, ScatterLineShape, Scope)
 import Graphics.Plotly.Enums qualified as E
@@ -211,8 +211,8 @@ column n f = Column n (toJSON . f) (kindOf @b) Nothing RowData
 --
 -- lineOf prices (px & #y .~ columnsOf \@Price)
 -- @
-columnsOf :: forall a. (Generic a, GColumns (Rep a)) => NonEmpty (Column a)
-columnsOf = (\(n, k, f) -> Column n (f . from) k Nothing RowData) <$> gcolumns @(Rep a)
+columnsOf :: forall a. (Generic a, ColumnsCheck (Rep a), GColumns (Rep a)) => NonEmpty (Column a)
+columnsOf = check @(ColumnsCheck' (Rep a)) $ (\(n, k, f) -> Column n (f . from) k Nothing RowData) <$> gcolumns @(Rep a)
 
 -- | The named fields of a record's generic representation, with their
 -- kinds: at least one.
@@ -233,14 +233,33 @@ instance (GColumns f, GColumns g) => GColumns (f :*: g) where
 instance (KnownSymbol name, ColumnValue t) => GColumns (S1 ('MetaSel ('Just name) su ss ds) (Rec0 t)) where
   gcolumns = (T.pack (symbolVal (Proxy @name)), kindOf @t, toJSON . unK1 . unM1) :| []
 
-instance (Unsatisfiable ('Text "plotlyhs: columnsOf needs a record type, with named fields")) => GColumns (S1 ('MetaSel 'Nothing su ss ds) f) where
-  gcolumns = unsatisfiable
+-- 'ColumnsCheck' refuses these before their columns are used.
 
-instance (Unsatisfiable ('Text "plotlyhs: columnsOf needs a type with one constructor")) => GColumns (f :+: g) where
-  gcolumns = unsatisfiable
+instance GColumns (S1 ('MetaSel 'Nothing su ss ds) f) where
+  gcolumns = noColumns
 
-instance (Unsatisfiable ('Text "plotlyhs: columnsOf needs a record with at least one field")) => GColumns U1 where
-  gcolumns = unsatisfiable
+instance GColumns (f :+: g) where
+  gcolumns = noColumns
+
+instance GColumns U1 where
+  gcolumns = noColumns
+
+noColumns :: a
+noColumns = error "plotlyhs: columnsOf needs a record type"
+
+-- | The type with generic representation @f@ is a record with fields.
+type ColumnsCheck (f :: Type -> Type) = ColumnsCheck' f ~ '()
+
+-- | Looks no further than the first field: a constructor's fields all have
+-- names, or none do.
+type family ColumnsCheck' (f :: Type -> Type) :: () where
+  ColumnsCheck' (D1 _ f) = ColumnsCheck' f
+  ColumnsCheck' (C1 _ f) = ColumnsCheck' f
+  ColumnsCheck' (f :*: _) = ColumnsCheck' f
+  ColumnsCheck' (S1 ('MetaSel ('Just _) _ _ _) _) = '()
+  ColumnsCheck' (S1 ('MetaSel 'Nothing _ _ _) _) = TypeError ('Text "plotlyhs: columnsOf needs a record type, with named fields")
+  ColumnsCheck' (_ :+: _) = TypeError ('Text "plotlyhs: columnsOf needs a type with one constructor")
+  ColumnsCheck' U1 = TypeError ('Text "plotlyhs: columnsOf needs a record with at least one field")
 
 -- | With wide-form data (a list of columns for @#x@ or @#y@), the column
 -- of the names of those columns, named @variable@. The data is drawn a

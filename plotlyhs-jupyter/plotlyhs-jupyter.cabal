@@ -14,12 +14,25 @@ homepage:           https://github.com/farrellm/plotlyhs
 bug-reports:        https://github.com/farrellm/plotlyhs/issues
 category:           Graphics, Charts, Jupyter
 build-type:         Simple
-tested-with:        GHC ==9.12.4
+tested-with:        GHC ==9.6.7 || ==9.8.4 || ==9.10.3 || ==9.12.4
 
 source-repository head
   type:     git
   location: https://github.com/farrellm/plotlyhs.git
   subdir:   plotlyhs-jupyter
+
+common language
+  default-language: GHC2021
+  -- With GHC2021, these make GHC2024, which GHC 9.6 and 9.8 do not have.
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DisambiguateRecordFields
+    ExplicitNamespaces
+    GADTs
+    LambdaCase
+    MonoLocalBinds
+    RoleAnnotations
 
 common warnings
   ghc-options:
@@ -27,21 +40,19 @@ common warnings
     -Wincomplete-uni-patterns -Wpartial-fields -Wredundant-constraints
 
 library
-  import:           warnings
-  default-language: GHC2024
+  import:           language, warnings
   hs-source-dirs:   src
   exposed-modules:  Graphics.Plotly.Jupyter
   build-depends:
-    , base         ^>=4.21.2.0
+    , base         >=4.18 && <4.22
     , ihaskell     ^>=0.13
     , optics-core  ^>=0.4.1
     , plotlyhs     ^>=0.2.2
-    , text         ^>=2.1
-    , time         ^>=1.14
+    , text         >=2.0.2 && <2.2
+    , time         >=1.12.2 && <1.15
 
 test-suite display
-  import:           warnings
-  default-language: GHC2024
+  import:           language, warnings
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          Main.hs

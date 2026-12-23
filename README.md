@@ -4,6 +4,10 @@ A Haskell library for data visualization, using [Plotly.js](https://plotly.com/j
 
 This is a fork of plotlyhs, the library begun by @glutamate.
 
+It builds with GHC 9.6, 9.8, 9.10 and 9.12. The gallery's code uses the
+`GHC2024` language, which needs 9.10; with an older GHC, use `GHC2021` and turn
+on `DataKinds`, `GADTs` and `LambdaCase` where the code needs them.
+
 ## Example
 
 For more, see the [examples gallery](https://farrellm.github.io/plotlyhs/): every

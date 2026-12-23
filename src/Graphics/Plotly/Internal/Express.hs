@@ -20,6 +20,7 @@ import Data.Aeson (Value (..), toJSON)
 import Data.ByteString.Builder qualified as B
 import Data.Containers.ListUtils (nubOrd, nubOrdOn)
 import Data.List (elemIndex, nub, sortOn)
+import Data.List qualified as List
 import Data.Map.Strict qualified as Map
 import Data.Maybe (catMaybes, fromMaybe, isJust, isNothing, listToMaybe, mapMaybe)
 import Data.Proxy (Proxy (..))
@@ -311,7 +312,7 @@ assign orders c given vs = Assignment table vs
   where
     table = case c >>= (`lookup` orders) of
       Nothing -> given <> [("", a) | a <- take 1 vs]
-      Just categories -> foldl' add given categories
+      Just categories -> List.foldl' add given categories
     add m v
       | isJust (lookup v m) = m
       | otherwise = m <> [(v, a) | Just a <- [cycleAt (length m) vs]]
@@ -403,7 +404,7 @@ groupsAndOrders :: St -> [Maybe Text] -> ([([Value], [Row])], [(Text, [Value])])
 groupsAndOrders st grouper = (groups, orders)
   where
     rs = st.table.rows
-    orders = foldl' addOrder st.o.categoryOrders (catMaybes grouper)
+    orders = List.foldl' addOrder st.o.categoryOrders (catMaybes grouper)
     addOrder os g = case lookup g os of
       Nothing -> os <> [(g, uniques g rs)]
       Just vs -> [(k, if k == g then nubOrd (vs <> uniques g rs) else v) | (k, v) <- os]
@@ -444,13 +445,13 @@ stylingOf st orders g = case g.maps of
 -- | Each group's traces, with their rows and columns (row 1 at the top),
 -- the labels of the group that name its traces, and its animation frame.
 buildTraces :: St -> (St -> [Row] -> [Row]) -> Orders -> Maybe LayoutBarmode -> [TraceSpec k] -> [Grouping] -> [([Value], [Row])] -> Double -> [([(Built k, (Int, Int))], Ordered, Value)]
-buildTraces st groupData orders barmode specs groupings groups sizeref = reverse (snd (foldl' step (Map.empty, []) groups))
+buildTraces st groupData orders barmode specs groupings groups sizeref = reverse (snd (List.foldl' step (Map.empty, []) groups))
   where
     stylings = map (stylingOf st orders) groupings
     step (seenBy, acc) (groupName, grp) =
       let -- Each grouping's category.
           grouped = zip groupings groupName
-          labelsOf gs = foldl' (flip (uncurry setKey)) [] [(label st c, pyStr v) | (g, v) <- gs, Just c <- [g.by]]
+          labelsOf gs = List.foldl' (flip (uncurry setKey)) [] [(label st c, pyStr v) | (g, v) <- gs, Just c <- [g.by]]
           mappingLabels = labelsOf grouped
           traceNameLabels = labelsOf (filter (inTraceName . (.maps) . fst) grouped)
           traceName = T.intercalate ", " (map snd traceNameLabels)
@@ -460,7 +461,7 @@ buildTraces st groupData orders barmode specs groupings groups sizeref = reverse
           oneTrace i TraceSpec {placing, style, sources, marginalOf, legendGroups} =
             let shown = traceName /= "" && i == (0 :: Int) && traceName `Set.notMember` seen
                 styled =
-                  foldl'
+                  List.foldl'
                     (\t (Styling f, v) -> f (length grp) v t)
                     ( namedTrace traceName
                         & (if legendGroups then legendGroup traceName shown else id)
@@ -524,7 +525,7 @@ fromRows st sources grp mappingLabels sizeref trace0 = finish <$> foldM step (Fi
     step f = \case
       FromDimensions ->
         let dims = [(label st c, values c) | c <- st.table.columns, c `elem` st.o.dimensions, dimensionKind @t (kindIn st.table c)]
-         in Just (setting (dimensionColumns dims) f {hover = foldl' (flip (uncurry setKey)) f.hover (dimensionHover @t)})
+         in Just (setting (dimensionColumns dims) f {hover = List.foldl' (flip (uncurry setKey)) f.hover (dimensionHover @t)})
       FromCustomData
         | null st.o.customData -> Just f
         | otherwise -> Just (setting (customData (rowsOf st.o.customData)) f)
@@ -535,7 +536,7 @@ fromRows st sources grp mappingLabels sizeref trace0 = finish <$> foldM step (Fi
                 add g c = case elemIndex c g.custom of
                   Just i -> hovering (label st c) ("customdata[" <> tshow i <> "]") g
                   Nothing -> hovering (label st c) ("customdata[" <> tshow (length g.custom) <> "]") g {custom = g.custom <> [c]}
-                f' = foldl' add f {custom = nub f.custom} shown
+                f' = List.foldl' add f {custom = nub f.custom} shown
              in Just (if null f'.custom then f' else setting (customData (rowsOf f'.custom)) f')
       FromTrendline -> trend f
       FromCounts
@@ -574,7 +575,7 @@ fromRows st sources grp mappingLabels sizeref trace0 = finish <$> foldM step (Fi
       (_, Just ColorScale {variable = v, colors = DataLens l, axis}) ->
         f & setting ((l ?~ values c) . (axis ?~ "coloraxis")) & hovering (labelOf ColColor c) v
       _ -> f
-    categoryColors c = reverse (snd (foldl' pick (st.o.colorDiscreteMap, []) (col c grp)))
+    categoryColors c = reverse (snd (List.foldl' pick (st.o.colorDiscreteMap, []) (col c grp)))
       where
         pick (m, acc) v = case lookup v m <|> cycleAt (length m) st.discreteSeq of
           Just colr -> (if isJust (lookup v m) then m else m <> [(v, colr)], colr : acc)
