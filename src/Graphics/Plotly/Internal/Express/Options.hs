@@ -538,8 +538,8 @@ data Trendline
 -- points.
 data TrendlineScope
   = TrendlinePerTrace
-  | -- | One trendline, in every subplot with points, named @Overall
-    -- Trendline@.
+  | -- | One trendline, in every subplot with points but the marginal
+    -- plots, named @Overall Trendline@.
     TrendlineOverall
   deriving stock (Eq, Ord, Show, Enum, Bounded)
 

@@ -353,6 +353,17 @@
             "type": "pie"
           }
         ],
+        "quiver": [
+          {
+            "marker": {
+              "colorbar": {
+                "outlinewidth": 0,
+                "ticks": ""
+              }
+            },
+            "type": "quiver"
+          }
+        ],
         "scatter": [
           {
             "marker": {
@@ -454,6 +465,17 @@
               }
             },
             "type": "scatterternary"
+          }
+        ],
+        "scatterternarygl": [
+          {
+            "marker": {
+              "colorbar": {
+                "outlinewidth": 0,
+                "ticks": ""
+              }
+            },
+            "type": "scatterternarygl"
           }
         ],
         "surface": [
@@ -701,6 +723,9 @@
           "align": "left"
         },
         "hovermode": "closest",
+        "map": {
+          "style": "dark"
+        },
         "paper_bgcolor": "rgb(17,17,17)",
         "plot_bgcolor": "rgb(17,17,17)",
         "polar": {

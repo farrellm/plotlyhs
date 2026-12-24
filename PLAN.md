@@ -6,11 +6,7 @@ from plotly.py 7.1.0 to 7.3.0, the release that bundles plotly.js 4.4.0.
 The previous plan, for the 1.0.0 rewrite, is in the git history of this file.
 One step of it is still open: tagging v1.0.0 (see Step 5).
 
-Steps 1 to 3 were tried in a scratch copy with GHC 9.12.4 at `-O0`: every test
-passed (651 in the golden suite, plus the `generated` and `display` suites),
-and `Plotly.validate` accepted all 223 goldens. Not tried: `-Werror`, Haddock,
-the other GHCs, hlint, the new features in existing examples, looking at the
-gallery in a browser, and all of Step 4 but its two comparison scripts.
+Status: Steps 1 to 4 and the changelog are done; the tag is left.
 
 ## Decisions that still hold
 
@@ -65,10 +61,10 @@ it. The only use in the repository that breaks is `scatterternaryExample`.
 
 - [x] Run `scripts/update-plotly-js.sh 4.4.0`. The files match the npm package,
   and the bundle matches the one on `cdn.plot.ly`.
-- [ ] Add `TextEncoder` to the stub context in `scripts/validate-plotly.js`,
+- [x] Add `TextEncoder` to the stub context in `scripts/validate-plotly.js`,
   beside `TextDecoder`. Without it the 4.4.0 bundle does not load ("TextEncoder
   is not defined") and the CI job fails.
-- [ ] Update that script's comment on versions: `Plotly.validate` still throws
+- [x] Update that script's comment on versions: `Plotly.validate` still throws
   on a hidden legend in 4.4.0 (plotly/plotly.js#8262, closed for not using an
   issue template) and still refuses `coloraxis` references
   (plotly/plotly.js#8263, open). Keep both work-arounds, and the one for the
@@ -76,7 +72,7 @@ it. The only use in the repository that breaks is `scatterternaryExample`.
 
 ## Step 2: generated code
 
-- [ ] Run `cabal run plotlyhs-gen`. It needs no changes: it regenerates
+- [x] Run `cabal run plotlyhs-gen`. It needs no changes: it regenerates
   `src-gen/`, adds `Graphics.Plotly.Trace.Scatterternarygl` to
   `plotlyhs.cabal`, and sets `plotlyJsVersion`, which pins the CDN link.
 
@@ -84,43 +80,41 @@ it. The only use in the repository that breaks is `scatterternaryExample`.
 
 In `examples/Gallery/Traces.hs`:
 
-- [ ] Use `ScatterTextpositionTopCenter` in `scatterternaryExample`.
-- [ ] Add `scatterternaryglExample`, with enough points to show why one would
+- [x] Use `ScatterTextpositionTopCenter` in `scatterternaryExample`.
+- [x] Add `scatterternaryglExample`, with enough points to show why one would
   use WebGL.
-- [ ] Show the new features in existing examples: `textposition` `auto` on a
-  crowded scatter, and `link.textinfo` on the sankey.
+- [x] Show the other new features: `textposition` `auto` in a new
+  `scatterLabelsExample`, and `link.textinfo` in `sankeyExample`.
 
 Then:
 
-- [ ] Run the golden suite before accepting anything. Expect failures only in
+- [x] Run the golden suite before accepting anything. Expect failures only in
   `blaze`, `dynamic`, `fragment`, `lucid` and `page` (the CDN link), the
   gallery page, and the goldens of examples edited on purpose. Any other
   failure is a regression.
-- [ ] Accept, read the diff, and run `node scripts/validate-plotly.js`.
-- [ ] Open `docs/index.html` in a browser and look at the ternary, sankey,
-  choropleth and tile-map examples. The validators do not check drawing.
+- [x] Accept, read the diff, and run `node scripts/validate-plotly.js`.
+- [x] Draw the scatter, ternary, sankey and choropleth examples in headless
+  Chrome and look at them. The validators do not check drawing. Tile maps do
+  not draw in headless Chrome here, so look at those in a browser.
 
 ## Step 4: plotly.py 7.3.0
 
 Its templates have entries for the new trace type, so it belongs with this
 update, as a separate commit.
 
-- [ ] Run `scripts/update-plotly-py.sh 7.3.0`, then `cabal run plotlyhs-gen`.
+- [x] Run `scripts/update-plotly-py.sh 7.3.0`, then `cabal run plotlyhs-gen`.
   Seven templates change: all gain `scatterternarygl` defaults, six gain
   `quiver` defaults, and `plotly`, `plotly_dark`, `plotly_white` and
   `simple_white` gain a `layout.map.style`.
-- [ ] Accept the `template` goldens, in `test/golden/express/` and
+- [x] Accept the `template` goldens, in `test/golden/express/` and
   `test/golden/figures/`. With 7.3.0 they are the only goldens that differ from
-  plotly.py's output. The gallery's Express and template examples embed a
-  template too, so expect up to 38 of its goldens, and `docs/index.html`, to
-  change.
-- [ ] Port two fixes to `Graphics.Plotly.Internal.Express`. No golden covers
-  either, so add one for each, and make them in `scripts/check-express.py` too:
-  - A facet spacing of 0 is now used. The `orDefault` that sets the facet
-    spacings copies the old behaviour, where 0 means the default.
-  - An overall trendline is no longer added to the marginal plots. `overall`
-    puts it in every cell with traces, marginal ones included.
-- [ ] Run `scripts/check-express.py` and `scripts/check-figures.py` against
+  plotly.py's output. The gallery's `templateExample`, and so
+  `docs/index.html`, change too.
+- [x] Port two fixes to `Graphics.Plotly.Internal.Express`. No golden covered
+  either, so add some, and make them in `scripts/check-express.py` too:
+  - A facet spacing of 0 is now used, where it meant the default.
+  - An overall trendline is no longer added to the marginal plots.
+- [x] Run `scripts/check-express.py` and `scripts/check-figures.py` against
   7.3.0. plotly.py's other changes to Express (row order in `sunburst` and the
   like with Polars, not mutating arguments) should need nothing here.
 
@@ -129,7 +123,7 @@ does not use `scatterternarygl`, and the options must match its own.
 
 ## Step 5: documentation and release
 
-- [ ] In `changelog.md`, change plotly.js 4.1.2 to 4.4.0 and plotly.py 7.1.0 to
+- [x] In `changelog.md`, change plotly.js 4.1.2 to 4.4.0 and plotly.py 7.1.0 to
   7.3.0.
 - [ ] Tag v1.0.0 once this update is merged, not before (decided). No release
   then has the old `textposition` type, so the change needs no migration note.

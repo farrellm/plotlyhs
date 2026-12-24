@@ -120,8 +120,9 @@ makeFigure desc options wide table0 o0 =
     placed = case frameGroups of
       (_, tss) : _ -> concat tss
       [] -> []
-    -- One trendline for all the points, in each subplot with traces, as
-    -- plotly.py adds it last, the last one in the legend.
+    -- One trendline for all the points, in each subplot with traces but the
+    -- marginal plots (the top row and the last column), as plotly.py adds it
+    -- last, the last one in the legend.
     overall =
       [ (Built placing (trace & legendGroup "Overall Trendline" (i == length cells)), rc)
       | TraceSpec {placing, style, sources = from} <- overallSpec,
@@ -132,7 +133,7 @@ makeFigure desc options wide table0 o0 =
         used = map snd placed
         -- By figure row, from the bottom, as plotly.py's
         -- add_trace(row="all") walks them.
-        cells = [(r, c) | r <- [nRows, nRows - 1 .. 1], c <- [1 .. nCols], (r, c) `elem` used]
+        cells = [(r, c) | r <- [nRows, nRows - 1 .. nRows - nRows1 + 1], c <- [1 .. nCols1], (r, c) `elem` used]
     layout =
       desc.setLayout st
         . (#barmode .~ barmode)
@@ -645,16 +646,13 @@ gridOptions o kind nRows nCols colLabels rowLabels =
     wrap = o.facetColWrap
     xy = kind == SubplotXY
     mainSize m = if m == HistogramKind || isJust o.color then 0.74 else 0.84
-    orDefault d = \case
-      Just v | v /= 0 -> v
-      _ -> d
     (heights, vSpacing)
       | xy, Just m <- o.marginalX = (replicate (nRows - 1) (mainSize m) <> [1 - mainSize m], 0.01)
-      | wrap > 0 = (replicate nRows 1, orDefault 0.07 o.facetRowSpacing)
-      | otherwise = (replicate nRows 1, orDefault 0.03 o.facetRowSpacing)
+      | wrap > 0 = (replicate nRows 1, fromMaybe 0.07 o.facetRowSpacing)
+      | otherwise = (replicate nRows 1, fromMaybe 0.03 o.facetRowSpacing)
     (widths, hSpacing)
       | xy, Just m <- o.marginalY = (replicate (nCols - 1) (mainSize m) <> [1 - mainSize m], 0.005)
-      | otherwise = (replicate nCols 1, orDefault 0.02 o.facetColSpacing)
+      | otherwise = (replicate nCols 1, fromMaybe 0.02 o.facetColSpacing)
     padded = colLabels <> replicate (nRows * nCols - length colLabels) ""
     wrapLabels = [padded !! ((nRows - 1 - i) * nCols + j) | i <- [0 .. nRows - 1], j <- [0 .. nCols - 1]]
 

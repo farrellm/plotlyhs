@@ -136,6 +136,12 @@ def figures():
     out["scatter-color-symbol"] = px.scatter(t, x=x, y=y, color="sex", symbol="day")
     out["scatter-continuous"] = px.scatter(t, x=x, y=y, color="tip", size="size", hover_name="day")
     out["scatter-facets"] = px.scatter(t, x=x, y=y, color="smoker", facet_row="sex", facet_col="day")
+    out["scatter-facets-no-spacing"] = px.scatter(
+        t, x=x, y=y, facet_row="sex", facet_col="smoker", facet_row_spacing=0, facet_col_spacing=0
+    )
+    out["scatter-wrap-no-spacing"] = px.scatter(
+        t, x=x, y=y, facet_col="day", facet_col_wrap=3, facet_row_spacing=0, facet_col_spacing=0
+    )
     out["scatter-wrap"] = px.scatter(t, x=x, y=y, facet_col="day", facet_col_wrap=3)
     out["scatter-marginals"] = px.scatter(t, x=x, y=y, color="sex", marginal_x="histogram", marginal_y="box")
     out["scatter-rug-violin"] = px.scatter(t, x=x, y=y, marginal_x="rug", marginal_y="violin")
@@ -297,6 +303,9 @@ def figures():
     )
     out["trendline-overall-rows"] = px.scatter(
         t, x=x, y=y, facet_row="smoker", facet_col="sex", trendline="ols", trendline_scope="overall"
+    )
+    out["trendline-overall-marginals"] = px.scatter(
+        t, x=x, y=y, color="sex", marginal_x="histogram", marginal_y="box", trendline="ols", trendline_scope="overall"
     )
     out["trendline-dates"] = px.scatter(daily, x="when", y="level", trendline="ols")
     out["trendline-span"] = px.scatter(

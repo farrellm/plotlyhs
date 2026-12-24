@@ -84,7 +84,7 @@ Express (`Graphics.Plotly.Express`):
 
 Development:
 
-* `plotlyhs-gen` generates the modules in `src-gen/` from plotly.js's schema and plotly.py 7.1.0's
+* `plotlyhs-gen` generates the modules in `src-gen/` from plotly.js's schema and plotly.py 7.3.0's
   templates and colour scales, all vendored under `vendor/`
 * The tests compare JSON and HTML with golden files, check the JSON against plotly.js's schema, and in
   CI, against plotly.js's own `Plotly.validate`

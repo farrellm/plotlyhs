@@ -63,6 +63,8 @@ expressFigures =
     ("scatter-color-symbol", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #symbol ?~ dayC)),
     ("scatter-continuous", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ tipC & #size ?~ partyC & #hoverName ?~ dayC)),
     ("scatter-facets", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ smokerC & #facetRow ?~ sexC & #facetCol ?~ dayC)),
+    ("scatter-facets-no-spacing", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetRow ?~ sexC & #facetCol ?~ smokerC & #facetRowSpacing ?~ 0 & #facetColSpacing ?~ 0)),
+    ("scatter-wrap-no-spacing", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetCol ?~ dayC & #facetColWrap .~ 3 & #facetRowSpacing ?~ 0 & #facetColSpacing ?~ 0)),
     ("scatter-wrap", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetCol ?~ dayC & #facetColWrap .~ 3)),
     ("scatter-marginals", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #marginalX ?~ MarginalHistogram & #marginalY ?~ MarginalBox)),
     ("scatter-rug-violin", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #marginalX ?~ MarginalRug & #marginalY ?~ MarginalViolin)),
@@ -188,6 +190,7 @@ expressFigures =
     ("trendline-ewm-var", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #trendline ?~ Ewm (ewm (Alpha 0.3) & #adjust .~ False & #minPeriods .~ 2) EwmVar)),
     ("trendline-overall", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #facetCol ?~ smokerC & #trendline ?~ Ols olsOptions & #trendlineScope .~ TrendlineOverall)),
     ("trendline-overall-rows", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #facetRow ?~ smokerC & #facetCol ?~ sexC & #trendline ?~ Ols olsOptions & #trendlineScope .~ TrendlineOverall)),
+    ("trendline-overall-marginals", scatterOf tips (px & #x ?~ billC & #y ?~ tipC & #color ?~ sexC & #marginalX ?~ MarginalHistogram & #marginalY ?~ MarginalBox & #trendline ?~ Ols olsOptions & #trendlineScope .~ TrendlineOverall)),
     ("trendline-dates", scatterOf daily (px & #x ?~ column "when" fst & #y ?~ column "level" snd & #trendline ?~ Ols olsOptions)),
     ("trendline-span", scatterOf daily (px & #x ?~ column "when" fst & #y ?~ column "level" snd & #trendline ?~ Rolling (rolling (Within (2 * 86400))) Sum)),
     -- Images.

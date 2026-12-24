@@ -215,6 +215,19 @@
             "type": "pie"
           }
         ],
+        "quiver": [
+          {
+            "marker": {
+              "colorbar": {
+                "outlinewidth": 0,
+                "tickcolor": "rgb(237,237,237)",
+                "ticklen": 6,
+                "ticks": "inside"
+              }
+            },
+            "type": "quiver"
+          }
+        ],
         "scatter": [
           {
             "fillpattern": {
@@ -335,6 +348,19 @@
               }
             },
             "type": "scatterternary"
+          }
+        ],
+        "scatterternarygl": [
+          {
+            "marker": {
+              "colorbar": {
+                "outlinewidth": 0,
+                "tickcolor": "rgb(237,237,237)",
+                "ticklen": 6,
+                "ticks": "inside"
+              }
+            },
+            "type": "scatterternarygl"
           }
         ],
         "surface": [
