@@ -155,10 +155,9 @@ function validate(Plotly, fig) {
   const data = fig.data || [];
   const layout = { ...(fig.layout || {}) };
 
-  // Plotly.validate (plotly.js 4.1.2 to 4.4.0 at least) throws on a
-  // layout.legend when the legend is hidden, as it is with one trace: the
-  // defaults set the full layout's legend to undefined, and validate then
-  // checks the container as if it were a value
+  // Plotly.validate throws on a layout.legend when the legend is hidden, as
+  // it is with one trace: the defaults set the full layout's legend to
+  // undefined, and validate then checks the container as if it were a value
   // (https://github.com/plotly/plotly.js/issues/8262). So check
   // layout.legend on its own, as legend2 with a trace to show it, which is
   // checked against the same attributes.

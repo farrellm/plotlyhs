@@ -499,7 +499,8 @@ scatterternaryExample =
     & #layout % #ternary % #baxis % #title % #text ?~ "silt"
     & #layout % #ternary % #caxis % #title % #text ?~ "clay"
 
--- | A thousand points whose three parts sum to one, drawn with WebGL.
+-- | A thousand points, drawn with WebGL. Only the proportions of a point's
+-- three parts matter, so they need not sum to one.
 scatterternaryglExample :: Figure 'NoGrid
 scatterternaryglExample =
   figure
@@ -513,8 +514,8 @@ scatterternaryglExample =
     ]
   where
     is = [1 .. 1000 :: Double]
-    part k i = weight k i / sum [weight j i | j <- [0, 1, 2]]
-    weight k i = 1.1 + sin (i * 0.013 * (k + 1) + k)
+    part :: Double -> Double -> Int
+    part k i = round (1000 * (1.1 + sin (i * 0.013 * (k + 1) + k)))
 
 -- | Impedances on a Smith chart.
 scattersmithExample :: Figure 'NoGrid

@@ -133,7 +133,7 @@ makeFigure desc options wide table0 o0 =
         used = map snd placed
         -- By figure row, from the bottom, as plotly.py's
         -- add_trace(row="all") walks them.
-        cells = [(r, c) | r <- [nRows, nRows - 1 .. nRows - nRows1 + 1], c <- [1 .. nCols1], (r, c) `elem` used]
+        cells = [(r, c) | r <- take nRows1 [nRows, nRows - 1 ..], c <- [1 .. nCols1], (r, c) `elem` used]
     layout =
       desc.setLayout st
         . (#barmode .~ barmode)
