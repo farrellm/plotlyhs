@@ -41,6 +41,7 @@ function loadPlotly() {
   const context = {
     console: quiet,
     TextDecoder,
+    TextEncoder,
     setTimeout,
     clearTimeout,
     navigator: { userAgent: "node" },
@@ -154,7 +155,7 @@ function validate(Plotly, fig) {
   const data = fig.data || [];
   const layout = { ...(fig.layout || {}) };
 
-  // Plotly.validate (plotly.js 4.1.2 to 4.3.1 at least) throws on a
+  // Plotly.validate (plotly.js 4.1.2 to 4.4.0 at least) throws on a
   // layout.legend when the legend is hidden, as it is with one trace: the
   // defaults set the full layout's legend to undefined, and validate then
   // checks the container as if it were a value

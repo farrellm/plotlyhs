@@ -128,6 +128,7 @@ library
     Graphics.Plotly.Trace.Scatterpolargl
     Graphics.Plotly.Trace.Scattersmith
     Graphics.Plotly.Trace.Scatterternary
+    Graphics.Plotly.Trace.Scatterternarygl
     Graphics.Plotly.Trace.Splom
     Graphics.Plotly.Trace.Streamtube
     Graphics.Plotly.Trace.Sunburst

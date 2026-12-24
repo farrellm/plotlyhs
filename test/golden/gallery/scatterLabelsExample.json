@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "mode": "markers+text",
+      "text": [
+        "hydrogen",
+        "helium",
+        "lithium",
+        "beryllium",
+        "boron",
+        "carbon",
+        "nitrogen",
+        "oxygen"
+      ],
+      "textposition": "auto",
+      "type": "scatter",
+      "x": [
+        1,
+        1.1,
+        1.15,
+        1.2,
+        1.3,
+        2,
+        2.05,
+        3
+      ],
+      "y": [
+        2,
+        2.1,
+        1.95,
+        2.05,
+        2,
+        1,
+        1.05,
+        3
+      ]
+    }
+  ],
+  "layout": {}
+}

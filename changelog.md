@@ -1,6 +1,6 @@
 1.0.0 (unreleased)
 
-A rewrite. Every trace type and attribute of plotly.js 4.1.2 is available, through optics generated
+A rewrite. Every trace type and attribute of plotly.js 4.4.0 is available, through optics generated
 from its schema, and the library reaches plotly.py's level: subplots, templates, colour scales,
 images, and `Graphics.Plotly.Express`, a port of `plotly.express`. Nothing keeps the 0.2.2 API, so
 code that uses it has to be rewritten.
