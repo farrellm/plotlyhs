@@ -16,6 +16,7 @@ import Optics.Core
 examples :: [Example]
 examples =
   [ $(example 'scatterExample "Scatter"),
+    $(example 'scatterLabelsExample "Scatter with placed labels"),
     $(example 'scatterglExample "Scatter (WebGL)"),
     $(example 'barExample "Bar"),
     $(example 'pieExample "Pie"),
@@ -46,6 +47,7 @@ examples =
     $(example 'scatterpolarglExample "Polar scatter (WebGL)"),
     $(example 'barpolarExample "Polar bar"),
     $(example 'scatterternaryExample "Ternary scatter"),
+    $(example 'scatterternaryglExample "Ternary scatter (WebGL)"),
     $(example 'scattersmithExample "Smith chart"),
     $(example 'carpetExample "Carpet"),
     $(example 'scattercarpetExample "Scatter on a carpet"),
@@ -84,6 +86,20 @@ scatterExample =
           & #name ?~ "filled spline"
     ]
     & #layout % #title % #text ?~ "Scatter"
+
+-- | Labels that plotly.js moves apart, with a line back to a point whose
+-- label is moved away from it.
+scatterLabelsExample :: Figure 'NoGrid
+scatterLabelsExample =
+  figure
+    [ someTrace $
+        scatter
+          & #x ?~ dataArray [1, 1.1, 1.15, 1.2, 1.3, 2, 2.05, 3 :: Double]
+          & #y ?~ dataArray [2, 2.1, 1.95, 2.05, 2, 1, 1.05, 3 :: Double]
+          & #mode ?~ Flags (ModeMarkers :| [ModeText])
+          & #text ?~ Many ["hydrogen", "helium", "lithium", "beryllium", "boron", "carbon", "nitrogen", "oxygen"]
+          & #textposition ?~ One ScatterTextpositionAuto
+    ]
 
 -- | The same as @scatter@, drawn with WebGL: for many points.
 scatterglExample :: Figure 'NoGrid
@@ -376,6 +392,7 @@ sankeyExample =
           & #link % #source ?~ dataArray [0, 1, 2, 3, 3 :: Int]
           & #link % #target ?~ dataArray [3, 3, 3, 4, 5 :: Int]
           & #link % #value ?~ dataArray [40, 30, 20, 50, 40 :: Int]
+          & #link % #textinfo ?~ Flags (LinkTextinfoValue :| [])
     ]
 
 -- | One vertical axis per dimension, a line per row.
@@ -475,12 +492,30 @@ scatterternaryExample =
           & #c ?~ dataArray [0.1, 0.2, 0.6, 0.2 :: Double]
           & #mode ?~ Flags (ModeMarkers :| [ModeText])
           & #text ?~ Many ["sandy", "silty", "clay", "loam"]
-          & #textposition ?~ One TextpositionTopCenter
+          & #textposition ?~ One ScatterTextpositionTopCenter
           & #marker % #size ?~ One 12
     ]
     & #layout % #ternary % #aaxis % #title % #text ?~ "sand"
     & #layout % #ternary % #baxis % #title % #text ?~ "silt"
     & #layout % #ternary % #caxis % #title % #text ?~ "clay"
+
+-- | A thousand points, drawn with WebGL. Only the proportions of a point's
+-- three parts matter, so they need not sum to one.
+scatterternaryglExample :: Figure 'NoGrid
+scatterternaryglExample =
+  figure
+    [ someTrace $
+        scatterternarygl
+          & #a ?~ dataArray (map (part 0) is)
+          & #b ?~ dataArray (map (part 1) is)
+          & #c ?~ dataArray (map (part 2) is)
+          & #mode ?~ Flags (ModeMarkers :| [])
+          & #marker % #size ?~ One 4
+    ]
+  where
+    is = [1 .. 1000 :: Double]
+    part :: Double -> Double -> Int
+    part k i = round (1000 * (1.1 + sin (i * 0.013 * (k + 1) + k)))
 
 -- | Impedances on a Smith chart.
 scattersmithExample :: Figure 'NoGrid

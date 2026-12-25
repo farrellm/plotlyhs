@@ -1,6 +1,6 @@
 1.0.0 (unreleased)
 
-A rewrite. Every trace type and attribute of plotly.js 4.1.2 is available, through optics generated
+A rewrite. Every trace type and attribute of plotly.js 4.4.0 is available, through optics generated
 from its schema, and the library reaches plotly.py's level: subplots, templates, colour scales,
 images, and `Graphics.Plotly.Express`, a port of `plotly.express`. Nothing keeps the 0.2.2 API, so
 code that uses it has to be rewritten.
@@ -84,7 +84,7 @@ Express (`Graphics.Plotly.Express`):
 
 Development:
 
-* `plotlyhs-gen` generates the modules in `src-gen/` from plotly.js's schema and plotly.py 7.1.0's
+* `plotlyhs-gen` generates the modules in `src-gen/` from plotly.js's schema and plotly.py 7.3.0's
   templates and colour scales, all vendored under `vendor/`
 * The tests compare JSON and HTML with golden files, check the JSON against plotly.js's schema, and in
   CI, against plotly.js's own `Plotly.validate`
